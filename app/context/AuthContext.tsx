@@ -33,6 +33,6 @@ export const AuthProvider = ({ children }: AuthProviderType) => {
   );
 };
 
-export const authState = () => {
+export const authListener = () => {
   return useContext(AuthContext);
 };
