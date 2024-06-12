@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import SignInWithGoogle from '@/app/component/SigninWithGoogle';
+import SignInWithGoogle from '@/app/component/SignInWithGoogle';
 import { authState } from '@/app/context/AuthContext';
 import SignInWithMagicLink from '@/app/component/SignInWithMagicLink';
 
