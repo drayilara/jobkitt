@@ -1,8 +1,8 @@
 // firebase.js (or firebase.ts)
 
-import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
 // Your web app's Firebase configuration using environment variables
 const firebaseConfig = {
@@ -21,5 +21,11 @@ const app = initializeApp(firebaseConfig);
 // Initialize Firebase Authentication and Firestore
 const auth = getAuth(app);
 const firestore = getFirestore(app);
+
+// Config for Magic Link Sign in
+export const actionCodeSettings = {
+  url: 'http://localhost:3000/',
+  handleCodeInApp: true,
+};
 
 export { app, auth, firestore };
