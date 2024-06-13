@@ -9,7 +9,7 @@ import { isSignInWithEmailLink, signInWithEmailLink } from 'firebase/auth';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import InputField from '@/app/component/InputField';
+import InputField from '@/app/components/InputField';
 
 const schema = z.object({
   email: z.string().email('Invalid email address').min(1, 'Email is required'),
