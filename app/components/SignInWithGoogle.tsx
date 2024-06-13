@@ -1,28 +1,41 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { auth } from '@/firebase';
-import { authListener } from '@/app/context/AuthContext';
+import { auth_listener } from '@/app/context/AuthContext';
+import useLoadingIndicator from '../hooks/useLoadingIndicator';
+import useToast from '../hooks/useToast';
 
 const SignInWithGoogle = () => {
-  const [loading, setLoading] = useState(false);
+  const [loading, set_loading] = useState(false);
 
-  const { user } = authListener();
+  const toast = useToast();
+  const loadingIndicator = useLoadingIndicator();
+
+  const { user } = auth_listener();
 
   const authenticate = async () => {
     const provider = new GoogleAuthProvider();
-    setLoading(true);
+    set_loading(true);
     try {
       await signInWithPopup(auth, provider);
-      setLoading(false);
+      set_loading(false);
     } catch (error) {
-      setLoading(false);
-      // TODO: Add a toast component
+      set_loading(false);
+      toast({ error: error, status: 'error', title: 'Oops' });
     }
   };
 
-  return <>Component UI goes here</>;
+  useEffect(() => {
+    if (loading) loadingIndicator("Please wait we're processing your request.");
+  }, [loading]);
+
+  return (
+    <>
+      <button onClick={authenticate}>Sign in with Google</button>
+    </>
+  );
 };
 
 export default SignInWithGoogle;

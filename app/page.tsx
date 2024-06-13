@@ -1,5 +1,3 @@
 export default function Home() {
-  return (
-      <h1>Landing again again</h1>
-  );
+  return <h1>Landing again again</h1>;
 }

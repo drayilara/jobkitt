@@ -3,7 +3,7 @@
 import { ReactNode, createContext, useContext, useEffect } from 'react';
 import { auth } from '@/firebase';
 import { useAuthState } from 'react-firebase-hooks/auth';
-import { AuthError, User } from 'firebase/auth';
+import { User } from 'firebase/auth';
 
 interface AuthContextType {
   user: User | null | undefined;
@@ -33,6 +33,6 @@ export const AuthProvider = ({ children }: AuthProviderType) => {
   );
 };
 
-export const authListener = () => {
+export const auth_listener = () => {
   return useContext(AuthContext);
 };

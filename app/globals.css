@@ -1,3 +1,18 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Overide default box-model of react-toastify */
+:root {
+  --toastify-toast-bd-radius: 1.1rem;
+}
+.Toastify__toast {
+  margin-bottom: 0.5rem;
+}
+.Toastify__toast-body {
+  min-height: max-content;
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}

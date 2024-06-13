@@ -3,13 +3,15 @@
 import React, { useEffect } from 'react';
 import { actionCodeSettings, auth } from '@/firebase';
 import { useSendSignInLinkToEmail } from 'react-firebase-hooks/auth';
-import { authListener } from '../context/AuthContext';
+import { auth_listener } from '../context/AuthContext';
 import { isSignInWithEmailLink, signInWithEmailLink } from 'firebase/auth';
 
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import InputField from '@/app/components/InputField';
+import useLoadingIndicator from '../hooks/useLoadingIndicator';
+import useToast from '../hooks/useToast';
 
 const schema = z.object({
   email: z.string().email('Invalid email address').min(1, 'Email is required'),
@@ -18,7 +20,10 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>;
 
 const SignInWithMagicLink = () => {
-  const { user } = authListener();
+  const { user } = auth_listener();
+
+  const toast = useToast();
+  const loadingIndicator = useLoadingIndicator();
 
   const [sendSignInLinkToEmail, sending, error] =
     useSendSignInLinkToEmail(auth);
@@ -28,8 +33,7 @@ const SignInWithMagicLink = () => {
       const success = await sendSignInLinkToEmail(email, actionCodeSettings);
       if (success) localStorage.setItem('emailForSignIn', email);
     } catch (error) {
-      // TODO: Add a toast component
-      console.log({ error });
+      toast({ error: error, status: 'error', title: 'Oops' });
     }
   };
 
@@ -45,8 +49,7 @@ const SignInWithMagicLink = () => {
         );
         if (result) window.localStorage.removeItem('emailForSignIn');
       } catch (error) {
-        // TODO: Add a toast component
-        console.log({ error });
+        toast({ error: error, status: 'error', title: 'Oops' });
       }
     }
   };
@@ -65,13 +68,20 @@ const SignInWithMagicLink = () => {
   };
 
   useEffect(() => {
+    if (sending) loadingIndicator();
+  }, [sending]);
+
+  useEffect(() => {
+    if (error) toast({ error: error, status: 'error', title: 'Oops' });
+  }, [error]);
+
+  useEffect(() => {
     verifyAuthentication();
   }, []);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       {/* Component UI goes here */}
-
       <InputField
         label="Email"
         name="email"

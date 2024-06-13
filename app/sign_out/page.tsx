@@ -4,25 +4,38 @@ import { auth } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { useSignOut } from 'react-firebase-hooks/auth';
+import PageLoadingIndicator from '../components/PageLoadingIndicator';
+import useToast from '../hooks/useToast';
 
 const SignOut = () => {
   const router = useRouter();
   const [signOut, loading, error] = useSignOut(auth);
+  const toast = useToast();
 
-  const unAuthenticate = async () => {
+  const un_authenticate = async () => {
     try {
       await signOut();
       router.replace('/');
     } catch (error) {
-      // TODO: Add a toast component
+      toast({ error: error, status: 'error', title: 'Oops' });
     }
   };
 
   useEffect(() => {
-    unAuthenticate();
+    un_authenticate();
   }, []);
 
-  // TODO: Visualize loading state and potential error
+  if (loading) return <PageLoadingIndicator />;
+
+  if (error) {
+    toast({
+      status: 'error',
+      title: 'Oops',
+      content: 'Try signing out again.',
+    });
+    router.replace('/');
+  }
+
   return null;
 };
 
