@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/app/context/AuthContext';
-import JobKittLayout from "@/app/components/JobKittLayout";
+import JobKittLayout from "@/app/components/JobkittLayout";
 
 const inter = Inter({ subsets: ['latin'] });
 
