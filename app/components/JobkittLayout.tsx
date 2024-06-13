@@ -222,7 +222,7 @@ export default function JobKittLayout({ children }) {
             {/* organiser for sidebar */}
             <div className="flex flex-col items-between justify-start h-full">
               {/* upper content here  */}
-              <div>
+              <div className="mb-[500px]">
                   <div className="space-y-[24px]">
                     <Image
                       src="/assets/icons/jobkitt_logo.svg"
