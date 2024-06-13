@@ -11,7 +11,7 @@ const SignInWithGoogle = () => {
   const [loading, set_loading] = useState(false);
 
   const toast = useToast();
-  const loadingIndicator = useLoadingIndicator();
+  const { notify, dismiss } = useLoadingIndicator();
 
   const { user } = auth_listener();
 
@@ -21,14 +21,17 @@ const SignInWithGoogle = () => {
     try {
       await signInWithPopup(auth, provider);
       set_loading(false);
+      dismiss();
     } catch (error) {
       set_loading(false);
       toast({ error: error, status: 'error', title: 'Oops' });
+      dismiss();
     }
   };
 
   useEffect(() => {
-    if (loading) loadingIndicator("Please wait we're processing your request.");
+    if (loading) notify("Please wait we're processing your request.");
+    if (!loading) dismiss();
   }, [loading]);
 
   return (

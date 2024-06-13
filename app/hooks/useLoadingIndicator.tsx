@@ -1,15 +1,21 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import GenericLoadingIndicator from '../components/GenericLoadingIndicator';
 import { toast } from 'react-toastify';
 
 const useLoadingIndicator = () => {
-  const run = useCallback((content?: string) => {
-    toast(<GenericLoadingIndicator content={content} />, {
+  const toastId = useRef(null);
+
+  const notify = useCallback((content?: string) => {
+    toastId.current = toast(<GenericLoadingIndicator content={content} />, {
       containerId: 'loading_indicator',
     });
   }, []);
 
-  return run;
+  const dismiss = () => {
+    toast.dismiss(toastId.current);
+  };
+
+  return { notify, dismiss };
 };
 
 export default useLoadingIndicator;

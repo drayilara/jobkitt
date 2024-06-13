@@ -23,7 +23,7 @@ const SignInWithMagicLink = () => {
   const { user } = auth_listener();
 
   const toast = useToast();
-  const loadingIndicator = useLoadingIndicator();
+  const { notify, dismiss } = useLoadingIndicator();
 
   const [sendSignInLinkToEmail, sending, error] =
     useSendSignInLinkToEmail(auth);
@@ -32,8 +32,10 @@ const SignInWithMagicLink = () => {
     try {
       const success = await sendSignInLinkToEmail(email, actionCodeSettings);
       if (success) localStorage.setItem('emailForSignIn', email);
+      dismiss();
     } catch (error) {
       toast({ error: error, status: 'error', title: 'Oops' });
+      dismiss();
     }
   };
 
@@ -68,11 +70,15 @@ const SignInWithMagicLink = () => {
   };
 
   useEffect(() => {
-    if (sending) loadingIndicator();
+    if (sending) notify();
+    if (!sending) dismiss();
   }, [sending]);
 
   useEffect(() => {
-    if (error) toast({ error: error, status: 'error', title: 'Oops' });
+    if (error) {
+      toast({ error: error, status: 'error', title: 'Oops' });
+      dismiss();
+    }
   }, [error]);
 
   useEffect(() => {

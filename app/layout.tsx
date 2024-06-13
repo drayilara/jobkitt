@@ -31,7 +31,6 @@ export default function RootLayout({
               // stacked
               pauseOnHover
               hideProgressBar
-              autoClose={false}
               closeButton={false}
               position="bottom-right"
             />
@@ -40,6 +39,7 @@ export default function RootLayout({
               stacked
               hideProgressBar
               closeButton={false}
+              autoClose={false}
               position="top-right"
               containerId="loading_indicator"
             />
