@@ -420,7 +420,7 @@ export default function JobKittLayout({ children }) {
                     </div>
                   </div>
                 ) : (
-                  <div className="top flex flex-col gap-[8px] justify-start items-start w-full">
+                  <div className="top flex flex-col gap-[24px] justify-start items-start w-full">
                     <div className="flex items-center justify-center text-[14px] font-[700] text-white bg-[#6B41F6] p-[6px] rounded-[4px] text-center">
                       <p className="w-[20px] h-[20px]">CE</p>
                     </div>
