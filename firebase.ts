@@ -23,8 +23,9 @@ const auth = getAuth(app);
 const firestore = getFirestore(app);
 
 // Config for Magic Link Sign in
+// TODO: Change to live url
 export const actionCodeSettings = {
-  url: 'http://localhost:3000/',
+  url: 'http://localhost:3000/verify_authentication',
   handleCodeInApp: true,
 };
 

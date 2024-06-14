@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { Figtree } from "next/font/google";
 import "./globals.css";
@@ -10,16 +10,18 @@ import { Toaster } from "react-hot-toast";
 import Spinner from "./components/Spinner";
 
 const figtree = Figtree({
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  subsets: ["latin"],
-  fallback: ["system-ui", "arial"],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  subsets: ['latin'],
+  fallback: ['system-ui', 'arial'],
 });
 
 const pagesThatDoNotShareGlobalLayout = [
-  "landing",
-  "sign_in",
-  "sign_up",
-  "onboarding",
+  'landing',
+  'sign_in',
+  'sign_up',
+  'verify_authentication',
+  'sign_out',
+  'onboarding',
 ];
 
 export default function RootLayout({

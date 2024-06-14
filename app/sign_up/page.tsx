@@ -1,30 +1,35 @@
 'use client';
 
-import { auth } from '@/firebase';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import { useSignOut } from 'react-firebase-hooks/auth';
+import Divider from '../components/Divider';
+import SignInWithGoogle from '../components/SignInWithGoogle';
+import SignInWithMagicLink from '../components/SignInWithMagicLink';
+import AuthenticationLayout from '../layouts/AuthenticationLayout';
 
-/* THIS SHOULD NOT BE A PAGE BUT A HANDLER, PLESE MOVE IT TO THE APPROPRIATE PLACE OR MAKE IT A HELPER */
 const SignOut = () => {
-  const router = useRouter();
-  const [signOut, loading, error] = useSignOut(auth);
+  return (
+    <AuthenticationLayout>
+      <main className="flex flex-col gap-[48px]">
+        <article className="flex flex-col gap-[12px]">
+          <h1 className="text-[32px] font-[700] leading-[38.4px] tracking-[-0.96px] text-[#11092D">
+            Sign Up for{' '}
+            <strong className="bg-red-500 auth_page_clip_text font-[700]">
+              free,
+            </strong>
+          </h1>
+          <p className="text-[14px] font-[500] leading-[21px] text-[#928E9E]">
+            Create a Jobkitt account and supercharge your job application
+            process.
+          </p>
+        </article>
 
-  const unAuthenticate = async () => {
-    try {
-      await signOut();
-      router.replace('/');
-    } catch (error) {
-      // TODO: Add a toast component
-    }
-  };
+        <SignInWithGoogle />
 
-  useEffect(() => {
-    unAuthenticate();
-  }, []);
+        <Divider text="Or" />
 
-  // TODO: Visualize loading state and potential error
-  return null;
+        <SignInWithMagicLink />
+      </main>
+    </AuthenticationLayout>
+  );
 };
 
 export default SignOut;
