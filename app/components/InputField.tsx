@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React from 'react';
 import { UseFormRegisterReturn } from 'react-hook-form';
 
@@ -7,7 +8,9 @@ interface InputFieldProps {
   type: 'text' | 'email';
   register: UseFormRegisterReturn;
   error?: string;
-  autoFocus: boolean;
+  auto_focus?: boolean;
+  place_holder: string;
+  rightIconPath: string;
 }
 
 const InputField: React.FC<InputFieldProps> = ({
@@ -16,23 +19,38 @@ const InputField: React.FC<InputFieldProps> = ({
   type,
   register,
   error,
-  autoFocus,
+  auto_focus,
+  place_holder,
+  rightIconPath,
 }) => {
   return (
-    <div className="mb-4">
-      <label htmlFor={name} className="block text-sm font-medium text-gray-700">
+    <div className="flex flex-col items-start gap-[8px]">
+      <label htmlFor={name} className="text-[#11092D] text-[12px] font-[500]">
         {label}
       </label>
 
-      <input
-        autoFocus={autoFocus}
-        id={name}
-        type={type}
-        {...register}
-        className={``}
-      />
+      <div className="flex items-center w-full">
+        <input
+          autoFocus={auto_focus}
+          placeholder={place_holder}
+          id={name}
+          type={type}
+          {...register}
+          className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px]`}
+        />
 
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+        {rightIconPath && (
+          <Image
+            className="-ml-[35px]"
+            src={rightIconPath}
+            alt="button icon"
+            width={24}
+            height={24}
+          />
+        )}
+      </div>
+
+      {error && <p className="mt-2 text-[12px] text-red-400">{error}</p>}
     </div>
   );
 };

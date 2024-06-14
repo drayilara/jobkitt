@@ -1,3 +1,15 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .auth_page_clip_text {
+    background: linear-gradient(90deg, #6b41f6 36.05%, #8967f8 103.34%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .auth_selling_point_area {
+    background: linear-gradient(180deg, #6b41f6 0%, #8967f8 132.32%);
+  }
+}

@@ -3,12 +3,11 @@
 import React, { useState } from 'react';
 import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { auth } from '@/firebase';
-import { authListener } from '@/app/context/AuthContext';
+import Button from './Button';
 
 const SignInWithGoogle = () => {
+  // TODO: Send this loading state to Global Loading indicator
   const [loading, setLoading] = useState(false);
-
-  const { user } = authListener();
 
   const authenticate = async () => {
     const provider = new GoogleAuthProvider();
@@ -22,7 +21,15 @@ const SignInWithGoogle = () => {
     }
   };
 
-  return <>Component UI goes here</>;
+  return (
+    <Button
+      onClick={authenticate}
+      colorScheme="gray"
+      iconPath="/assets/icons/google.svg"
+    >
+      Continue with Google
+    </Button>
+  );
 };
 
 export default SignInWithGoogle;
