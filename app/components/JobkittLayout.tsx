@@ -126,15 +126,13 @@ export default function JobKittLayout({ children }) {
                         width={30}
                         height={24}
                       />
-
-                      <motion.img
-                        onAnimationComplete={onAnimationComplete}
+                      <Image
                         className={`cursor-pointer`}
                         src="/assets/icons/jobkitt_font_logo.svg"
                         alt="jobkitt"
                         width={71}
                         height={73}
-                      />
+                        />
                     </div>
                     <nav className="flex flex-1 flex-col">
                       <ul role="list" className="flex flex-1 flex-col gap-y-7">
