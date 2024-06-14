@@ -3,16 +3,17 @@
 import { Figtree } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/app/context/AuthContext";
+import { SpinnerProvider } from "@/app/context/SpinnerContext";
 import JobKittLayout from "@/app/components/JobkittLayout";
 import usePathSegment from "@/app/hooks/use_path_segment";
 import { Toaster } from "react-hot-toast";
+import Spinner from "./components/Spinner";
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
   subsets: ["latin"],
   fallback: ["system-ui", "arial"],
 });
-
 
 const pagesThatDoNotShareGlobalLayout = [
   "landing",
@@ -33,13 +34,16 @@ export default function RootLayout({
     <html lang="en">
       <body className={figtree.className}>
         <AuthProvider>
-          {shouldWrapWithLayout ? (
-            <JobKittLayout>{children}</JobKittLayout>
-          ) : (
-            children
-          )}
+          <SpinnerProvider>
+            {shouldWrapWithLayout ? (
+              <JobKittLayout>{children}</JobKittLayout>
+            ) : (
+              children
+            )}
+            <Spinner />
+          </SpinnerProvider>
         </AuthProvider>
-        <Toaster  position="top-center"/>
+        <Toaster position="top-center" />
       </body>
     </html>
   );
