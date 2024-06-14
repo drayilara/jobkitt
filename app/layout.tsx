@@ -4,11 +4,11 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/app/context/AuthContext';
 import JobKittLayout from "@/app/components/JobkittLayout";
-import usePathSegment from "@/app/utils/get_path_segment";
+import usePathSegment from "@/app/hooks/use_path_segment";
 
 const inter = Inter({ subsets: ['latin'] });
 
-const pagesThatDoNotShareGlobalLayout = ["landing", "sign-in", "sign-up", "onboarding"];
+const pagesThatDoNotShareGlobalLayout = ["landing", "sign_in", "sign_up", "onboarding"];
 
 export default function RootLayout({
   children,

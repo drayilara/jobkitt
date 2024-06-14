@@ -127,8 +127,7 @@ export default function JobKittLayout({ children }) {
                         height={24}
                       />
 
-                      <motion.img
-                        onAnimationComplete={onAnimationComplete}
+                      <Image
                         className={`cursor-pointer`}
                         src="/assets/icons/jobkitt_font_logo.svg"
                         alt="jobkitt"
@@ -152,11 +151,9 @@ export default function JobKittLayout({ children }) {
                                     width={24}
                                     height={24}
                                   />
-                                  {!widenSidebar && (
                                     <p className="text-[#928E9E] text-[14px] font-[500] leading-[19.6px] cursor-pointer">
                                       {name}
                                     </p>
-                                  )}
                                 </div>
                               ))}
                             </ul>
@@ -176,11 +173,9 @@ export default function JobKittLayout({ children }) {
                                     width={24}
                                     height={24}
                                   />
-                                  {!widenSidebar && (
                                     <p className="text-[#928E9E] text-[14px] font-[500] leading-[19.6px] cursor-pointer">
                                       {name}
                                     </p>
-                                  )}
                                 </div>
                               ))}
                             </ul>
