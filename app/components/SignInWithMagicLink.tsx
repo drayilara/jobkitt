@@ -11,6 +11,8 @@ import InputField from '@/app/components/InputField';
 import Button from './Button';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import usePathSegment from '@/app/hooks/use_path_segment';
+import { motion } from 'framer-motion';
 
 const schema = z.object({
   email: z.string().email('Invalid email address').min(1, 'Email is required'),
@@ -24,6 +26,7 @@ const SignInWithMagicLink = () => {
   const router = useRouter();
   const [sendSignInLinkToEmail, loading, error] =
     useSendSignInLinkToEmail(auth);
+  const currentPage = usePathSegment(0);
 
   const authenticate = async (email: string) => {
     try {
@@ -71,13 +74,12 @@ const SignInWithMagicLink = () => {
 
       <div className="flex flex-col gap-[16px]">
         <Button type="submit" colorScheme="primary" isGradient>
-          Get magic link
+          Get link
         </Button>
-
         <p className="text-[#928E9E] text-center font-[500] text-[14px] leading-[21px]">
-          Don’t have an account?{' '}
-          <Link href="/sign_up" className="font-[600] text-[#6B41F6]">
-            Sign up
+          {currentPage === "sign_in" ? "Don’t have an account?" : "Already have an account?"}{" "}
+          <Link href={currentPage === "sign_in" ? "/sign_up" : "/sign_in"} className="font-[600] text-[#6B41F6]">
+            {currentPage === "sign_in" ? "Sign up" : "Sign in"}
           </Link>
         </p>
       </div>

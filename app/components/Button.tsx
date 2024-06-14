@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import React, { PropsWithChildren, ReactNode } from 'react';
+import { motion } from 'framer-motion';
 
 interface ButtonProps {
   type?: 'submit' | 'button' | 'reset';
@@ -18,21 +19,7 @@ const Button = ({
   colorScheme,
   isGradient,
 }: PropsWithChildren<ButtonProps>) => {
-  const defaultStyles = ` rounded-[12px] w-full flex items-center justify-center gap-[8px] py-[8px] px-[12px]`;
-
-  const getColorScheme = () => {
-    if (colorScheme === 'gray')
-      return ` bg-[#F9FAFB] text-[#11092D] font-[500]`;
-
-    if (colorScheme === 'primary') {
-      return (
-        isGradient &&
-        ' bg-button-gradient-primary transition-all delay-0 duration-1000 ease-in-out hover:bg-button-gradient-primary-hover text-[#fff] font-[500]'
-      );
-    }
-
-    return ``;
-  };
+  const defaultStyles = `rounded-[12px] w-full flex items-center justify-center gap-[8px] py-[8px] px-[12px] font-[500] ${colorScheme === "gray" ? "text-jkitt-dark-500" : "text-jkitt-neutral-50"}`;
 
   const getIcon = () => {
     if (iconPath && typeof iconPath !== 'string') return iconPath;
@@ -49,14 +36,22 @@ const Button = ({
   };
 
   return (
-    <button
-      className={defaultStyles + getColorScheme() + ' '}
+    <motion.button
+     whileHover={{ scale: 1.02, translateY: -2 }}
+      transition={{ type: 'spring', stiffness: 300 }}
+      style={{
+        background: isGradient
+          ? "linear-gradient(180deg, #6B41F6 0%, #8967F8 100%)"
+          : "#F9FAFB",
+        
+      }}
+      className={defaultStyles}
       onClick={onClick}
       type={type}
     >
       {getIcon()}
       <span className="text-[14px]">{children}</span>
-    </button>
+    </motion.button>
   );
 };
 

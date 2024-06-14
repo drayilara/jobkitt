@@ -74,7 +74,7 @@ const VerifyAuthentication = () => {
         <h1 className="text-[32px] font-[700] leading-[38.4px] tracking-[-0.96px] text-[#11092D">
           Check your{' '}
           <strong className="bg-red-500 auth_page_clip_text font-[700]">
-            inbox,
+            inbox
           </strong>
         </h1>
         <p className="text-[14px] font-[500] leading-[21px] text-[#928E9E]">

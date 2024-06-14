@@ -12,7 +12,7 @@ const SignIn = () => {
           <h1 className="text-[32px] font-[700] leading-[38.4px] tracking-[-0.96px] text-[#11092D">
             We’re{' '}
             <strong className="bg-red-500 auth_page_clip_text font-[700]">
-              glad you’re back,
+              glad you’re back
             </strong>
           </h1>
           <p className="text-[14px] font-[500] leading-[21px] text-[#928E9E]">
