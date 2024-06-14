@@ -60,7 +60,11 @@ export default function JobKittLayout({ children }) {
       !widenSidebar ? setDisplay("block") : setDisplay("hidden");
     }
 
-    console.log("display: ", display)
+    const button = {
+      rest: { scale: 1 },
+      hover: { scale: 1.1 },
+      pressed: { scale: 0.95 }
+    };
 
 
   return (
@@ -305,6 +309,7 @@ export default function JobKittLayout({ children }) {
                             alt="jobkitt"
                             width={24}
                             height={24}
+                            className="cursor-pointer"
                           />
                           {!widenSidebar && (
                             <motion.p
@@ -350,6 +355,7 @@ export default function JobKittLayout({ children }) {
                             alt="jobkitt"
                             width={24}
                             height={24}
+                            className="cursor-pointer"
                           />
                           {!widenSidebar && (
                             <motion.p
@@ -409,29 +415,43 @@ export default function JobKittLayout({ children }) {
                           elegaclifford@jobkitt.co
                         </p>
                       </motion.div>
-                      <motion.img
-                        alt="layout toggler"
-                        width={24}
-                        height={25}
-                        src="assets/icons/layout_toggler.svg"
-                        className="cursor-pointer"
-                        onClick={() => setWidenSidebar(true)}
-                      />
+                       <motion.div 
+                        variants={button}
+                        initial="rest"
+                        whileHover="hover"
+                        whileTap="pressed"
+                        >   
+                          <Image
+                            alt="layout toggler"
+                            width={24}
+                            height={25}
+                            src="assets/icons/layout_toggler.svg"
+                            className="cursor-pointer"
+                            onClick={() => setWidenSidebar(true)}
+                          />
+                      </motion.div>
                     </div>
                   </div>
                 ) : (
                   <div className="top flex flex-col gap-[24px] justify-start items-start w-full">
                     <div className="flex items-center justify-center text-[14px] font-[700] text-white bg-[#6B41F6] p-[6px] rounded-[4px] text-center">
                       <p className="w-[20px] h-[20px]">CE</p>
-                    </div>
-                    <motion.img
-                      alt="layout toggler"
-                      width={24}
-                      height={25}
-                      src="assets/icons/layout_toggler.svg"
-                      className="cursor-pointer"
-                      onClick={() => setWidenSidebar(false)}
-                    />
+                      </div> 
+                    <motion.div 
+                    variants={button}
+                    initial="rest"
+                    whileHover="hover"
+                    whileTap="pressed"
+                    >   
+                      <Image
+                        alt="layout toggler"
+                        width={24}
+                        height={25}
+                        src="assets/icons/layout_toggler.svg"
+                        className="cursor-pointer"
+                        onClick={() => setWidenSidebar(false)}
+                      />
+                    </motion.div>
                   </div>
                 )}
               </div>
@@ -463,20 +483,23 @@ export default function JobKittLayout({ children }) {
                 height={24}
               />
 
-              <motion.img
+              <motion.div 
                 onAnimationComplete={onAnimationComplete}
-                className={`cursor-pointer`}
-                src="/assets/icons/jobkitt_font_logo.svg"
-                alt="jobkitt"
-                width={71}
-                height={73}
                 initial={{ opacity: 1, x: 0 }}
                 animate={{
                   opacity: widenSidebar ? 0 : 1,
                   x: widenSidebar ? 20 : 0,
                 }}
                 transition={{ duration: 0.5 }}
+              >
+              <Image
+                className={`cursor-pointer`}
+                src="/assets/icons/jobkitt_font_logo.svg"
+                alt="jobkitt"
+                width={71}
+                height={73}
               />
+              </motion.div>
             </div>
           </div>
           <main className="min-w-full min-h-full bg-indigo-600 p-[40px] lg:p-[128px]">
