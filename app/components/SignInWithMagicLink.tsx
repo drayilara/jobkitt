@@ -12,7 +12,6 @@ import Button from './Button';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import usePathSegment from '@/app/hooks/use_path_segment';
-import { motion } from 'framer-motion';
 
 const schema = z.object({
   email: z.string().email('Invalid email address').min(1, 'Email is required'),
@@ -69,7 +68,7 @@ const SignInWithMagicLink = () => {
         place_holder="example@gmail.com"
         register={register('email')}
         error={errors.email?.message}
-        rightIconPath="/assets/icons/user.svg"
+        rightIconPath="/assets/icons/envelope.svg"
       />
 
       <div className="flex flex-col gap-[16px]">
