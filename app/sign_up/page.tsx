@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { useSignOut } from 'react-firebase-hooks/auth';
 
+/* THIS SHOULD NOT BE A PAGE BUT A HANDLER, PLESE MOVE IT TO THE APPROPRIATE PLACE OR MAKE IT A HELPER */
 const SignOut = () => {
   const router = useRouter();
   const [signOut, loading, error] = useSignOut(auth);
