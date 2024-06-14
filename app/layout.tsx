@@ -5,6 +5,7 @@ import "./globals.css";
 import { AuthProvider } from "@/app/context/AuthContext";
 import JobKittLayout from "@/app/components/JobkittLayout";
 import usePathSegment from "@/app/hooks/use_path_segment";
+import { Toaster } from "react-hot-toast";
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
@@ -38,6 +39,7 @@ export default function RootLayout({
             children
           )}
         </AuthProvider>
+        <Toaster  position="top-center"/>
       </body>
     </html>
   );
