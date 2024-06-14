@@ -11,7 +11,7 @@ const AuthenticationLayout = ({ children }: { children: ReactNode }) => {
   return (
     <div className="h-svh grid grid-cols-[1.5fr_1fr]">
       <main className="flex flex-col justify-between items-start">
-        <nav className="flex gap-[10px] items-start justify-center py-[48px] px-[128px]">
+        <nav className="flex gap-[10px] items-start justify-center py-[48px] px-5 lg:px-[128px]">
           <div className="flex gap-[8.64px] items-center">
             <Image
               className="cursor-pointer"
@@ -30,11 +30,11 @@ const AuthenticationLayout = ({ children }: { children: ReactNode }) => {
           </div>
         </nav>
 
-        <article className="flex flex-col p-[128px] pt-0 justify-center items-start">
+        <article className="flex flex-col p-5 lg:p-[128px] pt-0 justify-center items-start">
           <div className="w-[344px]">{children}</div>
         </article>
 
-        <footer className="flex py-[24px] px-[128px] items-center gap-[48px] text-[12px] text-[#928E9E]">
+        <footer className="flex py-[24px] px-5 lg:px-[128px] items-center gap-[48px] text-[12px] text-[#928E9E]">
           <em className="not-italic">JobKitt &copy; 2024</em>
           <ul className="flex gap-[48px]">
             {list.map((item) => (
@@ -48,7 +48,7 @@ const AuthenticationLayout = ({ children }: { children: ReactNode }) => {
         </footer>
       </main>
 
-      <figure className="auth_selling_point_area flex flex-col p-[128px] justify-center items-center gap-[10px] flex-[1 0 0]">
+      <figure className="auth_selling_point_area hidden md:flex lg:flex flex-col px-5 lg:p-[128px] justify-center items-center gap-[10px] flex-[1 0 0]">
         <figure className="h-full w-full"></figure>
         <div className="flex flex-col gap-[32px] items-center">
           <article className="flex flex-col text-center gap-[10px]">
