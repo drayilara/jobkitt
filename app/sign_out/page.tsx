@@ -4,7 +4,6 @@ import { auth } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { useSignOut } from 'react-firebase-hooks/auth';
-import PageLoadingIndicator from '../components/PageLoadingIndicator';
 import useToast from '../hooks/useToast';
 
 const SignOut = () => {
@@ -24,8 +23,6 @@ const SignOut = () => {
   useEffect(() => {
     un_authenticate();
   }, []);
-
-  if (loading) return <PageLoadingIndicator />;
 
   if (error) {
     toast({

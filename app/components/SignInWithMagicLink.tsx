@@ -10,7 +10,6 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import InputField from '@/app/components/InputField';
-import useLoadingIndicator from '../hooks/useLoadingIndicator';
 import useToast from '../hooks/useToast';
 
 const schema = z.object({
@@ -23,7 +22,6 @@ const SignInWithMagicLink = () => {
   const { user } = auth_listener();
 
   const toast = useToast();
-  const { notify, dismiss } = useLoadingIndicator();
 
   const [sendSignInLinkToEmail, sending, error] =
     useSendSignInLinkToEmail(auth);
@@ -32,10 +30,8 @@ const SignInWithMagicLink = () => {
     try {
       const success = await sendSignInLinkToEmail(email, actionCodeSettings);
       if (success) localStorage.setItem('emailForSignIn', email);
-      dismiss();
     } catch (error) {
       toast({ error: error, status: 'error', title: 'Oops' });
-      dismiss();
     }
   };
 
@@ -70,14 +66,8 @@ const SignInWithMagicLink = () => {
   };
 
   useEffect(() => {
-    if (sending) notify();
-    if (!sending) dismiss();
-  }, [sending]);
-
-  useEffect(() => {
     if (error) {
       toast({ error: error, status: 'error', title: 'Oops' });
-      dismiss();
     }
   }, [error]);
 
