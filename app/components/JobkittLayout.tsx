@@ -151,9 +151,9 @@ export default function JobKittLayout({ children }) {
                                     width={24}
                                     height={24}
                                   />
-                                    <p className="text-[#928E9E] text-[14px] font-[500] leading-[19.6px] cursor-pointer">
-                                      {name}
-                                    </p>
+                                  <p className="text-[#928E9E] text-[14px] font-[500] leading-[19.6px] cursor-pointer">
+                                    {name}
+                                  </p>
                                 </div>
                               ))}
                             </ul>
@@ -173,9 +173,9 @@ export default function JobKittLayout({ children }) {
                                     width={24}
                                     height={24}
                                   />
-                                    <p className="text-[#928E9E] text-[14px] font-[500] leading-[19.6px] cursor-pointer">
-                                      {name}
-                                    </p>
+                                  <p className="text-[#928E9E] text-[14px] font-[500] leading-[19.6px] cursor-pointer">
+                                    {name}
+                                  </p>
                                 </div>
                               ))}
                             </ul>
@@ -252,7 +252,7 @@ export default function JobKittLayout({ children }) {
                       />
                     )}
                   </div>
-
+                  
                   <div className="flex gap-[8px] cursor-pointer items-center">
                     <Image
                       src="/assets/icons/sidebar_plus_icon.svg"
@@ -410,20 +410,20 @@ export default function JobKittLayout({ children }) {
                           elegaclifford@jobkitt.co
                         </p>
                       </motion.div>
-                       <motion.div 
+                      <motion.div
                         variants={button}
                         initial="rest"
                         whileHover="hover"
                         whileTap="pressed"
-                        >   
-                          <Image
-                            alt="layout toggler"
-                            width={24}
-                            height={25}
-                            src="assets/icons/layout_toggler.svg"
-                            className="cursor-pointer"
-                            onClick={() => setWidenSidebar(true)}
-                          />
+                      >
+                        <Image
+                          alt="layout toggler"
+                          width={24}
+                          height={25}
+                          src="assets/icons/layout_toggler.svg"
+                          className="cursor-pointer"
+                          onClick={() => setWidenSidebar(true)}
+                        />
                       </motion.div>
                     </div>
                   </div>
@@ -431,13 +431,13 @@ export default function JobKittLayout({ children }) {
                   <div className="top flex flex-col gap-[24px] justify-start items-start w-full">
                     <div className="flex items-center justify-center text-[14px] font-[700] text-white bg-[#6B41F6] p-[6px] rounded-[4px] text-center">
                       <p className="w-[20px] h-[20px]">CE</p>
-                      </div> 
-                    <motion.div 
-                    variants={button}
-                    initial="rest"
-                    whileHover="hover"
-                    whileTap="pressed"
-                    >   
+                    </div>
+                    <motion.div
+                      variants={button}
+                      initial="rest"
+                      whileHover="hover"
+                      whileTap="pressed"
+                    >
                       <Image
                         alt="layout toggler"
                         width={24}
@@ -478,7 +478,7 @@ export default function JobKittLayout({ children }) {
                 height={24}
               />
 
-              <motion.div 
+              <motion.div
                 onAnimationComplete={onAnimationComplete}
                 initial={{ opacity: 1, x: 0 }}
                 animate={{
@@ -487,13 +487,13 @@ export default function JobKittLayout({ children }) {
                 }}
                 transition={{ duration: 0.5 }}
               >
-              <Image
-                className={`cursor-pointer`}
-                src="/assets/icons/jobkitt_font_logo.svg"
-                alt="jobkitt"
-                width={71}
-                height={73}
-              />
+                <Image
+                  className={`cursor-pointer`}
+                  src="/assets/icons/jobkitt_font_logo.svg"
+                  alt="jobkitt"
+                  width={71}
+                  height={73}
+                />
               </motion.div>
             </div>
           </div>

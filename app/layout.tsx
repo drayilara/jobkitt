@@ -1,12 +1,16 @@
 'use client';
 
-import { Inter } from 'next/font/google';
+import { Figtree } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/app/context/AuthContext';
 import JobKittLayout from '@/app/components/JobkittLayout';
 import usePathSegment from '@/app/hooks/use_path_segment';
 
-const inter = Inter({ subsets: ['latin'] });
+const figtree = Figtree({
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  subsets: ['latin'],
+  fallback: ['system-ui', 'arial'],
+});
 
 const pagesThatDoNotShareGlobalLayout = [
   'landing',
@@ -27,7 +31,7 @@ export default function RootLayout({
     !pagesThatDoNotShareGlobalLayout.includes(currentPage);
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={figtree.className}>
         <AuthProvider>
           {shouldWrapWithLayout ? (
             <JobKittLayout>{children}</JobKittLayout>
