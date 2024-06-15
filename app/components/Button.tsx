@@ -37,7 +37,7 @@ const Button = ({
 
   return (
     <motion.button
-     whileHover={{ scale: 1.02, translateY: -2 }}
+      whileHover={{ scale: 1.02, translateY: -2 }}
       transition={{ type: 'spring', stiffness: 300 }}
       style={{
         background: isGradient

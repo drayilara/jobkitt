@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import {
   Dialog,
@@ -9,12 +9,9 @@ import {
   TransitionChild,
 } from "@headlessui/react";
 
-import {
-  Bars3Icon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { motion } from "framer-motion";
-import GetExtension from "./GetExtension";
+import GetExtension from "@/app/components/GetExtension";
 
 const main = [
   {
@@ -56,16 +53,15 @@ export default function JobKittLayout({ children }) {
   const [widenSidebar, setWidenSidebar] = useState(false);
   const [display, setDisplay] = useState("block");
 
-    const onAnimationComplete= () => {
-      !widenSidebar ? setDisplay("block") : setDisplay("hidden");
-    }
+  const onAnimationComplete = () => {
+    !widenSidebar ? setDisplay("block") : setDisplay("hidden");
+  };
 
-    const button = {
-      rest: { scale: 1 },
-      hover: { scale: 1.1 },
-      pressed: { scale: 0.95 }
-    };
-
+  const button = {
+    rest: { scale: 1 },
+    hover: { scale: 1.1 },
+    pressed: { scale: 0.95 },
+  };
 
   return (
     <>
@@ -252,7 +248,7 @@ export default function JobKittLayout({ children }) {
                       />
                     )}
                   </div>
-                  
+
                   <div className="flex gap-[8px] cursor-pointer items-center">
                     <Image
                       src="/assets/icons/sidebar_plus_icon.svg"

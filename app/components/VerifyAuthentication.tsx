@@ -9,7 +9,6 @@ import { isSignInWithEmailLink, signInWithEmailLink } from "firebase/auth";
 import { useIsClient } from "../context/IsClientContext";
 
 const VerifyAuthentication = () => {
-  const [render, setRender] = useState(false);
   const isClient = useIsClient();
   const router = useRouter();
   const email =
@@ -72,11 +71,6 @@ const VerifyAuthentication = () => {
   useEffect(() => {
     verify_authentication();
   }, []);
-
-  /* Rerender the component when the client code has been shipped - localStorage is now available */
-  useEffect(() => {
-    setRender(!render);
-  }, [isClient]);
 
   return (
     <div className="flex flex-col gap-[48px]">

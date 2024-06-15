@@ -4,8 +4,8 @@ import { Figtree } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/app/context/AuthContext";
 import { SpinnerProvider } from "@/app/context/SpinnerContext";
-import JobKittLayout from "@/app/components/JobkittLayout";
-import usePathSegment from "@/app/hooks/use_path_segment";
+import JobKittLayout from "@/app/layouts/JobkittLayout";
+import usePathSegment from "@/app/hooks/usePathSegment";
 import { Toaster } from "react-hot-toast";
 import Spinner from "./components/Spinner";
 import { IsClientCtxProvider } from "./context/IsClientContext";
@@ -18,11 +18,10 @@ const figtree = Figtree({
 
 const pagesThatDoNotShareGlobalLayout = [
   "landing",
-  "sign_in",
-  "sign_up",
-  "verify_authentication",
-  "sign_out",
-  "onboarding",
+  "sign-in",
+  "sign-up",
+  "verify-authentication",
+  "onboarding"
 ];
 
 export default function RootLayout({
@@ -30,9 +29,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const currentPage = usePathSegment(0);
+  const currentPage = usePathSegment(0) || "landing";
   const shouldWrapWithLayout =
-    !pagesThatDoNotShareGlobalLayout.includes(currentPage);
+    !pagesThatDoNotShareGlobalLayout.includes(currentPage)
   return (
     <html lang="en">
       <body className={figtree.className}>
