@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Button from "./Button";
+import Button from "@/app/components/shared/Button";
 import { useRouter } from "next/navigation";
 import { useSendSignInLinkToEmail } from "react-firebase-hooks/auth";
 import { actionCodeSettings, auth } from "@/firebase";
 import { isSignInWithEmailLink, signInWithEmailLink } from "firebase/auth";
-import { useIsClient } from "../context/IsClientContext";
+import { useIsClient } from "@/app/context/IsClientContext";
 
 const VerifyAuthentication = () => {
   const isClient = useIsClient();
@@ -104,7 +104,6 @@ const VerifyAuthentication = () => {
         onClick={router.back}
         type="submit"
         colorScheme="primary"
-        isGradient
       >
         Change email
       </Button>

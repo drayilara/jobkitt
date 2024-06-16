@@ -10,7 +10,7 @@ interface InputFieldProps {
   error?: string;
   auto_focus?: boolean;
   place_holder: string;
-  rightIconPath: string;
+  rightIconPath?: string;
 }
 
 const InputField: React.FC<InputFieldProps> = ({
@@ -24,7 +24,7 @@ const InputField: React.FC<InputFieldProps> = ({
   rightIconPath,
 }) => {
   return (
-    <div className="flex flex-col items-start gap-[8px]">
+    <div className="flex flex-col items-start gap-[8px] w-full">
       <label htmlFor={name} className="text-[#11092D] text-[12px] font-[500]">
         {label}
       </label>

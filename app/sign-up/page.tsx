@@ -1,8 +1,8 @@
 'use client';
 
-import Divider from '../components/Divider';
-import SignInWithGoogle from '../components/SignInWithGoogle';
-import SignInWithMagicLink from '../components/SignInWithMagicLink';
+import Divider from '../components/shared/Divider';
+import SignInWithGoogle from '../components/auth/SignInWithGoogle';
+import SignInWithMagicLink from '../components/auth/SignInWithMagicLink';
 import AuthenticationLayout from '../layouts/AuthenticationLayout';
 import { motion } from 'framer-motion';
 

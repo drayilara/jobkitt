@@ -6,8 +6,8 @@ import { useSendSignInLinkToEmail } from 'react-firebase-hooks/auth';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import InputField from '@/app/components/InputField';
-import Button from './Button';
+import InputField from '@/app/components/shared/InputField';
+import Button from "@/app/components/shared/Button";
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import usePathSegment from '@/app/hooks/usePathSegment';
@@ -73,7 +73,7 @@ const SignInWithMagicLink = () => {
       />
 
       <div className="flex flex-col gap-[16px]">
-        <Button type="submit" colorScheme="primary" isGradient>
+        <Button type="submit" colorScheme="primary">
           Get link
         </Button>
         <p className="text-[#928E9E] text-center font-[500] text-[14px] leading-[21px]">

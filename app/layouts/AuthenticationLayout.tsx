@@ -35,7 +35,7 @@ const AuthenticationLayout = ({ children }: { children: ReactNode }) => {
         </article>
 
         <footer className="flex py-[24px] px-5 lg:px-[128px] justify-center items-center gap-[48px] text-[12px] text-[#928E9E]">
-          <em className="not-italic">JobKitt &copy; 2024</em>
+          <em className="not-italic">Jobkitt &copy; 2024</em>
           <ul className="flex gap-[48px]">
             {list.map((item) => (
               <li key={item.id}>

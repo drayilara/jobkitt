@@ -7,7 +7,7 @@ import { SpinnerProvider } from "@/app/context/SpinnerContext";
 import JobKittLayout from "@/app/layouts/JobkittLayout";
 import usePathSegment from "@/app/hooks/usePathSegment";
 import { Toaster } from "react-hot-toast";
-import Spinner from "./components/Spinner";
+import Spinner from "@/app/components/shared/Spinner";
 import { IsClientCtxProvider } from "./context/IsClientContext";
 
 const figtree = Figtree({
@@ -21,7 +21,7 @@ const pagesThatDoNotShareGlobalLayout = [
   "sign-in",
   "sign-up",
   "verify-authentication",
-  "onboarding"
+  "onboarding",
 ];
 
 export default function RootLayout({
@@ -31,7 +31,7 @@ export default function RootLayout({
 }>) {
   const currentPage = usePathSegment(0) || "landing";
   const shouldWrapWithLayout =
-    !pagesThatDoNotShareGlobalLayout.includes(currentPage)
+    !pagesThatDoNotShareGlobalLayout.includes(currentPage);
   return (
     <html lang="en">
       <body className={figtree.className}>

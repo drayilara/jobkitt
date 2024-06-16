@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
-import { auth } from '@/firebase';
-import Button from './Button';
+import React, { useState } from "react";
+import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import { auth } from "@/firebase";
+import Button from "@/app/components/shared/Button";
 
 const SignInWithGoogle = () => {
   // TODO: Send this loading state to Global Loading indicator
