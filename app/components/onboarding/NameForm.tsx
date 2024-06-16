@@ -38,7 +38,7 @@ const NameForm = ({register, errors}) => {
       </div>
 
       <div className="w-[60%] space-y-[24px]">
-        <Button isGradient type="button" colorScheme="primary">
+        <Button type="button" colorScheme="primary">
           Continue
         </Button>
         <p className="font-[600] text-[12px] leading-[150%] text-jkitt-dark-200 text-center">
