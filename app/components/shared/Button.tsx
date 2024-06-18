@@ -76,7 +76,7 @@ const Button = ({
 
   return (
     <motion.button
-      whileHover={{ scale: 1.02, translateY: -2 }}
+      whileHover={{ scale: 1.01, translateY: -1 }}
       transition={{ type: 'spring', stiffness: 300 }}
       className={`rounded-[12px] w-full flex items-center justify-center gap-[8px] py-[8px] px-[12px] font-[500] ${styles.text} ${styles.bg} ${styles.border} ${styles.hover} transition-colors duration-300`}
       onClick={onClick}

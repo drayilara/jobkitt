@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Button from "../shared/Button";
 
-const GetStarted = () => {
+const GetStarted = ({ onStart }) => {
   return (
     <div className="flex flex-col items-center justify-center px-[24px] gap-[48px]">
       <div className="space-y-[12px] md:px-0 mt-4 md:mt-0">
@@ -20,6 +20,7 @@ const GetStarted = () => {
           type="button"
           colorScheme="primary"
           iconPath="/assets/icons/rocket_emoji.svg"
+          onClick={() => onStart()}
         >
           Get Started{" "}
         </Button>

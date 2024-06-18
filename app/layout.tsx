@@ -47,7 +47,6 @@ export default function RootLayout({
             </SpinnerProvider>
           </AuthProvider>
         </IsClientCtxProvider>
-
         <Toaster position="top-center" />
       </body>
     </html>

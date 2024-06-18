@@ -1,8 +1,8 @@
 import React from "react";
 import Button from "../shared/Button";
+import Slider from "../shared/Slider";
 
-
-const SalaryGoal = ({ salary, handleSliderChange }) => {
+const SalaryGoal = ({ salary, handleSliderChange, onContinue }) => {
   return (
     <div className="flex flex-col items-center justify-center px-[24px] gap-[48px]">
       <div className="space-y-[12px] md:px-0 mt-4 md:mt-0">
@@ -14,30 +14,18 @@ const SalaryGoal = ({ salary, handleSliderChange }) => {
         </p>
       </div>
 
-      <div className="flex flex-col justify-center items-center gap-[32px] w-[55%]">
-      <div className="font-[600] text-[14px] leading-[150%]">
-        <span className="text-4xl font-bold text-jkitt-dark-100">$ {salary}</span>
-        <span className="text-jkitt-dark-100">.00</span>
-      </div>
+      <div className="flex flex-col justify-center items-center gap-[32px] w-[65%]">
+        <div className="font-[600] text-[14px] leading-[150%]">
+          <span className="text-4xl font-bold text-jkitt-dark-100">$ {salary}</span>
+          <span className="text-jkitt-dark-100">.00 / yr</span>
+        </div>
 
-        {/* change this slider later */}
-        <input
-          type="range"
-          min="0"
-          max="200000"
-          step="1000"
-          value={salary}
-          onChange={handleSliderChange}
-          className="slider w-full"
-        />
+        <Slider value={salary} handleChange={handleSliderChange} min={1000} max={200000} step={500}/>
       </div>
 
       <div className="flex flex-col gap-[12px] w-[60%]">
-        <Button type="button" colorScheme="gray">
-            Next step
-        </Button>
-        <Button type="button" colorScheme="light">
-            Skip all steps
+        <Button type="button" colorScheme="primary" onClick={onContinue}>
+          Continue
         </Button>
       </div>
     </div>

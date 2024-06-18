@@ -2,7 +2,7 @@ import React from "react";
 import Card from "./Card";
 import Button from "../shared/Button";
 
-const SkillLevelSelector = ({ selectedLevel, setSelectedLevel }) => {
+const CareerStage = ({ selectedLevel, setSelectedLevel, onContinue }) => {
   const levels = [
     {
       title: "Beginner",
@@ -55,10 +55,10 @@ const SkillLevelSelector = ({ selectedLevel, setSelectedLevel }) => {
       </div>
 
       <div className="flex flex-col gap-[12px] w-[60%]">
-        <Button type="button" colorScheme="gray">
+        <Button type="button" colorScheme="gray" onClick={onContinue}>
           Next step
         </Button>
-        <Button type="button" colorScheme="light">
+        <Button type="submit" colorScheme="light">
           Skip all steps
         </Button>
       </div>
@@ -66,4 +66,4 @@ const SkillLevelSelector = ({ selectedLevel, setSelectedLevel }) => {
   );
 };
 
-export default SkillLevelSelector;
+export default CareerStage;

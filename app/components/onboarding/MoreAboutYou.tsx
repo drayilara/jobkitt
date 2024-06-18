@@ -11,7 +11,8 @@ const MoreAboutYou = ({
   selectedJobLocation,
   handleJobLocationChange,
   skills,
-  setSkills
+  setSkills,
+  onContinue
 }) => {
   const industries = [
     { value: "agriculture", label: "Agriculture" },
@@ -74,14 +75,22 @@ const MoreAboutYou = ({
           value={selectedJobType}
         />
 
-        <TagInput skills={skills} setSkills={setSkills}/>
+        <SelectInput
+          label="Prefered job location"
+          options={jobLocations}
+          placeholder="e.g. Remote"
+          onChange={handleJobLocationChange}
+          value={selectedJobLocation}
+        />
+
+        <TagInput skills={skills} setSkills={setSkills} />
       </div>
 
       <div className="flex flex-col gap-[12px] w-[60%]">
-        <Button type="button" colorScheme="gray">
+        <Button type="button" colorScheme="gray" onClick={onContinue}>
           Next step
         </Button>
-        <Button type="button" colorScheme="light">
+        <Button type="submit" colorScheme="light">
           Skip all steps
         </Button>
       </div>

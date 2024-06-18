@@ -1,19 +1,22 @@
-import React, { useState } from "react";
+import React from "react";
 import ArrowButton from "./ArrowButton";
 
-const Navigation = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const totalSteps = 5;
-
+const Navigation = ({
+  currentStep,
+  setCurrentStep,
+  currentIndex,
+  totalSteps,
+  steps,
+}) => {
   const handlePrevClick = () => {
     if (currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1);
+      setCurrentStep(steps[currentIndex - 1]);
     }
   };
 
   const handleNextClick = () => {
     if (currentIndex < totalSteps - 1) {
-      setCurrentIndex(currentIndex + 1);
+      setCurrentStep(steps[currentIndex + 1]);
     }
   };
 
@@ -27,7 +30,7 @@ const Navigation = () => {
       <span>{`Step ${currentIndex + 1} of ${totalSteps}`}</span>
       <ArrowButton
         direction="right"
-        isActive={currentIndex < totalSteps - 1}
+        isActive={currentIndex > 1 && currentIndex < totalSteps - 1}
         onClick={handleNextClick}
       />
     </div>

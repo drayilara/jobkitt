@@ -1,23 +1,53 @@
+// @ts-nocheck
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
-import { auth } from "@/firebase";
+import { auth, firestore } from "@/firebase";
+import { doc, setDoc } from "firebase/firestore"; 
 import Button from "@/app/components/shared/Button";
+import useNavigation from "@/app/hooks/useNavigation";
+import toast from 'react-hot-toast';
 
 const SignInWithGoogle = () => {
-  // TODO: Send this loading state to Global Loading indicator
-  const [loading, setLoading] = useState(false);
 
+  const navigateTo = useNavigation();
+
+  
   const authenticate = async () => {
-    const provider = new GoogleAuthProvider();
-    setLoading(true);
     try {
-      await signInWithPopup(auth, provider);
-      setLoading(false);
+      const provider = new GoogleAuthProvider();
+      const result = await signInWithPopup(auth, provider);
+      const isNewUser = result._tokenResponse.isNewUser;
+
+      if (isNewUser) {
+        const user = result.user;
+        const userDocRef = doc(firestore, "users", user.uid);
+        await setDoc(userDocRef, {
+          google: {
+            email: user.email,
+            displayName: user.displayName,
+            photoURL: user.photoURL,
+            providerId: result.providerId,
+            federatedId: result._tokenResponse.federatedId,
+            firstName: result._tokenResponse.firstName,
+            fullName: result._tokenResponse.fullName,
+            lastName: result._tokenResponse.lastName,
+            oauthAccessToken: result._tokenResponse.oauthAccessToken,
+            oauthExpireIn: result._tokenResponse.oauthExpireIn,
+            refreshToken: result._tokenResponse.refreshToken,
+          },
+          createdAt: new Date(),
+          uid: user.uid
+        });
+
+          navigateTo("/onboarding")
+      }else {
+          navigateTo("/dashboard")
+      }
     } catch (error) {
-      setLoading(false);
-      // TODO: Add a toast component
+      console.log("Error with Google sign in: ", error);
+      toast.error("There was a problem, please try again.")
     }
   };
 

@@ -2,71 +2,173 @@
 
 import OnboardingLayout from "../layouts/OnboardingLayout";
 import GetStarted from "@/app/components/onboarding/GetStarted";
-import CareerForm from "../components/onboarding/CareerForm";
 import NameForm from "../components/onboarding/NameForm";
 import SalaryGoal from "../components/onboarding/SalaryGoal";
-import SkillLevelSelector from "../components/onboarding/SkillLevelSelector";
-import { useForm, SubmitHandler } from "react-hook-form";
+import CareerStage from "../components/onboarding/CareerStage";
+import { useForm, FormProvider, useFormContext, } from "react-hook-form";
 import { useState } from "react";
 import WeeklyTarget from "../components/onboarding/WeeklyTarget";
-import MoreAboutYou from "../components/onboarding/MoreAboutYou"
+import MoreAboutYou from "../components/onboarding/MoreAboutYou";
+import WhatMatters from "../components/onboarding/WhatMatters";
+import * as z from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import useUser from "@/app/hooks/useUser" 
 
-type FormValues = {
-  firstName: string;
-  lastName: string;
-};
+const schema = z.object({
+  firstName: z.string().min(2, { message: "Please complete your first name" }),
+  lastName: z.string().min(2, { message: "Please complete your last name" }),
+/*   whatMatters: z.string().min(5, { message: "Please write a bit more" }), */  
+});
 
 export default function Onboarding() {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormValues>();
+    trigger
+  } = useForm({
+    resolver: zodResolver(schema),
+  });
 
-  const [salary, setSalary] = useState(0);
+  const [salary, setSalary] = useState(10000);
+  const {user, loading, error} = useUser();
   const [selectedLevel, setSelectedLevel] = useState("Intermediate");
-  const [weeklyTarget, setWeeklyTarget] = useState("Active seeker");
-  const [selectedIndustry, setSelectedIndustry] = useState<string>('');
+  const [weeklyTarget, setWeeklyTarget] = useState({
+    title: "Active seeker",
+    value: 30,
+  });
+  const [selectedIndustry, setSelectedIndustry] = useState<string>("");
   const [selectedJobType, setSelectedJobType] = useState<string>("");
-  const [selectedJobLocation, setSelectedJobLocation] = useState<string>('');
-  /* @ts-ignore */
-  const [skills, setSkills] = useState<string>([]);
+  const [selectedJobLocation, setSelectedJobLocation] = useState<string>("");
+  const [skills, setSkills] = useState<string[]>([]);
+  const [currentStep, setCurrentStep] = useState<string>("getStarted");
 
   const handleSliderChange = (event) => {
-    setSalary(event.target.value);
+    const value = Number(event.target.value);
+    setSalary(value);
   };
 
-  const onSubmit: SubmitHandler<FormValues> = (data) => {
-    console.log(data);
+
+  console.log({user, loading, error})
+
+  const onSubmit = (data) => {
+      const payload = {
+        ...data,
+        salary,
+        skills,
+        preferredLocation: selectedJobLocation,
+        jobType: selectedJobType,
+        industry: selectedIndustry,
+        weeklyTarget: weeklyTarget,
+        careerStage: selectedLevel
+      }
+
+
   };
 
-  const handleIndustryChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+  const handleIndustryChange = (
+    event: React.ChangeEvent<HTMLSelectElement>
+  ) => {
     setSelectedIndustry(event.target.value);
   };
 
-   const handleJobTypeChange = (
-     event: React.ChangeEvent<HTMLSelectElement>
-   ) => {
-     setSelectedJobType(event.target.value);
-   };
+  const handleJobTypeChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedJobType(event.target.value);
+  };
 
-    const handleJobLocationChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+  const handleJobLocationChange = (
+    event: React.ChangeEvent<HTMLSelectElement>
+  ) => {
     setSelectedJobLocation(event.target.value);
   };
 
+  const steps = [
+    "nameForm",
+    "salaryGoal",
+    "weeklyTarget",
+    "CareerStage",
+    "moreAboutYou",
+    "whatMatters",
+  ];
+
+  const currentIndex = steps.indexOf(currentStep);
+  const totalSteps = steps.length;
+
+  const validateNameAndContinue = async () => {
+    const isValid = await trigger(["firstName", "lastName"]);
+    if (isValid) {
+        onContinue()
+    }
+  };
+
+  const onContinue = () => {
+    if (currentIndex < totalSteps - 1) {
+      setCurrentStep(steps[currentIndex + 1]);
+    }
+  };
+
+  
+
+  const renderComponent = () => {
+    switch (currentStep) {
+      case "getStarted":
+        return <GetStarted onStart={() => setCurrentStep(steps[0])} />;
+      case "nameForm":
+        return <NameForm register={register} errors={errors} onContinue={validateNameAndContinue} />;
+      case "salaryGoal":
+        return (
+          <SalaryGoal salary={salary} handleSliderChange={handleSliderChange} onContinue={onContinue}  />
+        );
+      case "weeklyTarget":
+        return (
+          <WeeklyTarget
+            weeklyTarget={weeklyTarget}
+            setWeeklyTarget={setWeeklyTarget}
+            onContinue={onContinue}
+          />
+        );
+      case "CareerStage":
+        return (
+          <CareerStage
+            selectedLevel={selectedLevel}
+            setSelectedLevel={setSelectedLevel}
+            onContinue={onContinue}
+          />
+        );
+      case "moreAboutYou":
+        return (
+          <MoreAboutYou
+            selectedIndustry={selectedIndustry}
+            handleIndustryChange={handleIndustryChange}
+            handleJobTypeChange={handleJobTypeChange}
+            selectedJobType={selectedJobType}
+            selectedJobLocation={selectedJobLocation}
+            handleJobLocationChange={handleJobLocationChange}
+            skills={skills}
+            setSkills={setSkills}
+            onContinue={onContinue}
+          />
+        );
+      case "whatMatters":
+        return <WhatMatters register={register} errors={errors} />;
+      default:
+        return <GetStarted onStart={() => setCurrentStep(steps[0])} />;
+    }
+  };
 
   return (
-    <OnboardingLayout>
-      <MoreAboutYou
-       selectedIndustry={selectedIndustry} 
-       handleIndustryChange={handleIndustryChange} 
-        handleJobTypeChange={handleJobTypeChange}
-        selectedJobType={selectedJobType}
-        selectedJobLocation={selectedJobLocation}
-        handleJobLocationChange={handleJobLocationChange}
-        skills={skills} 
-        setSkills={setSkills}
-      />
-    </OnboardingLayout>
+    <FormProvider>
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <OnboardingLayout
+        currentStep={currentStep}
+        setCurrentStep={setCurrentStep}
+        currentIndex={currentIndex}
+        totalSteps={totalSteps}
+        steps={steps}
+      >
+        {renderComponent()}
+      </OnboardingLayout>
+    </form>
+  </FormProvider>
   );
 }

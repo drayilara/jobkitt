@@ -2,7 +2,7 @@ import React from 'react';
 import Button from "../shared/Button";
 import InputField from "../shared/InputField"
 
-const NameForm = ({register, errors}) => {
+const NameForm = ({register, errors, onContinue}) => {
   return (
     <div className="flex flex-col items-center justify-center px-[24px] gap-[48px]">
       <div className="space-y-[12px] md:px-0 mt-4 md:mt-0">
@@ -20,7 +20,7 @@ const NameForm = ({register, errors}) => {
             label="First name"
             name="firstName"
             type="text"
-            register={register("firstName", { required: "First name is required" })}
+            register={register("firstName")}
             error={errors.firstName?.message}
             place_holder="First name"
             auto_focus={true}
@@ -30,7 +30,7 @@ const NameForm = ({register, errors}) => {
             label="Last name"
             name="lastName"
             type="text"
-            register={register("lastName", { required: "Last name is required" })}
+            register={register("lastName")}
             error={errors.lastName?.message}
             place_holder="Last name"
             auto_focus={true}
@@ -38,7 +38,7 @@ const NameForm = ({register, errors}) => {
       </div>
 
       <div className="w-[60%] space-y-[24px]">
-        <Button type="button" colorScheme="primary">
+        <Button type="button" colorScheme="primary" onClick={onContinue}>
           Continue
         </Button>
         <p className="font-[600] text-[12px] leading-[150%] text-jkitt-dark-200 text-center">

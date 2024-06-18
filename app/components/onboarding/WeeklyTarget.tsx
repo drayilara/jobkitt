@@ -2,13 +2,14 @@ import React from "react";
 import Card from "./Card";
 import Button from "../shared/Button";
 
-const WeeklyTarget = ({ weeklyTarget, setWeeklyTarget }) => {
+const WeeklyTarget = ({ weeklyTarget, setWeeklyTarget, onContinue }) => {
   const levels = [
     {
       title: "Just chilling",
-      description: "I just have basic knowledge with little skill expertise.",
+      description: "I am casually searching, about 10 applications per week",
+      value: 10,
       icon:
-        weeklyTarget === "Just chilling"
+        weeklyTarget.title === "Just chilling"
           ? "/assets/icons/smiley_face_light.svg"
           : "/assets/icons/smiley_face_dark.svg",
     },
@@ -16,17 +17,19 @@ const WeeklyTarget = ({ weeklyTarget, setWeeklyTarget }) => {
       title: "Active seeker",
       description:
         "Actively be on the lookout for jobs with 10 - 35 job applications a week.",
+      value: 30,
       icon:
-        weeklyTarget === "Active seeker"
+        weeklyTarget.title === "Active seeker"
           ? "/assets/icons/badge_light.svg"
           : "/assets/icons/badge_dark.svg",
     },
     {
       title: "Super surfer",
       description:
-        "Apply for alot of jobs with more than 35 job applications in a week.",
+        "Apply for alot of jobs with more than > 40 job applications in a week.",
+        value: 40,
       icon:
-        weeklyTarget === "Super surfer"
+        weeklyTarget.title === "Super surfer"
           ? "/assets/icons/suitcase_light.svg"
           : "/assets/icons/suitcase_dark.svg",
     },
@@ -49,17 +52,20 @@ const WeeklyTarget = ({ weeklyTarget, setWeeklyTarget }) => {
             title={level.title}
             description={level.description}
             iconSrc={level.icon}
-            selected={weeklyTarget === level.title}
-            onClick={() => setWeeklyTarget(level.title)}
+            selected={weeklyTarget.title === level.title}
+            onClick={() => setWeeklyTarget({
+              title: level.title,
+              value: level.value
+            })}
           />
         ))}
       </div>
 
       <div className="flex flex-col gap-[12px] w-[60%]">
-        <Button type="button" colorScheme="gray">
+        <Button type="button" colorScheme="gray" onClick={onContinue}>
           Next step
         </Button>
-        <Button type="button" colorScheme="light">
+        <Button type="submit" colorScheme="light">
           Skip all steps
         </Button>
       </div>
