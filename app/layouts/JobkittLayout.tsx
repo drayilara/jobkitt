@@ -416,7 +416,7 @@ export default function JobKittLayout({ children }) {
                           alt="layout toggler"
                           width={24}
                           height={25}
-                          src="assets/icons/layout_toggler.svg"
+                          src="/assets/icons/layout_toggler.svg"
                           className="cursor-pointer"
                           onClick={() => setWidenSidebar(true)}
                         />
@@ -438,7 +438,7 @@ export default function JobKittLayout({ children }) {
                         alt="layout toggler"
                         width={24}
                         height={25}
-                        src="assets/icons/layout_toggler.svg"
+                        src="/assets/icons/layout_toggler.svg"
                         className="cursor-pointer"
                         onClick={() => setWidenSidebar(false)}
                       />
@@ -493,7 +493,7 @@ export default function JobKittLayout({ children }) {
               </motion.div>
             </div>
           </div>
-          <main className="min-w-full min-h-full bg-indigo-600 p-[40px] lg:p-[128px]">
+          <main className="min-w-full min-h-full bg-white p-[40px] lg:px-[128px] lg:py-[64px]">
             {children}
           </main>
         </div>

@@ -5,33 +5,39 @@ import GetStarted from "@/app/components/onboarding/GetStarted";
 import NameForm from "../components/onboarding/NameForm";
 import SalaryGoal from "../components/onboarding/SalaryGoal";
 import CareerStage from "../components/onboarding/CareerStage";
-import { useForm, FormProvider, useFormContext, } from "react-hook-form";
+import { useForm, FormProvider } from "react-hook-form";
 import { useState } from "react";
 import WeeklyTarget from "../components/onboarding/WeeklyTarget";
 import MoreAboutYou from "../components/onboarding/MoreAboutYou";
 import WhatMatters from "../components/onboarding/WhatMatters";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import useUser from "@/app/hooks/useUser" 
+import useUser from "@/app/hooks/useUser";
+import toast from "react-hot-toast";
+import { firestore } from "@/firebase";
+import { doc, updateDoc } from "firebase/firestore";
+import useNavigation from "@/app/hooks/useNavigation";
+import {useSpinner} from "@/app/context/SpinnerContext";
 
 const schema = z.object({
   firstName: z.string().min(2, { message: "Please complete your first name" }),
   lastName: z.string().min(2, { message: "Please complete your last name" }),
-/*   whatMatters: z.string().min(5, { message: "Please write a bit more" }), */  
 });
 
 export default function Onboarding() {
+  const methods = useForm({
+    resolver: zodResolver(schema),
+  });
+
   const {
     register,
     handleSubmit,
     formState: { errors },
-    trigger
-  } = useForm({
-    resolver: zodResolver(schema),
-  });
+    trigger,
+  } = methods;
 
   const [salary, setSalary] = useState(10000);
-  const {user, loading, error} = useUser();
+  const { user, loading, error } = useUser();
   const [selectedLevel, setSelectedLevel] = useState("Intermediate");
   const [weeklyTarget, setWeeklyTarget] = useState({
     title: "Active seeker",
@@ -42,16 +48,17 @@ export default function Onboarding() {
   const [selectedJobLocation, setSelectedJobLocation] = useState<string>("");
   const [skills, setSkills] = useState<string[]>([]);
   const [currentStep, setCurrentStep] = useState<string>("getStarted");
+  const navigateTo = useNavigation();
+  const {showSpinner, hideSpinner} = useSpinner();
 
   const handleSliderChange = (event) => {
     const value = Number(event.target.value);
     setSalary(value);
   };
 
-
-  console.log({user, loading, error})
-
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
+      showSpinner();
+    try {
       const payload = {
         ...data,
         salary,
@@ -60,10 +67,23 @@ export default function Onboarding() {
         jobType: selectedJobType,
         industry: selectedIndustry,
         weeklyTarget: weeklyTarget,
-        careerStage: selectedLevel
-      }
+        careerStage: selectedLevel,
+      };
 
+      const docRef = doc(firestore, "users", user.uid);
 
+      await updateDoc(docRef, {
+        onboarding: payload
+      });
+
+      navigateTo("/dashboard");
+
+    } catch (error) {
+      console.log("error storing onboarding data: ", error);
+      toast.error("There was a problem storing your data, please try again");
+    } finally {
+      hideSpinner()
+    }
   };
 
   const handleIndustryChange = (
@@ -97,7 +117,7 @@ export default function Onboarding() {
   const validateNameAndContinue = async () => {
     const isValid = await trigger(["firstName", "lastName"]);
     if (isValid) {
-        onContinue()
+      onContinue();
     }
   };
 
@@ -107,17 +127,25 @@ export default function Onboarding() {
     }
   };
 
-  
-
   const renderComponent = () => {
     switch (currentStep) {
       case "getStarted":
         return <GetStarted onStart={() => setCurrentStep(steps[0])} />;
       case "nameForm":
-        return <NameForm register={register} errors={errors} onContinue={validateNameAndContinue} />;
+        return (
+          <NameForm
+            register={register}
+            errors={errors}
+            onContinue={validateNameAndContinue}
+          />
+        );
       case "salaryGoal":
         return (
-          <SalaryGoal salary={salary} handleSliderChange={handleSliderChange} onContinue={onContinue}  />
+          <SalaryGoal
+            salary={salary}
+            handleSliderChange={handleSliderChange}
+            onContinue={onContinue}
+          />
         );
       case "weeklyTarget":
         return (
@@ -157,18 +185,18 @@ export default function Onboarding() {
   };
 
   return (
-    <FormProvider>
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <OnboardingLayout
-        currentStep={currentStep}
-        setCurrentStep={setCurrentStep}
-        currentIndex={currentIndex}
-        totalSteps={totalSteps}
-        steps={steps}
-      >
-        {renderComponent()}
-      </OnboardingLayout>
-    </form>
-  </FormProvider>
+    <FormProvider {...methods}>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <OnboardingLayout
+          currentStep={currentStep}
+          setCurrentStep={setCurrentStep}
+          currentIndex={currentIndex}
+          totalSteps={totalSteps}
+          steps={steps}
+        >
+          {renderComponent()}
+        </OnboardingLayout>
+      </form>
+    </FormProvider>
   );
 }
