@@ -2,19 +2,57 @@ import { Droppable, Draggable } from "react-beautiful-dnd";
 import ColumnContainer from "./ColumnContainer";
 import JobCard from "./JobCard";
 import DragHandle from "@/app/components/icons/DragHandle";
-import AddJobButton from "./AddJobButton"
+import AddJobButton from "./AddJobButton";
 import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
-import SingleEllipse from "@/app/components/icons/SingleEllipse"
-import Pencil from "@/app/components/icons/Pencil"
-import DeleteBasket from "@/app/components/icons/DeleteBasket"
-
-
-const options = [
-  { label: "Rename", icon: Pencil, styles: "text-jkitt-dark-200", onClick: () => {} },
-  { label: "Delete list", icon: DeleteBasket, styles: "text-jkitt-flame-100", onClick: () => {} },
-];
+import SingleEllipse from "@/app/components/icons/SingleEllipse";
+import Pencil from "@/app/components/icons/Pencil";
+import DeleteBasket from "@/app/components/icons/DeleteBasket";
+import { useKanban } from "@/app/context/KanbanContext";
 
 const Column = ({ column, jobs, index }) => {
+  const { handleOpenConfirmModal, handleOpenBasicInputModal } = useKanban();
+
+  const confirmationModalConfig = {
+    title: `Delete the "${column.title}" list`,
+    subtext:
+      "By deleting this list you will lose of all the jobs contained within it. Would you like to proceed?",
+    cancelText: "Cancel",
+    okText: "Yes, Delete",
+    handleOk: () => {},
+  };
+
+  const basicInputModalConfig = {
+    title: `Rename the "${column.title}" list`,
+    cancelText: "Cancel",
+    okText: "Rename",
+    handleOk: (data) => {
+      alert(JSON.stringify(data));
+    },
+    fields: [
+      {
+        type: "text",
+        label: "New name",
+        name: "newNameOfColumn",
+        placeholder: "new name here",
+      },
+    ],
+  };
+
+  const options = [
+    {
+      label: "Rename",
+      icon: Pencil,
+      styles: "text-jkitt-dark-200",
+      onClick: () => handleOpenBasicInputModal(basicInputModalConfig),
+    },
+    {
+      label: "Delete list",
+      icon: DeleteBasket,
+      styles: "text-jkitt-flame-100",
+      onClick: () => handleOpenConfirmModal(confirmationModalConfig),
+    },
+  ];
+
   return (
     <Draggable draggableId={column.id} index={index}>
       {(provided) => (
@@ -39,7 +77,10 @@ const Column = ({ column, jobs, index }) => {
                 </div>
               </div>
               <div>
-                <OptionsDropdown options={options} trigger={<SingleEllipse />} />
+                <OptionsDropdown
+                  options={options}
+                  trigger={<SingleEllipse />}
+                />
               </div>
             </div>
           </div>
@@ -50,7 +91,7 @@ const Column = ({ column, jobs, index }) => {
                 {...provided.droppableProps}
                 className={`${
                   snapshot.isDraggingOver
-                    ? "bg-gray-300"
+                    ? "bg-jkitt-purple-50"
                     : "bg-jkitt-neutral-200"
                 } space-y-[8px] transition-all flex flex-col justify-end`}
               >

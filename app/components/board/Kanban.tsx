@@ -3,12 +3,14 @@ import { DragDropContext, Droppable } from "react-beautiful-dnd";
 import ContainerOfColmuns from "./ContainerOfColumns";
 import Column from "./Column";
 import useDragEndHandler from "@/app/hooks/useDragEnd";
-import WishListJobs from "@/app/components/icons/WishListJobs"
-import InterviewJobs from "@/app/components/icons/InterviewsJobs"
-import RejectedJobs from "@/app/components/icons/RejectedJobs"
-import OffersJobs from "@/app/components/icons/OffersJobs"
-import AppliedJobs from "@/app/components/icons/AppliedJobs"
+import WishListJobs from "@/app/components/icons/WishListJobs";
+import InterviewJobs from "@/app/components/icons/InterviewsJobs";
+import RejectedJobs from "@/app/components/icons/RejectedJobs";
+import OffersJobs from "@/app/components/icons/OffersJobs";
+import AppliedJobs from "@/app/components/icons/AppliedJobs";
 import Button from "@/app/components/shared/Button";
+import { useKanban } from "@/app/context/KanbanContext";
+
 
 const initialData = {
   columns: {
@@ -114,43 +116,62 @@ const initialData = {
 const KanbanBoard = () => {
   const [data, setData] = useState(initialData);
   const onDragEnd = useDragEndHandler(data, setData);
+  const { handleOpenBasicInputModal } = useKanban();
+
+  const addNewColumn = {
+    title: `Add a new list`,
+    cancelText: "Cancel",
+    okText: "Add list",
+    handleOk: (data) => {
+      alert(JSON.stringify(data));
+    },
+    fields: [
+      {
+        type: "text",
+        label: "Name of list",
+        name: "newColumn",
+        placeholder: "new list here",
+      },
+    ],
+  };
   
+
   return (
     <div className="flex gap-x-[24px] items-start justify-start">
-    <DragDropContext onDragEnd={onDragEnd}>
-      <Droppable droppableId="all-columns" type="column" direction="horizontal">
-        {(provided) => (
-          <ContainerOfColmuns
-            provided={provided}
-          >
-            {data.columnOrder.map((columnId, index) => {
-              const column = data.columns[columnId];
-              const jobs = column.jobIds.map((id) => data.jobs[id]);
-              return (
-                <Column
-                  key={column.id}
-                  column={column}
-                  jobs={jobs}
-                  index={index}
-                />
-              );
-            })}
-          </ContainerOfColmuns>
-        )}
-      </Droppable>
-    </DragDropContext>
-    <div className="max-w-[50%]">
-    <Button
-      children="Add new"
-      iconPosition="left"
-      iconPath="/assets/icons/plus.svg"
-      colorScheme="light"
-    />
-    </div>
+      <DragDropContext onDragEnd={onDragEnd}>
+        <Droppable
+          droppableId="all-columns"
+          type="column"
+          direction="horizontal"
+        >
+          {(provided) => (
+            <ContainerOfColmuns provided={provided}>
+              {data.columnOrder.map((columnId, index) => {
+                const column = data.columns[columnId];
+                const jobs = column.jobIds.map((id) => data.jobs[id]);
+                return (
+                  <Column
+                    key={column.id}
+                    column={column}
+                    jobs={jobs}
+                    index={index}
+                  />
+                );
+              })}
+            </ContainerOfColmuns>
+          )}
+        </Droppable>
+      </DragDropContext>
+      <div className="max-w-[50%]" onClick={() => handleOpenBasicInputModal(addNewColumn)}>
+        <Button
+          children="Add new"
+          iconPosition="left"
+          iconPath="/assets/icons/plus.svg"
+          colorScheme="light"
+        />
+      </div>
     </div>
   );
 };
-
-
 
 export default KanbanBoard;

@@ -8,7 +8,7 @@ import {
   Transition,
   TransitionChild,
 } from "@headlessui/react";
-
+import {KanbanProvider} from "@/app/context/KanbanContext"
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { motion } from "framer-motion";
 import GetExtension from "@/app/components/shared/GetExtension";
@@ -205,7 +205,7 @@ export default function JobKittLayout({ children }) {
 
         {/* Static sidebar for desktop */}
         <div
-          className={`hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex ${
+          className={`hidden lg:fixed lg:inset-y-0 lg:flex ${
             !widenSidebar ? "lg:w-72" : "lg:w-[80px]"
           } lg:flex-col`}
         >
@@ -493,9 +493,12 @@ export default function JobKittLayout({ children }) {
               </motion.div>
             </div>
           </div>
+        
+        <KanbanProvider>
           <main className="min-w-full min-h-full bg-white p-[40px] lg:px-[128px] lg:py-[64px]">
             {children}
           </main>
+        </KanbanProvider>
         </div>
       </div>
     </>
