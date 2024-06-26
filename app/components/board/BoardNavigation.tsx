@@ -17,7 +17,7 @@ const navItems = [
 const BoardNavigation = ({activeItem, setActiveItem}) => {
 
   return (
-    <nav className="bg-jkitt-neutral-300 p-[4px] rounded-[12px] flex space-x-[2px]">
+    <nav className="bg-jkitt-neutral-300 p-[4px] rounded-[12px] flex space-x-[2px] min-w-max">
       {navItems.map(({ name, icon }) => (
         <li
           onClick={() => setActiveItem(name)}

@@ -3,7 +3,7 @@ const ContainerOfColmuns = ({ provided, children }) => {
     <div
       ref={provided.innerRef}
       {...provided.droppableProps}
-      className="flex space-x-4"
+      className="flex space-x-[24px]"
     >
       {children}
       {provided.placeholder}

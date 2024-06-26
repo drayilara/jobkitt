@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const SearchInput = () => {
   return (
-    <div className="flex items-center gap-[8px] bg-jkitt-neutral-200 p-[8px] rounded-[12px]">
+    <div className="flex items-center gap-[8px] bg-jkitt-neutral-200 p-[8px] rounded-[12px] min-w-max">
       <Image
         src="/assets/icons/search.svg"
         alt="Search Icon"

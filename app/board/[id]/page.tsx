@@ -13,7 +13,7 @@ const Board = () => {
   return (
     <main className="flex flex-col gap-[64px] min-w-screen overflow-x-scroll">
       {/* breadcrum and share area */}
-      <div className="flex justify-between items-center min-w-full">
+      <div className="flex justify-between items-center flex-wrap gap-4 min-w-full relative">
         <Breadcrumb />
 
         <div className="flex items-center gap-[8px]">
@@ -38,12 +38,12 @@ const Board = () => {
           🥳 Career Board{" "}
         </h2>
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between flex-wrap gap-4">
           <BoardNavigation
             activeItem={activeItem}
             setActiveItem={setActiveItem}
           />
-          <div className="flex gap-[8px] items-center">
+          <div className="flex gap-[16px] md:gap-[8px] items-center">
             <Search />
             <Filter />
           </div>
