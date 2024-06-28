@@ -5,7 +5,7 @@ import { UseFormRegisterReturn } from 'react-hook-form';
 interface InputFieldProps {
   label: string;
   name: string;
-  type: 'text' | 'email';
+  type: 'text' | 'email' ;
   register: UseFormRegisterReturn;
   error?: string;
   auto_focus?: boolean;

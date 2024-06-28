@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import Breadcrumb from "@/app/components/board/Breadcrumb";
 import Button from "@/app/components/shared/Button";
 import BoardNavigation from "@/app/components/board/BoardNavigation";
@@ -9,6 +8,23 @@ import KanbanBoard from "@/app/components/board/Kanban";
 import ConfirmationModal from "@/app/components/shared/ConfirmationModal";
 import BasicInputModal from "@/app/components/shared/BasicInputModal";
 import { useKanban } from "@/app/context/KanbanContext";
+import BoardSlate from "@/app/components/icons/BoardSlate";
+import ContactsIcon from "@/app/components/icons/Contacts";
+import DocsIcon from "@/app/components/icons/Docs";
+import ToDoIcon from "@/app/components/icons/ToDo";
+import MetricsIcon from "@/app/components/icons/Metrics";
+import JobModal from "@/app/components/board/JobModal"
+import AggregateDocs from "@/app/components/board/AggregateDocs"
+import FileUploadModal from "@/app/components/shared/FileUploadModal"
+
+
+const navItems = [
+  { name: 'Board', icon: BoardSlate },
+  { name: 'Docs', icon: DocsIcon },
+  { name: 'Contacts', icon: ContactsIcon},
+  { name: 'To-do', icon: ToDoIcon },
+  { name: 'Metrics', icon: MetricsIcon },
+];
 
 const Board = () => {
   const {
@@ -18,6 +34,10 @@ const Board = () => {
     activeItem,
     setActiveItem,
     basicInputModalConfig,
+    openJobModal,
+    jobModalConfig,
+    openFileUploadModal,
+    fileUploadModalConfig
   } = useKanban();
 
   return (
@@ -29,6 +49,14 @@ const Board = () => {
       <BasicInputModal
         open={openBasicInputModal}
         config={basicInputModalConfig}
+      />
+      <JobModal
+        open={openJobModal}
+        config={jobModalConfig}
+      />
+      <FileUploadModal
+        open={openFileUploadModal}
+        config={fileUploadModalConfig}
       />
       <main className="flex flex-col gap-[64px] min-w-screen overflow-x-scroll">
         {/* breadcrum and share area */}
@@ -61,6 +89,7 @@ const Board = () => {
             <BoardNavigation
               activeItem={activeItem}
               setActiveItem={setActiveItem}
+              navItems={navItems}
             />
             <div className="flex gap-[16px] md:gap-[8px] items-center">
               <Search />
@@ -71,7 +100,9 @@ const Board = () => {
 
         {/* kanban */}
         <div className="min-w-full">
-          <KanbanBoard />
+          {activeItem === "Board" && <KanbanBoard />}
+
+          {activeItem === "Docs" && <AggregateDocs />}
         </div>
       </main>
     </>

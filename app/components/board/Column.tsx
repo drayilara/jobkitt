@@ -10,7 +10,7 @@ import DeleteBasket from "@/app/components/icons/DeleteBasket";
 import { useKanban } from "@/app/context/KanbanContext";
 
 const Column = ({ column, jobs, index }) => {
-  const { handleOpenConfirmModal, handleOpenBasicInputModal } = useKanban();
+  const { handleOpenConfirmModal, handleOpenBasicInputModal, jobModalConfig: {handleOpenAddJobModal} } = useKanban();
 
   const confirmationModalConfig = {
     title: `Delete the "${column.title}" list`,
@@ -98,7 +98,7 @@ const Column = ({ column, jobs, index }) => {
                 {jobs.map((job, index) => (
                   <JobCard key={job.id} job={job} index={index} />
                 ))}
-                <AddJobButton />
+                <AddJobButton onClick={handleOpenAddJobModal}/>
                 {provided.placeholder}
               </div>
             )}

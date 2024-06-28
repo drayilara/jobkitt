@@ -46,7 +46,7 @@ export default function BasicInputModal({ open, config }) {
                     >
                       {title}
                     </DialogTitle>
-                    <div onClick={() => handleCancel()}>
+                    <div onClick={() => handleCancel()} className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center cursor-pointer">
                       <CancelIcon />
                     </div>
                   </div>

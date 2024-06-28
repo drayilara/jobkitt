@@ -1,20 +1,6 @@
 import React from 'react';
-import BoardSlate from "@/app/components/icons/BoardSlate";
-import ContactsIcon from "@/app/components/icons/Contacts";
-import DocsIcon from "@/app/components/icons/Docs";
-import ToDoIcon from "@/app/components/icons/ToDo";
-import MetricsIcon from "@/app/components/icons/Metrics";
 
-
-const navItems = [
-  { name: 'Board', icon: BoardSlate },
-  { name: 'Docs', icon: DocsIcon },
-  { name: 'Contacts', icon: ContactsIcon},
-  { name: 'To-do', icon: ToDoIcon },
-  { name: 'Metrics', icon: MetricsIcon },
-];
-
-const BoardNavigation = ({activeItem, setActiveItem}) => {
+const BoardNavigation = ({activeItem, setActiveItem, navItems}) => {
 
   return (
     <nav className="bg-jkitt-neutral-300 p-[4px] rounded-[12px] flex space-x-[2px] min-w-max">

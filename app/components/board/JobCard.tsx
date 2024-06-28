@@ -5,7 +5,9 @@ import ContactAvatar from "@/app/components/icons/ContactAvatar";
 import {useKanban} from "@/app/context/KanbanContext"
 
 const JobCard = ({ job, index }) => {
-  const {handleOpenConfirmModal} = useKanban();
+  const {handleOpenConfirmModal, jobModalConfig} = useKanban();
+
+  const {handleOpenEditJobModal} = jobModalConfig
 
     const confirmation = {
     title: `Delete ${job.title.slice(0, 10)}... @ ${job.companyName}`,
@@ -19,6 +21,7 @@ const JobCard = ({ job, index }) => {
     <Draggable index={index} draggableId={job.id}>
       {(provided, snapshot) => (
         <div
+          onClick={handleOpenEditJobModal}
           ref={provided.innerRef}
           {...provided.draggableProps}
           {...provided.dragHandleProps}

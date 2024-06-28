@@ -50,7 +50,7 @@ function classNames(...classes) {
 
 export default function JobKittLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [widenSidebar, setWidenSidebar] = useState(false);
+  const [widenSidebar, setWidenSidebar] = useState(true);
   const [display, setDisplay] = useState("block");
 
   const onAnimationComplete = () => {

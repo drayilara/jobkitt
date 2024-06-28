@@ -24,7 +24,15 @@ export const KanbanProvider = ({ children }) => {
   });
 
   const [openConfirmModal, setOpenConfirmModal] = useState(false);
+
   const [openBasicInputModal, setOpenBasicInputModal] = useState(false);
+
+  const [openJobModal, setOpenJobModal] = useState(false);
+
+  const [addingJob, setAddingJob] = useState(false);
+
+  const [openFileUploadModal, setOpenFileUploadModal] = useState(false);
+
   const [confirmationModalConfig, setConfirmationModalConfig] = useState({
     title: "Confirm Action",
     subtext: "Are you sure you want to perform this action?",
@@ -65,6 +73,42 @@ export const KanbanProvider = ({ children }) => {
     setOpenBasicInputModal(true);
   };
 
+  const handleOpenAddJobModal = () => {
+    setOpenJobModal(true);
+    setAddingJob(true)
+  };
+
+  const handleOpenEditJobModal = () => {
+    setOpenJobModal(true);
+    setAddingJob(false);
+  };
+
+  const handleCloseJobModal = () => {
+    setOpenJobModal(false);
+    setAddingJob(false);
+  }
+
+  const handleCloseFileUploadModal = () => {
+    setOpenFileUploadModal(false);
+  }
+
+  const handleOpenFileUploadModal = () => {
+    setOpenFileUploadModal(true);
+  }
+
+  const jobModalConfig = {
+    addingJob,
+    handleOpenAddJobModal,
+    handleOpenEditJobModal,
+    handleCloseJobModal
+  }
+
+  const fileUploadModalConfig = {
+    handleCloseFileUploadModal,
+    handleOpenFileUploadModal
+  }
+
+
     useEffect(() => {
       setBasicInputModalConfig((prevConfig) => ({
         ...prevConfig,
@@ -72,7 +116,6 @@ export const KanbanProvider = ({ children }) => {
       }));
     }, [errors]);
 
-  console.log(errors);
 
   return (
     <KanbanContext.Provider
@@ -87,6 +130,10 @@ export const KanbanProvider = ({ children }) => {
         setOpenBasicInputModal,
         handleOpenConfirmModal,
         handleOpenBasicInputModal,
+        openJobModal,
+        jobModalConfig,
+        openFileUploadModal,
+        fileUploadModalConfig
       }}
     >
       {children}
