@@ -6,13 +6,16 @@ import EmptyFolder from "@/app/components/icons/EmptyFolder"
 import EmptyStateJobModal from "./EmptyStateJobModal";
 import WhitePlusIcon from "@/app/components/icons/WhitePlusIcon";
 import {useKanban} from "@/app/context/KanbanContext"
+import AllDocs from "./AllDocs";
 
 
 
 const AggregateDocs = () => {
     const {
         fileUploadModalConfig
-        } = useKanban();
+    } = useKanban();
+    
+    const isEmptyState = false;
 
   return (
     <div>
@@ -39,15 +42,27 @@ const AggregateDocs = () => {
             </button>
         </div>
 
-        <div className="my-[128px]">
-            <EmptyStateJobModal 
-            icon={<EmptyFolder />}
-            headingText="It’s empty here"
-            subText="You currently don’t have any documents, all uploads will appear here."
-            actionText="Upload file"
-            />
-        </div>
-      
+            {
+            isEmptyState && (
+                <div className="my-[128px]">
+                <EmptyStateJobModal 
+                    icon={<EmptyFolder />}
+                    headingText="It’s empty here"
+                    subText="You currently don’t have any documents, all uploads will appear here."
+                    actionText="Upload file"
+                />
+                </div>
+            )
+            }
+
+
+            {
+            !isEmptyState && (
+                <div className="my-[48px]">
+                <AllDocs />
+                </div>
+            )
+            }
     </div>
   );
 };

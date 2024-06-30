@@ -4,7 +4,7 @@ import { UseFormRegisterReturn } from 'react-hook-form';
 interface TextAreaFieldProps {
   label: string;
   name: string;
-  register: UseFormRegisterReturn;
+  register?: UseFormRegisterReturn;
   error?: string;
   auto_focus?: boolean;
   place_holder: string;
@@ -31,7 +31,7 @@ const TextAreaField: React.FC<TextAreaFieldProps> = ({
           placeholder={place_holder}
           id={name}
           {...register}
-          className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px] min-h-[200px]`}
+          className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px] min-h-[${height}px]`}
         ></textarea>
       </div>
 

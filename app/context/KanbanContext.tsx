@@ -7,10 +7,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 const KanbanContext = createContext(null);
 
 const formSchema = z.object({
-  newColumnName: z.string().min(2, { message: "Must be at least 2 characters" }),
+  newColumnName: z
+    .string()
+    .min(2, { message: "Must be at least 2 characters" }),
   newColumn: z.string().min(2, { message: "Must be at least 2 characters" }),
 });
-
 
 // Provider component
 export const KanbanProvider = ({ children }) => {
@@ -32,6 +33,8 @@ export const KanbanProvider = ({ children }) => {
   const [addingJob, setAddingJob] = useState(false);
 
   const [openFileUploadModal, setOpenFileUploadModal] = useState(false);
+
+  const [openFileSavingModal, setOpenFileSavingModal] = useState(false);
 
   const [confirmationModalConfig, setConfirmationModalConfig] = useState({
     title: "Confirm Action",
@@ -75,7 +78,7 @@ export const KanbanProvider = ({ children }) => {
 
   const handleOpenAddJobModal = () => {
     setOpenJobModal(true);
-    setAddingJob(true)
+    setAddingJob(true);
   };
 
   const handleOpenEditJobModal = () => {
@@ -86,36 +89,47 @@ export const KanbanProvider = ({ children }) => {
   const handleCloseJobModal = () => {
     setOpenJobModal(false);
     setAddingJob(false);
-  }
+  };
 
   const handleCloseFileUploadModal = () => {
     setOpenFileUploadModal(false);
-  }
+  };
 
   const handleOpenFileUploadModal = () => {
     setOpenFileUploadModal(true);
-  }
+  };
 
   const jobModalConfig = {
     addingJob,
     handleOpenAddJobModal,
     handleOpenEditJobModal,
-    handleCloseJobModal
-  }
+    handleCloseJobModal,
+  };
 
   const fileUploadModalConfig = {
     handleCloseFileUploadModal,
-    handleOpenFileUploadModal
-  }
+    handleOpenFileUploadModal,
+  };
 
+  const handleOpenFileSavingModal = () => {
+    setOpenFileSavingModal(true);
+  };
 
-    useEffect(() => {
-      setBasicInputModalConfig((prevConfig) => ({
-        ...prevConfig,
-        errors
-      }));
-    }, [errors]);
+  const handleCloseFileSavingModal = () => {
+    setOpenFileSavingModal(false);
+  };
 
+  const fileSavingModalConfig = {
+    handleCloseFileSavingModal,
+    handleOpenFileSavingModal,
+  };
+
+  useEffect(() => {
+    setBasicInputModalConfig((prevConfig) => ({
+      ...prevConfig,
+      errors,
+    }));
+  }, [errors]);
 
   return (
     <KanbanContext.Provider
@@ -133,7 +147,9 @@ export const KanbanProvider = ({ children }) => {
         openJobModal,
         jobModalConfig,
         openFileUploadModal,
-        fileUploadModalConfig
+        fileUploadModalConfig,
+        openFileSavingModal,
+        fileSavingModalConfig,
       }}
     >
       {children}

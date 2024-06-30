@@ -6,7 +6,7 @@ interface InputFieldProps {
   label: string;
   name: string;
   type: 'text' | 'email' ;
-  register: UseFormRegisterReturn;
+  register?: UseFormRegisterReturn;
   error?: string;
   auto_focus?: boolean;
   place_holder: string;

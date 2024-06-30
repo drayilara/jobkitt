@@ -13,17 +13,17 @@ import ContactsIcon from "@/app/components/icons/Contacts";
 import DocsIcon from "@/app/components/icons/Docs";
 import ToDoIcon from "@/app/components/icons/ToDo";
 import MetricsIcon from "@/app/components/icons/Metrics";
-import JobModal from "@/app/components/board/JobModal"
-import AggregateDocs from "@/app/components/board/AggregateDocs"
-import FileUploadModal from "@/app/components/shared/FileUploadModal"
-
+import JobModal from "@/app/components/board/JobModal";
+import AggregateDocs from "@/app/components/board/AggregateDocs";
+import FileUploadModal from "@/app/components/shared/FileUploadModal";
+import FilePreviewAndSavingModal from "@/app/components/shared/FilePreviewAndSavingModal";
 
 const navItems = [
-  { name: 'Board', icon: BoardSlate },
-  { name: 'Docs', icon: DocsIcon },
-  { name: 'Contacts', icon: ContactsIcon},
-  { name: 'To-do', icon: ToDoIcon },
-  { name: 'Metrics', icon: MetricsIcon },
+  { name: "Board", icon: BoardSlate },
+  { name: "Docs", icon: DocsIcon },
+  { name: "Contacts", icon: ContactsIcon },
+  { name: "To-do", icon: ToDoIcon },
+  { name: "Metrics", icon: MetricsIcon },
 ];
 
 const Board = () => {
@@ -37,7 +37,9 @@ const Board = () => {
     openJobModal,
     jobModalConfig,
     openFileUploadModal,
-    fileUploadModalConfig
+    fileUploadModalConfig,
+    openFileSavingModal,
+    fileSavingModalConfig,
   } = useKanban();
 
   return (
@@ -50,14 +52,16 @@ const Board = () => {
         open={openBasicInputModal}
         config={basicInputModalConfig}
       />
-      <JobModal
-        open={openJobModal}
-        config={jobModalConfig}
-      />
+      <JobModal open={openJobModal} config={jobModalConfig} />
       <FileUploadModal
         open={openFileUploadModal}
         config={fileUploadModalConfig}
       />
+      <FilePreviewAndSavingModal
+        open={openFileSavingModal}
+        config={fileSavingModalConfig}
+      />
+
       <main className="flex flex-col gap-[64px] min-w-screen overflow-x-scroll">
         {/* breadcrum and share area */}
         <div className="flex justify-between items-center flex-wrap gap-4 min-w-full relative">

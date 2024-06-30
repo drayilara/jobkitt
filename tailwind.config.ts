@@ -14,6 +14,9 @@ const config: Config = {
         'button-gradient-primary-hover':
           'linear-gradient(180deg, #8967f8 0%, #8967f8 0%)',
       },
+      backgroundImage: {
+        'random-character': "url('/assets/icons/random_xter_background.svg')",
+      },
       colors: {
         'jkitt-purple-50': '#f0ecfe',
         'jkitt-purple-100': '#d1c4fc',
