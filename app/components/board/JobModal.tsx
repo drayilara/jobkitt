@@ -68,7 +68,7 @@ export default function JobModal({ open, config }) {
         />
 
       <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
-        <div className="flex min-h-full items-end justify-center text-center sm:items-center sm:p-0">
+        <div className="flex min-h-full items-center justify-center text-center sm:items-center sm:p-0">
           <DialogPanel
           as={motion.div}
           initial={{ opacity: 0, scale: 0.95 }}

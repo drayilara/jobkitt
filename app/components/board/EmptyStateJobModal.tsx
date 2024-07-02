@@ -10,7 +10,7 @@ const EmptyState = ({icon, headingText, subText, actionText=""}) => {
             <h2 className="text-[16px] font-[600] text-jkitt-dark-200 text-center">
             {headingText}
             </h2>
-            <p className="text-jkitt-dark-200 font-[500] text-[12px]">{subText}</p>
+            <p className="text-jkitt-dark-200 font-[500] text-[12px] text-center">{subText}</p>
         </div>
 
        {

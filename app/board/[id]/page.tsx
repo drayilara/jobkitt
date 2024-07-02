@@ -15,8 +15,10 @@ import ToDoIcon from "@/app/components/icons/ToDo";
 import MetricsIcon from "@/app/components/icons/Metrics";
 import JobModal from "@/app/components/board/JobModal";
 import AggregateDocs from "@/app/components/board/AggregateDocs";
+import AggregateContacts from "@/app/components/board/AggregateContacts";
 import FileUploadModal from "@/app/components/shared/FileUploadModal";
 import FilePreviewAndSavingModal from "@/app/components/shared/FilePreviewAndSavingModal";
+import ContactModal from "@/app/components/shared/ContactModal"
 
 const navItems = [
   { name: "Board", icon: BoardSlate },
@@ -40,6 +42,8 @@ const Board = () => {
     fileUploadModalConfig,
     openFileSavingModal,
     fileSavingModalConfig,
+    openContactModal,
+    contactModalConfig
   } = useKanban();
 
   return (
@@ -60,6 +64,11 @@ const Board = () => {
       <FilePreviewAndSavingModal
         open={openFileSavingModal}
         config={fileSavingModalConfig}
+      />
+
+      <ContactModal
+        open={openContactModal}
+        config={contactModalConfig}
       />
 
       <main className="flex flex-col gap-[64px] min-w-screen overflow-x-scroll">
@@ -107,6 +116,8 @@ const Board = () => {
           {activeItem === "Board" && <KanbanBoard />}
 
           {activeItem === "Docs" && <AggregateDocs />}
+
+          {activeItem === "Contacts" && <AggregateContacts />}
         </div>
       </main>
     </>

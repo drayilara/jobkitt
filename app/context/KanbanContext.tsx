@@ -36,6 +36,8 @@ export const KanbanProvider = ({ children }) => {
 
   const [openFileSavingModal, setOpenFileSavingModal] = useState(false);
 
+  const [openContactModal, setOpenContactModal] = useState(false);
+
   const [confirmationModalConfig, setConfirmationModalConfig] = useState({
     title: "Confirm Action",
     subtext: "Are you sure you want to perform this action?",
@@ -124,6 +126,20 @@ export const KanbanProvider = ({ children }) => {
     handleOpenFileSavingModal,
   };
 
+  const handleOpenContactModal = () => {
+    setOpenContactModal(true)
+  }
+
+  const handleCloseContactModal = () => {
+    setOpenContactModal(false)
+  }
+
+  const contactModalConfig = {
+    handleOpenContactModal,
+    handleCloseContactModal
+  }
+
+
   useEffect(() => {
     setBasicInputModalConfig((prevConfig) => ({
       ...prevConfig,
@@ -150,6 +166,8 @@ export const KanbanProvider = ({ children }) => {
         fileUploadModalConfig,
         openFileSavingModal,
         fileSavingModalConfig,
+        openContactModal,
+        contactModalConfig,
       }}
     >
       {children}
