@@ -8,6 +8,7 @@ interface TextAreaFieldProps {
   error?: string;
   auto_focus?: boolean;
   place_holder: string;
+  height?: string
 }
 
 const TextAreaField: React.FC<TextAreaFieldProps> = ({

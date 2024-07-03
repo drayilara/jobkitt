@@ -18,7 +18,9 @@ import AggregateDocs from "@/app/components/board/AggregateDocs";
 import AggregateContacts from "@/app/components/board/AggregateContacts";
 import FileUploadModal from "@/app/components/shared/FileUploadModal";
 import FilePreviewAndSavingModal from "@/app/components/shared/FilePreviewAndSavingModal";
-import ContactModal from "@/app/components/shared/ContactModal"
+import ContactModal from "@/app/components/shared/ContactModal";
+import AggregateToDos from "@/app/components/board/AggregateToDos";
+import ToDoModal from "@/app/components/shared/ToDoModal"
 
 const navItems = [
   { name: "Board", icon: BoardSlate },
@@ -43,7 +45,9 @@ const Board = () => {
     openFileSavingModal,
     fileSavingModalConfig,
     openContactModal,
-    contactModalConfig
+    contactModalConfig,
+    openToDoModal,
+    toDoModalConfig
   } = useKanban();
 
   return (
@@ -65,11 +69,12 @@ const Board = () => {
         open={openFileSavingModal}
         config={fileSavingModalConfig}
       />
-
-      <ContactModal
-        open={openContactModal}
-        config={contactModalConfig}
+      <ToDoModal
+        open={openToDoModal}
+        config={toDoModalConfig}
       />
+
+      <ContactModal open={openContactModal} config={contactModalConfig} />
 
       <main className="flex flex-col gap-[64px] min-w-screen overflow-x-scroll">
         {/* breadcrum and share area */}
@@ -118,6 +123,8 @@ const Board = () => {
           {activeItem === "Docs" && <AggregateDocs />}
 
           {activeItem === "Contacts" && <AggregateContacts />}
+
+          {activeItem === "To-do" && <AggregateToDos />}
         </div>
       </main>
     </>

@@ -36,7 +36,7 @@ const CategoryAndSearchBasedFilter = () => {
               leaveFrom="transform opacity-100 scale-100"
               leaveTo="transform opacity-0 scale-95"
             >
-              <Menu.Items static className="origin-top-right absolute left-0 mt-2 w-56 rounded-[12px] shadow-lg bg-white">
+              <Menu.Items static className="origin-top-right absolute left-0 mt-2 w-56 rounded-[12px] shadow-lg bg-white z-[100]">
                 <div className="p-[12px] space-y-[10px]">
                   <Search />
                   <div>

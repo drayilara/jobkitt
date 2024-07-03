@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react';
-import { CheckIcon, ChevronUpDownIcon } from '@heroicons/react/20/solid';
-
+import { CheckIcon, ChevronDownIcon } from '@heroicons/react/20/solid';
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(' ');
 }
 
-const ColorPicker = ({ colors, label, defaultColor }) => {
-  const [selectedColor, setSelectedColor] = useState(defaultColor || colors[0]);
+const ColorPicker = ({ colors, label, defaultColor, placeholder="Select" }) => {
+  const [selectedColor, setSelectedColor] = useState(defaultColor || null);
 
   return (
     <Listbox value={selectedColor} onChange={setSelectedColor}>
@@ -18,14 +17,20 @@ const ColorPicker = ({ colors, label, defaultColor }) => {
           <div className="relative mt-2">
             <ListboxButton className="py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px]">
               <span className="flex items-center">
-                <span
-                  className="inline-block h-2 w-2 flex-shrink-0 rounded-full"
-                  style={{ backgroundColor: selectedColor.color }}
-                />
-                <span className="ml-3 block truncate text-[#928E9E]">{selectedColor.name}</span>
+                {selectedColor ? (
+                  <>
+                    <span
+                      className="inline-block h-2 w-2 flex-shrink-0 rounded-full"
+                      style={{ backgroundColor: selectedColor.color }}
+                    />
+                    <span className="ml-3 block truncate text-[#928E9E]">{selectedColor.name}</span>
+                  </>
+                ) : (
+                  <span className="ml-3 block truncate text-[#928E9E]">{placeholder}</span>
+                )}
               </span>
               <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                <ChevronUpDownIcon className="h-5 w-5 text-gray-400" aria-hidden="true" />
+                <ChevronDownIcon className="h-5 w-5 text-gray-400" aria-hidden="true" />
               </span>
             </ListboxButton>
 

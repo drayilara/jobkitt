@@ -38,6 +38,8 @@ export const KanbanProvider = ({ children }) => {
 
   const [openContactModal, setOpenContactModal] = useState(false);
 
+  const [openToDoModal, setOpenToDoModal] = useState(false);
+
   const [confirmationModalConfig, setConfirmationModalConfig] = useState({
     title: "Confirm Action",
     subtext: "Are you sure you want to perform this action?",
@@ -100,6 +102,19 @@ export const KanbanProvider = ({ children }) => {
   const handleOpenFileUploadModal = () => {
     setOpenFileUploadModal(true);
   };
+
+  const handleOpenToDoModal = () => {
+    setOpenToDoModal(true)
+  }
+
+  const handleCloseToDoModal = () => {
+    setOpenToDoModal(false)
+  }
+
+  const toDoModalConfig = {
+    handleOpenToDoModal, 
+    handleCloseToDoModal
+  }
 
   const jobModalConfig = {
     addingJob,
@@ -168,6 +183,8 @@ export const KanbanProvider = ({ children }) => {
         fileSavingModalConfig,
         openContactModal,
         contactModalConfig,
+        openToDoModal,
+        toDoModalConfig
       }}
     >
       {children}
