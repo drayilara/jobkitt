@@ -1,18 +1,17 @@
 import React from "react";
-import LargeContactAvatar from "@/app/components/icons/LargeContactAvatar";
 import EmptyStateJobModal from "./EmptyStateJobModal";
 import WhitePlusIcon from "@/app/components/icons/WhitePlusIcon";
 import { useKanban } from "@/app/context/KanbanContext";
-import AllContacts from "./AllContacts";
+import AllToDos from "./AllToDos";
 import CategoryAndSearchBasedFilter from "../shared/CategoryAndSearchBasedFilter";
 import SieveFilterIcon from "@/app/components/icons/SieveFilterIcon";
 import GrayListIcon from "@/app/components/icons/GrayListIcon"
 
 
-const AggregateDocs = () => {
+const AggregateToDos = () => {
   const { toDoModalConfig } = useKanban();
 
-  const isEmptyState = true;
+  const isEmptyState = false;
 
   return (
     <div>
@@ -55,11 +54,11 @@ const AggregateDocs = () => {
 
       {!isEmptyState && (
         <div className="my-[48px]">
-          <AllContacts />
+          <AllToDos />
         </div>
       )}
     </div>
   );
 };
 
-export default AggregateDocs;
+export default AggregateToDos;

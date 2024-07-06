@@ -5,10 +5,10 @@ import JobCountIcon from "@/app/components/icons/JobCountIcon";
 import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
 import SingleEllipseIcon from "@/app/components/icons/SingleEllipse";
 import DeleteBasket from "@/app/components/icons/DeleteBasket";
-import BoardPurpleOwnerAvatarIcon from "@/app/components/icons/BoardPurpleOwnerAvatarIcon"
+import BoardPurpleOwnerAvatarIcon from "@/app/components/icons/BoardPurpleOwnerAvatarIcon";
 
-const BoardCard = ({board}) => {
-    const options = [
+const BoardCard = ({ board }) => {
+  const options = [
     {
       onClick: () => {},
       label: "Delete",
@@ -16,11 +16,8 @@ const BoardCard = ({board}) => {
     },
   ];
 
-
   return (
-    <div
-      className="bg-jkitt-neutral-50 rounded-[6px] shadow cursor-pointer p-[24px]"
-    >
+    <div className="bg-jkitt-neutral-50 rounded-[6px] shadow cursor-pointer p-[24px]">
       <div className="space-y-[24px]">
         <div className="flex justify-between items-center">
           <h3 className="font-[500] text-[12px] leading-[18px] text-jkitt-dark-200">
@@ -29,15 +26,15 @@ const BoardCard = ({board}) => {
           <OptionsDropdown trigger={<SingleEllipseIcon />} options={options} />
         </div>
         <div className="space-y-[8px]">
-            <h3 className="font-[700] text-[14px] leading-[17px] text-jkitt-dark-500">
+          <h3 className="font-[700] text-[14px] leading-[17px] text-jkitt-dark-500">
             {board.name}
-            </h3>
-            <div className="flex items-center gap-[8px]">
-                 <BoardPurpleOwnerAvatarIcon />
-                <span className="text-[12px] text-jkitt-purple-500 leading-[18px] font-[500] underline">
-                {board.owner}
-                </span>
-            </div>
+          </h3>
+          <div className="flex items-center gap-[8px]">
+            <BoardPurpleOwnerAvatarIcon />
+            <span className="text-[12px] text-jkitt-purple-500 leading-[18px] font-[500] underline">
+              {board.owner}
+            </span>
+          </div>
         </div>
 
         <Image

@@ -13,6 +13,8 @@ const useUser = () => {
       try {
         const auth = getAuth();
         const currentUser = auth.currentUser;
+
+        console.log("current user: ", currentUser)
         
         if (currentUser) {
           const userDocRef = doc(firestore, 'users', currentUser.uid);

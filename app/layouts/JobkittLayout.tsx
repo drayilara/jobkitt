@@ -8,41 +8,103 @@ import {
   Transition,
   TransitionChild,
 } from "@headlessui/react";
-import {KanbanProvider} from "@/app/context/KanbanContext"
+import { KanbanProvider } from "@/app/context/KanbanContext";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { motion } from "framer-motion";
 import GetExtension from "@/app/components/shared/GetExtension";
+import GrayPlusIcon from "@/app/components/icons/GrayPlusIcon";
+import BriefCaseIcon from "@/app/components/icons/BriefCaseIcon";
+import ResumeBuilderIcon from "@/app/components/icons/ResumeBuilderIcon";
+import CoverLetterGeneratorIcon from "@/app/components/icons/CoverLetterGeneratorIcon";
+import ProfileBuilderIcon from "@/app/components/icons/ProfileBuilderIcon";
+import SettingsIcon from "@/app/components/icons/SettingsIcon";
+import VersionAndCopyright from "@/app/components/shared/VersionAndCopyright";
+import CreateBoardModal from "@/app/components/shared/CreateBoardModal";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { firestore } from "@/firebase";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import useUser from "@/app/hooks/useUser";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+
+const boardNameSchema = z.object({
+  boardName: z.string().nonempty({ message: "Board name can't be empty" }),
+});
 
 const main = [
   {
-    name: "Dashboard",
+    name: "Resume builder",
     href: "#",
-    src: "/assets/icons/dashboard.svg",
     current: true,
+    icon: ResumeBuilderIcon,
   },
   {
-    name: "Boards",
+    name: "Cover letter generator",
     href: "#",
-    src: "/assets/icons/boards.svg",
     current: false,
+    icon: CoverLetterGeneratorIcon,
   },
   {
-    name: "Calendar",
+    name: "Profile builder",
     href: "#",
-    src: "/assets/icons/calendar.svg",
     current: false,
+    icon: ProfileBuilderIcon,
   },
-];
-
-const account = [
   {
     name: "Settings",
     href: "#",
-    src: "/assets/icons/settings.svg",
-    current: true,
+    current: false,
+    icon: SettingsIcon,
   },
-  { name: "Help", href: "#", src: "/assets/icons/help.svg", current: false },
 ];
+
+const boards = [
+  {
+    name: "Boards",
+    href: "#",
+    current: true,
+    icon: BriefCaseIcon,
+  },
+];
+
+const initialBoardMappings = {
+  columns: {
+    "column-1": {
+      id: "column-1",
+      title: "Catalogue",
+      icon: "WishListJobs",
+      jobIds: [],
+    },
+    "column-2": {
+      id: "column-2",
+      title: "Applied",
+      icon: "AppliedJobs",
+      jobIds: [],
+    },
+    "column-3": {
+      id: "column-3",
+      title: "Interview",
+      icon: "InterviewJobs",
+      jobIds: [],
+    },
+    "column-4": {
+      id: "column-4",
+      title: "Offers",
+      icon: "OffersJobs",
+      jobIds: [],
+    },
+    "column-5": {
+      id: "column-5",
+      title: "Rejected",
+      icon: "RejectedJobs",
+      jobIds: [],
+    },
+  },
+  jobs: {},
+  columnOrder: ["column-1", "column-2", "column-3", "column-4", "column-5"],
+};
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -52,6 +114,79 @@ export default function JobKittLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [widenSidebar, setWidenSidebar] = useState(true);
   const [display, setDisplay] = useState("block");
+  const [selected, setSelected] = useState("Boards");
+  const [creatingBoard, setCreatingBoard] = useState(false);
+  const [openCreateBoardModal, setOpenCreateBoardModal] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(boardNameSchema),
+  });
+  const { user, error } = useUser();
+  const router = useRouter();
+
+  console.log("Error: ", error);
+
+  const handleCreateNewBoard = async (data) => {
+    try {
+      setCreatingBoard(true);
+      const { boardName } = data;
+
+      // Reference to the boards collection
+      const boardsCollection = collection(firestore, "boards");
+
+      // Data to be written to the new board document
+      const newBoardData = {
+        name: boardName,
+        userId: user?.uid || "dummyId",
+        createdDate: serverTimestamp(),
+        lastActive: serverTimestamp(),
+        jobIds: [],
+        boardMappings: initialBoardMappings,
+      };
+
+      // Add the new board document to Firestore
+      const docRef = await addDoc(boardsCollection, newBoardData);
+
+      // Log and return the ID of the newly created board
+      console.log("new id: ", docRef.id);
+      toast.success("Created a new board!");
+      setOpenCreateBoardModal(false);
+      router.replace(`/boards/${docRef.id}`)
+    } catch (error) {
+      console.error("Error adding new board: ", error);
+      toast.error("Could not create the board");
+    } finally {
+      // Ensure the loading state is set to false
+      setCreatingBoard(false);
+    }
+  };
+
+  const createBoardModalConfig = {
+    title: "Create a board",
+    cancelText: "Cancel",
+    okText: "Create",
+    handleOk: (data) => {
+      handleCreateNewBoard(data);
+    },
+    handleCancel: () => {
+      setOpenCreateBoardModal(false);
+    },
+    fields: [
+      {
+        label: "Board name",
+        name: "boardName",
+        placeholder: "Enter your board name",
+        type: "text",
+      },
+    ],
+    register,
+    handleSubmit,
+    errors,
+    loading: creatingBoard,
+  };
 
   const onAnimationComplete = () => {
     !widenSidebar ? setDisplay("block") : setDisplay("hidden");
@@ -65,6 +200,10 @@ export default function JobKittLayout({ children }) {
 
   return (
     <>
+      <CreateBoardModal
+        open={openCreateBoardModal}
+        config={createBoardModalConfig}
+      />
       <div>
         {/* mobile view */}
         <Transition show={sidebarOpen}>
@@ -135,19 +274,21 @@ export default function JobKittLayout({ children }) {
                       <ul role="list" className="flex flex-1 flex-col gap-y-7">
                         <li>
                           <div className="section">
-                            <h2 className="mb-[12px] text-[#B5B3BE] font-[500] text-[12px] tracking-[0.36px] leading-[16.8px]">
-                              MAIN
-                            </h2>
                             <ul className="space-y-[12px]">
-                              {main.map(({ src, name }, index) => (
-                                <div className="flex gap-[8px]">
-                                  <Image
-                                    src={src}
-                                    alt="jobkitt"
-                                    width={24}
-                                    height={24}
-                                  />
-                                  <p className="text-[#928E9E] text-[14px] font-[500] leading-[19.6px] cursor-pointer">
+                              {main.map(({ src, name, icon: Icon }, index) => (
+                                <div
+                                  className={`flex gap-[8px] p-[8px] ${
+                                    selected === name && "bg-jkitt-purple-50"
+                                  } rounded-[12px] cursor-pointer`}
+                                  onClick={() => setSelected(name)}
+                                >
+                                  <Icon selected={selected === name} />
+                                  <p
+                                    className={`${
+                                      selected === name &&
+                                      "text-jkitt-purple-500"
+                                    } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
+                                  >
                                     {name}
                                   </p>
                                 </div>
@@ -157,23 +298,34 @@ export default function JobKittLayout({ children }) {
                         </li>
                         <li>
                           <div className="section">
-                            <h2 className="mb-[12px] text-[#B5B3BE] font-[500] text-[12px] tracking-[0.36px] leading-[16.8px]">
-                              ACCOUNT
-                            </h2>
+                            <div className="flex items-center justify-between mb-[12px] p-[8px] text-jkitt-dark-500 font-[700] text-[14px] tracking-[0.36px] leading-[16.8px]">
+                              <span>Job Boards</span>
+                              <div className="cursor-pointer">
+                                <GrayPlusIcon />
+                              </div>
+                            </div>
                             <ul className="space-y-[12px]">
-                              {account.map(({ src, name }, index) => (
-                                <div className="flex gap-[8px]">
-                                  <Image
-                                    src={src}
-                                    alt="jobkitt"
-                                    width={24}
-                                    height={24}
-                                  />
-                                  <p className="text-[#928E9E] text-[14px] font-[500] leading-[19.6px] cursor-pointer">
-                                    {name}
-                                  </p>
-                                </div>
-                              ))}
+                              {boards.map(
+                                ({ name, icon: Icon }, index) => (
+                                  <div
+                                    onClick={() => setSelected(name)}
+                                    key={index}
+                                    className={`flex gap-[8px] p-[8px] items-center ${
+                                      selected === name && "bg-jkitt-purple-50"
+                                    } rounded-[12px] cursor-pointer`}
+                                  >
+                                    <Icon selected={selected === name} />
+                                    <p
+                                      className={`${
+                                        selected === name &&
+                                        "text-jkitt-purple-500"
+                                      } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
+                                    >
+                                      {name}
+                                    </p>
+                                  </div>
+                                )
+                              )}
                             </ul>
                           </div>
                         </li>
@@ -193,6 +345,7 @@ export default function JobKittLayout({ children }) {
                               </div>
                             </div>
                           </div>
+                          <VersionAndCopyright />
                         </li>
                       </ul>
                     </nav>
@@ -211,7 +364,7 @@ export default function JobKittLayout({ children }) {
         >
           {/* Sidebar component, swap this element with another sidebar if you like */}
           <div
-            className={`flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white p-[24px] h-full`}
+            className={`flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-jkitt-neutral-200 p-[24px] h-full`}
           >
             {/* organiser for sidebar */}
             <motion.div
@@ -248,28 +401,6 @@ export default function JobKittLayout({ children }) {
                       />
                     )}
                   </div>
-
-                  <div className="flex gap-[8px] cursor-pointer items-center">
-                    <Image
-                      src="/assets/icons/sidebar_plus_icon.svg"
-                      alt="jobkitt"
-                      width={24}
-                      height={24}
-                    />
-                    {!widenSidebar && (
-                      <motion.p
-                        className="text-[14px] font-[500] leading-[19.6px]"
-                        initial={{ opacity: 1, x: 0 }}
-                        animate={{
-                          opacity: widenSidebar ? 0 : 1,
-                          x: widenSidebar ? 20 : 0,
-                        }}
-                        transition={{ duration: 0.5 }}
-                      >
-                        Create new
-                      </motion.p>
-                    )}
-                  </div>
                 </div>
 
                 <div className="container mt-[48px] space-y-[32px]">
@@ -281,30 +412,23 @@ export default function JobKittLayout({ children }) {
                     }}
                     transition={{ duration: 0.2 }}
                   >
-                    <motion.h2
-                      initial={{ opacity: 1, x: 0 }}
-                      animate={{
-                        opacity: widenSidebar ? 0 : 1,
-                        y: widenSidebar ? 10 : 0,
-                      }}
-                      transition={{ duration: 0.5 }}
-                      className="mb-[12px] text-[#B5B3BE] font-[500] text-[12px] tracking-[0.36px] leading-[16.8px]"
-                    >
-                      MAIN
-                    </motion.h2>
                     <ul className="space-y-[12px]">
-                      {main.map(({ src, name }, index) => (
-                        <div className="flex gap-[8px]">
-                          <Image
-                            src={src}
-                            alt="jobkitt"
-                            width={24}
-                            height={24}
-                            className="cursor-pointer"
-                          />
+                      {main.map(({ name, icon: Icon }, index) => (
+                        <div
+                          key={index}
+                          className={`flex gap-[8px] p-[8px] items-center ${
+                            selected === name &&
+                            !widenSidebar &&
+                            "bg-jkitt-purple-50"
+                          } rounded-[12px] cursor-pointer`}
+                          onClick={() => setSelected(name)}
+                        >
+                          <Icon selected={selected === name} />
                           {!widenSidebar && (
                             <motion.p
-                              className="text-[#928E9E] text-[14px] font-[500] leading-[19.6px] cursor-pointer"
+                              className={`${
+                                selected === name && "text-jkitt-purple-500"
+                              } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
                               initial={{ opacity: 1, y: 0 }}
                               animate={{
                                 opacity: widenSidebar ? 0 : 1,
@@ -327,30 +451,42 @@ export default function JobKittLayout({ children }) {
                     }}
                     transition={{ duration: 0.2 }}
                   >
-                    <motion.h2
+                    <motion.div
                       initial={{ opacity: 1, x: 0 }}
                       animate={{
                         opacity: widenSidebar ? 0 : 1,
                         y: widenSidebar ? 10 : 0,
                       }}
                       transition={{ duration: 0.5 }}
-                      className="mb-[12px] text-[#B5B3BE] font-[500] text-[12px] tracking-[0.36px] leading-[16.8px]"
+                      className="flex items-center justify-between mb-[12px] p-[8px] text-jkitt-dark-500 font-[700] text-[14px] tracking-[0.36px] leading-[16.8px]"
                     >
-                      ACCOUNT
-                    </motion.h2>
+                      <span>Job Boards</span>
+                      <div
+                        onClick={() => setOpenCreateBoardModal(true)}
+                        className="cursor-pointer"
+                      >
+                        <GrayPlusIcon />
+                      </div>
+                    </motion.div>
                     <ul className="space-y-[12px]">
-                      {account.map(({ src, name }, index) => (
-                        <div className="flex gap-[8px]">
-                          <Image
-                            src={src}
-                            alt="jobkitt"
-                            width={24}
-                            height={24}
-                            className="cursor-pointer"
-                          />
+                      {boards.map(({name, icon: Icon }, index) => (
+                        <div
+                          onClick={() => setSelected(name)}
+                          key={index}
+                          className={`flex gap-[8px] p-[8px] items-center ${
+                            selected === name &&
+                            !widenSidebar &&
+                            "bg-jkitt-purple-50"
+                          } rounded-[12px] cursor-pointer`}
+                        >
+                          <Icon selected={selected === name} />
                           {!widenSidebar && (
                             <motion.p
-                              className="text-[#928E9E] text-[14px] font-[500] leading-[19.6px] cursor-pointer"
+                              className={`${
+                                selected === name &&
+                                !widenSidebar &&
+                                "text-jkitt-purple-500"
+                              } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
                               initial={{ opacity: 1, y: 0 }}
                               animate={{
                                 opacity: widenSidebar ? 0 : 1,
@@ -370,7 +506,9 @@ export default function JobKittLayout({ children }) {
 
               {/* put lower content here */}
               <div>
-                {!widenSidebar && (
+                {/* Extension logic */}
+
+                {/* {!widenSidebar && (
                   <motion.div
                     initial={{ opacity: 1, y: 0 }}
                     animate={{
@@ -382,46 +520,49 @@ export default function JobKittLayout({ children }) {
                   >
                     <GetExtension />
                   </motion.div>
-                )}
+                )} */}
 
                 {!widenSidebar ? (
-                  <div className="top flex gap-[8px] w-full">
-                    <div className="flex items-center justify-center text-[14px] font-[700] text-white bg-[#6B41F6] p-[6px] rounded-[4px] text-center">
-                      <p className="w-[20px] h-[20px]">CE</p>
+                  <div>
+                    <div className="top flex gap-[8px] w-full">
+                      <div className="flex items-center justify-center text-[14px] font-[700] text-white bg-[#6B41F6] p-[6px] rounded-[4px] text-center">
+                        <p className="w-[20px] h-[20px]">CE</p>
+                      </div>
+                      <div className="section-wrapper flex justify-between items-center w-full">
+                        <motion.div
+                          initial={{ opacity: 1, y: 0 }}
+                          animate={{
+                            opacity: widenSidebar ? 0 : 1,
+                            y: widenSidebar ? 20 : 0,
+                          }}
+                          transition={{ duration: 0.1 }}
+                          className="section w-full cursor-pointer"
+                        >
+                          <p className="text-[14px] font-[700] leading-[19.6px] text-[#11092D]">
+                            Clifford Elegra
+                          </p>
+                          <p className="text-[12px] font-[500] leading-[19.6px] text-[#928E9E]">
+                            elegaclifford@jobkitt.co
+                          </p>
+                        </motion.div>
+                        <motion.div
+                          variants={button}
+                          initial="rest"
+                          whileHover="hover"
+                          whileTap="pressed"
+                        >
+                          <Image
+                            alt="layout toggler"
+                            width={24}
+                            height={25}
+                            src="/assets/icons/layout_toggler.svg"
+                            className="cursor-pointer"
+                            onClick={() => setWidenSidebar(true)}
+                          />
+                        </motion.div>
+                      </div>
                     </div>
-                    <div className="section-wrapper flex justify-between items-center w-full">
-                      <motion.div
-                        initial={{ opacity: 1, y: 0 }}
-                        animate={{
-                          opacity: widenSidebar ? 0 : 1,
-                          y: widenSidebar ? 20 : 0,
-                        }}
-                        transition={{ duration: 0.1 }}
-                        className="section w-full cursor-pointer"
-                      >
-                        <p className="text-[14px] font-[700] leading-[19.6px] text-[#11092D]">
-                          Clifford Elegra
-                        </p>
-                        <p className="text-[12px] font-[500] leading-[19.6px] text-[#928E9E]">
-                          elegaclifford@jobkitt.co
-                        </p>
-                      </motion.div>
-                      <motion.div
-                        variants={button}
-                        initial="rest"
-                        whileHover="hover"
-                        whileTap="pressed"
-                      >
-                        <Image
-                          alt="layout toggler"
-                          width={24}
-                          height={25}
-                          src="/assets/icons/layout_toggler.svg"
-                          className="cursor-pointer"
-                          onClick={() => setWidenSidebar(true)}
-                        />
-                      </motion.div>
-                    </div>
+                    <VersionAndCopyright />
                   </div>
                 ) : (
                   <div className="top flex flex-col gap-[24px] justify-start items-start w-full">
@@ -493,12 +634,12 @@ export default function JobKittLayout({ children }) {
               </motion.div>
             </div>
           </div>
-        
-        <KanbanProvider>
-          <main className="min-w-full min-h-full bg-white p-[40px] lg:px-[128px] lg:py-[64px]">
-            {children}
-          </main>
-        </KanbanProvider>
+
+          <KanbanProvider>
+            <main className="min-w-full min-h-full bg-white p-[40px] lg:px-[128px] lg:py-[64px]">
+              {children}
+            </main>
+          </KanbanProvider>
         </div>
       </div>
     </>

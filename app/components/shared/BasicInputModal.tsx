@@ -17,7 +17,7 @@ export default function BasicInputModal({ open, config }) {
     errors,
   } = config;
 
-  console.log("hjbfdbfd", errors)
+
 
   return (
     <AnimatePresence>
