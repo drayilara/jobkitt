@@ -2,20 +2,20 @@ import Image from "next/image";
 import React from "react";
 
 
-const CustomMenu = ({options, selected, setSelected}) => {
+const CustomMenu = ({options, selected}) => {
  
   
 
   return (
                     <ul>
-                      {options.map(({ name, icon: Icon, dontHighlight = false, specialStyles }) => (
+                      {options.map(({ name, icon: Icon, dontHighlight = false, specialStyles, onClick }) => (
                         <div
                           key={name}
                           className={`flex gap-[8px] p-[8px] items-center ${
                             selected === name && !dontHighlight &&
                             "bg-jkitt-purple-50"
                           } rounded-[12px] cursor-pointer ${specialStyles.container}`}
-                          onClick={() => setSelected(name)}
+                          onClick={onClick}
                         >
                           <Icon selected={selected === name} />
                             <p

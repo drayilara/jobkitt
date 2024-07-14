@@ -21,6 +21,7 @@ import FilePreviewAndSavingModal from "@/app/components/shared/FilePreviewAndSav
 import ContactModal from "@/app/components/shared/ContactModal";
 import AggregateToDos from "@/app/components/board/AggregateToDos";
 import ToDoModal from "@/app/components/shared/ToDoModal"
+import _ from "lodash"
 
 const navItems = [
   { name: "Board", icon: BoardSlate },
@@ -38,8 +39,6 @@ const Board = () => {
     activeItem,
     setActiveItem,
     basicInputModalConfig,
-    openJobModal,
-    jobModalConfig,
     openFileUploadModal,
     fileUploadModalConfig,
     openFileSavingModal,
@@ -47,7 +46,8 @@ const Board = () => {
     openContactModal,
     contactModalConfig,
     openToDoModal,
-    toDoModalConfig
+    toDoModalConfig,
+    selectedSidebar
   } = useKanban();
 
   return (
@@ -60,7 +60,6 @@ const Board = () => {
         open={openBasicInputModal}
         config={basicInputModalConfig}
       />
-      <JobModal open={openJobModal} config={jobModalConfig} />
       <FileUploadModal
         open={openFileUploadModal}
         config={fileUploadModalConfig}
@@ -74,12 +73,15 @@ const Board = () => {
         config={toDoModalConfig}
       />
 
-      <ContactModal open={openContactModal} config={contactModalConfig} />
+      <ContactModal
+        open={openContactModal}
+        config={contactModalConfig} 
+      />
 
-      <main className="flex flex-col gap-[64px] min-w-screen overflow-x-scroll">
+      <main className="flex flex-col gap-[64px] min-w-screen">
         {/* breadcrum and share area */}
         <div className="flex justify-between items-center flex-wrap gap-4 min-w-full relative">
-          <Breadcrumb />
+          <Breadcrumb currentTab={activeItem} currentBoard={selectedSidebar}/>
 
           <div className="flex items-center gap-[8px]">
             <Button
@@ -100,7 +102,7 @@ const Board = () => {
         {/* search and navigation */}
         <div className="space-y-[32px] min-w-full">
           <h2 className="text-[32px] font-[700] leading-[38.4px] tracking-[-0.96px]">
-            🥳 Career Board{" "}
+            {_.capitalize(selectedSidebar)}
           </h2>
 
           <div className="flex items-center justify-between flex-wrap gap-4">
@@ -117,7 +119,7 @@ const Board = () => {
         </div>
 
         {/* kanban */}
-        <div className="min-w-full">
+        <div className="min-w-full  overflow-x-scroll">
           {activeItem === "Board" && <KanbanBoard />}
 
           {activeItem === "Docs" && <AggregateDocs />}

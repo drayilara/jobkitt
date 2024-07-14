@@ -1,28 +1,13 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
+import React, { createContext, useContext, useState } from "react";
 
 // Create the context
 const KanbanContext = createContext(null);
 
-const formSchema = z.object({
-  newColumnName: z
-    .string()
-    .min(2, { message: "Must be at least 2 characters" }),
-  newColumn: z.string().min(2, { message: "Must be at least 2 characters" }),
-});
-
 // Provider component
 export const KanbanProvider = ({ children }) => {
   const [activeItem, setActiveItem] = useState("Board");
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({
-    resolver: zodResolver(formSchema),
-  });
+
+  const [selectedSidebar, setSelectedSidebar] = useState("Board")
 
   const [openConfirmModal, setOpenConfirmModal] = useState(false);
 
@@ -45,6 +30,7 @@ export const KanbanProvider = ({ children }) => {
     subtext: "Are you sure you want to perform this action?",
     cancelText: "Cancel",
     okText: "OK",
+    loading: false,
     handleOk: () => {},
     handleCancel: () => {
       setOpenConfirmModal(false);
@@ -55,13 +41,12 @@ export const KanbanProvider = ({ children }) => {
     title: "Confirm Action",
     cancelText: "Cancel",
     okText: "OK",
-    register,
-    handleSubmit,
-    errors,
+    handleSubmit: () => {},
     handleCancel: () => {
       setOpenBasicInputModal(false);
     },
     fields: [],
+    loading: false
   });
 
   const handleOpenConfirmModal = (newConfig) => {
@@ -85,6 +70,10 @@ export const KanbanProvider = ({ children }) => {
     setAddingJob(true);
   };
 
+  const handleCloseBasicInputModal = () => {
+    setOpenBasicInputModal(false)
+  }
+
   const handleOpenEditJobModal = () => {
     setOpenJobModal(true);
     setAddingJob(false);
@@ -94,6 +83,10 @@ export const KanbanProvider = ({ children }) => {
     setOpenJobModal(false);
     setAddingJob(false);
   };
+
+  const handleCloseConfirmModal = () => {
+    setOpenConfirmModal(false)
+  }
 
   const handleCloseFileUploadModal = () => {
     setOpenFileUploadModal(false);
@@ -154,14 +147,6 @@ export const KanbanProvider = ({ children }) => {
     handleCloseContactModal
   }
 
-
-  useEffect(() => {
-    setBasicInputModalConfig((prevConfig) => ({
-      ...prevConfig,
-      errors,
-    }));
-  }, [errors]);
-
   return (
     <KanbanContext.Provider
       value={{
@@ -175,6 +160,7 @@ export const KanbanProvider = ({ children }) => {
         setOpenBasicInputModal,
         handleOpenConfirmModal,
         handleOpenBasicInputModal,
+        handleCloseBasicInputModal,
         openJobModal,
         jobModalConfig,
         openFileUploadModal,
@@ -184,7 +170,12 @@ export const KanbanProvider = ({ children }) => {
         openContactModal,
         contactModalConfig,
         openToDoModal,
-        toDoModalConfig
+        toDoModalConfig,
+        setSelectedSidebar,
+        selectedSidebar,
+        setBasicInputModalConfig,
+        setConfirmationModalConfig,
+        handleCloseConfirmModal
       }}
     >
       {children}

@@ -2,19 +2,11 @@ import React from "react";
 import InputField from "@/app/components/shared/InputField";
 import CustomColorPicker from "@/app/components/shared/CustomColorPicker";
 import TextAreaField from "@/app/components/shared/TextAreaField";
+import LoadingIcon from "@/app/components/icons/LoadingIcon";
 
-const colors = [
-  { name: "White (default)", color: "#FFFFFF" },
-  { name: "Tomato", color: "#FF6347" },
-  { name: "Forest green", color: "#228B22" },
-];
-
-
-const GeneralTab = ({ fields, handleCloseJobModal }) => {
-  const [selectedColor, setSelectedColor] = React.useState(colors[0]);
-
+const GeneralTab = ({ fields, handleCloseJobModal, handleSubmit, register, errors, submitJob, colors, selectedColor, setSelectedColor, loading }) => {
   return (
-    <div>
+    <form onSubmit={handleSubmit(submitJob)}>
       <div className="grid grid-cols-2 gap-[24px]">
         {fields.map(({ name, label, placeholder, type }) => (
           <InputField
@@ -23,13 +15,17 @@ const GeneralTab = ({ fields, handleCloseJobModal }) => {
             name={name}
             type={type}
             place_holder={placeholder}
+            register={register(name)}
+            error={errors[name]?.message}
           />
         ))}
         <div>
           <CustomColorPicker
             colors={colors}
-            label="Color"
-            defaultColor={colors[0]}
+            label="Job color"
+            defaultColor={"#FFFFFF"}
+            selectedColor={selectedColor}
+            setSelectedColor={setSelectedColor}
           />
         </div>
       </div>
@@ -38,7 +34,10 @@ const GeneralTab = ({ fields, handleCloseJobModal }) => {
         <TextAreaField
           label="Job description"
           place_holder="Paste the job description here"
-          name="jobDescriptionFromAddJobModal"
+          name="jobDescription"
+          height="200px"
+          register={register("jobDescription")}
+          error={errors["jobDescription"]?.message}
         />
       </div>
 
@@ -58,12 +57,12 @@ const GeneralTab = ({ fields, handleCloseJobModal }) => {
             background: "linear-gradient(180deg, #6B41F6 0%, #8967F8 100%)",
           }}
           className="inline-flex w-full justify-center rounded-[12px] px-[32px] py-[8px] text-[14px] font-[600] text-white shadow-sm ring-1 ring-inset ring-gray-300 sm:mt-0 sm:w-auto"
-          onClick={handleCloseJobModal}
         >
+          {loading && <LoadingIcon />}
           Create
         </button>
       </div>
-    </div>
+    </form>
   );
 };
 

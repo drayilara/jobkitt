@@ -18,7 +18,7 @@ const TextAreaField: React.FC<TextAreaFieldProps> = ({
   error,
   auto_focus,
   place_holder,
-  height="200"
+  height="500px"
 }) => {
   return (
     <div className="flex flex-col items-start gap-[8px] w-full">
@@ -32,7 +32,7 @@ const TextAreaField: React.FC<TextAreaFieldProps> = ({
           placeholder={place_holder}
           id={name}
           {...register}
-          className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px] min-h-[${height}px]`}
+          className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px]  h-[${height}]`}
         ></textarea>
       </div>
 

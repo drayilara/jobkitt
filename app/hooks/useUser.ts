@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { firestore } from '@/firebase'; 
-import { getAuth } from "firebase/auth";
+import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc } from 'firebase/firestore';
 
 const useUser = () => {
@@ -9,32 +9,29 @@ const useUser = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const auth = getAuth();
-        const currentUser = auth.currentUser;
+    const auth = getAuth();
 
-        console.log("current user: ", currentUser)
-        
-        if (currentUser) {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (currentUser) {
+        try {
           const userDocRef = doc(firestore, 'users', currentUser.uid);
           const userDoc = await getDoc(userDocRef);
           if (userDoc.exists()) {
             setUser({ uid: currentUser.uid, ...userDoc.data() });
+            setError(null);
           } else {
-            setError('User not found');
+            setError('No user data found');
           }
-        } else {
-          setError('No user signed in');
+        } catch (err) {
+          setError(err.message);
         }
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
+      } else {
+        setError('No user signed in');
       }
-    };
+      setLoading(false);
+    });
 
-    fetchUser();
+    return () => unsubscribe();
   }, []);
 
   return { user, loading, error };

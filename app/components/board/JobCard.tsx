@@ -10,7 +10,7 @@ const JobCard = ({ job, index }) => {
   const {handleOpenEditJobModal} = jobModalConfig
 
     const confirmation = {
-    title: `Delete ${job.title.slice(0, 10)}... @ ${job.companyName}`,
+    title: `Delete ${job.title?.slice(0, 10)}... @ ${job.companyName}`,
     subtext: "You will lose all information associated with this job, do you still want to proceed?",
     cancelText: "Cancel",
     okText: "Yes, Delete",
@@ -77,7 +77,7 @@ const JobCard = ({ job, index }) => {
             <div className="flex items-center space-x-[4px]">
               <ContactAvatar />
               <span className="font-[600] text-[12px] leading-[18px] text-jkitt-dark-500">
-                {job.attachmentsCount}
+                {job.contactsCount}
               </span>
             </div>
 

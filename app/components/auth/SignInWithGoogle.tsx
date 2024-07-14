@@ -43,7 +43,7 @@ const SignInWithGoogle = () => {
 
           navigateTo("/onboarding")
       }else {
-          navigateTo("/dashboard")
+          navigateTo("/boards")
       }
     } catch (error) {
       console.log("Error with Google sign in: ", error);

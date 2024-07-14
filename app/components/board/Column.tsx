@@ -1,4 +1,5 @@
 import { Droppable, Draggable } from "react-beautiful-dnd";
+import { useEffect, useState } from "react";
 import ColumnContainer from "./ColumnContainer";
 import JobCard from "./JobCard";
 import DragHandle from "@/app/components/icons/DragHandle";
@@ -8,9 +9,119 @@ import SingleEllipse from "@/app/components/icons/SingleEllipse";
 import Pencil from "@/app/components/icons/Pencil";
 import DeleteBasket from "@/app/components/icons/DeleteBasket";
 import { useKanban } from "@/app/context/KanbanContext";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { firestore as db } from "@/firebase";
+import { doc, updateDoc, arrayRemove, deleteField } from "firebase/firestore";
+import toast from "react-hot-toast";
 
-const Column = ({ column, jobs, index }) => {
-  const { handleOpenConfirmModal, handleOpenBasicInputModal, jobModalConfig: {handleOpenAddJobModal} } = useKanban();
+export const newNameOfColumnSchema = z.object({
+  newNameOfColumn: z.string().min(2, { message: "Must be at least 2 characters" }),
+});
+
+const Column = ({
+  column,
+  jobs,
+  index,
+  boardMappings,
+  setBoardMappings,
+  boardId,
+  setColumnAddingJobTo,
+}) => {
+  const {
+    handleOpenConfirmModal,
+    handleOpenBasicInputModal,
+    jobModalConfig: { handleOpenAddJobModal },
+    setBasicInputModalConfig,
+    handleCloseBasicInputModal,
+    setConfirmationModalConfig,
+    handleCloseConfirmModal,
+  } = useKanban();
+
+  const [loadingRename, setLoadingRename] = useState(false);
+  const [deletingCol, setDeletingCol] = useState(false);
+
+  // Form 2: Edit Column Name Form
+  const {
+    register: registerNewColumnName,
+    handleSubmit: handleSubmitNewColumnName,
+    formState: { errors: newColumnNameErrors },
+  } = useForm({
+    resolver: zodResolver(newNameOfColumnSchema),
+    mode: "onSubmit",
+  });
+
+  const handleDeleteColumn = async () => {
+    try {
+      console.log("Setting deletingCol to true");
+      const columnId = column.id;
+
+      // Update local state
+      setBoardMappings((prevState) => {
+        const newState = { ...prevState };
+
+        // Remove the column from columnOrder
+        newState.columnOrder = newState.columnOrder.filter(
+          (id) => id !== columnId
+        );
+
+        // Check if the column exists in the state
+        if (newState.columns[columnId]) {
+          // Remove all jobs related to the column
+          if (newState.columns[columnId].jobIds) {
+            newState.columns[columnId].jobIds.forEach((jobId) => {
+              delete newState.jobs[jobId];
+            });
+          }
+          // Remove the column from columns
+          delete newState.columns[columnId];
+        }
+
+        return newState;
+      });
+
+      // Firestore update query
+      const boardDocRef = doc(db, "boards", boardId); // Create document reference
+
+      // Construct the updates for Firestore
+
+      const updates = {
+        [`boardMappings.columnOrder`]: arrayRemove(columnId),
+        [`boardMappings.columns.${columnId}`]: deleteField(),
+      };
+
+      // Check if the column exists in the state
+      if (boardMappings.columns[columnId]) {
+        // Delete jobs related to the column
+        if (boardMappings.columns[columnId].jobIds) {
+          boardMappings.columns[columnId].jobIds.forEach((jobId) => {
+            updates[`boardMappings.jobs.${jobId}`] = deleteField();
+          });
+        }
+      }
+
+      /* TO DO
+      1. Delete all associated resources with the associated jobs unless they are linked elsewhere?
+      2. Delete all other relationships - like jobs stored under user.
+      3. Any other deletes neecessary for a complete clean up.
+    */
+
+      // Perform the Firestore update
+      setDeletingCol(true);
+      await updateDoc(boardDocRef, updates);
+      console.log("Column deleted successfully");
+      toast.success("List deleted successfully");
+      setDeletingCol(false);
+      handleCloseConfirmModal();
+    } catch (error) {
+      console.error("Error updating Firestore: ", error);
+      toast.error("Something went wrong");
+    } finally {
+      console.log("Deletion operation completed");
+      setDeletingCol(false);
+    }
+  };
 
   const confirmationModalConfig = {
     title: `Delete the "${column.title}" list`,
@@ -18,16 +129,46 @@ const Column = ({ column, jobs, index }) => {
       "By deleting this list you will lose of all the jobs contained within it. Would you like to proceed?",
     cancelText: "Cancel",
     okText: "Yes, Delete",
-    handleOk: () => {},
+    loading: deletingCol,
+    handleOk: () => handleDeleteColumn(),
+  };
+
+  const actualSubmitHandlerForRenameColumn = async (data) => {
+    try {
+      setLoadingRename(true);
+      const newTitle = data.newNameOfColumn;
+      const columnId = column.id;
+
+      /* optimistic update */
+      setBoardMappings((prevState) => {
+        const newState = { ...prevState };
+        newState.columns[columnId].title = newTitle;
+        return newState;
+      });
+
+      const boardDocRef = doc(db, "boards", boardId);
+
+      await updateDoc(boardDocRef, {
+        [`boardMappings.columns.${columnId}.title`]: newTitle,
+      });
+      handleCloseBasicInputModal();
+    } catch (e) {
+      console.log("Error: ", e);
+      toast.error("Column title not updated, something went wrong");
+    } finally {
+      setLoadingRename(false);
+    }
   };
 
   const basicInputModalConfig = {
     title: `Rename the "${column.title}" list`,
     cancelText: "Cancel",
     okText: "Rename",
-    handleOk: (data) => {
-      alert(JSON.stringify(data));
-    },
+    handleOk: (data) => actualSubmitHandlerForRenameColumn(data),
+    register: registerNewColumnName,
+    handleSubmit: handleSubmitNewColumnName,
+    errors: newColumnNameErrors,
+    loading: loadingRename,
     fields: [
       {
         type: "text",
@@ -37,6 +178,19 @@ const Column = ({ column, jobs, index }) => {
       },
     ],
   };
+
+  useEffect(() => {
+    setBasicInputModalConfig((prevConfig) => ({
+      ...prevConfig,
+      errors: newColumnNameErrors,
+      loading: loadingRename,
+    }));
+
+    setConfirmationModalConfig((prevConfig) => ({
+      ...prevConfig,
+      loading: deletingCol,
+    }));
+  }, [newColumnNameErrors, loadingRename, deletingCol]);
 
   const options = [
     {
@@ -72,7 +226,7 @@ const Column = ({ column, jobs, index }) => {
                     {column.title}
                   </h2>
                   <span className="font-[600] text-[14px] leading-[21px] text-jkitt-dark-200">
-                    3
+                    {jobs.length}
                   </span>
                 </div>
               </div>
@@ -80,6 +234,7 @@ const Column = ({ column, jobs, index }) => {
                 <OptionsDropdown
                   options={options}
                   trigger={<SingleEllipse />}
+                  higlightTrigger={false}
                 />
               </div>
             </div>
@@ -98,7 +253,11 @@ const Column = ({ column, jobs, index }) => {
                 {jobs.map((job, index) => (
                   <JobCard key={job.id} job={job} index={index} />
                 ))}
-                <AddJobButton onClick={handleOpenAddJobModal}/>
+                <AddJobButton onClick={() => {
+                  handleOpenAddJobModal()
+                  setColumnAddingJobTo(column.id)
+                }
+                } />
                 {provided.placeholder}
               </div>
             )}

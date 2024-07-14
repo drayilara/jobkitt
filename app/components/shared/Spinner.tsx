@@ -2,15 +2,20 @@
 
 import React from "react";
 import { useSpinner } from "@/app/context/SpinnerContext";
+import LoadingIcon from "@/app/components/icons/LoadingIcon"
 
 const Spinner = () => {
   const { isLoading } = useSpinner();
 
   if (!isLoading) return null;
-
-  /* TO DO: Find the right icon to use for this spinner */
   return (
-    <div className="animate-spin w-6 h-6 bg-jkitt-purple-500 rounded-sm fixed top-6 right-12"></div>
+
+    <div className="flex items-center gap-2 fixed top-6 right-12">
+     <span className="text-jkitt-dark-500 text-[16px] front-[600]">Saving...</span>
+      <div className="animate-spin">
+      <LoadingIcon />
+      </div>
+    </div>
   );
 };
 

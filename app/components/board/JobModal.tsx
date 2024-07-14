@@ -14,6 +14,19 @@ import ToDoListIcon from "@/app/components/icons/ToDoListIcon";
 import LargeSparklesIcon from "@/app/components/icons/LargeSparklesIcon";
 import EmptyStateJobModal from "@/app/components/board/EmptyStateJobModal"
 import { AnimatePresence, motion } from "framer-motion";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { firestore as db } from "@/firebase"
+import {
+  addDoc,
+  collection,
+  updateDoc,
+  arrayUnion,
+  doc,
+} from "firebase/firestore";
+import useUser from "@/app/hooks/useUser";
+import { formatISO } from 'date-fns';
 
 
 
@@ -25,134 +38,289 @@ const navItems = [
   { name: "Insights", icon: BoltIcon },
 ];
 
-export default function JobModal({ open, config }) {
-  const [activeItem, setActiveItem] = useState("General");
+const urlPattern = /^(https?:\/\/|www\.)/;
 
-  const { handleCloseJobModal, addingJob } = config;
+const jobFormSchema = z.object({
+  salary: z.string()
+    .min(1, { message: "Salary is required" })
+    .regex(/^\d+$/, { message: "Salary must be a number" }),
+  companyLogo: z.string()
+    .regex(urlPattern, { message: "URL must start with https://, http://, or www." })
+    .optional()
+    .optional()
+    .or(z.literal('')),
+  jobRole: z.string()
+    .min(1, { message: "Role is required" }),
+  companyName: z.string()
+    .min(1, { message: "Company name is required" }),
+  jobDescription: z.string()
+    .min(1, { message: "Job description is required" }),
+  companyUrl: z.string()
+    .regex(urlPattern, { message: "URL must start with https://, http://, or www." })
+    .optional()
+    .optional()
+    .or(z.literal('')),
+  postUrl: z.string()
+    .regex(urlPattern, { message: "URL must start with https://, http://, or www." })
+    .optional()
+    .optional()
+    .or(z.literal('')),
+  jobLocation: z.string()
+    .min(1, { message: "Job location is required" })
+});
+
+  const jobColorOptions = [
+  {name: "white (default)", color: "#FFFFFF"},
+  { name: "Teal", color: "#008080" },
+  { name: "Slate Blue", color: "#6A5ACD" },
+  { name: "Crimson", color: "#DC143C" },
+  { name: "Gold", color: "#FFD700" },
+  { name: "Forest Green", color: "#228B22" },
+  { name: "Coral", color: "#FF7F50" },
+  { name: "Medium Orchid", color: "#BA55D3" },
+  { name: "Royal Blue", color: "#4169E1" },
+  { name: "Orange Red", color: "#FF4500" },
+  { name: "Deep Sky Blue", color: "#00BFFF" },
+  { name: "Tomato", color: "#FF6347" },
+  { name: "Dodger Blue", color: "#1E90FF" },
+  { name: "Lime Green", color: "#32CD32" },
+  { name: "Violet", color: "#EE82EE" },
+  { name: "Turquoise", color: "#40E0D0" },
+];
+
 
   const fields = [
     {
       label: "Salary",
-      name: "salaryFromJobModal",
-      placeholder: "$ 60,000",
+      name: "salary",
+      placeholder: "60,000",
+      type: "text",
+    },
+    {
+      label: "Job role",
+      name: "jobRole",
+      placeholder: "Snr. Frontend Engineer",
+      type: "text",
+    },
+    {
+      label: "Company Logo URL",
+      name: "companyLogo",
+      placeholder: "https://linkedin.com/jobs",
+      type: "text",
+    },
+    {
+      label: "Company name",
+      name: "companyName",
+      placeholder: "Jobkittco",
       type: "text",
     },
     {
       label: "Company URL",
-      name: "companyUrlFromJobModal",
+      name: "companyUrl",
       placeholder: "https://jobkitt.com",
       type: "text",
     },
     {
       label: "Post URL",
-      name: "postUrlFromJobModal",
+      name: "postUrl",
       placeholder: "https://linkedin.com/jobs",
       type: "text",
     },
     {
       label: "Location",
-      name: "jobLocationFromJobModal",
+      name: "jobLocation",
       placeholder: "Remote or say San F.",
       type: "text",
     },
   ];
 
+
+export default function JobModal({ open, config }) {
+  const [activeItem, setActiveItem] = useState("General");
+  const [jobColor, setJobColor] = useState(jobColorOptions[0]);
+  const { user } = useUser()
+  const [savingJob, setSavingJob] = useState(false)
+
+   const { register: registerJob, handleSubmit: handleSubmitJobWrapper, formState: { errors: jobFormErrors } } = useForm({
+    resolver: zodResolver(jobFormSchema),
+    mode: "onChange"
+  });
+
+  const handleSubmitJob = async (data) => {
+    try {
+      setSavingJob(true);
+      const job = {
+        color: jobColor,
+        attachments: 0,
+        contacts: 0,
+        docs: 0,
+        lastActive: formatISO(new Date()),
+        boardId: config.boardId,
+        userId: user?.uid,
+        ...data,
+      };
+
+      const jobCollection = collection(db, "jobs");
+      const docRef = await addDoc(jobCollection, job);
+      console.log("Job added with ID: ", docRef.id);
+
+      const jobId = docRef.id;
+      const userId = user?.uid;
+      const columnId = config.column;
+
+      /* store job  reference in the users collection */
+
+      console.log("userid: ", userId);
+
+      const userDocRef = doc(db, "users", userId);
+      await updateDoc(userDocRef, {
+        jobs: arrayUnion(jobId),
+      });
+
+      console.log("Job reference added to user's document.");
+
+      // Update local state
+      config.setBoardMappings((prevState) => {
+        const newState = { ...prevState };
+        if (!newState.columns[columnId]) {
+          newState.columns[columnId] = {
+            id: columnId,
+            jobIds: [],
+          };
+        }
+        newState.columns[columnId].jobIds.push(jobId);
+        newState.jobs[jobId] = {
+          id: jobId,
+          title: data.jobRole,
+          location: data.jobLocation,
+          companyLogoURL: data.companyLogo,
+          daysAgo: 0,
+          attachmentsCount: 0,
+          contactsCount: 0,
+          companyName: data.companyName,
+        };
+        return newState;
+      });
+
+      // Update Firestore
+      const boardDocRef = doc(db, "boards", config.boardId);
+      await updateDoc(boardDocRef, {
+        [`boardMappings.columns.${columnId}.jobIds`]: arrayUnion(jobId),
+        [`boardMappings.jobs.${jobId}`]: job,
+      });
+
+    } catch (error) {
+        console.error("Error adding job: ", error);
+      } finally {
+        console.log("handleSubmitJob function execution completed.");
+        setSavingJob(false)
+      }
+  }
+
+  const { handleCloseJobModal } = config;
+
   return (
     <AnimatePresence>
-    <Dialog className="relative z-10" open={open} onClose={() => {}}>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }} 
+      <Dialog className="relative z-10" open={open} onClose={() => {}}>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in"
         />
 
-      <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
-        <div className="flex min-h-full items-center justify-center text-center sm:items-center sm:p-0">
-          <DialogPanel
-          as={motion.div}
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          className="relative transform overflow-y-scroll min-w-max rounded-[16px] bg-white py-[24px] px-[32px] text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <h1 className="text-[18px] font-[600] text-jkitt-dark-500">
-                  Add a job
-                </h1>
-                <div onClick={handleCloseJobModal} className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center cursor-pointer">
-                  <CancelIcon />
+        <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
+          <div className="flex min-h-full items-center justify-center text-center sm:items-center sm:p-0">
+            <DialogPanel
+              as={motion.div}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="relative transform overflow-y-scroll max-h-[700px]  min-w-max rounded-[16px] bg-white py-[24px] px-[32px] text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h1 className="text-[18px] font-[600] text-jkitt-dark-500">
+                    Add a job
+                  </h1>
+                  <div
+                    onClick={handleCloseJobModal}
+                    className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center cursor-pointer"
+                  >
+                    <CancelIcon />
+                  </div>
                 </div>
-              </div>
 
-              <div className="mb-[32px]">
-                <BoardNavigation
-                  navItems={navItems}
-                  activeItem={activeItem}
-                  setActiveItem={setActiveItem}
-                />
-              </div>
+                <div className="mb-[32px]">
+                  <BoardNavigation
+                    navItems={navItems}
+                    activeItem={activeItem}
+                    setActiveItem={setActiveItem}
+                  />
+                </div>
 
-              {
-              activeItem === "General" && 
-              <GeneralTab
-                fields={fields}
-                handleCloseJobModal={handleCloseJobModal}
-              />
-              }
+                {activeItem === "General" && (
+                  <GeneralTab
+                    fields={fields}
+                    handleCloseJobModal={handleCloseJobModal}
+                    register={registerJob}
+                    errors={jobFormErrors}
+                    handleSubmit={handleSubmitJobWrapper}
+                    submitJob={handleSubmitJob}
+                    colors={jobColorOptions}
+                    selectedColor={jobColor}
+                    setSelectedColor={setJobColor}
+                    loading={savingJob}
+                  />
+                )}
 
-              
-              {
-              activeItem === "Docs" && 
-              <div className="my-[100px]">
-              <EmptyStateJobModal
-                headingText="It’s empty here"
-                subText="You don’t have any documents."
-                actionText="Upload file"
-                icon={<EmptyFolderIcon />}
-              />
-              </div>
-              }
+                {activeItem === "Docs" && (
+                  <div className="my-[100px]">
+                    <EmptyStateJobModal
+                      headingText="It’s empty here"
+                      subText="You don’t have any documents."
+                      actionText="Upload file"
+                      icon={<EmptyFolderIcon />}
+                    />
+                  </div>
+                )}
 
-              {
-              activeItem === "Contacts" && 
-              <div className="my-[100px]">
-              <EmptyStateJobModal
-                headingText="No contacts"
-                subText="You don’t have any contacts."
-                actionText="Add contact"
-                icon={<LargeContactAvatarIcon />}
-              />
-              </div>
-              }
+                {activeItem === "Contacts" && (
+                  <div className="my-[100px]">
+                    <EmptyStateJobModal
+                      headingText="No contacts"
+                      subText="You don’t have any contacts."
+                      actionText="Add contact"
+                      icon={<LargeContactAvatarIcon />}
+                    />
+                  </div>
+                )}
 
-              {
-              activeItem === "To-do" && 
-              <div className="my-[100px]">
-              <EmptyStateJobModal
-                headingText="No To-dos"
-                subText="You don’t have any to-dos."
-                actionText="Create To-do"
-                icon={<ToDoListIcon />}
-              />
-              </div>
-              }
+                {activeItem === "To-do" && (
+                  <div className="my-[100px]">
+                    <EmptyStateJobModal
+                      headingText="No To-dos"
+                      subText="You don’t have any to-dos."
+                      actionText="Create To-do"
+                      icon={<ToDoListIcon />}
+                    />
+                  </div>
+                )}
 
-              {
-              activeItem === "Insights" && 
-              <div className="my-[100px]">
-              <EmptyStateJobModal
-                headingText="No insights"
-                subText="They are no insights available yet."
-                icon={<LargeSparklesIcon />}
-              />
+                {activeItem === "Insights" && (
+                  <div className="my-[100px]">
+                    <EmptyStateJobModal
+                      headingText="No insights"
+                      subText="They are no insights available yet."
+                      icon={<LargeSparklesIcon />}
+                    />
+                  </div>
+                )}
               </div>
-              }
-            </div>
-          </DialogPanel>
+            </DialogPanel>
+          </div>
         </div>
-      </div>
-    </Dialog>
+      </Dialog>
     </AnimatePresence>
   );
 }

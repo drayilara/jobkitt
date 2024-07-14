@@ -6,8 +6,7 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(' ');
 }
 
-const ColorPicker = ({ colors, label, defaultColor, placeholder="Select" }) => {
-  const [selectedColor, setSelectedColor] = useState(defaultColor || null);
+const ColorPicker = ({ colors, label, defaultColor, placeholder="Select", selectedColor, setSelectedColor }) => {
 
   return (
     <Listbox value={selectedColor} onChange={setSelectedColor}>

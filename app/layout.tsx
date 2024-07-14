@@ -2,13 +2,16 @@
 
 import { Figtree } from "next/font/google";
 import "./globals.css";
-import { AuthProvider } from "@/app/context/AuthContext";
 import { SpinnerProvider } from "@/app/context/SpinnerContext";
 import JobKittLayout from "@/app/layouts/JobkittLayout";
 import usePathSegment from "@/app/hooks/usePathSegment";
 import { Toaster } from "react-hot-toast";
 import Spinner from "@/app/components/shared/Spinner";
 import { IsClientCtxProvider } from "./context/IsClientContext";
+import { KanbanProvider } from "@/app/context/KanbanContext";
+import useUser from "@/app/hooks/useUser"
+import useNavigation from "@/app/hooks/useNavigation"
+import useSignOut from "@/app/hooks/useSignOut"
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
@@ -24,11 +27,27 @@ const pagesThatDoNotShareGlobalLayout = [
   "onboarding",
 ];
 
+const protectedPages = ["settings", "boards"];
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  const { loading, user } = useUser();
+  const navigateTo = useNavigation();
+  const page = usePathSegment(0)
+
+
+  const isProtected = protectedPages.includes(page);
+
+  if(!loading && !user && isProtected) {
+    navigateTo("/sign-in")
+    return;
+  } 
+
+
   const currentPage = usePathSegment(0) || "landing";
   const shouldWrapWithLayout =
     !pagesThatDoNotShareGlobalLayout.includes(currentPage);
@@ -36,7 +55,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={figtree.className}>
         <IsClientCtxProvider>
-          <AuthProvider>
+          <KanbanProvider>
             <SpinnerProvider>
               {shouldWrapWithLayout ? (
                 <JobKittLayout>{children}</JobKittLayout>
@@ -45,7 +64,7 @@ export default function RootLayout({
               )}
               <Spinner />
             </SpinnerProvider>
-          </AuthProvider>
+           </KanbanProvider>
         </IsClientCtxProvider>
         <Toaster position="top-center" />
       </body>

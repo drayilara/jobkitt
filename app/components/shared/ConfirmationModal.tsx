@@ -7,9 +7,12 @@ import {
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence, motion } from 'framer-motion';
 import CancelIcon from "@/app/components/icons/Cancel";
+import LoadingIcon from "@/app/components/icons/LoadingIcon"
 
 export default function ConfirmationModal({ open, config }) {
-  const { title, subtext, cancelText, okText, handleOk, handleCancel } = config;
+  const { title, subtext, cancelText, okText, handleOk, handleCancel, loading } = config;
+
+  console.log("Loading from confirm modal: ", loading)
 
   return (
     <AnimatePresence>
@@ -68,9 +71,10 @@ export default function ConfirmationModal({ open, config }) {
                 </button>
                 <button
                   type="button"
-                  className="inline-flex w-full justify-center rounded-[12px] bg-jkitt-flame-100 px-[32px] py-[8px] text-[14px] font-[600] text-white shadow-sm ring-1 ring-inset ring-gray-300 sm:mt-0 sm:w-auto"
+                  className="flex w-full justify-center items-center rounded-[12px] bg-jkitt-flame-100 px-[32px] py-[8px] text-[14px] font-[600] text-white shadow-sm ring-1 ring-inset ring-gray-300 sm:mt-0 sm:w-auto"
                   onClick={() => handleOk()}
                 >
+                  {loading && <LoadingIcon />}
                   {okText}
                 </button>
               </div>

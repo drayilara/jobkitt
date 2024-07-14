@@ -1,8 +1,9 @@
-/* @ts-nocheck */
+import React from "react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { AnimatePresence, motion } from "framer-motion";
 import CancelIcon from "@/app/components/icons/Cancel";
 import InputField from "./InputField";
+import LoadingIcon from "@/app/components/icons/LoadingIcon"
 
 export default function BasicInputModal({ open, config }) {
   const {
@@ -15,9 +16,8 @@ export default function BasicInputModal({ open, config }) {
     register,
     handleSubmit,
     errors,
+    loading
   } = config;
-
-
 
   return (
     <AnimatePresence>
@@ -46,7 +46,10 @@ export default function BasicInputModal({ open, config }) {
                     >
                       {title}
                     </DialogTitle>
-                    <div onClick={() => handleCancel()} className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center cursor-pointer">
+                    <div
+                      onClick={handleCancel}
+                      className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center cursor-pointer"
+                    >
                       <CancelIcon />
                     </div>
                   </div>
@@ -70,7 +73,7 @@ export default function BasicInputModal({ open, config }) {
                   <button
                     type="button"
                     className="inline-flex w-full justify-center rounded-[12px] bg-jkitt-neutral-50 px-[32px] py-[8px] text-[14px] font-[600] text-jkitt-dark-200 shadow-sm hover:bg-jkitt-neutral-200 border-[1.5px] border-jkitt-neutral-600 sm:ml-3 sm:w-auto"
-                    onClick={() => handleCancel()}
+                    onClick={handleCancel}
                     data-autofocus
                   >
                     {cancelText}
@@ -81,8 +84,9 @@ export default function BasicInputModal({ open, config }) {
                       background:
                         "linear-gradient(180deg, #6B41F6 0%, #8967F8 100%)",
                     }}
-                    className="inline-flex w-full justify-center rounded-[12px] px-[32px] py-[8px] text-[14px] font-[600] text-white shadow-sm ring-1 ring-inset ring-gray-300 sm:mt-0 sm:w-auto"
+                    className="flex w-full justify-center items-center rounded-[12px] px-[32px] py-[8px] text-[14px] font-[600] text-white shadow-sm ring-1 ring-inset ring-gray-300 sm:mt-0 sm:w-auto"
                   >
+                    {loading && <LoadingIcon />}
                     {okText}
                   </button>
                 </div>

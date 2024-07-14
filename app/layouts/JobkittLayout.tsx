@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   Dialog,
@@ -8,7 +8,6 @@ import {
   Transition,
   TransitionChild,
 } from "@headlessui/react";
-import { KanbanProvider } from "@/app/context/KanbanContext";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { motion } from "framer-motion";
 import GetExtension from "@/app/components/shared/GetExtension";
@@ -18,93 +17,76 @@ import ResumeBuilderIcon from "@/app/components/icons/ResumeBuilderIcon";
 import CoverLetterGeneratorIcon from "@/app/components/icons/CoverLetterGeneratorIcon";
 import ProfileBuilderIcon from "@/app/components/icons/ProfileBuilderIcon";
 import SettingsIcon from "@/app/components/icons/SettingsIcon";
+import SingleEllipse from "@/app/components/icons/SingleEllipse";
 import VersionAndCopyright from "@/app/components/shared/VersionAndCopyright";
 import CreateBoardModal from "@/app/components/shared/CreateBoardModal";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { firestore } from "@/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import {
+  collection,
+  addDoc,
+  getDocs,
+  doc,
+  updateDoc,
+  deleteDoc
+} from "firebase/firestore";
 import useUser from "@/app/hooks/useUser";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useKanban } from "@/app/context/KanbanContext";
+import { parseISO, compareDesc, formatISO } from 'date-fns';
+import _ from "lodash"
+import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
+import Pencil from "@/app/components/icons/Pencil";
+import DeleteBasket from "@/app/components/icons/DeleteBasket";
 
 const boardNameSchema = z.object({
   boardName: z.string().nonempty({ message: "Board name can't be empty" }),
 });
 
-const main = [
-  {
-    name: "Resume builder",
-    href: "#",
-    current: true,
-    icon: ResumeBuilderIcon,
-  },
-  {
-    name: "Cover letter generator",
-    href: "#",
-    current: false,
-    icon: CoverLetterGeneratorIcon,
-  },
-  {
-    name: "Profile builder",
-    href: "#",
-    current: false,
-    icon: ProfileBuilderIcon,
-  },
-  {
-    name: "Settings",
-    href: "#",
-    current: false,
-    icon: SettingsIcon,
-  },
-];
-
-const boards = [
-  {
-    name: "Boards",
-    href: "#",
-    current: true,
-    icon: BriefCaseIcon,
-  },
-];
+export const renameBoardSchema = z.object({
+  renameBoard: z.string().min(2, { message: "Must be at least 2 characters" }),
+});
 
 const initialBoardMappings = {
   columns: {
     "column-1": {
       id: "column-1",
       title: "Catalogue",
-      icon: "WishListJobs",
+      icon: "Catalogue",
       jobIds: [],
     },
     "column-2": {
       id: "column-2",
       title: "Applied",
-      icon: "AppliedJobs",
+      icon: "Applied",
       jobIds: [],
     },
     "column-3": {
       id: "column-3",
       title: "Interview",
-      icon: "InterviewJobs",
+      icon: "Interview",
       jobIds: [],
     },
     "column-4": {
       id: "column-4",
       title: "Offers",
-      icon: "OffersJobs",
+      icon: "Offers",
       jobIds: [],
     },
     "column-5": {
       id: "column-5",
       title: "Rejected",
-      icon: "RejectedJobs",
+      icon: "Rejected",
       jobIds: [],
     },
   },
   jobs: {},
   columnOrder: ["column-1", "column-2", "column-3", "column-4", "column-5"],
 };
+
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -114,9 +96,10 @@ export default function JobKittLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [widenSidebar, setWidenSidebar] = useState(true);
   const [display, setDisplay] = useState("block");
-  const [selected, setSelected] = useState("Boards");
   const [creatingBoard, setCreatingBoard] = useState(false);
+  const [allBoards, setAllBoards] = useState([])
   const [openCreateBoardModal, setOpenCreateBoardModal] = useState(false);
+  const [boardToManage, setBoardToManage] = useState({});
   const {
     register,
     handleSubmit,
@@ -124,10 +107,275 @@ export default function JobKittLayout({ children }) {
   } = useForm({
     resolver: zodResolver(boardNameSchema),
   });
-  const { user, error } = useUser();
-  const router = useRouter();
+  
+  const { user } = useUser();
 
-  console.log("Error: ", error);
+
+  const router = useRouter();
+  const {
+    setSelectedSidebar,
+    selectedSidebar,
+    setBasicInputModalConfig,
+    handleOpenBasicInputModal,
+    handleCloseBasicInputModal,
+    setConfirmationModalConfig,
+    handleOpenConfirmModal,
+    handleCloseConfirmModal
+  } = useKanban();
+
+  const [loadingRename, setLoadingRename] = useState(false);
+  const [deletingBoard, setDeletingBoard] = useState(false);
+
+  const {
+    register: registerRenameBoard,
+    handleSubmit: handleSubmitRenameBoard,
+    formState: { errors: renameBoardErrors },
+  } = useForm({
+    resolver: zodResolver(renameBoardSchema),
+    mode: "onSubmit",
+  });
+
+  const handleRenameBoard = async (data) => {
+      let originalBoards;
+      try {
+        setLoadingRename(true)
+        const newName = data.renameBoard;
+        const boardId = boardToManage.id;
+        
+        // Step 1: Update the state
+        originalBoards = [...allBoards]; // Save the original state in case of an error
+        setAllBoards(prevBoards =>
+          prevBoards.map(board =>
+            board.id === boardId ? { ...board, name: newName } : board
+          )
+        );
+
+        // Step 2: Update the database
+        const boardRef = doc(firestore, 'boards', boardId);
+        await updateDoc(boardRef, {
+          name: newName
+        });
+
+        console.log(`Board ${boardId} renamed to ${newName}`);
+        toast.success("Rename successful")
+        handleCloseBasicInputModal()
+      } catch (error) {
+        console.error("Error renaming board: ", error);
+        setAllBoards(originalBoards);
+        toast.error("Something went wrong")
+      } finally {
+        console.log("Rename board operation completed.");
+        setLoadingRename(false)
+      }
+  };
+
+  const handleDeleteBoard = async () => {
+  let originalBoards;
+  try {
+      setDeletingBoard(true)
+    const boardId = boardToManage.id
+    originalBoards = [...allBoards];
+    setAllBoards(prevBoards => prevBoards.filter(board => board.id !== boardId));
+
+    
+
+    const boardRef = doc(firestore, 'boards', boardId);
+    await deleteDoc(boardRef);
+
+    
+    // Since setState is async, use the updated state for navigation
+    const remainingBoards = originalBoards.filter(board => board.id !== boardId);
+    const lastActiveBoard = remainingBoards.sort((a, b) => compareDesc(parseISO(a.lastActive), parseISO(b.lastActive)))[0];
+
+    console.log("Last active: ", lastActiveBoard)
+
+    /* 
+    TO DO: Handle relationshipt deletions from other collections
+    ?? Delete associated assets.
+    
+    */
+
+      handleCloseConfirmModal()
+      toast.success("Board deleted successfully")
+    if (lastActiveBoard) {
+      setSelectedSidebar(lastActiveBoard.name)
+      router.push(`/boards/${lastActiveBoard.id}`);
+    } else if (remainingBoards.length > 0) {
+      setSelectedSidebar(remainingBoards[0].name)
+      router.push(`/boards/${remainingBoards[0].id}`);
+    }
+
+  } catch (error) {
+    console.error("Error deleting board: ", error);
+    toast.error("Something went wrong")
+    setAllBoards(originalBoards);
+  } finally {
+    console.log("Delete board operation completed.");
+    setDeletingBoard(false)
+  }
+};
+
+
+    const basicInputModalConfig = {
+    title: `Rename ${_.capitalize(boardToManage.name)}`,
+    cancelText: "Cancel",
+    okText: "Rename",
+    handleOk: (data) => handleRenameBoard(data),
+    register: registerRenameBoard,
+    handleSubmit: handleSubmitRenameBoard,
+    errors: renameBoardErrors,
+    loading: loadingRename,
+    fields: [
+      {
+        type: "text",
+        label: "New name",
+        name: "renameBoard",
+        placeholder: "new name here",
+      },
+    ],
+  };
+
+  const confirmationModalConfig = {
+    title: `Delete ${boardToManage.name}`,
+    subtext:
+      "By deleting this board you will lose of all the jobs contained within it. Would you like to proceed?",
+    cancelText: "Cancel",
+    okText: "Yes, Delete",
+    loading: deletingBoard,
+    handleOk: () => handleDeleteBoard(),
+  };
+
+  useEffect(() => {
+    setBasicInputModalConfig((prevConfig) => ({
+      ...prevConfig,
+      errors: renameBoardErrors,
+      loading: loadingRename,
+      title: `Rename ${_.capitalize(boardToManage.name)}`
+    }));
+
+  }, [renameBoardErrors, loadingRename, boardToManage]);
+
+  useEffect(() => {
+    setConfirmationModalConfig((prev) => (
+      {
+        ...prev,
+        loading: deletingBoard,
+        title: `Delete ${boardToManage.name}`
+      }
+    ))
+  }, [deletingBoard]);
+
+  const main = [
+  {
+    name: "Resume builder",
+    href: "#",
+    current: true,
+    icon: ResumeBuilderIcon,
+    onClick: () => {
+      setSelectedSidebar("Resume builder")
+      router.push("/resume-builder");
+    }
+  },
+  {
+    name: "Cover letter generator",
+    href: "#",
+    current: false,
+    icon: CoverLetterGeneratorIcon,
+    onClick: () => {
+      setSelectedSidebar("Cover letter generator")
+      router.push("/cover-letter");
+    }
+  },
+  {
+    name: "Profile builder",
+    href: "#",
+    current: false,
+    icon: ProfileBuilderIcon,
+    onClick: () => {
+      setSelectedSidebar("Profile builder")
+      router.push("/profile-builder");
+    }
+  },
+  {
+    name: "Settings",
+    href: "#",
+    current: false,
+    icon: SettingsIcon,
+    onClick: () => {
+      setSelectedSidebar("Settings")
+      router.push("/settings");
+    }
+  },
+];
+
+ const handleOpenCreateBoardModal = () => {
+    setSidebarOpen(false)
+    setOpenCreateBoardModal(true)
+ }
+
+
+const updateLastActiveBoard = async (boardId) => {
+  try {
+    const boardRef = doc(firestore, 'boards', boardId);
+    await updateDoc(boardRef, {
+      lastActive: formatISO(new Date())
+    });
+  } catch (error) {
+    console.error("Error updating last active board: ", error);
+  }
+};
+
+const fetchBoards = async (initialLoad = true) => {
+  try {
+    const boardsCollection = collection(firestore, 'boards');
+    const boardsSnapshot = await getDocs(boardsCollection);
+    
+    const boards = boardsSnapshot.docs.map(doc => ({
+      id: doc.id,
+      name: doc.data().name,
+      icon: BriefCaseIcon,
+      lastActive: doc.data().lastActive ? doc.data().lastActive : null,
+      onClick: async () => {
+        const boardId = doc.id;
+        setSelectedSidebar(doc.data().name);
+        await updateLastActiveBoard(boardId);
+        router.push(`/boards/${boardId}`)
+      }
+    }))
+
+    boards.sort((a, b) => {
+      if (a.lastActive && b.lastActive) {
+        return compareDesc(parseISO(a.lastActive), parseISO(b.lastActive));
+      } else if (a.lastActive) {
+        return -1;
+      } else if (b.lastActive) {
+        return 1;
+      } else {
+        return 0;
+      }
+    });
+
+    // Push to the latest active board
+    if(initialLoad) {
+        if (boards.length > 0) {
+        const latestBoard = boards[0];
+        setSelectedSidebar(latestBoard.name);
+        router.push(`/boards/${latestBoard.id}`);
+      } else if (boards.length === 1) {
+        const onlyBoard = boards[0];
+        setSelectedSidebar(onlyBoard.name);
+        router.push(`/boards/${onlyBoard.id}`);
+      }
+    }
+    
+
+    console.log(boards);
+    return boards;
+  } catch (error) {
+    console.error("Error fetching boards: ", error);
+    return [];
+  }
+};
 
   const handleCreateNewBoard = async (data) => {
     try {
@@ -140,9 +388,9 @@ export default function JobKittLayout({ children }) {
       // Data to be written to the new board document
       const newBoardData = {
         name: boardName,
-        userId: user?.uid || "dummyId",
-        createdDate: serverTimestamp(),
-        lastActive: serverTimestamp(),
+        userId: user?.uid,
+        createdDate: formatISO(new Date()),
+        lastActive: formatISO(new Date()),
         jobIds: [],
         boardMappings: initialBoardMappings,
       };
@@ -154,7 +402,10 @@ export default function JobKittLayout({ children }) {
       console.log("new id: ", docRef.id);
       toast.success("Created a new board!");
       setOpenCreateBoardModal(false);
-      router.replace(`/boards/${docRef.id}`)
+      const boards = await fetchBoards(false);
+      setAllBoards(boards);
+      setSelectedSidebar(boardName)
+      router.push(`/boards/${docRef.id}`)
     } catch (error) {
       console.error("Error adding new board: ", error);
       toast.error("Could not create the board");
@@ -197,6 +448,42 @@ export default function JobKittLayout({ children }) {
     hover: { scale: 1.1 },
     pressed: { scale: 0.95 },
   };
+
+
+    useEffect(() => {
+    const fetchBoardData = async () => {
+      const boards = await fetchBoards(true);
+      setAllBoards(boards);
+    };
+
+    fetchBoardData();
+  }, []);
+
+  const boardManagementOptions = [
+    {
+      label: "Rename",
+      icon: Pencil,
+      styles: "text-jkitt-dark-200",
+      onClick: () => {
+        setSidebarOpen(false)
+        handleOpenBasicInputModal(basicInputModalConfig)
+        
+      },
+    },
+    {
+      label: "Delete list",
+      icon: DeleteBasket,
+      styles: "text-jkitt-flame-100",
+      onClick: () => {
+        setSidebarOpen(false)
+        handleOpenConfirmModal(confirmationModalConfig)
+      },
+    },
+  ];
+
+  const handleManageBoard = (data) => {
+    setBoardToManage(data)
+  }
 
   return (
     <>
@@ -275,17 +562,17 @@ export default function JobKittLayout({ children }) {
                         <li>
                           <div className="section">
                             <ul className="space-y-[12px]">
-                              {main.map(({ src, name, icon: Icon }, index) => (
+                              {main.map(({name, icon: Icon, onClick }, index) => (
                                 <div
                                   className={`flex gap-[8px] p-[8px] ${
-                                    selected === name && "bg-jkitt-purple-50"
+                                    selectedSidebar === name && "bg-jkitt-purple-50"
                                   } rounded-[12px] cursor-pointer`}
-                                  onClick={() => setSelected(name)}
+                                  onClick={onClick}
                                 >
-                                  <Icon selected={selected === name} />
+                                  <Icon selected={selectedSidebar === name} />
                                   <p
                                     className={`${
-                                      selected === name &&
+                                      selectedSidebar === name &&
                                       "text-jkitt-purple-500"
                                     } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
                                   >
@@ -300,29 +587,48 @@ export default function JobKittLayout({ children }) {
                           <div className="section">
                             <div className="flex items-center justify-between mb-[12px] p-[8px] text-jkitt-dark-500 font-[700] text-[14px] tracking-[0.36px] leading-[16.8px]">
                               <span>Job Boards</span>
-                              <div className="cursor-pointer">
+                              <div 
+                              onClick={handleOpenCreateBoardModal}
+                              className="cursor-pointer"
+                                >
                                 <GrayPlusIcon />
                               </div>
                             </div>
-                            <ul className="space-y-[12px]">
-                              {boards.map(
-                                ({ name, icon: Icon }, index) => (
-                                  <div
-                                    onClick={() => setSelected(name)}
-                                    key={index}
-                                    className={`flex gap-[8px] p-[8px] items-center ${
-                                      selected === name && "bg-jkitt-purple-50"
-                                    } rounded-[12px] cursor-pointer`}
-                                  >
-                                    <Icon selected={selected === name} />
-                                    <p
-                                      className={`${
-                                        selected === name &&
-                                        "text-jkitt-purple-500"
-                                      } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
-                                    >
-                                      {name}
-                                    </p>
+                            <ul className="space-y-[12px] min-h-[350px] max-h-[350px] overflow-scroll">
+                              {allBoards.map(
+                                ({ name, icon: Icon, id, onClick }, index) => (
+                                  <div className="flex items-center w-full">
+                                      <div
+                                        key={index}
+                                        className={`flex gap-[8px] p-[8px] items-center ${
+                                          selectedSidebar === name && "bg-jkitt-purple-50"
+                                        } rounded-[12px] cursor-pointer w-full`}
+                                      >
+                                        <div onClick={onClick} className="flex items-center gap-[8px] w-[90%]">
+                                            <Icon selected={selectedSidebar === name} />
+                                            <p
+                                              className={`${
+                                                selectedSidebar === name &&
+                                                "text-jkitt-purple-500"
+                                              } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
+                                            >
+                                              {_.capitalize(name)}
+                                            </p>
+                                        </div>
+
+                                        <div className="mt-1">
+                                          <OptionsDropdown
+                                            options={boardManagementOptions}
+                                            trigger={<SingleEllipse />}
+                                            higlightTrigger={false}
+                                            triggerHandler={() => handleManageBoard({name, id})}
+                                          />
+                                        </div>
+
+                                      </div>
+
+                                      
+
                                   </div>
                                 )
                               )}
@@ -413,21 +719,21 @@ export default function JobKittLayout({ children }) {
                     transition={{ duration: 0.2 }}
                   >
                     <ul className="space-y-[12px]">
-                      {main.map(({ name, icon: Icon }, index) => (
+                      {main.map(({ name, icon: Icon, onClick }, index) => (
                         <div
                           key={index}
                           className={`flex gap-[8px] p-[8px] items-center ${
-                            selected === name &&
+                            selectedSidebar === name &&
                             !widenSidebar &&
                             "bg-jkitt-purple-50"
                           } rounded-[12px] cursor-pointer`}
-                          onClick={() => setSelected(name)}
+                          onClick={onClick}
                         >
-                          <Icon selected={selected === name} />
+                          <Icon selected={selectedSidebar === name} />
                           {!widenSidebar && (
                             <motion.p
                               className={`${
-                                selected === name && "text-jkitt-purple-500"
+                                selectedSidebar === name && "text-jkitt-purple-500"
                               } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
                               initial={{ opacity: 1, y: 0 }}
                               animate={{
@@ -462,42 +768,55 @@ export default function JobKittLayout({ children }) {
                     >
                       <span>Job Boards</span>
                       <div
-                        onClick={() => setOpenCreateBoardModal(true)}
+                        onClick={handleOpenCreateBoardModal}
                         className="cursor-pointer"
                       >
                         <GrayPlusIcon />
                       </div>
                     </motion.div>
-                    <ul className="space-y-[12px]">
-                      {boards.map(({name, icon: Icon }, index) => (
-                        <div
-                          onClick={() => setSelected(name)}
-                          key={index}
-                          className={`flex gap-[8px] p-[8px] items-center ${
-                            selected === name &&
-                            !widenSidebar &&
-                            "bg-jkitt-purple-50"
-                          } rounded-[12px] cursor-pointer`}
-                        >
-                          <Icon selected={selected === name} />
-                          {!widenSidebar && (
-                            <motion.p
-                              className={`${
-                                selected === name &&
+                    <ul className="space-y-[12px] max-h-[350px] min-h-[350px] overflow-y-scroll">
+                      {allBoards.map(({name, icon: Icon, onClick, id }, index) => (
+                            <div
+                              key={index}
+                              className={`flex w-full gap-[8px] p-[8px] items-center -z-1 ${
+                                selectedSidebar === name &&
                                 !widenSidebar &&
-                                "text-jkitt-purple-500"
-                              } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
-                              initial={{ opacity: 1, y: 0 }}
-                              animate={{
-                                opacity: widenSidebar ? 0 : 1,
-                                y: widenSidebar ? -10 : 0,
-                              }}
-                              transition={{ duration: 0.5 }}
+                                "bg-jkitt-purple-50"
+                              } rounded-[12px] cursor-pointer`}
                             >
-                              {name}
-                            </motion.p>
-                          )}
-                        </div>
+                              <div onClick={onClick} className="flex gap-[8px] items-center w-[90%]">
+                              <Icon selected={selectedSidebar === name} />
+                              {!widenSidebar && (
+                                <motion.p
+                                  className={`${
+                                    selectedSidebar === name &&
+                                    !widenSidebar &&
+                                    "text-jkitt-purple-500"
+                                  } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
+                                  initial={{ opacity: 1, y: 0 }}
+                                  animate={{
+                                    opacity: widenSidebar ? 0 : 1,
+                                    y: widenSidebar ? -10 : 0,
+                                  }}
+                                  transition={{ duration: 0.5 }}
+                                >
+                                  {_.capitalize(name)}
+                                </motion.p>
+                              )}
+                              </div>
+
+                              {!widenSidebar && (
+                                  <div className="mt-1">
+                                    <OptionsDropdown
+                                      options={boardManagementOptions}
+                                      trigger={<SingleEllipse />}
+                                      higlightTrigger={false}
+                                      orientation="left"
+                                      triggerHandler={() => handleManageBoard({name, id})}
+                                    />
+                                  </div>
+                              )}
+                            </div>      
                       ))}
                     </ul>
                   </motion.div>
@@ -634,12 +953,9 @@ export default function JobKittLayout({ children }) {
               </motion.div>
             </div>
           </div>
-
-          <KanbanProvider>
             <main className="min-w-full min-h-full bg-white p-[40px] lg:px-[128px] lg:py-[64px]">
               {children}
             </main>
-          </KanbanProvider>
         </div>
       </div>
     </>
