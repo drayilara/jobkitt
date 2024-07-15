@@ -168,15 +168,6 @@ export default function JobModal({ open, config }) {
       const userId = user?.uid;
       const columnId = config.column;
 
-      /* store job  reference in the users collection */
-
-      console.log("userid: ", userId);
-
-      const userDocRef = doc(db, "users", userId);
-      await updateDoc(userDocRef, {
-        jobs: arrayUnion(jobId),
-      });
-
       console.log("Job reference added to user's document.");
 
       // Update local state
@@ -207,6 +198,13 @@ export default function JobModal({ open, config }) {
       await updateDoc(boardDocRef, {
         [`boardMappings.columns.${columnId}.jobIds`]: arrayUnion(jobId),
         [`boardMappings.jobs.${jobId}`]: job,
+      });
+
+      /* update associations */
+
+       const userDocRef = doc(db, "users", userId);
+      await updateDoc(userDocRef, {
+        jobs: arrayUnion(jobId),
       });
 
     } catch (error) {

@@ -30,7 +30,9 @@ import {
   getDocs,
   doc,
   updateDoc,
-  deleteDoc
+  deleteDoc,
+  arrayUnion,
+  arrayRemove
 } from "firebase/firestore";
 import useUser from "@/app/hooks/useUser";
 import toast from "react-hot-toast";
@@ -181,7 +183,6 @@ export default function JobKittLayout({ children }) {
 
     const boardRef = doc(firestore, 'boards', boardId);
     await deleteDoc(boardRef);
-
     
     // Since setState is async, use the updated state for navigation
     const remainingBoards = originalBoards.filter(board => board.id !== boardId);
@@ -194,6 +195,13 @@ export default function JobKittLayout({ children }) {
     ?? Delete associated assets.
     
     */
+
+     const userDocRef = doc(firestore, 'users', user?.uid);
+    
+      await updateDoc(userDocRef, {
+        boards: arrayRemove(boardId)
+      });
+
 
       handleCloseConfirmModal()
       toast.success("Board deleted successfully")
@@ -397,6 +405,13 @@ const fetchBoards = async (initialLoad = true) => {
 
       // Add the new board document to Firestore
       const docRef = await addDoc(boardsCollection, newBoardData);
+
+      const userDocRef = doc(firestore, "users", user?.uid);
+
+      await updateDoc(userDocRef, {
+      boards: arrayUnion(docRef.id)
+      });
+
 
       // Log and return the ID of the newly created board
       console.log("new id: ", docRef.id);

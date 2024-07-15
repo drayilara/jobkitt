@@ -38,7 +38,12 @@ const SignInWithGoogle = () => {
             refreshToken: result._tokenResponse.refreshToken,
           },
           createdAt: new Date(),
-          uid: user.uid
+          uid: user.uid,
+          boards: [],
+          todos: [],
+          jobs: [],
+          contacts: [],
+          docs: []
         });
 
           navigateTo("/onboarding")

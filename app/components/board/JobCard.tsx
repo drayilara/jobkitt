@@ -33,11 +33,10 @@ const JobCard = ({ job, index }) => {
             <div className="flex justify-between items-center">
               {/* company logo */}
               <div className="flex items-center gap-x-[8px]">
-                <Image
+                <img
                   src={job.companyLogoURL}
                   alt="Company Logo"
-                  width={16}
-                  height={16}
+                  className="w-[16px] h-[16px]"
                 />
                 <span className="text-[12px] text-jkitt-dark-500 leading-[18px] font-[600]">
                   {job.companyName}
