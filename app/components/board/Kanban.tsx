@@ -37,7 +37,8 @@ const KanbanBoard = () => {
 
   const {
     openJobModal,
-    jobModalConfig
+    jobModalConfig,
+    addingJob
   } = useKanban();
 
     // Form 1: Add Column Form

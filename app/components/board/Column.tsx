@@ -55,6 +55,7 @@ const Column = ({
   const handleDeleteColumn = async () => {
     try {
       console.log("Setting deletingCol to true");
+       setDeletingCol(true);
       const columnId = column.id;
 
       // Update local state
@@ -108,7 +109,6 @@ const Column = ({
     */
 
       // Perform the Firestore update
-      setDeletingCol(true);
       await updateDoc(boardDocRef, updates);
       console.log("Column deleted successfully");
       toast.success("List deleted successfully");
@@ -119,7 +119,6 @@ const Column = ({
       toast.error("Something went wrong");
     } finally {
       console.log("Deletion operation completed");
-      setDeletingCol(false);
     }
   };
 
@@ -186,11 +185,7 @@ const Column = ({
       loading: loadingRename,
     }));
 
-    setConfirmationModalConfig((prevConfig) => ({
-      ...prevConfig,
-      loading: deletingCol,
-    }));
-  }, [newColumnNameErrors, loadingRename, deletingCol]);
+  }, [newColumnNameErrors, loadingRename]);
 
   const options = [
     {
@@ -206,6 +201,15 @@ const Column = ({
       onClick: () => handleOpenConfirmModal(confirmationModalConfig),
     },
   ];
+
+  useEffect(() => {
+    setConfirmationModalConfig((prev) => (
+      {
+        ...prev,
+        loading: deletingCol,
+      }
+    ))
+  }, [deletingCol]);
 
   return (
     <Draggable draggableId={column.id} index={index}>
@@ -251,7 +255,7 @@ const Column = ({
                 } space-y-[8px] transition-all flex flex-col justify-end`}
               >
                 {jobs.map((job, index) => (
-                  <JobCard key={job.id} job={job} index={index} />
+                  <JobCard key={job.id} job={job} index={index} setBoardMappings={setBoardMappings} column={column} boardId={boardId} />
                 ))}
                 <AddJobButton onClick={() => {
                   handleOpenAddJobModal()

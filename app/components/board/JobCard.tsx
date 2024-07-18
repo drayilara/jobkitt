@@ -1,27 +1,149 @@
 import { Draggable } from "react-beautiful-dnd";
+import {useState, useEffect} from "react";
+import { doc, getDoc, updateDoc, deleteField, arrayRemove, deleteDoc } from 'firebase/firestore';
 import Image from "next/image";
 import Attachment from "@/app/components/icons/Attachment";
 import ContactAvatar from "@/app/components/icons/ContactAvatar";
 import {useKanban} from "@/app/context/KanbanContext"
+import { firestore as db } from "@/firebase"
+import { parseISO, differenceInDays } from "date-fns";
+import useUser from "@/app/hooks/useUser"
 
-const JobCard = ({ job, index }) => {
-  const {handleOpenConfirmModal, jobModalConfig} = useKanban();
 
-  const {handleOpenEditJobModal} = jobModalConfig
+
+const JobCard = ({ job, index, setBoardMappings, column, boardId }) => {
+  const {handleOpenConfirmModal, jobModalConfig, handleCloseConfirmModal, setConfirmationModalConfig} = useKanban();
+  const [deleting, setDeleting] = useState(false)
+  const {user} = useUser();
+
+  const { handleOpenEditJobModal, handleCloseJobModal } = jobModalConfig
+  
+  const calculateDaysAgo = (lastActiveDate) => {
+    const parsedDate = parseISO(lastActiveDate);
+    const today = new Date();
+    return differenceInDays(today, parsedDate);
+  };
+
+ const handleDeleteJob = async () => {
+  try {
+    setDeleting(true)
+    console.log("deleting job");
+    const jobId = job.id;
+    const userId = user.uid;
+    const columnId = column.id;
+
+    console.log({jobId, userId, columnId, boardId})
+
+    // Remove the job from the jobs collection
+    const jobDocRef = doc(db, "jobs", jobId);
+    await deleteDoc(jobDocRef);
+    console.log(`Job ${jobId} deleted from jobs collection`);
+
+    // Remove the job ID from the user's document in the users collection
+    const userDocRef = doc(db, "users", userId);
+    await updateDoc(userDocRef, {
+      jobs: arrayRemove(jobId),
+    });
+    console.log(`Job ${jobId} removed from user ${userId}`);
+
+    // Remove the job from the jobs object in boardMappings and from jobIds array of the column
+    const boardDocRef = doc(db, "boards", boardId);
+    await updateDoc(boardDocRef, {
+      [`boardMappings.jobs.${jobId}`]: deleteField(),
+      [`boardMappings.columns.${columnId}.jobIds`]: arrayRemove(jobId),
+      jobIds: arrayRemove(jobId),
+    });
+
+    console.log(`Job ${jobId} removed from boardMappings of board ${boardId}`);
+
+
+    /* TODO: 
+    Update all the resources that have a reference to the job.
+    
+    */
+
+    // Update local state
+    setBoardMappings((prevState) => {
+      const newState = { ...prevState };
+      delete newState.jobs[jobId];
+
+      const column = newState.columns[columnId];
+      column.jobIds = column.jobIds.filter(id => id !== jobId);
+
+      return newState;
+    });
+    console.log("Local state updated");
+    handleCloseConfirmModal()
+  } catch (error) {
+    console.error("Error deleting job:", error);
+  } finally{
+    setDeleting(false)
+  }
+};
+
 
     const confirmation = {
     title: `Delete ${job.title?.slice(0, 10)}... @ ${job.companyName}`,
-    subtext: "You will lose all information associated with this job, do you still want to proceed?",
+    subtext: "You will lose all information and resources associated with this job, do you still want to proceed?",
     cancelText: "Cancel",
     okText: "Yes, Delete",
-    handleOk: () => {},
+    handleOk: () => handleDeleteJob(),
+    loading: deleting
   }
 
-  return (
+  useEffect(() => {
+    const fetchJobDetails = async () => {
+      try {
+        const jobDocRef = doc(db, "jobs", job.id);
+        const jobDoc = await getDoc(jobDocRef);
+        if (jobDoc.exists()) {
+          const jobData = jobDoc.data();
+          const daysAgo = calculateDaysAgo(jobData.lastActive);
+          setBoardMappings((prevState) => {
+            const newState = { ...prevState }
+            newState.jobs[job.id] = {
+              ...newState.jobs[job.id],
+              ...jobData,
+              daysAgo,
+
+            };
+            return newState;
+          });
+        } else {
+          console.error("No such document!");
+        }
+      } catch (error) {
+        console.error("Error fetching job:", error);
+      }
+    };
+
+    if (job.id) {
+      fetchJobDetails();
+    }
+  }, [job.id]);
+
+
+  useEffect(() => {
+    setConfirmationModalConfig((prev) => (
+      {
+        ...prev,
+        loading: deleting,
+      }
+    ))
+  }, [deleting]);
+
+
+  if (!job) {
+    return null;
+  }
+
+  /*  snapshot.isDragging ? "bg-jkitt-neutral-300" : `bg-[${jobDetails?.color.color}]` */
+
+   return (
     <Draggable index={index} draggableId={job.id}>
       {(provided, snapshot) => (
         <div
-          onClick={handleOpenEditJobModal}
+          onClick={() => handleOpenEditJobModal(job.id)}
           ref={provided.innerRef}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
@@ -34,24 +156,29 @@ const JobCard = ({ job, index }) => {
               {/* company logo */}
               <div className="flex items-center gap-x-[8px]">
                 <img
-                  src={job.companyLogoURL}
+                  src={job?.companyLogoURL}
                   alt="Company Logo"
                   className="w-[16px] h-[16px]"
                 />
                 <span className="text-[12px] text-jkitt-dark-500 leading-[18px] font-[600]">
-                  {job.companyName}
+                  {job?.companyName}
                 </span>
               </div>
-              <div onClick={() => handleOpenConfirmModal(confirmation)}>
+              <div
+              onClick={(event) => {
+              event.stopPropagation();
+              handleOpenConfirmModal(confirmation);
+              }}
+              >
                 <DeleteBasket />
               </div>
             </div>
             <div className="mt-4">
               <h3 className="font-[700] text-[14px] leading-[17px] text-jkitt-dark-500">
-                {job.title}
+                {job?.title}
               </h3>
               <p className="font-[500] text-[12px] leading-[18px] text-jkitt-dark-300">
-                {job.location}
+                {job?.location}
               </p>
             </div>
 
@@ -68,7 +195,7 @@ const JobCard = ({ job, index }) => {
             <div className="flex items-center space-x-[4px]">
               <Attachment />
               <span className="font-[600] text-[12px] leading-[18px] text-jkitt-dark-500">
-                {job.attachmentsCount}
+                {job?.attachmentsCount}
               </span>
             </div>
 
@@ -76,12 +203,12 @@ const JobCard = ({ job, index }) => {
             <div className="flex items-center space-x-[4px]">
               <ContactAvatar />
               <span className="font-[600] text-[12px] leading-[18px] text-jkitt-dark-500">
-                {job.contactsCount}
+                {job?.contactsCount}
               </span>
             </div>
 
             <span className="font-[500] text-[12px] leading-[18px] text-jkitt-dark-300">
-              {job.daysAgo}d
+              {job?.daysAgo} days ago
             </span>
           </div>
         </div>

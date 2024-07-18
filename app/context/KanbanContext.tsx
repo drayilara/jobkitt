@@ -15,6 +15,8 @@ export const KanbanProvider = ({ children }) => {
 
   const [openJobModal, setOpenJobModal] = useState(false);
 
+  const [jobToEdit, setJobToEdit] = useState(null)
+
   const [addingJob, setAddingJob] = useState(false);
 
   const [openFileUploadModal, setOpenFileUploadModal] = useState(false);
@@ -74,14 +76,16 @@ export const KanbanProvider = ({ children }) => {
     setOpenBasicInputModal(false)
   }
 
-  const handleOpenEditJobModal = () => {
+  const handleOpenEditJobModal = (jobId) => {
     setOpenJobModal(true);
     setAddingJob(false);
+    setJobToEdit(jobId)
   };
 
   const handleCloseJobModal = () => {
     setOpenJobModal(false);
     setAddingJob(false);
+    setJobToEdit(null)
   };
 
   const handleCloseConfirmModal = () => {
@@ -114,6 +118,7 @@ export const KanbanProvider = ({ children }) => {
     handleOpenAddJobModal,
     handleOpenEditJobModal,
     handleCloseJobModal,
+    jobToEdit
   };
 
   const fileUploadModalConfig = {

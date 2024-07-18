@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState , useEffect } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
 import BoardNavigation from "@/app/components/board/BoardNavigation";
 import ContactsIcon from "@/app/components/icons/Contacts";
@@ -24,6 +24,7 @@ import {
   updateDoc,
   arrayUnion,
   doc,
+  getDoc
 } from "firebase/firestore";
 import useUser from "@/app/hooks/useUser";
 import { formatISO } from 'date-fns';
@@ -138,10 +139,12 @@ const jobFormSchema = z.object({
 export default function JobModal({ open, config }) {
   const [activeItem, setActiveItem] = useState("General");
   const [jobColor, setJobColor] = useState(jobColorOptions[0]);
+   const { handleCloseJobModal, addingJob, jobToEdit } = config;
   const { user } = useUser()
   const [savingJob, setSavingJob] = useState(false)
+  const [job, setJob] = useState(null)
 
-   const { register: registerJob, handleSubmit: handleSubmitJobWrapper, formState: { errors: jobFormErrors } } = useForm({
+   const { register: registerJob, handleSubmit: handleSubmitJobWrapper, reset, formState: { errors: jobFormErrors } } = useForm({
     resolver: zodResolver(jobFormSchema),
     mode: "onChange"
   });
@@ -151,14 +154,24 @@ export default function JobModal({ open, config }) {
       setSavingJob(true);
       const job = {
         color: jobColor,
-        attachments: 0,
-        contacts: 0,
+        attachmentsCount: 0,
+        contactsCount: 0,
         docs: 0,
         lastActive: formatISO(new Date()),
         boardId: config.boardId,
         userId: user?.uid,
-        ...data,
+        companyLogoURL: data.companyLogo,
+        title: data.jobRole,
+        location: data.jobLocation,
+        daysAgo: 0,
+        description: data.jobDescription,
+        companyURL: data.companyUrl,
+        salary: data.salary,
+        postURL: data.postUrl,
+        companyName: data.companyName
       };
+
+      console.log("job: ", job)
 
       const jobCollection = collection(db, "jobs");
       const docRef = await addDoc(jobCollection, job);
@@ -197,7 +210,10 @@ export default function JobModal({ open, config }) {
       const boardDocRef = doc(db, "boards", config.boardId);
       await updateDoc(boardDocRef, {
         [`boardMappings.columns.${columnId}.jobIds`]: arrayUnion(jobId),
-        [`boardMappings.jobs.${jobId}`]: job,
+        [`boardMappings.jobs.${jobId}`]: {
+          id: jobId, /* rather than stroring and updating the job here, just store a refernce and have a single source of truth. */
+        },
+        jobIds: arrayUnion(jobId)
       });
 
       /* update associations */
@@ -215,7 +231,68 @@ export default function JobModal({ open, config }) {
       }
   }
 
-  const { handleCloseJobModal } = config;
+  const handleUpdateJob = async (data) => {
+  try {
+    setSavingJob(true);
+
+    const jobUpdate = {
+      color: jobColor,
+      lastActive: formatISO(new Date()),
+      companyLogoURL: data.companyLogo,
+      title: data.jobRole,
+      location: data.jobLocation,
+      description: data.jobDescription,
+      companyURL: data.companyUrl,
+      salary: data.salary,
+      postURL: data.postUrl,
+      companyName: data.companyName,
+    };
+
+    console.log("Updated job: ", jobUpdate);
+
+    const jobDocRef = doc(db, "jobs", jobToEdit);
+    await updateDoc(jobDocRef, jobUpdate);
+    console.log("Job updated with ID: ", jobToEdit);
+
+     config.setBoardMappings((prevState) => {
+      const newState = { ...prevState };
+      newState.jobs[jobToEdit] = {
+        ...newState.jobs[jobToEdit],
+        ...jobUpdate,
+      };
+      return newState;
+    });
+
+  } catch (error) {
+    console.error("Error updating job: ", error);
+  } finally {
+    console.log("handleUpdateJob function execution completed.");
+    setSavingJob(false);
+  }
+};
+
+     useEffect(() => {
+    const fetchJob = async (id) => {
+      try {
+        const jobDocRef = doc(db, "jobs", id);
+        const jobDoc = await getDoc(jobDocRef);
+        if (jobDoc.exists()) {
+          const jobData = jobDoc.data();
+          setJob(jobData)
+        } else {
+          console.error("No such document!");
+        }
+      } catch (error) {
+        console.error("Error fetching job:", error);
+      }
+    };
+
+    if (!addingJob && jobToEdit) {
+      fetchJob(jobToEdit);
+    }
+  }, [addingJob, jobToEdit]);
+
+
 
   return (
     <AnimatePresence>
@@ -239,7 +316,7 @@ export default function JobModal({ open, config }) {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h1 className="text-[18px] font-[600] text-jkitt-dark-500">
-                    Add a job
+                    {addingJob ? "Add a job" : `Edit ${job?.title.slice(0, 20)} @ ${job?.companyName}`}
                   </h1>
                   <div
                     onClick={handleCloseJobModal}
@@ -265,10 +342,14 @@ export default function JobModal({ open, config }) {
                     errors={jobFormErrors}
                     handleSubmit={handleSubmitJobWrapper}
                     submitJob={handleSubmitJob}
+                    editJob={handleUpdateJob}
                     colors={jobColorOptions}
                     selectedColor={jobColor}
                     setSelectedColor={setJobColor}
                     loading={savingJob}
+                    addingJob={addingJob}
+                    job={job}
+                    reset={reset}
                   />
                 )}
 
