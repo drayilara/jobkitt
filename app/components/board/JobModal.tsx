@@ -70,24 +70,15 @@ const jobFormSchema = z.object({
     .min(1, { message: "Job location is required" })
 });
 
-  const jobColorOptions = [
-  {name: "white (default)", color: "#FFFFFF"},
-  { name: "Teal", color: "#008080" },
-  { name: "Slate Blue", color: "#6A5ACD" },
-  { name: "Crimson", color: "#DC143C" },
-  { name: "Gold", color: "#FFD700" },
-  { name: "Forest Green", color: "#228B22" },
-  { name: "Coral", color: "#FF7F50" },
-  { name: "Medium Orchid", color: "#BA55D3" },
-  { name: "Royal Blue", color: "#4169E1" },
-  { name: "Orange Red", color: "#FF4500" },
-  { name: "Deep Sky Blue", color: "#00BFFF" },
-  { name: "Tomato", color: "#FF6347" },
-  { name: "Dodger Blue", color: "#1E90FF" },
-  { name: "Lime Green", color: "#32CD32" },
-  { name: "Violet", color: "#EE82EE" },
-  { name: "Turquoise", color: "#40E0D0" },
+const jobColorOptions = [
+  { name: "White (default)", color: "#FFFFFF" },
+  { name: "Blue", color: "#0078D7" },
+  { name: "Red", color: "#FF5B58" },
+  { name: "Green", color: "#0DC27B" },
+  { name: "Yellow", color: "#F5B902" },
+  { name: "Orange", color: "#FD9038" }
 ];
+
 
 
   const fields = [

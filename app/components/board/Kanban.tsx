@@ -3,12 +3,6 @@ import { DragDropContext, Droppable } from "react-beautiful-dnd";
 import ContainerOfColmuns from "./ContainerOfColumns";
 import Column from "./Column";
 import useDragEndHandler from "@/app/hooks/useDragEnd";
-import WishListJobs from "@/app/components/icons/WishListJobs";
-import InterviewJobs from "@/app/components/icons/InterviewsJobs";
-import RejectedJobs from "@/app/components/icons/RejectedJobs";
-import OffersJobs from "@/app/components/icons/OffersJobs";
-import AppliedJobs from "@/app/components/icons/AppliedJobs";
-import CustomListIcon from "@/app/components/icons/CustomListIcon";
 import Button from "@/app/components/shared/Button";
 import { useKanban } from "@/app/context/KanbanContext";
 import usePathSegment from "@/app/hooks/usePathSegment";
@@ -20,6 +14,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import JobModal from "./JobModal";
+import useUpdateBoard from "@/app/hooks/useUpdateBoard"
 
 export const newColumnSchema = z.object({
   newColumn: z.string().min(2, { message: "Must be at least 2 characters" }),
@@ -75,7 +70,6 @@ const KanbanBoard = () => {
                 ...acc,
                 [columnId]: {
                   ...column,
-                  icon: iconMapping[column.icon],
                 },
               };
             },
@@ -96,15 +90,6 @@ const KanbanBoard = () => {
         setLoading(false);
       }
     }
-
-  const iconMapping = {
-    Catalogue: <WishListJobs />,
-    Applied: <AppliedJobs />,
-    Interview: <InterviewJobs />,
-    Offers: <OffersJobs />,
-    Rejected: <RejectedJobs />,
-    Custom: <CustomListIcon />,
-  };
 
 const handleNewColumn = async (formData) => {
   try {
@@ -178,27 +163,9 @@ const handleNewColumn = async (formData) => {
     loading
   };
 
+  useUpdateBoard(boardId, data)
+
   useEffect(() => {
-    const updateColumnOrder = async () => {
-      if (!boardId || !data.columnOrder) return;
-
-      try {
-        showSpinner();
-        const boardDocRef = doc(firestore, "boards", boardId);
-        await updateDoc(boardDocRef, {
-          "boardMappings.columnOrder": data.columnOrder,
-        });
-      } catch (err) {
-        console.error("Error updating column order:", err);
-      } finally {
-        hideSpinner();
-      }
-    };
-
-    updateColumnOrder();
-  }, [data]);
-
-    useEffect(() => {
     fetchBoard();
   }, [boardId]);
 

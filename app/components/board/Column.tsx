@@ -1,5 +1,11 @@
 import { Droppable, Draggable } from "react-beautiful-dnd";
 import { useEffect, useState } from "react";
+import WishListJobs from "@/app/components/icons/WishListJobs";
+import InterviewJobs from "@/app/components/icons/InterviewsJobs";
+import RejectedJobs from "@/app/components/icons/RejectedJobs";
+import OffersJobs from "@/app/components/icons/OffersJobs";
+import AppliedJobs from "@/app/components/icons/AppliedJobs";
+import CustomListIcon from "@/app/components/icons/CustomListIcon";
 import ColumnContainer from "./ColumnContainer";
 import JobCard from "./JobCard";
 import DragHandle from "@/app/components/icons/DragHandle";
@@ -211,6 +217,19 @@ const Column = ({
     ))
   }, [deletingCol]);
 
+    const iconMapping = {
+    Catalogue: <WishListJobs />,
+    Applied: <AppliedJobs />,
+    Interview: <InterviewJobs />,
+    Offers: <OffersJobs />,
+    Rejected: <RejectedJobs />,
+    Custom: <CustomListIcon />,
+    };
+
+    const getIcon = (key) => {
+      return iconMapping[key] || null; 
+    };
+
   return (
     <Draggable draggableId={column.id} index={index}>
       {(provided) => (
@@ -224,7 +243,7 @@ const Column = ({
             </div>
             <div className="flex justify-between items-center">
               <div className="flex justify-start items-center gap-[12px]">
-                {column.icon}
+                {getIcon(column.icon)}
                 <div className="flex gap-1">
                   <h2 className="font-[700] text-[14px] leading-[21px] text-jkitt-dark-500">
                     {column.title}

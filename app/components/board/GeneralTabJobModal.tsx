@@ -49,7 +49,7 @@ const GeneralTab = ({
         postUrl: '',
         jobLocation: ''
       });
-      setSelectedColor({name: "white (default)", color: "#FFFFFF"});
+      setSelectedColor({name: "White (default)", color: "#FFFFFF"});
     }
   }, [job, reset, setSelectedColor]);
 
@@ -74,7 +74,7 @@ const GeneralTab = ({
           <CustomColorPicker
             colors={colors}
             label="Job color"
-            defaultColor={selectedColor || {name: "white (default)", color: "#FFFFFF"}}
+            defaultColor={selectedColor || {name: "White (default)", color: "#FFFFFF"}}
             selectedColor={selectedColor}
             setSelectedColor={setSelectedColor}
           />
