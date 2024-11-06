@@ -1,6 +1,6 @@
 import React from 'react';
 
-const BoardNavigation = ({activeItem, setActiveItem, navItems, addingJob}) => {
+const BoardNavigation = ({activeItem, setActiveItem, navItems}) => {
 
   return (
     <nav className="bg-jkitt-neutral-300 p-[4px] rounded-[12px] flex space-x-[2px] min-w-max">

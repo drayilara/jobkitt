@@ -64,10 +64,6 @@ const Board = () => {
         open={openFileUploadModal}
         config={fileUploadModalConfig}
       />
-      <FilePreviewAndSavingModal
-        open={openFileSavingModal}
-        config={fileSavingModalConfig}
-      />
       <ToDoModal
         open={openToDoModal}
         config={toDoModalConfig}

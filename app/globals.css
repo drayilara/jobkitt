@@ -13,3 +13,13 @@
     background: linear-gradient(180deg, #6b41f6 0%, #8967f8 132.32%);
   }
 }
+
+.previewer-div{
+  padding: 50px;
+  background-color: #dedede;
+  margin-top: 50px;
+}
+
+canvas.react-pdf__Page__canvas {
+  margin-bottom: 50px;
+}

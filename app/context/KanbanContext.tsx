@@ -21,8 +21,6 @@ export const KanbanProvider = ({ children }) => {
 
   const [openFileUploadModal, setOpenFileUploadModal] = useState(false);
 
-  const [openFileSavingModal, setOpenFileSavingModal] = useState(false);
-
   const [openContactModal, setOpenContactModal] = useState(false);
 
   const [openToDoModal, setOpenToDoModal] = useState(false);
@@ -126,19 +124,6 @@ export const KanbanProvider = ({ children }) => {
     handleOpenFileUploadModal,
   };
 
-  const handleOpenFileSavingModal = () => {
-    setOpenFileSavingModal(true);
-  };
-
-  const handleCloseFileSavingModal = () => {
-    setOpenFileSavingModal(false);
-  };
-
-  const fileSavingModalConfig = {
-    handleCloseFileSavingModal,
-    handleOpenFileSavingModal,
-  };
-
   const handleOpenContactModal = () => {
     setOpenContactModal(true)
   }
@@ -170,8 +155,6 @@ export const KanbanProvider = ({ children }) => {
         jobModalConfig,
         openFileUploadModal,
         fileUploadModalConfig,
-        openFileSavingModal,
-        fileSavingModalConfig,
         openContactModal,
         contactModalConfig,
         openToDoModal,

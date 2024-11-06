@@ -13,6 +13,8 @@ const SignInWithGoogle = () => {
 
   const navigateTo = useNavigation();
 
+  /* Ideally fetch the latest board and push here. */
+
   
   const authenticate = async () => {
     try {

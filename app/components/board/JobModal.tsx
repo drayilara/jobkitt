@@ -8,7 +8,6 @@ import BoltIcon from "@/app/components/icons/BoltIcon";
 import CancelIcon from "@/app/components/icons/Cancel";
 import JobModalGeneralIcon from "@/app/components/icons/JobModalGeneralIcon";
 import GeneralTab from "@/app/components/board/GeneralTabJobModal";
-import EmptyFolderIcon from "@/app/components/icons/EmptyFolder";
 import LargeContactAvatarIcon from "@/app/components/icons/LargeContactAvatar";
 import ToDoListIcon from "@/app/components/icons/ToDoListIcon";
 import LargeSparklesIcon from "@/app/components/icons/LargeSparklesIcon";
@@ -28,6 +27,7 @@ import {
 } from "firebase/firestore";
 import useUser from "@/app/hooks/useUser";
 import { formatISO } from 'date-fns';
+import JobModalDcoumentComposite from "./JobModalDocsComposite";
 
 
 
@@ -345,13 +345,8 @@ export default function JobModal({ open, config }) {
                 )}
 
                 {activeItem === "Docs" && (
-                  <div className="my-[100px]">
-                    <EmptyStateJobModal
-                      headingText="It’s empty here"
-                      subText="You don’t have any documents."
-                      actionText="Upload file"
-                      icon={<EmptyFolderIcon />}
-                    />
+                  <div className="flex justify-center items-center min-h-[550px]">
+                    <JobModalDcoumentComposite />
                   </div>
                 )}
 

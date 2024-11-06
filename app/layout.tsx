@@ -11,7 +11,7 @@ import { IsClientCtxProvider } from "./context/IsClientContext";
 import { KanbanProvider } from "@/app/context/KanbanContext";
 import useUser from "@/app/hooks/useUser"
 import useNavigation from "@/app/hooks/useNavigation"
-import useSignOut from "@/app/hooks/useSignOut"
+
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
