@@ -1,9 +1,11 @@
 'use client';
 
-import Divider from '../components/shared/Divider';
-import SignInWithGoogle from '../components/auth/SignInWithGoogle';
-import SignInWithMagicLink from '../components/auth/SignInWithMagicLink';
-import AuthenticationLayout from '../layouts/AuthenticationLayout';
+import React from 'react';
+import AuthenticationLayout from '@/app/layouts/AuthenticationLayout';
+import SignInWithGoogle from '@/app/components/auth/SignInWithGoogle';
+import SignInWithMagicLink from '@/app/components/auth/SignInWithMagicLink';
+import SignInWithLinkedIn from '@/app/components/auth/SignInWithLinkedIn';
+import Divider from '@/app/components/shared/Divider';
 import { motion } from 'framer-motion';
 
 const SignOut = () => {
@@ -24,6 +26,9 @@ const SignOut = () => {
         </article>
 
         <SignInWithGoogle />
+        <SignInWithLinkedIn />
+
+
 
         <Divider text="Or" />
 

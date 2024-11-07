@@ -33,7 +33,7 @@ const SignInWithMagicLink = () => {
       const success = await sendSignInLinkToEmail(email, actionCodeSettings);
       if (success) {
        isClient && localStorage.setItem(
-          process.env.NEXT_PUBLIC_MAGIC_LINK_EMAIL_NAME,
+          "magicLinkEmailAddress",
           email
         );
         router.push('/verify-authentication');

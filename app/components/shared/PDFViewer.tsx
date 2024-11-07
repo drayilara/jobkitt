@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Document, Page } from "react-pdf";
-import pdf from "./1.pdf";
 
 function PDFViewer({src}) {
   const [numPages, setNumPages] = useState();

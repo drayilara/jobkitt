@@ -48,9 +48,9 @@ const SignInWithGoogle = () => {
           docs: []
         });
 
-          navigateTo("/onboarding")
+          navigateTo("/resume-builder")
       }else {
-          navigateTo("/boards")
+          navigateTo("/dashboard")
       }
     } catch (error) {
       console.log("Error with Google sign in: ", error);

@@ -6,12 +6,14 @@ import WhitePlusIcon from "@/app/components/icons/WhitePlusIcon";
 import toast from 'react-hot-toast';
 import FilePreviewAndSavingModal from "@/app/components/shared/FilePreviewAndSavingModal";
 import { pdfjs } from 'react-pdf';
-import mammoth from 'mammoth';
 
-pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+/* pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
   import.meta.url,
 ).toString();
+ */
+
+pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
 function getFileExtension(file) {
   const fileName = file.name;  // Get the file name

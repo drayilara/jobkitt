@@ -285,16 +285,17 @@ export default function JobKittLayout({ children }) {
     }
   },
   {
-    name: "Cover letter generator",
+    name: "Cover letter builder",
     href: "#",
     current: false,
     icon: CoverLetterGeneratorIcon,
     onClick: () => {
-      setSelectedSidebar("Cover letter generator")
+      setSelectedSidebar("Cover letter builder")
       router.push("/cover-letter");
     }
   },
-  {
+  /* 
+    {
     name: "Profile builder",
     href: "#",
     current: false,
@@ -303,7 +304,7 @@ export default function JobKittLayout({ children }) {
       setSelectedSidebar("Profile builder")
       router.push("/profile-builder");
     }
-  },
+  }, */
   {
     name: "Settings",
     href: "#",
@@ -465,14 +466,14 @@ const fetchBoards = async (initialLoad = true) => {
   };
 
 
-    useEffect(() => {
+    /* useEffect(() => {
     const fetchBoardData = async () => {
       const boards = await fetchBoards(true);
       setAllBoards(boards);
     };
 
     fetchBoardData();
-  }, []);
+  }, []); */
 
   const boardManagementOptions = [
     {
@@ -598,7 +599,9 @@ const fetchBoards = async (initialLoad = true) => {
                             </ul>
                           </div>
                         </li>
-                        <li>
+
+                        {/* MOBILE: Current location of boards UI sidebar, turn on when you are back to this feature */}
+                        {/* <li>
                           <div className="section">
                             <div className="flex items-center justify-between mb-[12px] p-[8px] text-jkitt-dark-500 font-[700] text-[14px] tracking-[0.36px] leading-[16.8px]">
                               <span>Job Boards</span>
@@ -649,7 +652,9 @@ const fetchBoards = async (initialLoad = true) => {
                               )}
                             </ul>
                           </div>
-                        </li>
+                        </li> */}
+
+
                         <li className="mt-auto">
                           <div className="top flex gap-[8px] w-full">
                             <div className="flex items-center justify-center text-[14px] font-[700] text-white bg-[#6B41F6] p-[6px] rounded-[4px] text-center">
@@ -772,7 +777,10 @@ const fetchBoards = async (initialLoad = true) => {
                     }}
                     transition={{ duration: 0.2 }}
                   >
-                    <motion.div
+                    {/* DESKTOP: Current location of boards UI sidebar, turn on when you are back to this feature */}
+
+
+                    {/* <motion.div
                       initial={{ opacity: 1, x: 0 }}
                       animate={{
                         opacity: widenSidebar ? 0 : 1,
@@ -788,8 +796,10 @@ const fetchBoards = async (initialLoad = true) => {
                       >
                         <GrayPlusIcon />
                       </div>
-                    </motion.div>
-                    <ul className="space-y-[12px] max-h-[350px] min-h-[350px] overflow-y-scroll">
+                    </motion.div> */}
+
+                    
+                    {/* <ul className="space-y-[12px] max-h-[350px] min-h-[350px] overflow-y-scroll">
                       {allBoards.map(({name, icon: Icon, onClick, id }, index) => (
                             <div
                               key={index}
@@ -833,7 +843,8 @@ const fetchBoards = async (initialLoad = true) => {
                               )}
                             </div>      
                       ))}
-                    </ul>
+                    </ul> */}
+
                   </motion.div>
                 </div>
               </div>

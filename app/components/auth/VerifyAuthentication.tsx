@@ -13,7 +13,7 @@ const VerifyAuthentication = () => {
   const router = useRouter();
   const email =
     isClient &&
-    localStorage.getItem(process.env.NEXT_PUBLIC_MAGIC_LINK_EMAIL_NAME);
+    localStorage.getItem("magicLinkEmailAddress");
 
   // TODO: Send 'loading' to global loading indicator
   // TODO: Call a toast if 'error' is found
@@ -26,7 +26,7 @@ const VerifyAuthentication = () => {
       if (success) {
         isClient &&
           localStorage.setItem(
-            process.env.NEXT_PUBLIC_MAGIC_LINK_EMAIL_NAME,
+            "magicLinkEmailAddress",
             email
           );
         //TODO: Probably show a toast to tell them link has been sent
@@ -41,8 +41,13 @@ const VerifyAuthentication = () => {
     if (isSignInWithEmailLink(auth, window.location.href)) {
       let email =
         isClient &&
-        localStorage.getItem(process.env.NEXT_PUBLIC_MAGIC_LINK_EMAIL_NAME);
+        localStorage.getItem("magicLinkEmailAddress");
+        console.log("valid sign in link")
+        console.log("email: ", email)
+        console.log("isClient: ", isClient)
+
       if (!email) return;
+
       try {
         const result = await signInWithEmailLink(
           auth,
@@ -52,14 +57,16 @@ const VerifyAuthentication = () => {
         if (result) {
           isClient &&
             localStorage.removeItem(
-              process.env.NEXT_PUBLIC_MAGIC_LINK_EMAIL_NAME
+              "magicLinkEmailAddress"
             );
-          router.replace("/");
+          router.replace("/dashboard");
         }
       } catch (error) {
         // TODO: Add a toast component
         console.log({ error });
       }
+    }else {
+       console.log("Invalid sign in link")
     }
   };
 

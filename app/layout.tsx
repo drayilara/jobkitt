@@ -21,8 +21,7 @@ const figtree = Figtree({
 
 const pagesThatDoNotShareGlobalLayout = [
   "landing",
-  "sign-in",
-  "sign-up",
+  "auth",
   "verify-authentication",
   "onboarding",
 ];

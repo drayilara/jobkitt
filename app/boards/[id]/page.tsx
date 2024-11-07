@@ -75,7 +75,7 @@ const Board = () => {
       />
 
       <main className="flex flex-col gap-[64px] min-w-screen">
-        {/* breadcrum and share area */}
+        {/* breadcrumb and share area */}
         <div className="flex justify-between items-center flex-wrap gap-4 min-w-full relative">
           <Breadcrumb currentTab={activeItem} currentBoard={selectedSidebar}/>
 
