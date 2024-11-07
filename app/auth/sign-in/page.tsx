@@ -2,7 +2,7 @@ import React from 'react';
 import AuthenticationLayout from '@/app/layouts/AuthenticationLayout';
 import SignInWithGoogle from '@/app/components/auth/SignInWithGoogle';
 import SignInWithMagicLink from '@/app/components/auth/SignInWithMagicLink';
-import SignInWithLinkedIn from '@/app/components/auth/SignInWithLinkedIn';
+import SignInWithLinkedIn from '@/app/components/auth/SignInWithLinkedin';
 import Divider from '@/app/components/shared/Divider';
 
 const SignIn = () => {
