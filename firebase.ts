@@ -25,7 +25,7 @@ const firestore = getFirestore(app);
 // Config for Magic Link Sign in
 // TODO: Change to live url
 export const actionCodeSettings = {
-  url: 'http://localhost:3000/verify-authentication',
+  url: "https://jobkitt.vercel.app/verify-authentication",
   handleCodeInApp: true,
 };
 

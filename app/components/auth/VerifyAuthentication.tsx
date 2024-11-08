@@ -40,7 +40,6 @@ const VerifyAuthentication = () => {
   const verify_authentication = async () => {
     if (isSignInWithEmailLink(auth, window.location.href)) {
       let email =
-        isClient &&
         localStorage.getItem("magicLinkEmailAddress");
         console.log("valid sign in link")
         console.log("email: ", email)
@@ -55,7 +54,6 @@ const VerifyAuthentication = () => {
           window.location.href
         );
         if (result) {
-          isClient &&
             localStorage.removeItem(
               "magicLinkEmailAddress"
             );
