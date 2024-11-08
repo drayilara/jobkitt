@@ -58,7 +58,7 @@ const VerifyAuthentication = () => {
               "magicLinkEmailAddress"
             );
           router.replace("/dashboard");
-        }
+        }  
       } catch (error) {
         // TODO: Add a toast component
         console.log({ error });
