@@ -39,7 +39,7 @@ const SignInWithMagicLink = () => {
           "magicLinkEmailAddress",
           email
         );
-        router.push('/verify-authentication');
+        router.push('/auth/verify-authentication');
       }
     } catch (error) {
       // TODO: Add a toast component
