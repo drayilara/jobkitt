@@ -6,25 +6,31 @@ import { useRouter } from "next/navigation";
 import { useSendSignInLinkToEmail } from "react-firebase-hooks/auth";
 import { actionCodeSettings, auth } from "@/firebase";
 import { isSignInWithEmailLink, signInWithEmailLink } from "firebase/auth";
-import { useIsClient } from "@/app/context/IsClientContext";
 
 const VerifyAuthentication = () => {
-  const isClient = useIsClient();
   const router = useRouter();
-  const email =
-    isClient &&
-    localStorage.getItem("magicLinkEmailAddress");
-
-  // TODO: Send 'loading' to global loading indicator
-  // TODO: Call a toast if 'error' is found
+  const [email, setEmail] = useState(null);
   const [sendSignInLinkToEmail, loading, error] =
     useSendSignInLinkToEmail(auth);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const storedEmail = localStorage.getItem("magicLinkEmailAddress");
+      if (storedEmail) {
+        setEmail(storedEmail);
+      } else {
+        router.back();
+        // Optionally, show a toast to inform the user that the email was not found
+      }
+    }
+  }, []);
+
+  
 
   const send_magic_link = async (email: string) => {
     try {
       const success = await sendSignInLinkToEmail(email, actionCodeSettings);
       if (success) {
-        isClient &&
           localStorage.setItem(
             "magicLinkEmailAddress",
             email
@@ -39,12 +45,6 @@ const VerifyAuthentication = () => {
 
   const verify_authentication = async () => {
     if (isSignInWithEmailLink(auth, window.location.href)) {
-      let email =
-        localStorage.getItem("magicLinkEmailAddress");
-        console.log("valid sign in link")
-        console.log("email: ", email)
-        console.log("isClient: ", isClient)
-
       if (!email) return;
 
       try {
@@ -54,28 +54,24 @@ const VerifyAuthentication = () => {
           window.location.href
         );
         if (result) {
-            localStorage.removeItem(
-              "magicLinkEmailAddress"
-            );
+          localStorage.removeItem("magicLinkEmailAddress");
           router.replace("/dashboard");
-        }  
+        }
       } catch (error) {
-        // TODO: Add a toast component
         console.log({ error });
+        // Optionally, add a toast component to display the error
       }
-    }else {
-       console.log("Invalid sign in link")
+    } else {
+      console.log("Invalid sign-in link");
     }
   };
 
-  useEffect(() => {
-    if (!email) router.back();
-    // TODO: Probably show a toast to tell them email not found
-  }, [email]);
 
   useEffect(() => {
-    verify_authentication();
-  }, []);
+    if (email) {
+      verify_authentication();
+    }
+  }, [email]);
 
   return (
     <div className="flex flex-col gap-[48px]">

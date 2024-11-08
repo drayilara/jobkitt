@@ -13,6 +13,8 @@ import { useRouter } from 'next/navigation';
 import usePathSegment from '@/app/hooks/usePathSegment';
 import {useIsClient} from "@/app/context/IsClientContext";
 
+/* the isClient hook may potentially become a problem in this code. */
+
 const schema = z.object({
   email: z.string().email('Invalid email address').min(1, 'Email is required'),
 });
@@ -31,6 +33,7 @@ const SignInWithMagicLink = () => {
   const authenticate = async (email: string) => {
     try {
       const success = await sendSignInLinkToEmail(email, actionCodeSettings);
+      console.log("success: ", success)
       if (success) {
        isClient && localStorage.setItem(
           "magicLinkEmailAddress",
