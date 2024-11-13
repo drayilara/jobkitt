@@ -2,18 +2,14 @@ import { z } from "zod";
 
 const personalInformationSchema = z.object({
   first_name: z.string(),
-  middle_name: z.string().nullable(),
   last_name: z.string(),
-  title: z.string().nullable(),
-  date_of_birth: z.string().nullable(),
-  photo_url: z.string().nullable(),
+  job_title: z.string().nullable(),
 });
 
+
 const addressSchema = z.object({
-  street: z.string().nullable(),
   city: z.string().nullable(),
   state: z.string().nullable(),
-  postal_code: z.string().nullable(),
   country: z.string().nullable(),
 });
 
@@ -46,10 +42,9 @@ const educationSchema = z.object({
   institution_name: z.string().nullable(),
   degree: z.string().nullable(),
   field_of_study: z.string().nullable(),
-  start_date: z.string().nullable(), // ISO 8601 date format
   end_date: z.string().nullable(), // ISO 8601 date format or 'Present'
   grade: z.string().nullable(),
-  activities_and_societies: z.array(z.string()).nullable(),
+  achievements: z.array(z.string()).nullable(),
 });
 
 const projectSchema = z.object({

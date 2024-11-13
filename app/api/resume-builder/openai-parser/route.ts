@@ -3,21 +3,13 @@ import { openai } from "@ai-sdk/openai";
 import { generateObject } from "ai";
 import { resumeSchema } from "@/app/lib/resume-schema";
 import {
-  resumeParserSystemPrompt,
+  resumeEnhancerSystemPrompt,
   resumeParserStrictSystemPrompt,
 } from "@/app/lib/prompts";
 
-/* 
-Improvement opportunities:
-
-- Test different models
-- Test different prompts
-
-*/
-
 export async function POST(request) {
   try {
-      const { resumeText, autoImproveResume } = await request.json();
+    const { resumeText, autoImproveResume } = await request.json();
 
     if (!resumeText) {
       return NextResponse.json(
@@ -34,7 +26,7 @@ export async function POST(request) {
         {
           role: "system",
           content: autoImproveResume
-            ? resumeParserSystemPrompt(resumeSchema)
+            ? resumeEnhancerSystemPrompt(resumeSchema)
             : resumeParserStrictSystemPrompt(resumeSchema),
         },
         {
