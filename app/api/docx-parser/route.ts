@@ -4,11 +4,6 @@ import path from 'path';
 import { fileTypeFromBuffer } from 'file-type';
 import mammoth from 'mammoth';
 
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
 
 export async function POST(request) {
   try {
