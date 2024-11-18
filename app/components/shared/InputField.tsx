@@ -1,0 +1,58 @@
+import Image from 'next/image';
+import React from 'react';
+import { UseFormRegisterReturn } from 'react-hook-form';
+
+interface InputFieldProps {
+  label: string;
+  name: string;
+  type: "text" | "email" ;
+  register?: UseFormRegisterReturn;
+  error?: string;
+  auto_focus?: boolean;
+  place_holder: string;
+  rightIconPath?: string;
+}
+
+const InputField: React.FC<InputFieldProps> = ({
+  label,
+  name,
+  type,
+  register,
+  error,
+  auto_focus,
+  place_holder,
+  rightIconPath,
+}) => {
+  return (
+    <div className="flex flex-col items-start gap-[8px] w-full">
+      <label htmlFor={name} className="text-[#11092D] text-[12px] font-[500]">
+        {label}
+      </label>
+
+      <div className="flex items-center w-full">
+        <input
+          autoFocus={auto_focus}
+          placeholder={place_holder}
+          id={name}
+          type={type}
+          {...register}
+          className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px]`}
+        />
+
+        {rightIconPath && (
+          <Image
+            className="-ml-[35px]"
+            src={rightIconPath}
+            alt="button icon"
+            width={24}
+            height={24}
+          />
+        )}
+      </div>
+
+      {error && <p className="mt-2 text-[12px] text-red-400">{error}</p>}
+    </div>
+  );
+};
+
+export default InputField;
