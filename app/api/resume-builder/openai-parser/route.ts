@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { openai } from "@ai-sdk/openai";
 import { generateObject } from "ai";
-import { resumeSchema } from "@/app/lib/resume-schema";
+import { resumeSchema } from "@/app/lib/schemas";
 import {
   resumeEnhancerSystemPrompt,
   resumeParserStrictSystemPrompt,

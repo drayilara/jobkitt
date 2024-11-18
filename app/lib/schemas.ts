@@ -33,8 +33,8 @@ const workExperienceSchema = z.object({
   job_title: z.string().nullable(),
   company_name: z.string().nullable(),
   location: z.string().nullable(),
-  start_date: z.string().nullable(), // ISO 8601 date format
-  end_date: z.string().nullable(), // ISO 8601 date format or 'Present'
+  start_date: z.string().nullable(),
+  end_date: z.string().nullable(), 
   achievements: z.array(z.string()).nullable(),
 });
 
@@ -42,7 +42,7 @@ const educationSchema = z.object({
   institution_name: z.string().nullable(),
   degree: z.string().nullable(),
   field_of_study: z.string().nullable(),
-  end_date: z.string().nullable(), // ISO 8601 date format or 'Present'
+  end_date: z.string().nullable(),
   grade: z.string().nullable(),
   achievements: z.array(z.string()).nullable(),
 });
@@ -50,8 +50,8 @@ const educationSchema = z.object({
 const projectSchema = z.object({
   name: z.string().nullable(),
   description: z.string().nullable(),
-  start_date: z.string().nullable(), // ISO 8601 date format
-  end_date: z.string().nullable(), // ISO 8601 date format or 'Present'
+  start_date: z.string().nullable(), 
+  end_date: z.string().nullable(), 
   url: z.string().nullable(),
   technologies_used: z.array(z.string()).nullable(),
 });
@@ -59,7 +59,7 @@ const projectSchema = z.object({
 const courseSchema = z.object({
   name: z.string().nullable(),
   institution: z.string().nullable(),
-  completion_date: z.string().nullable(), // ISO 8601 date format
+  completion_date: z.string().nullable(),
   certificate_url: z.string().nullable(),
 });
 
@@ -82,4 +82,49 @@ export const resumeSchema = z.object({
   languages: z.array(z.string()).nullable(),
   courses: z.array(courseSchema).nullable(),
   references: z.array(referenceSchema).nullable(),
+});
+
+export const professionalSummaryInputSchema = z.object({
+  skills: z.array(z.string()).nullable(),
+  description: z.string().nullable(),
+  experience: z.array(workExperienceSchema).nullable(),
+  userText: z.string().nullable()
+})
+
+export const professionalSummaryOutputSchema = z.object({
+  data: z.array(
+    z.object({
+      summary: z.string(),
+      score: z.string()
+    })
+  ).nullable(),
+});
+
+export const skillsInputSchema = z.object({
+  description: z.string().nullable(),
+  projects: z.array(projectSchema).nullable(),
+  courses: z.array(courseSchema).nullable(),
+})
+
+export const workExperiencInputSchema = z.object({
+  userText: z.string().nullable(),
+  description: z.string().nullable(),
+})
+
+export const workExperienceOutputSchema = z.object({
+  data: z.array(
+    z.object({
+      experience: z.string(),
+      score: z.string()
+    })
+  ).nullable(),
+});
+
+export const skillsOutputSchema = z.object({
+  data: z.array(
+    z.object({
+      skill: z.string(),
+      score: z.string()
+    })
+  ).nullable(),
 });

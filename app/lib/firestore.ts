@@ -1,3 +1,5 @@
+/* We will eventually deprecate this file, for now ALL db queries will live in db.ts */
+
 import { firestore } from '@/firebase';
 import { doc, setDoc, updateDoc } from 'firebase/firestore';
 
