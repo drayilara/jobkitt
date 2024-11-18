@@ -1,0 +1,100 @@
+{
+  "columns": {
+    "column-1": {
+      "id": "column-1",
+      "title": "Catalogue",
+      "icon": "WishListJobs",
+      "jobIds": ["job-1", "job-2", "job-3"]
+    },
+    "column-2": {
+      "id": "column-2",
+      "title": "Applied",
+      "icon": "AppliedJobs",
+      "jobIds": ["job-4"]
+    },
+    "column-3": {
+      "id": "column-3",
+      "title": "Interview",
+      "icon": "InterviewJobs",
+      "jobIds": []
+    },
+    "column-4": {
+      "id": "column-4",
+      "title": "Offers",
+      "icon": "OffersJobs",
+      "jobIds": ["job-5", "job-6"]
+    },
+    "column-5": {
+      "id": "column-5",
+      "title": "Rejected",
+      "icon": "RejectedJobs",
+      "jobIds": ["job-7"]
+    }
+  },
+  "jobs": {
+    "job-1": {
+      "id": "job-1",
+      "title": "Sr. Frontend Developer",
+      "companyName": "Jobkitt",
+      "location": "Lagos, Ik",
+      "companyLogoURL": "/assets/icons/jobkitt_logo.svg",
+      "daysAgo": 1,
+      "attachmentsCount": 2
+    },
+    "job-2": {
+      "id": "job-2",
+      "title": "Sr. Frontend Developer",
+      "companyName": "Jobkitt",
+      "location": "Lagos, Ik",
+      "companyLogoURL": "/assets/icons/jobkitt_logo.svg",
+      "daysAgo": 1,
+      "attachmentsCount": 2
+    },
+    "job-3": {
+      "id": "job-3",
+      "title": "Sr. Frontend Developer",
+      "companyName": "Jobkitt",
+      "location": "Lagos, Ik",
+      "companyLogoURL": "/assets/icons/jobkitt_logo.svg",
+      "daysAgo": 1,
+      "attachmentsCount": 2
+    },
+    "job-4": {
+      "id": "job-4",
+      "title": "Sr. Frontend Developer",
+      "companyName": "Jobkitt",
+      "location": "Lagos, Ik",
+      "companyLogoURL": "/assets/icons/jobkitt_logo.svg",
+      "daysAgo": 1,
+      "attachmentsCount": 2
+    },
+    "job-5": {
+      "id": "job-5",
+      "title": "Sr. Frontend Developer",
+      "companyName": "Jobkitt",
+      "location": "Lagos, Ik",
+      "companyLogoURL": "/assets/icons/jobkitt_logo.svg",
+      "daysAgo": 1,
+      "attachmentsCount": 2
+    },
+    "job-6": {
+      "id": "job-6",
+      "title": "Sr. Frontend Developer",
+      "companyName": "Jobkitt",
+      "location": "Lagos, Ik",
+      "companyLogoURL": "/assets/icons/jobkitt_logo.svg",
+      "daysAgo": 1,
+      "attachmentsCount": 2
+    },
+    "job-7": {
+      "id": "job-7",
+      "title": "Sr. Frontend Developer",
+      "companyName": "Jobkitt",
+      "location": "Lagos, Ik",
+      "companyLogoURL": "/assets/icons/jobkitt_logo.svg",
+      "daysAgo": 1,
+      "attachmentsCount": 2
+    }
+  },
+  "columnOrder": ["column-1", "column-2", "column-3", "column-4", "column-5"]
+}

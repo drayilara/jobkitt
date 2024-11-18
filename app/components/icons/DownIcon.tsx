@@ -1,0 +1,13 @@
+import React from "react";
+
+const DownIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+  <path d="M12 7.5L9 10.5L6 7.5" stroke="#928E9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+);
+
+export default DownIcon;
+
+
+
+

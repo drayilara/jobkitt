@@ -2,32 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
-
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .auth_page_clip_text {
+    background: linear-gradient(90deg, #6b41f6 36.05%, #8967f8 103.34%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
+  .auth_selling_point_area {
+    background: linear-gradient(180deg, #6b41f6 0%, #8967f8 132.32%);
+  }
+}
+
+.previewer-div{
+  padding: 50px;
+  background-color: #dedede;
+  margin-top: 50px;
+}
+
+canvas.react-pdf__Page__canvas {
+  margin-bottom: 50px;
 }
