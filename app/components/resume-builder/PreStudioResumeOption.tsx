@@ -2,6 +2,7 @@ import { useState } from "react";
 import SmallGlodeIcon from "../icons/SmallGlodeIcon";
 import UploadResumeIcon from "../icons/UploadResumeIcon";
 import ResumeOptionCard from "./ResumeOptionCard";
+import PreStudioBtn from "./PreStudioBtn";
 
 const PreStudioResumeOption = ({ setActiveModal }) => {
   const [activeCard, setActiveCard] = useState(null);
@@ -9,12 +10,12 @@ const PreStudioResumeOption = ({ setActiveModal }) => {
     if (activeCard === "build") {
       console.log("navigate to build modal");
     } else if (activeCard === "upload") {
-      setActiveModal(1);
+      setActiveModal("uploadResume");
     }
   };
 
   return (
-    <section className="text-center mt-[100px] px-[78px] max-sm:px-5">
+    <section className="text-center lg:mt-[100px] mt-16 px-[78px] max-sm:px-5 max-xsm:px-3">
       <h2 className="text-[25px] text-jkitt-dark-500 font-semibold leading-[120%]">
         Start Building Your Perfect Resume
       </h2>
@@ -23,7 +24,7 @@ const PreStudioResumeOption = ({ setActiveModal }) => {
         <br className="max-sm:hidden" /> upload an existing resume for quick
         editing.
       </p>
-      <div className="mt-[61px] flex justify-between max-lg:flex-col gap-[52px] w-full">
+      <div className="sm:mt-[61px] mt-12 flex justify-between max-lg:flex-col gap-[52px] w-full">
         <ResumeOptionCard
           icon={<SmallGlodeIcon />}
           title={"Build From Scratch"}
@@ -42,14 +43,13 @@ const PreStudioResumeOption = ({ setActiveModal }) => {
         />
       </div>
       <div className="flex justify-end">
-        <button
+        <PreStudioBtn
           onClick={changeModal}
-          className="px-4 py-2 bg-jkitt-purple-500 text-white text-sm font-medium rounded-xl mt-[60px] mb-[76px]
-               disabled:bg-gray-300"
-          disabled={!activeCard} // Disable button until a card is selected
-        >
-          Next
-        </button>
+          btnClass={"lg:mt-[60px] lg:mb-[76px] my-10 disabled:bg-gray-300"}
+          cta={"Next"}
+          isNextBtn
+          disabled={!activeCard}
+        />
       </div>
     </section>
   );

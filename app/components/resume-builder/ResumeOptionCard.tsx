@@ -7,7 +7,7 @@ const ResumeOptionCard = ({
 }) => {
   return (
     <div
-      className={`w-[377px] max-sm:w-full min-h-[241px] h-[241px] rounded-[10px] border  ${
+      className={`w-[377px] max-lg:w-full min-h-[241px] h-[241px] rounded-[10px] border  ${
         isActive
           ? "border-jkitt-purple-500  shadow-[0_0_12px_rgba(128,90,213,0.6)]"
           : "border-jkitt-dark-200"

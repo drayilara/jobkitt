@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import WhitePlusIcon from "../icons/WhitePlusIcon";
 import GreenCheckMark from "../icons/GreenCheckMark";
 import PurpleLeftArrow from "../icons/PurpleLeftArrow";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import ImproveResumeToggleBtn from "./ImproveResumeToggleBtn";
+import PreStudioBtn from "./PreStudioBtn";
 
 const UploadResumeBox = ({ setActiveModal }) => {
   const {
@@ -19,39 +18,32 @@ const UploadResumeBox = ({ setActiveModal }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
-  const [fileType, setFileType] = useState<string | null>(null);
-  const [fileSizeError, setFileSizeError] = useState<string | null>(null);
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       const url = URL.createObjectURL(file);
       setFileUrl(url);
       setFileName(file.name);
-      setFileType(file.type);
-      setFileSizeError(null);
     }
   };
 
   const clearFile = () => {
     setFileUrl(null);
     setFileName(null);
-    setFileType(null);
     setValue("resume", null);
-    setFileSizeError(null);
   };
 
   const onSubmit = (data: any) => {
-    console.log("food");
     setIsLoading(true);
     // Simulate a task (e.g., API call)
     setTimeout(() => {
       console.log("Action confirmed!");
       setIsLoading(false);
-      setActiveModal(2);
+      setActiveModal("tailorResume");
     }, 2000);
   };
   return (
-    <section className="text-center w-full mt-[100px] px-[78px] max-sm:px-5 lg:min-w-[962px]">
+    <section className="text-center w-full lg:mt-[100px] mt-16 px-[78px] max-sm:px-5 max-xsm:px-3 lg:min-w-[962px]">
       <h2 className="text-[25px] text-jkitt-dark-500 font-semibold leading-[120%]">
         Upload and Enhance Your Resume
       </h2>
@@ -122,31 +114,31 @@ const UploadResumeBox = ({ setActiveModal }) => {
         {fileUrl && (
           <div className="flex gap-[15px]  items-center mt-[13px] sm:w-[377px] w-full">
             <ImproveResumeToggleBtn />
-            <span className="leading-[150%] text-xs font-medium text-jkitt-dark-200 self-start">
+            <span className="leading-[150%] text-xs font-medium text-jkitt-dark-200">
               Automatically improve your resume.
             </span>
           </div>
         )}
 
-        <div className=" mt-[58px] mb-[62px] flex justify-between w-full">
-          <button
+        <div className=" lg:mt-[58px] lg:mb-[62px] my-10 flex justify-between w-full">
+          <PreStudioBtn
+            onClick={() => setActiveModal("resumeOption")}
+            btnClass={" h-9 justify-center  flex items-center  gap-2"}
+            isIcon={<PurpleLeftArrow />}
+            cta={"Back"}
             type="button"
-            className="px-4 py-2 h-9 justify-center text-sm font-medium border border-jkitt-purple-500  text-jkitt-purple-500 rounded-xl flex items-center  gap-2 "
-            onClick={() => setActiveModal(0)}
-          >
-            <PurpleLeftArrow />
-            Back
-          </button>
+          />
 
           {fileUrl && (
-            <button
-              type="submit"
-              className="px-4 py-2 h-9 text-sm font-medium bg-jkitt-purple-500 text-white rounded-xl flex justify-center items-center"
+            <PreStudioBtn
+              onClick={() => {}}
+              btnClass={"h-9 flex justify-center items-center"}
+              cta={"Next"}
+              isNextBtn
+              isIcon={isLoading && <LoadingIcon />}
               disabled={isSubmitting}
-            >
-              {isLoading && <LoadingIcon />}
-              Next
-            </button>
+              type="submit"
+            />
           )}
         </div>
       </form>
