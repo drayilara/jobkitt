@@ -1,20 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
-import Stripe from "stripe";
+import stripe from "@/app/lib/payment-utilities/stripe-client";
 
-const stripe = new Stripe(process.env.STRIPE_SK, {
-  apiVersion: "2024-10-28.acacia",
-});
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
 export async function POST(request) {
   let event;
-  const sig = request.headers.get("stripe-signature");
+
+  // Get raw request body
   const rawBody = await request.text();
+  const signature = request.headers.get("Stripe-Signature") as string;
+
+  console.log("rawBody: ", rawBody);
+  console.log("signature: ", signature);
 
   try {
-    event = stripe.webhooks.constructEvent(rawBody, sig, webhookSecret);
+    event = stripe.webhooks.constructEvent(rawBody, signature, webhookSecret);
+    console.log("Webhook event:", event);
   } catch (err) {
+    console.error("Error verifying webhook signature:", err.message);
     return NextResponse.json(
       { error: "Webhook signature verification failed." },
       { status: 400 }
@@ -25,14 +29,22 @@ export async function POST(request) {
     try {
       const invoice = event.data.object;
       const subscriptionId = invoice.subscription;
-      const subscription = await stripe.subscriptions.retrieve(subscriptionId);
-      const userId = subscription.metadata?.userId;
 
-      await grantOneYearAccess(userId);
+      const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+
+      console.log("subscription: ", subscription);
+
+      // Example: Grant access or handle subscription logic here
+      /* const userId = subscription.metadata?.userId;
+      await grantOneYearAccess(userId); */
 
       return NextResponse.json({ success: true });
     } catch (err) {
-      return NextResponse.json({ error: "Failed to process event." }, { status: 500 });
+      console.error("Error processing event:", err.message);
+      return NextResponse.json(
+        { error: "Failed to process event." },
+        { status: 500 }
+      );
     }
   }
 

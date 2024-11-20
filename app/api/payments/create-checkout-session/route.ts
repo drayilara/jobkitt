@@ -1,9 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import Stripe from "stripe";
+import stripe from "@/app/lib/payment-utilities/stripe-client";
 
-const stripe = new Stripe(process.env.STRIPE_SK, {
-  apiVersion: "2024-10-28.acacia",
-});
 
 const annualSubPlan = process.env.ANNUAL_PRICE_ID
 

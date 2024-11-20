@@ -4,8 +4,9 @@ import React, { useEffect, useState } from "react";
 import Button from "@/app/components/shared/Button";
 import { useRouter } from "next/navigation";
 import { useSendSignInLinkToEmail } from "react-firebase-hooks/auth";
-import { actionCodeSettings, auth } from "@/firebase";
+import { actionCodeSettings, auth, firestore as db } from "@/firebase";
 import { isSignInWithEmailLink, signInWithEmailLink } from "firebase/auth";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 
 const VerifyAuthentication = () => {
   const router = useRouter();
@@ -25,20 +26,14 @@ const VerifyAuthentication = () => {
     }
   }, []);
 
-  
-
   const send_magic_link = async (email: string) => {
     try {
       const success = await sendSignInLinkToEmail(email, actionCodeSettings);
       if (success) {
-          localStorage.setItem(
-            "magicLinkEmailAddress",
-            email
-          );
-        //TODO: Probably show a toast to tell them link has been sent
+        localStorage.setItem("magicLinkEmailAddress", email);
+        // TODO: Probably show a toast to tell them the link has been sent
       }
     } catch (error) {
-      // TODO: Add a toast component
       console.log({ error });
     }
   };
@@ -54,6 +49,44 @@ const VerifyAuthentication = () => {
           window.location.href
         );
         if (result) {
+          const user = result.user;
+          const userDocRef = doc(db, "users", user.uid);
+          const userDoc = await getDoc(userDocRef);
+
+          // Check if the user is new by looking for the user document
+          if (!userDoc.exists()) {
+            const newUserPayload = {
+              google: {
+                email: user.email,
+                displayName: user.displayName,
+                photoURL: user.photoURL,
+                providerId: user.providerData[0]?.providerId || "email",
+              },
+              createdAt: new Date().toISOString(),
+              uid: user.uid,
+              boards: [],
+              todos: [],
+              jobs: [],
+              contacts: [],
+              docs: [],
+              // Payment-related fields
+              stripeCustomerId: null, // Will be updated when a Stripe customer is created
+              accessStarted: null, // Will be updated when access is granted
+              accessExpires: null, // Will be updated based on the plan purchased
+              activeAccess: false, // Initial value is false; updated upon payment
+              subscriptionIdForAnnualSubscribers: null, // For annual subscriptions only
+              planType: null, // "3-month", "6-month", "4-weeks", "annual", or "resource-only"
+              paymentHistory: [], // Will be populated with payment IDs over time
+              resources: [], // Will store purchased resources with details
+              lastPaymentDate: null,
+            };
+
+            await setDoc(userDocRef, newUserPayload);
+            console.log("New user added to Firestore:", newUserPayload);
+          } else {
+            console.log("Existing user:", userDoc.data());
+          }
+
           localStorage.removeItem("magicLinkEmailAddress");
           router.replace("/dashboard");
         }
@@ -65,7 +98,6 @@ const VerifyAuthentication = () => {
       console.log("Invalid sign-in link");
     }
   };
-
 
   useEffect(() => {
     if (email) {
@@ -101,11 +133,7 @@ const VerifyAuthentication = () => {
         </button>
       </p>
 
-      <Button
-        onClick={router.back}
-        type="submit"
-        colorScheme="primary"
-      >
+      <Button onClick={router.back} type="submit" colorScheme="primary">
         Change email
       </Button>
     </div>

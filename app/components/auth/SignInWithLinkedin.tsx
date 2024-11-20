@@ -6,7 +6,7 @@ import Button from "@/app/components/shared/Button";
 import axios from "axios";
 
 const client_id = "77kbq7qjigoz3p"
-const redirect_uri = "http://localhost:3000/auth/callback"
+const redirect_uri = "http://localhost:3000/auth/linkedin-callback"
 
 const SignInWithLinkedIn = () => {
   const startLinkedInSignIn = () => {
