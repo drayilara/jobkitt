@@ -1,5 +1,6 @@
 import { useForm } from "react-hook-form";
 import Image from "next/image";
+import PreStudioBtn from "./PreStudioBtn";
 
 const TailorResumeBox = () => {
   const {
@@ -11,11 +12,11 @@ const TailorResumeBox = () => {
 
   const onSubmit = (data: any) => {};
   return (
-    <section className="w-full mt-[66px] max-lg:mt-[88px] pl-[125px] pr-[78px] max-sm:px-5 lg:min-w-[962px]">
-      <h2 className="text-[25px] leading-[30px] text-jkitt-dark-500 font-semibold">
+    <section className="w-full mt-[66px] px-[52px] max-sm:px-5 max-xsm:px-3 lg:min-w-[962px]">
+      <h2 className="text-[25px] leading-[30px] text-jkitt-dark-500 font-semibold max-lg:text-center">
         Tailor Your Resume to Your Dream Job
       </h2>
-      <p className="text-jkitt-dark-300 text-base font-medium mt-1">
+      <p className="text-jkitt-dark-300 text-base font-medium mt-1 max-lg:text-center">
         Provide details about the job you’re targeting, and let our AI{" "}
         <br className="max-sm:hidden" /> craft a resume that highlights your
         most relevant skills and <br className="max-sm:hidden" />
@@ -45,20 +46,21 @@ const TailorResumeBox = () => {
             />
           </div>
         </section>
-        <div className="flex  mt-[26px] gap-[13px] mb-[196px]">
-          <button
+        <div className="flex  mt-[26px] gap-[13px] lg:mb-[196px] mb-12">
+          <PreStudioBtn
+            onClick={() => {}}
+            btnClass={"leading-[19.6px]"}
+            cta={"Go to studio"}
             type="submit"
-            className="px-4 py-2 bg-jkitt-purple-500 text-white rounded-xl text-sm font-medium leading-[19.6px] items-center"
+            isNextBtn
             disabled={isSubmitting}
-          >
-            Go to studio
-          </button>
-          <button
+          />
+          <PreStudioBtn
+            onClick={() => {}}
+            btnClass={" leading-[19.6px]"}
+            cta={"Skip"}
             type="button"
-            className="px-4 py-2  text-sm font-medium leading-[19.6px]  border border-jkitt-purple-500  text-jkitt-purple-500 rounded-xl "
-          >
-            Skip
-          </button>
+          />
         </div>
       </form>
     </section>

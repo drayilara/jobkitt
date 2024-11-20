@@ -7,7 +7,7 @@ import TailorResumeBox from "./TailorResumeBox";
 
 const PreStudioModalLayout = () => {
   const [isOpen, setIsOpen] = useState(true); // Modal state
-  const [activeModal, setActiveModal] = useState(0);
+  const [activeModal, setActiveModal] = useState("resumeOption");
 
   const handleCancel = () => {
     console.log("Action canceled!");
@@ -23,11 +23,11 @@ const PreStudioModalLayout = () => {
           handleCancel: handleCancel,
         }}
         children={
-          activeModal === 0 ? (
+          activeModal === "resumeOption" ? (
             <PreStudioResumeOption setActiveModal={setActiveModal} />
-          ) : activeModal === 1 ? (
+          ) : activeModal === "uploadResume" ? (
             <UploadResumeBox setActiveModal={setActiveModal} />
-          ) : activeModal === 2 ? (
+          ) : activeModal === "tailorResume" ? (
             <TailorResumeBox />
           ) : null
         }
