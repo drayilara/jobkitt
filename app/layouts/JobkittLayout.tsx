@@ -32,14 +32,14 @@ import {
   updateDoc,
   deleteDoc,
   arrayUnion,
-  arrayRemove
+  arrayRemove,
 } from "firebase/firestore";
 import useUser from "@/app/hooks/useUser";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { useKanban } from "@/app/context/KanbanContext";
-import { parseISO, compareDesc, formatISO } from 'date-fns';
-import _ from "lodash"
+import { parseISO, compareDesc, formatISO } from "date-fns";
+import _ from "lodash";
 import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
 import Pencil from "@/app/components/icons/Pencil";
 import DeleteBasket from "@/app/components/icons/DeleteBasket";
@@ -89,7 +89,6 @@ const initialBoardMappings = {
   columnOrder: ["column-1", "column-2", "column-3", "column-4", "column-5"],
 };
 
-
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
@@ -99,7 +98,7 @@ export default function JobKittLayout({ children }) {
   const [widenSidebar, setWidenSidebar] = useState(true);
   const [display, setDisplay] = useState("block");
   const [creatingBoard, setCreatingBoard] = useState(false);
-  const [allBoards, setAllBoards] = useState([])
+  const [allBoards, setAllBoards] = useState([]);
   const [openCreateBoardModal, setOpenCreateBoardModal] = useState(false);
   const [boardToManage, setBoardToManage] = useState({});
   const {
@@ -109,9 +108,8 @@ export default function JobKittLayout({ children }) {
   } = useForm({
     resolver: zodResolver(boardNameSchema),
   });
-  
-  const { user } = useUser();
 
+  const { user } = useUser();
 
   const router = useRouter();
   const {
@@ -122,7 +120,7 @@ export default function JobKittLayout({ children }) {
     handleCloseBasicInputModal,
     setConfirmationModalConfig,
     handleOpenConfirmModal,
-    handleCloseConfirmModal
+    handleCloseConfirmModal,
   } = useKanban();
 
   const [loadingRename, setLoadingRename] = useState(false);
@@ -138,93 +136,94 @@ export default function JobKittLayout({ children }) {
   });
 
   const handleRenameBoard = async (data) => {
-      let originalBoards;
-      try {
-        setLoadingRename(true)
-        const newName = data.renameBoard;
-        const boardId = boardToManage.id;
-        
-        // Step 1: Update the state
-        originalBoards = [...allBoards]; // Save the original state in case of an error
-        setAllBoards(prevBoards =>
-          prevBoards.map(board =>
-            board.id === boardId ? { ...board, name: newName } : board
-          )
-        );
+    let originalBoards;
+    try {
+      setLoadingRename(true);
+      const newName = data.renameBoard;
+      const boardId = boardToManage.id;
 
-        // Step 2: Update the database
-        const boardRef = doc(firestore, 'boards', boardId);
-        await updateDoc(boardRef, {
-          name: newName
-        });
+      // Step 1: Update the state
+      originalBoards = [...allBoards]; // Save the original state in case of an error
+      setAllBoards((prevBoards) =>
+        prevBoards.map((board) =>
+          board.id === boardId ? { ...board, name: newName } : board
+        )
+      );
 
-        console.log(`Board ${boardId} renamed to ${newName}`);
-        toast.success("Rename successful")
-        handleCloseBasicInputModal()
-      } catch (error) {
-        console.error("Error renaming board: ", error);
-        setAllBoards(originalBoards);
-        toast.error("Something went wrong")
-      } finally {
-        console.log("Rename board operation completed.");
-        setLoadingRename(false)
-      }
+      // Step 2: Update the database
+      const boardRef = doc(firestore, "boards", boardId);
+      await updateDoc(boardRef, {
+        name: newName,
+      });
+
+      console.log(`Board ${boardId} renamed to ${newName}`);
+      toast.success("Rename successful");
+      handleCloseBasicInputModal();
+    } catch (error) {
+      console.error("Error renaming board: ", error);
+      setAllBoards(originalBoards);
+      toast.error("Something went wrong");
+    } finally {
+      console.log("Rename board operation completed.");
+      setLoadingRename(false);
+    }
   };
 
   const handleDeleteBoard = async () => {
-  let originalBoards;
-  try {
-      setDeletingBoard(true)
-    const boardId = boardToManage.id
-    originalBoards = [...allBoards];
-    setAllBoards(prevBoards => prevBoards.filter(board => board.id !== boardId));
+    let originalBoards;
+    try {
+      setDeletingBoard(true);
+      const boardId = boardToManage.id;
+      originalBoards = [...allBoards];
+      setAllBoards((prevBoards) =>
+        prevBoards.filter((board) => board.id !== boardId)
+      );
 
-    
+      const boardRef = doc(firestore, "boards", boardId);
+      await deleteDoc(boardRef);
 
-    const boardRef = doc(firestore, 'boards', boardId);
-    await deleteDoc(boardRef);
-    
-    // Since setState is async, use the updated state for navigation
-    const remainingBoards = originalBoards.filter(board => board.id !== boardId);
-    const lastActiveBoard = remainingBoards.sort((a, b) => compareDesc(parseISO(a.lastActive), parseISO(b.lastActive)))[0];
+      // Since setState is async, use the updated state for navigation
+      const remainingBoards = originalBoards.filter(
+        (board) => board.id !== boardId
+      );
+      const lastActiveBoard = remainingBoards.sort((a, b) =>
+        compareDesc(parseISO(a.lastActive), parseISO(b.lastActive))
+      )[0];
 
-    console.log("Last active: ", lastActiveBoard)
+      console.log("Last active: ", lastActiveBoard);
 
-    /* 
+      /* 
     TO DO: Handle relationshipt deletions from other collections
     ?? Delete associated assets.
     
     */
 
-     const userDocRef = doc(firestore, 'users', user?.uid);
-    
+      const userDocRef = doc(firestore, "users", user?.uid);
+
       await updateDoc(userDocRef, {
-        boards: arrayRemove(boardId)
+        boards: arrayRemove(boardId),
       });
 
-
-      handleCloseConfirmModal()
-      toast.success("Board deleted successfully")
-    if (lastActiveBoard) {
-      setSelectedSidebar(lastActiveBoard.name)
-      router.push(`/boards/${lastActiveBoard.id}`);
-    } else if (remainingBoards.length > 0) {
-      setSelectedSidebar(remainingBoards[0].name)
-      router.push(`/boards/${remainingBoards[0].id}`);
+      handleCloseConfirmModal();
+      toast.success("Board deleted successfully");
+      if (lastActiveBoard) {
+        setSelectedSidebar(lastActiveBoard.name);
+        router.push(`/boards/${lastActiveBoard.id}`);
+      } else if (remainingBoards.length > 0) {
+        setSelectedSidebar(remainingBoards[0].name);
+        router.push(`/boards/${remainingBoards[0].id}`);
+      }
+    } catch (error) {
+      console.error("Error deleting board: ", error);
+      toast.error("Something went wrong");
+      setAllBoards(originalBoards);
+    } finally {
+      console.log("Delete board operation completed.");
+      setDeletingBoard(false);
     }
+  };
 
-  } catch (error) {
-    console.error("Error deleting board: ", error);
-    toast.error("Something went wrong")
-    setAllBoards(originalBoards);
-  } finally {
-    console.log("Delete board operation completed.");
-    setDeletingBoard(false)
-  }
-};
-
-
-    const basicInputModalConfig = {
+  const basicInputModalConfig = {
     title: `Rename ${_.capitalize(boardToManage.name)}`,
     cancelText: "Cancel",
     okText: "Rename",
@@ -258,43 +257,40 @@ export default function JobKittLayout({ children }) {
       ...prevConfig,
       errors: renameBoardErrors,
       loading: loadingRename,
-      title: `Rename ${_.capitalize(boardToManage.name)}`
+      title: `Rename ${_.capitalize(boardToManage.name)}`,
     }));
-
   }, [renameBoardErrors, loadingRename, boardToManage]);
 
   useEffect(() => {
-    setConfirmationModalConfig((prev) => (
-      {
-        ...prev,
-        loading: deletingBoard,
-        title: `Delete ${boardToManage.name}`
-      }
-    ))
+    setConfirmationModalConfig((prev) => ({
+      ...prev,
+      loading: deletingBoard,
+      title: `Delete ${boardToManage.name}`,
+    }));
   }, [deletingBoard]);
 
   const main = [
-  {
-    name: "Resume builder",
-    href: "#",
-    current: true,
-    icon: ResumeBuilderIcon,
-    onClick: () => {
-      setSelectedSidebar("Resume builder")
-      router.push("/resume-builder");
-    }
-  },
-  {
-    name: "Cover letter builder",
-    href: "#",
-    current: false,
-    icon: CoverLetterGeneratorIcon,
-    onClick: () => {
-      setSelectedSidebar("Cover letter builder")
-      router.push("/cover-letter");
-    }
-  },
-  /* 
+    {
+      name: "Resume builder",
+      href: "#",
+      current: true,
+      icon: ResumeBuilderIcon,
+      onClick: () => {
+        setSelectedSidebar("Resume builder");
+        router.push("/resume-builder");
+      },
+    },
+    {
+      name: "Cover letter builder",
+      href: "#",
+      current: false,
+      icon: CoverLetterGeneratorIcon,
+      onClick: () => {
+        setSelectedSidebar("Cover letter builder");
+        router.push("/cover-letter");
+      },
+    },
+    /* 
     {
     name: "Profile builder",
     href: "#",
@@ -305,86 +301,84 @@ export default function JobKittLayout({ children }) {
       router.push("/profile-builder");
     }
   }, */
-  {
-    name: "Settings",
-    href: "#",
-    current: false,
-    icon: SettingsIcon,
-    onClick: () => {
-      setSelectedSidebar("Settings")
-      router.push("/settings");
+    {
+      name: "Settings",
+      href: "#",
+      current: false,
+      icon: SettingsIcon,
+      onClick: () => {
+        setSelectedSidebar("Settings");
+        router.push("/settings");
+      },
+    },
+  ];
+
+  const handleOpenCreateBoardModal = () => {
+    setSidebarOpen(false);
+    setOpenCreateBoardModal(true);
+  };
+
+  const updateLastActiveBoard = async (boardId) => {
+    try {
+      const boardRef = doc(firestore, "boards", boardId);
+      await updateDoc(boardRef, {
+        lastActive: formatISO(new Date()),
+      });
+    } catch (error) {
+      console.error("Error updating last active board: ", error);
     }
-  },
-];
+  };
 
- const handleOpenCreateBoardModal = () => {
-    setSidebarOpen(false)
-    setOpenCreateBoardModal(true)
- }
+  const fetchBoards = async (initialLoad = true) => {
+    try {
+      const boardsCollection = collection(firestore, "boards");
+      const boardsSnapshot = await getDocs(boardsCollection);
 
+      const boards = boardsSnapshot.docs.map((doc) => ({
+        id: doc.id,
+        name: doc.data().name,
+        icon: BriefCaseIcon,
+        lastActive: doc.data().lastActive ? doc.data().lastActive : null,
+        onClick: async () => {
+          const boardId = doc.id;
+          setSelectedSidebar(doc.data().name);
+          await updateLastActiveBoard(boardId);
+          router.push(`/boards/${boardId}`);
+        },
+      }));
 
-const updateLastActiveBoard = async (boardId) => {
-  try {
-    const boardRef = doc(firestore, 'boards', boardId);
-    await updateDoc(boardRef, {
-      lastActive: formatISO(new Date())
-    });
-  } catch (error) {
-    console.error("Error updating last active board: ", error);
-  }
-};
+      boards.sort((a, b) => {
+        if (a.lastActive && b.lastActive) {
+          return compareDesc(parseISO(a.lastActive), parseISO(b.lastActive));
+        } else if (a.lastActive) {
+          return -1;
+        } else if (b.lastActive) {
+          return 1;
+        } else {
+          return 0;
+        }
+      });
 
-const fetchBoards = async (initialLoad = true) => {
-  try {
-    const boardsCollection = collection(firestore, 'boards');
-    const boardsSnapshot = await getDocs(boardsCollection);
-    
-    const boards = boardsSnapshot.docs.map(doc => ({
-      id: doc.id,
-      name: doc.data().name,
-      icon: BriefCaseIcon,
-      lastActive: doc.data().lastActive ? doc.data().lastActive : null,
-      onClick: async () => {
-        const boardId = doc.id;
-        setSelectedSidebar(doc.data().name);
-        await updateLastActiveBoard(boardId);
-        router.push(`/boards/${boardId}`)
-      }
-    }))
-
-    boards.sort((a, b) => {
-      if (a.lastActive && b.lastActive) {
-        return compareDesc(parseISO(a.lastActive), parseISO(b.lastActive));
-      } else if (a.lastActive) {
-        return -1;
-      } else if (b.lastActive) {
-        return 1;
-      } else {
-        return 0;
-      }
-    });
-
-    // Push to the latest active board
-    if(initialLoad) {
+      // Push to the latest active board
+      if (initialLoad) {
         if (boards.length > 0) {
-        const latestBoard = boards[0];
-        setSelectedSidebar(latestBoard.name);
-        router.push(`/boards/${latestBoard.id}`);
-      } else if (boards.length === 1) {
-        const onlyBoard = boards[0];
-        setSelectedSidebar(onlyBoard.name);
-        router.push(`/boards/${onlyBoard.id}`);
+          const latestBoard = boards[0];
+          setSelectedSidebar(latestBoard.name);
+          router.push(`/boards/${latestBoard.id}`);
+        } else if (boards.length === 1) {
+          const onlyBoard = boards[0];
+          setSelectedSidebar(onlyBoard.name);
+          router.push(`/boards/${onlyBoard.id}`);
+        }
       }
-    }
-    
 
-    console.log(boards);
-    return boards;
-  } catch (error) {
-    console.error("Error fetching boards: ", error);
-    return [];
-  }
-};
+      console.log(boards);
+      return boards;
+    } catch (error) {
+      console.error("Error fetching boards: ", error);
+      return [];
+    }
+  };
 
   const handleCreateNewBoard = async (data) => {
     try {
@@ -410,9 +404,8 @@ const fetchBoards = async (initialLoad = true) => {
       const userDocRef = doc(firestore, "users", user?.uid);
 
       await updateDoc(userDocRef, {
-      boards: arrayUnion(docRef.id)
+        boards: arrayUnion(docRef.id),
       });
-
 
       // Log and return the ID of the newly created board
       console.log("new id: ", docRef.id);
@@ -420,8 +413,8 @@ const fetchBoards = async (initialLoad = true) => {
       setOpenCreateBoardModal(false);
       const boards = await fetchBoards(false);
       setAllBoards(boards);
-      setSelectedSidebar(boardName)
-      router.push(`/boards/${docRef.id}`)
+      setSelectedSidebar(boardName);
+      router.push(`/boards/${docRef.id}`);
     } catch (error) {
       console.error("Error adding new board: ", error);
       toast.error("Could not create the board");
@@ -465,8 +458,7 @@ const fetchBoards = async (initialLoad = true) => {
     pressed: { scale: 0.95 },
   };
 
-
-    /* useEffect(() => {
+  /* useEffect(() => {
     const fetchBoardData = async () => {
       const boards = await fetchBoards(true);
       setAllBoards(boards);
@@ -481,9 +473,8 @@ const fetchBoards = async (initialLoad = true) => {
       icon: Pencil,
       styles: "text-jkitt-dark-200",
       onClick: () => {
-        setSidebarOpen(false)
-        handleOpenBasicInputModal(basicInputModalConfig)
-        
+        setSidebarOpen(false);
+        handleOpenBasicInputModal(basicInputModalConfig);
       },
     },
     {
@@ -491,15 +482,15 @@ const fetchBoards = async (initialLoad = true) => {
       icon: DeleteBasket,
       styles: "text-jkitt-flame-100",
       onClick: () => {
-        setSidebarOpen(false)
-        handleOpenConfirmModal(confirmationModalConfig)
+        setSidebarOpen(false);
+        handleOpenConfirmModal(confirmationModalConfig);
       },
     },
   ];
 
   const handleManageBoard = (data) => {
-    setBoardToManage(data)
-  }
+    setBoardToManage(data);
+  };
 
   return (
     <>
@@ -578,24 +569,27 @@ const fetchBoards = async (initialLoad = true) => {
                         <li>
                           <div className="section">
                             <ul className="space-y-[12px]">
-                              {main.map(({name, icon: Icon, onClick }, index) => (
-                                <div
-                                  className={`flex gap-[8px] p-[8px] ${
-                                    selectedSidebar === name && "bg-jkitt-purple-50"
-                                  } rounded-[12px] cursor-pointer`}
-                                  onClick={onClick}
-                                >
-                                  <Icon selected={selectedSidebar === name} />
-                                  <p
-                                    className={`${
+                              {main.map(
+                                ({ name, icon: Icon, onClick }, index) => (
+                                  <div
+                                    className={`flex gap-[8px] p-[8px] ${
                                       selectedSidebar === name &&
-                                      "text-jkitt-purple-500"
-                                    } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
+                                      "bg-jkitt-purple-50"
+                                    } rounded-[12px] cursor-pointer`}
+                                    onClick={onClick}
                                   >
-                                    {name}
-                                  </p>
-                                </div>
-                              ))}
+                                    <Icon selected={selectedSidebar === name} />
+                                    <p
+                                      className={`${
+                                        selectedSidebar === name &&
+                                        "text-jkitt-purple-500"
+                                      } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
+                                    >
+                                      {name}
+                                    </p>
+                                  </div>
+                                )
+                              )}
                             </ul>
                           </div>
                         </li>
@@ -653,7 +647,6 @@ const fetchBoards = async (initialLoad = true) => {
                             </ul>
                           </div>
                         </li> */}
-
 
                         <li className="mt-auto">
                           <div className="top flex gap-[8px] w-full">
@@ -753,7 +746,8 @@ const fetchBoards = async (initialLoad = true) => {
                           {!widenSidebar && (
                             <motion.p
                               className={`${
-                                selectedSidebar === name && "text-jkitt-purple-500"
+                                selectedSidebar === name &&
+                                "text-jkitt-purple-500"
                               } text-[14px] font-[500] leading-[19.6px] cursor-pointer w-full`}
                               initial={{ opacity: 1, y: 0 }}
                               animate={{
@@ -779,7 +773,6 @@ const fetchBoards = async (initialLoad = true) => {
                   >
                     {/* DESKTOP: Current location of boards UI sidebar, turn on when you are back to this feature */}
 
-
                     {/* <motion.div
                       initial={{ opacity: 1, x: 0 }}
                       animate={{
@@ -798,7 +791,6 @@ const fetchBoards = async (initialLoad = true) => {
                       </div>
                     </motion.div> */}
 
-                    
                     {/* <ul className="space-y-[12px] max-h-[350px] min-h-[350px] overflow-y-scroll">
                       {allBoards.map(({name, icon: Icon, onClick, id }, index) => (
                             <div
@@ -844,7 +836,6 @@ const fetchBoards = async (initialLoad = true) => {
                             </div>      
                       ))}
                     </ul> */}
-
                   </motion.div>
                 </div>
               </div>
@@ -964,8 +955,8 @@ const fetchBoards = async (initialLoad = true) => {
                 onAnimationComplete={onAnimationComplete}
                 initial={{ opacity: 1, x: 0 }}
                 animate={{
-                  opacity: widenSidebar ? 0 : 1,
-                  x: widenSidebar ? 20 : 0,
+                  opacity: 1,
+                  x: 0,
                 }}
                 transition={{ duration: 0.5 }}
               >
@@ -979,9 +970,9 @@ const fetchBoards = async (initialLoad = true) => {
               </motion.div>
             </div>
           </div>
-            <main className="min-w-full min-h-full bg-white p-[40px] lg:px-[128px] lg:py-[64px]">
-              {children}
-            </main>
+          <main className="min-w-full min-h-full bg-white p-[40px] lg:px-[128px] lg:py-[64px]">
+            {children}
+          </main>
         </div>
       </div>
     </>
