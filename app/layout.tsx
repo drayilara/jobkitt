@@ -45,17 +45,6 @@ export default function RootLayout({
     return;
   }
 
-  useEffect(() => {
-    // Ensure the HubSpot script is loaded
-    const script = document.getElementById("hs-script-loader");
-    if (script) {
-      script.onload = () => {
-        // Initialize HubSpot functionalities if needed
-        console.log("the hs script loaded")
-      };
-    }
-  }, []);
-
   const currentPage = usePathSegment(0) || "landing";
   const shouldWrapWithLayout =
     !pagesThatDoNotShareGlobalLayout.includes(currentPage);
@@ -75,14 +64,9 @@ export default function RootLayout({
           </KanbanProvider>
         </IsClientCtxProvider>
         <Toaster position="top-center" />
-
-        <Script
-          id="hs-script-loader"
-          strategy="afterInteractive"
-          src="//js-na1.hs-scripts.com/52764942.js"
-          async
-          defer
-        />
+        
+        
+        
       </body>
     </html>
   );
