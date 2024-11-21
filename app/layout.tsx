@@ -79,7 +79,7 @@ export default function RootLayout({
         <Script
           id="hs-script-loader"
           strategy="afterInteractive"
-          src="//js-na1.hs-scripts.com/48242194.js"
+          src="//js-na1.hs-scripts.com/52764942.js"
           async
           defer
         />
