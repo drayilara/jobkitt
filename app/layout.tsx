@@ -9,9 +9,10 @@ import { Toaster } from "react-hot-toast";
 import Spinner from "@/app/components/shared/Spinner";
 import { IsClientCtxProvider } from "./context/IsClientContext";
 import { KanbanProvider } from "@/app/context/KanbanContext";
-import useUser from "@/app/hooks/useUser"
-import useNavigation from "@/app/hooks/useNavigation"
-
+import useUser from "@/app/hooks/useUser";
+import useNavigation from "@/app/hooks/useNavigation";
+import Script from "next/script";
+import { useEffect } from "react";
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
@@ -33,19 +34,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
   const { loading, user } = useUser();
   const navigateTo = useNavigation();
-  const page = usePathSegment(0)
-
+  const page = usePathSegment(0);
 
   const isProtected = protectedPages.includes(page);
 
-  if(!loading && !user && isProtected) {
-    navigateTo("/sign-in")
+  if (!loading && !user && isProtected) {
+    navigateTo("/sign-in");
     return;
-  } 
-
+  }
 
   const currentPage = usePathSegment(0) || "landing";
   const shouldWrapWithLayout =
@@ -63,9 +61,12 @@ export default function RootLayout({
               )}
               <Spinner />
             </SpinnerProvider>
-           </KanbanProvider>
+          </KanbanProvider>
         </IsClientCtxProvider>
         <Toaster position="top-center" />
+        
+        
+        
       </body>
     </html>
   );
