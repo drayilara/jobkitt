@@ -2,9 +2,14 @@
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { AnimatePresence, motion } from "framer-motion";
 import CancelIcon from "@/app/components/icons/Cancel";
+import PreStudioResumeOption from "./PreStudioResumeOption";
+import UploadResumeBox from "./UploadResumeBox";
+import TailorResumeBox from "./TailorResumeBox";
+import { useState } from "react";
 
-export default function PreStudioModalContainer({ open, config, children }) {
+export default function PreStudioModalContainer({ open, config }) {
   const { handleCancel } = config;
+  const [activeModal, setActiveModal] = useState("resumeOption");
 
   return (
     <AnimatePresence>
@@ -33,9 +38,13 @@ export default function PreStudioModalContainer({ open, config, children }) {
                 </div>
               </div>
               <div className="w-full flex justify-center items-center">
-                {
-                  children //children element
-                }
+                {activeModal === "resumeOption" ? (
+                  <PreStudioResumeOption setActiveModal={setActiveModal} />
+                ) : activeModal === "uploadResume" ? (
+                  <UploadResumeBox setActiveModal={setActiveModal} />
+                ) : activeModal === "tailorResume" ? (
+                  <TailorResumeBox />
+                ) : null}
               </div>
             </DialogPanel>
           </div>
