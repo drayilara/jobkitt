@@ -55,12 +55,6 @@ const TailorResumeBox = () => {
             isNextBtn
             disabled={isSubmitting}
           />
-          <PreStudioBtn
-            onClick={() => {}}
-            btnClass={" leading-[19.6px]"}
-            cta={"Skip"}
-            type="button"
-          />
         </div>
       </form>
     </section>
