@@ -38,7 +38,7 @@ const TailorResumeBox = () => {
           </div>
           <div>
             <Image
-              className="flex-shrink-0 max-lg:hidden"
+              className=" max-lg:hidden"
               src={"/assets/icons/prestudio_flow_icon.svg"}
               alt="gif"
               width={300}
@@ -55,12 +55,12 @@ const TailorResumeBox = () => {
             isNextBtn
             disabled={isSubmitting}
           />
-          <PreStudioBtn
+          {/* <PreStudioBtn
             onClick={() => {}}
             btnClass={" leading-[19.6px]"}
             cta={"Skip"}
             type="button"
-          />
+          /> */}
         </div>
       </form>
     </section>
