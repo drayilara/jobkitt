@@ -7,6 +7,7 @@ import PurpleLeftArrow from "../icons/PurpleLeftArrow";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import ImproveResumeToggleBtn from "./ImproveResumeToggleBtn";
 import PreStudioBtn from "./PreStudioBtn";
+import { Tooltip } from "react-tooltip";
 
 const UploadResumeBox = ({ setActiveModal }) => {
   const {
@@ -112,9 +113,14 @@ const UploadResumeBox = ({ setActiveModal }) => {
           )}
         </div>
         {fileUrl && (
-          <div className="flex gap-[15px]  items-center mt-[13px] sm:w-[377px] w-full">
+          <div
+            className="flex gap-[15px]  items-center mt-[13px] sm:w-[377px] w-full"
+            data-tooltip-id="resume-improvement-ttip"
+            data-tooltip-content="We will make every single section the best version it can be."
+          >
+            <Tooltip id="resume-improvement-ttip" />
             <ImproveResumeToggleBtn />
-            <span className="leading-[150%] text-xs font-medium text-jkitt-dark-200">
+            <span className="leading-[150%] text-sm font-medium text-jkitt-dark-500">
               Automatically improve your resume.
             </span>
           </div>

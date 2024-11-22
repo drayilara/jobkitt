@@ -45,6 +45,7 @@
     "react-hook-form": "^7.51.5",
     "react-hot-toast": "^2.4.1",
     "react-pdf": "^9.1.0",
+    "react-tooltip": "^5.28.0",
     "stripe": "^17.3.1",
     "tailwind-merge": "^2.3.0",
     "tailwindcss-animate": "^1.0.7",
