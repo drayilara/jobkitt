@@ -39,10 +39,10 @@ const TailorResumeBox = () => {
           <div>
             <Image
               className="flex-shrink-0 max-lg:hidden"
-              src={"/assets/icons/document_gif.gif"}
+              src={"/assets/icons/prestudio_flow_icon.svg"}
               alt="gif"
-              width={191}
-              height={191}
+              width={300}
+              height={300}
             />
           </div>
         </section>
