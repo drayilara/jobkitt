@@ -20,7 +20,7 @@ const PreStudioResumeOption = ({ setActiveModal }) => {
         Start Building Your Perfect Resume
       </h2>
       <p className="text-jkitt-dark-300 font-medium mt-1 text-base">
-        Choose how you’d like to begin: build from scratch or{" "}
+        Choose how you’d like to begin, build from scratch or{" "}
         <br className="max-sm:hidden" /> upload an existing resume for quick
         editing.
       </p>

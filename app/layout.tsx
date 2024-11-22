@@ -2,6 +2,7 @@
 
 import { Figtree } from "next/font/google";
 import "./globals.css";
+import "react-tooltip/dist/react-tooltip.css";
 import { SpinnerProvider } from "@/app/context/SpinnerContext";
 import JobKittLayout from "@/app/layouts/JobkittLayout";
 import usePathSegment from "@/app/hooks/usePathSegment";
@@ -11,8 +12,6 @@ import { IsClientCtxProvider } from "./context/IsClientContext";
 import { KanbanProvider } from "@/app/context/KanbanContext";
 import useUser from "@/app/hooks/useUser";
 import useNavigation from "@/app/hooks/useNavigation";
-import Script from "next/script";
-import { useEffect } from "react";
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
