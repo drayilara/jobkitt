@@ -30,6 +30,15 @@ const InputField: React.FC<InputFieldProps> = ({
       </label>
 
       <div className="flex items-center w-full">
+        {type === "textarea" ? (
+        <textarea
+          autoFocus={auto_focus}
+          placeholder={place_holder}
+          id={name}
+          {...register}
+          className={`py-[8px] min-h-[150px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px]`}
+        />
+      ) : (
         <input
           autoFocus={auto_focus}
           placeholder={place_holder}
@@ -38,6 +47,7 @@ const InputField: React.FC<InputFieldProps> = ({
           {...register}
           className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px]`}
         />
+      )}
 
         {rightIconPath && (
           <Image
