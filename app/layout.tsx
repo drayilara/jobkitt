@@ -13,7 +13,7 @@ import { KanbanProvider } from "@/app/context/KanbanContext";
 import useUser from "@/app/hooks/useUser";
 import useNavigation from "@/app/hooks/useNavigation";
 import Script from 'next/script';
-import { useEffect } from "react";
+import SupportWidget from "@/app/components/shared/GlobalSupportWidget";
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
@@ -39,6 +39,7 @@ export default function RootLayout({
   const navigateTo = useNavigation();
   const page = usePathSegment(0);
 
+  
   const isProtected = protectedPages.includes(page);
 
   if (!loading && !user && isProtected) {
@@ -83,6 +84,7 @@ export default function RootLayout({
           `,
           }}
         />
+        <SupportWidget />
       </body>
     </html>
   );
