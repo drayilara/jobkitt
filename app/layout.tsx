@@ -12,6 +12,8 @@ import { IsClientCtxProvider } from "./context/IsClientContext";
 import { KanbanProvider } from "@/app/context/KanbanContext";
 import useUser from "@/app/hooks/useUser";
 import useNavigation from "@/app/hooks/useNavigation";
+import Script from 'next/script';
+import { useEffect } from "react";
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
@@ -63,9 +65,24 @@ export default function RootLayout({
           </KanbanProvider>
         </IsClientCtxProvider>
         <Toaster position="top-center" />
-        
-        
-        
+
+        <Script
+          id="crisp-chat"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+            window.$crisp = [];
+            window.CRISP_WEBSITE_ID = "8bfe06a8-c9a9-4df9-9983-92eef3967da9";
+            (function() {
+              var d = document;
+              var s = d.createElement("script");
+              s.src = "https://client.crisp.chat/l.js";
+              s.async = 1;
+              d.getElementsByTagName("head")[0].appendChild(s);
+            })();
+          `,
+          }}
+        />
       </body>
     </html>
   );
