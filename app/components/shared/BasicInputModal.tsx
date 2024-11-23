@@ -54,7 +54,7 @@ export default function BasicInputModal({ open, config }) {
                     </div>
                   </div>
                   <div className="text-center sm:mt-0 sm:text-left">
-                    <div className="mt-[16px] mb-[36px]">
+                    <div className="mt-[16px] mb-[36px] space-y-2">
                       {fields.map(({ label, name, placeholder, type }) => (
                         <InputField
                           type={type}
