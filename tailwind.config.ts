@@ -112,6 +112,8 @@ const config: Config = {
         "jkitt-forest-50": "#eff9e7",
         "jkitt-forest-100": "#62c611",
         "jkitt-forest-200": "#295307",
+        'gradient-purple-start': '#6B41F6',
+        'gradient-purple-end': '#8967F8',
       },
     },
   },
