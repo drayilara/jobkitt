@@ -2,6 +2,7 @@
 
 import { Figtree } from "next/font/google";
 import "./globals.css";
+import "react-tooltip/dist/react-tooltip.css";
 import { SpinnerProvider } from "@/app/context/SpinnerContext";
 import JobKittLayout from "@/app/layouts/JobkittLayout";
 import usePathSegment from "@/app/hooks/usePathSegment";
@@ -11,8 +12,8 @@ import { IsClientCtxProvider } from "./context/IsClientContext";
 import { KanbanProvider } from "@/app/context/KanbanContext";
 import useUser from "@/app/hooks/useUser";
 import useNavigation from "@/app/hooks/useNavigation";
-import Script from "next/script";
-import { useEffect } from "react";
+import Script from 'next/script';
+import SupportWidget from "@/app/components/shared/GlobalSupportWidget";
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
@@ -38,6 +39,7 @@ export default function RootLayout({
   const navigateTo = useNavigation();
   const page = usePathSegment(0);
 
+  
   const isProtected = protectedPages.includes(page);
 
   if (!loading && !user && isProtected) {
@@ -64,9 +66,25 @@ export default function RootLayout({
           </KanbanProvider>
         </IsClientCtxProvider>
         <Toaster position="top-center" />
-        
-        
-        
+
+        <Script
+          id="crisp-chat"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+            window.$crisp = [];
+            window.CRISP_WEBSITE_ID = "8bfe06a8-c9a9-4df9-9983-92eef3967da9";
+            (function() {
+              var d = document;
+              var s = d.createElement("script");
+              s.src = "https://client.crisp.chat/l.js";
+              s.async = 1;
+              d.getElementsByTagName("head")[0].appendChild(s);
+            })();
+          `,
+          }}
+        />
+        <SupportWidget />
       </body>
     </html>
   );
