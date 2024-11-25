@@ -12,6 +12,13 @@
   .auth_selling_point_area {
     background: linear-gradient(180deg, #6b41f6 0%, #8967f8 132.32%);
   }
+  .text-gradient {
+    background: var(--primary-grad, linear-gradient(180deg, #6B41F6 0%, #8967F8 100%));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 }
 
 .previewer-div{
