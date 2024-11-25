@@ -1,8 +1,8 @@
 import { useState } from "react";
-import SmallGlodeIcon from "../icons/SmallGlodeIcon";
 import UploadResumeIcon from "../icons/UploadResumeIcon";
 import ResumeOptionCard from "./ResumeOptionCard";
 import PreStudioBtn from "./PreStudioBtn";
+import DocumentWithPlusIcon from "../shared/DocumentWithPlusIcon";
 
 const PreStudioResumeOption = ({ setActiveModal }) => {
   const [activeCard, setActiveCard] = useState(null);
@@ -26,7 +26,7 @@ const PreStudioResumeOption = ({ setActiveModal }) => {
       </p>
       <div className="sm:mt-[61px] mt-12 flex justify-between max-lg:flex-col gap-[52px] w-full">
         <ResumeOptionCard
-          icon={<SmallGlodeIcon />}
+          icon={<DocumentWithPlusIcon />}
           title={"Build From Scratch"}
           description={"Create your own resume using our studio platform."}
           isActive={activeCard === "build"}
