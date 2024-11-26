@@ -81,7 +81,7 @@ export default function RootLayout({
           `,
           }}
         />
-        <SupportWidget />
+        {/* <SupportWidget /> */}
       </body>
     </html>
   );

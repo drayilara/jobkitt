@@ -16,7 +16,7 @@ const ResumeStudio = () => {
         </FormPaneWrapper>
 
         <PreviewWrapper>
-          <p>hello</p>
+          <p></p>
         </PreviewWrapper>
 
         <TemplatePaneWrapper>
