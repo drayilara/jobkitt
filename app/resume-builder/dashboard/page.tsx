@@ -1,4 +1,4 @@
-import PreStudioModalLayout from "../../components/resume-builder/PreStudioModalLayout";
+import PreStudioModalLayout from "@/app/components/resume-builder/dashboard/PreStudioModalLayout";
 
 const page = () => {
   return (

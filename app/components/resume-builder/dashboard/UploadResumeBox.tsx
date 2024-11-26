@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import Image from "next/image";
-import WhitePlusIcon from "../icons/WhitePlusIcon";
-import GreenCheckMark from "../icons/GreenCheckMark";
-import PurpleLeftArrow from "../icons/PurpleLeftArrow";
-import LoadingIcon from "@/app/components/icons/LoadingIcon";
+import WhitePlusIcon from "../../icons/WhitePlusIcon";
+import GreenCheckMark from "../../icons/GreenCheckMark";
 import ImproveResumeToggleBtn from "./ImproveResumeToggleBtn";
-import PreStudioBtn from "./PreStudioBtn";
 import { Tooltip } from "react-tooltip";
+import Button from "../../shared/Button";
 
 const UploadResumeBox = ({ setActiveModal }) => {
   const {
@@ -86,13 +84,12 @@ const UploadResumeBox = ({ setActiveModal }) => {
                   {fileName}
                 </span>
               </div>
-              <button
-                type="button"
-                className="px-8 py-2 h-10 bg-jkitt-purple-500 text-white rounded-xl font-semibold "
+              <div
+                className="px-8 py-2 h-10 bg-gradient-to-b from-[#6B41F6] to-[#8967F8] text-white rounded-xl font-semibold flex items-center justify-center"
                 onClick={clearFile}
               >
                 Change
-              </button>
+              </div>
             </div>
           ) : (
             <div className="flex flex-col  items-center justify-center gap-3 ">
@@ -102,7 +99,7 @@ const UploadResumeBox = ({ setActiveModal }) => {
               <p className="text-sm text-jkitt-dark-200 font-medium">
                 Drag or drop files from your computer.
               </p>
-              <div className="px-8 py-2 h-10 bg-jkitt-purple-500 text-white rounded-xl flex items-center justify-center  gap-2 font-semibold text-sm">
+              <div className="px-8 py-2 h-10 bg-gradient-to-b from-[#6B41F6] to-[#8967F8] text-white rounded-xl flex items-center justify-center  gap-2 font-semibold text-sm">
                 <WhitePlusIcon />
                 <span> Browse</span>
               </div>
@@ -127,24 +124,28 @@ const UploadResumeBox = ({ setActiveModal }) => {
         )}
 
         <div className=" lg:mt-[58px] lg:mb-[62px] my-10 flex justify-between w-full">
-          <PreStudioBtn
-            onClick={() => setActiveModal("resumeOption")}
-            btnClass={" h-9 justify-center  flex items-center  gap-2"}
-            isIcon={<PurpleLeftArrow />}
-            cta={"Back"}
+          <Button
             type="button"
-          />
+            colorScheme={"transparent"}
+            onClick={() => setActiveModal("resumeOption")}
+            disabled={isSubmitting}
+            iconPath="/assets/icons/purple_left_arrow.svg"
+            iconPosition="left"
+          >
+            Back
+          </Button>
 
           {fileUrl && (
-            <PreStudioBtn
-              onClick={() => {}}
-              btnClass={"h-9 flex justify-center items-center"}
-              cta={"Next"}
-              isNextBtn
-              isIcon={isLoading && <LoadingIcon />}
-              disabled={isSubmitting}
+            <Button
               type="submit"
-            />
+              colorScheme={"primary"}
+              onClick={() => {}}
+              disabled={isSubmitting}
+              iconPath={isLoading ? "/assets/icons/spinner.gif" : ""}
+              iconPosition="left"
+            >
+              Next
+            </Button>
           )}
         </div>
       </form>

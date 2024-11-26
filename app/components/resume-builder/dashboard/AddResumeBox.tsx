@@ -1,4 +1,4 @@
-import WhitePlusIcon from "../icons/WhitePlusIcon";
+import WhitePlusIcon from "../../icons/WhitePlusIcon";
 
 const AddResumeBox = ({ onClick }) => {
   return (

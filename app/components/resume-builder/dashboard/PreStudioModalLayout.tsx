@@ -1,11 +1,11 @@
 "use client";
-import FolderDirectoryCont from "../shared/FolderDirectoryCont";
-import GreyResumeBuilderIcon from "../icons/GreyResumeBuilderIcon";
+import FolderDirectoryCont from "../../shared/FolderDirectoryCont";
+import GreyResumeBuilderIcon from "../../icons/GreyResumeBuilderIcon";
 import { useState } from "react";
 import PreStudioModalContainer from "./PreStudioModalContainer";
 import EmptyResumeBox from "./EmptyResumeBox";
 import PopulatedResumeBox from "./PopulatedResumeBox";
-import Button from "../shared/Button";
+import Button from "../../shared/Button";
 
 const resumes = [
   { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },

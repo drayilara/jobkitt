@@ -1,11 +1,11 @@
-import DropDownIcon from "../icons/DropDownIcon";
-import Pencil from "../icons/Pencil";
-import RenamePencil from "../icons/RenamePencil";
-import DeleteTrashIcon from "../icons/DeleteTrashIcon";
-import OptionsDropdown from "../shared/OptionsDropdown";
-import EllipsisButton from "../shared/EllipsisButton";
-import PdfIcon from "../icons/PdfIcon";
-import DocxIcon from "../icons/DocxIcon";
+import DropDownIcon from "../../icons/DropDownIcon";
+import Pencil from "../../icons/Pencil";
+import RenamePencil from "../../icons/RenamePencil";
+import DeleteTrashIcon from "../../icons/DeleteTrashIcon";
+import OptionsDropdown from "../../shared/OptionsDropdown";
+import EllipsisButton from "../../shared/EllipsisButton";
+import PdfIcon from "../../icons/PdfIcon";
+import DocxIcon from "../../icons/DocxIcon";
 
 const PreviewResumeBox = ({ resumePreview, resumeTitle }) => {
   const downloadOptions = [

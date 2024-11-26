@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import Image from "next/image";
-import PreStudioBtn from "./PreStudioBtn";
+import Button from "../../shared/Button";
 
 const TailorResumeBox = () => {
   const {
@@ -47,14 +47,14 @@ const TailorResumeBox = () => {
           </div>
         </section>
         <div className="flex  mt-[26px] gap-[13px] lg:mb-[196px] mb-12">
-          <PreStudioBtn
-            onClick={() => {}}
-            btnClass={"leading-[19.6px]"}
-            cta={"Go to studio"}
+          <Button
             type="submit"
-            isNextBtn
+            colorScheme={"primary"}
+            onClick={() => {}}
             disabled={isSubmitting}
-          />
+          >
+            Go to studio
+          </Button>
         </div>
       </form>
     </section>
