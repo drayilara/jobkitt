@@ -16,14 +16,14 @@ const HeaderLogoAndSavingSection = () => {
       <div className="flex items-center space-x-[12px] text-[14px] font-[500] text-jkitt-dark-200">
         <span>Resume Builder</span>
         <span>/</span>
-        <div className="flex items-center ">
+        <div className="flex items-center">
           <input
             type="text"
             placeholder="Untitled"
-            className="placeholder:font-[500] placeholder:text-jkitt-dark-200 placeholder:text-[14px] focus:outline-none focus:ring-0 focus:border-none border-none"
+            className="placeholder:font-[500] placeholder:text-jkitt-dark-200 placeholder:text-[14px] focus:outline-none focus:ring-0 focus:border-none border-none w-[100px]"
           /> 
+          <EditIcon />
         </div>
-        <EditIcon />
       </div>
 
       {/* Saved Status */}
