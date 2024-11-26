@@ -1,9 +1,8 @@
-import WhitePlusIcon from "../icons/WhitePlusIcon";
-import PreStudioBtn from "./PreStudioBtn";
+import Button from "../shared/Button";
 
 const EmptyResumeBox = ({ onClick }) => {
   return (
-    <section className="flex-col justify-center items-center gap-12 flex h-full">
+    <section className="flex-col justify-center items-center gap-12 flex h-full max-sm:mt-[177px]">
       <div className="h-[184px] flex-col justify-center items-center gap-12 flex">
         <div className="flex-col justify-center items-center gap-6 flex">
           <span className="text-center text-[#928e9e] text-[25px] font-semibold  leading-[30px]">
@@ -14,17 +13,15 @@ const EmptyResumeBox = ({ onClick }) => {
             started.
           </p>
         </div>
-
-        <PreStudioBtn
-          onClick={onClick}
-          btnClass={
-            "h-10  px-8 py-2 bg-gradient-to-b from-[#6b41f6] to-[#8967f8] justify-center items-center gap-2 flex"
-          }
-          isIcon={<WhitePlusIcon />}
-          cta={"Create a Resume"}
+        <Button
           type="button"
-          isNextBtn
-        />
+          colorScheme="primary"
+          onClick={onClick}
+          iconPath="/assets/icons/white_plus_icon.svg"
+          iconPosition="left"
+        >
+          Create a Resume
+        </Button>
       </div>
     </section>
   );

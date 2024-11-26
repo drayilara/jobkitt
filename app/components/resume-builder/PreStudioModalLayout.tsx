@@ -7,16 +7,17 @@ import { useState } from "react";
 import PreStudioModalContainer from "./PreStudioModalContainer";
 import EmptyResumeBox from "./EmptyResumeBox";
 import PopulatedResumeBox from "./PopulatedResumeBox";
+import Button from "../shared/Button";
 
 const resumes = [
-  { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },
+  // { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },
 ];
 
 const ResumeBuilderWrapper = () => {
-  const [isOpen, setIsOpen] = useState(resumes.length === 0); // Modal state
+  const [isOpen, setIsOpen] = useState(resumes.length === 0);
 
   const handleCancel = () => {
-    setIsOpen(false); // Close the modal
+    setIsOpen(false);
   };
 
   return (
@@ -26,23 +27,27 @@ const ResumeBuilderWrapper = () => {
         icon={<GreyResumeBuilderIcon />}
         subDirectory={"Resumes"}
       />
-      <div className="h-10 flex justify-between items-center mt-[150px] mb-[72px] max-sm:flex-col ">
-        <div className="text-jkitt-dark-500 text-[32px] font-bold  leading-[38.40px]">
+      <div className="h-10 flex justify-between items-center mt-[150px] sm:mb-[72px] max-sm:mt-10 ">
+        <div className="text-jkitt-dark-500 text-[32px] font-bold  leading-[38.40px] max-sm:text-base">
           📥 Resumes
         </div>
-
-        <PreStudioBtn
-          onClick={() => setIsOpen(true)}
-          btnClass={
-            " px-8 py-2 bg-gradient-to-b from-[#6b41f6] to-[#8967f8] justify-center items-center gap-2 flex max-sm:mt-5"
-          }
-          isIcon={<WhitePlusIcon />}
-          cta={"Add Resume"}
+        <Button
           type="button"
-          isNextBtn
-        />
+          colorScheme="primary"
+          onClick={() => setIsOpen(true)}
+          iconPath="/assets/icons/white_plus_icon.svg"
+          iconPosition="left"
+        >
+          Add Resume
+        </Button>
+
+        {/* 
+          btnClass={
+            " px-8 py-2 "
+          }
+  */}
       </div>
-      <section className="lg:h-[699px] h-[430px]">
+      <section className="sm:h-[699px] h-full">
         {resumes.length === 0 ? (
           <EmptyResumeBox onClick={() => setIsOpen(true)} />
         ) : (
