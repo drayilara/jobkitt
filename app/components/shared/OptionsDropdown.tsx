@@ -1,5 +1,4 @@
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
-import { useKanban } from "@/app/context/KanbanContext";
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -21,7 +20,7 @@ export default function OptionsDropdown({
 
           className={`${
             higlightTrigger &&
-            "flex items-center rounded-full bg-gray-100 -z-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-100"
+            "flex items-center rounded-full bg-gray-100 -z-1 text-gray-400 hover:text-gray-600 focus:outline-none"
           }`}
         >
           <span className="sr-only">Open options</span>
