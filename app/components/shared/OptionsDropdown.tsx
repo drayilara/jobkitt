@@ -1,4 +1,5 @@
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
+import {useIsClient} from "@/app/context/IsClientContext"
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -7,10 +8,12 @@ function classNames(...classes) {
 export default function OptionsDropdown({
   trigger,
   options,
-  higlightTrigger = true,
+  highlightTrigger = true,
   orientation = "left",
   triggerHandler = () => {}
 }) {
+
+  const isClient = useIsClient();
   return (
     <Menu as="div" className="relative inline-block text-left">
       <div
@@ -19,12 +22,12 @@ export default function OptionsDropdown({
         <MenuButton
 
           className={`${
-            higlightTrigger &&
+            highlightTrigger &&
             "flex items-center rounded-full bg-gray-100 -z-1 text-gray-400 hover:text-gray-600 focus:outline-none"
           }`}
         >
           <span className="sr-only">Open options</span>
-          {trigger}
+          {isClient && trigger}
         </MenuButton>
       </div>
 
