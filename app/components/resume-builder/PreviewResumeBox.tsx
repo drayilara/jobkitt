@@ -1,102 +1,68 @@
-import Image from "next/image";
 import DropDownIcon from "../icons/DropDownIcon";
-import { useState } from "react";
-import DropDownMenu from "./DropDownMenu";
-import { PiFileDocLight, PiFilePdfLight } from "react-icons/pi";
 import Pencil from "../icons/Pencil";
 import RenamePencil from "../icons/RenamePencil";
-import DeleteTrashIcon from "./DeleteTrashIcon";
+import DeleteTrashIcon from "../icons/DeleteTrashIcon";
+import OptionsDropdown from "../shared/OptionsDropdown";
+import EllipsisButton from "../shared/EllipsisButton";
+import PdfIcon from "../icons/PdfIcon";
+import DocxIcon from "../icons/DocxIcon";
 
 const PreviewResumeBox = ({ resumePreview, resumeTitle }) => {
-  const [isOpenDownload, setisOpenDownload] = useState(false);
-  const [isOpenEditOptions, setisOpenEditOptions] = useState(false);
-  const toggleDownloadDropdown = () => setisOpenDownload((prev) => !prev);
-
-  const toggleEditOptionsDropdown = () => setisOpenEditOptions((prev) => !prev);
-
-  const closeDownloadDropdown = () => setisOpenDownload(false);
-  const closeEditDropdown = () => setisOpenEditOptions(false);
-
   const downloadOptions = [
     {
-      icon: <PiFilePdfLight className="text-2xl text-jkitt-dark-300" />,
-      action: "Download as Pdf",
-      onClick: () => {
-        alert("Downloading as PDF");
-        setisOpenDownload(false);
-      },
+      label: "Download as Pdf",
+      icon: "PdfIcon",
+      onClick: () => alert("Downloading as PDF"),
+      styles: "text-gray-600 hover:text-gray-800",
     },
     {
-      icon: <PiFileDocLight className="text-2xl text-jkitt-dark-300" />,
-      action: "Download as Docx",
-      onClick: () => {
-        alert("Downloading as Doc");
-        setisOpenDownload(false);
-      },
+      label: "Download as Docx",
+      icon: "DocxIcon",
+      onClick: () => alert("Downloading as Doc"),
+      styles: "text-gray-600 hover:text-gray-800 text-sm",
     },
   ];
 
+  // Pencil color="#605a72" width="17" height="16" viewBox="0 0 17 16"
   const editOptions = [
     {
-      icon: (
-        <Pencil color="#605a72" width="17" height="16" viewBox="0 0 17 16" />
-      ),
-      action: "Edit",
-      onClick: () => {
-        alert("edit");
-        setisOpenDownload(false);
-      },
+      label: "Edit",
+      icon: `Pencil`,
+      onClick: () => alert("edit"),
+      styles: "text-jkitt-dark-300 hover:text-gray-800",
     },
     {
-      icon: <RenamePencil />,
-      action: "Rename",
-      onClick: () => {
-        alert("rename");
-        setisOpenDownload(false);
-      },
+      label: "Rename",
+      icon: `RenamePencil`,
+      onClick: () => alert("rename"),
+      styles: "text-jkitt-dark-300 hover:text-gray-800",
     },
     {
-      icon: <DeleteTrashIcon />,
-      action: "Delete",
-      onClick: () => {
-        alert("delete");
-        setisOpenDownload(false);
-      },
+      label: "Delete",
+      icon: `DeleteTrashIcon`,
+      onClick: () => alert("delete"),
+      styles: "text-jkitt-dark-300 hover:text-gray-800",
     },
   ];
 
   return (
     <div className="w-[189px] h-[298px] p-3 bg-gray-50 rounded-xl flex-col justify-start items-center gap-3 flex">
-      <div className="self-stretch h-[274px] flex-col justify-start items-end gap-3 flex">
-        <div className="relative">
-          <div
-            className="w-8 h-8  bg-white rounded-lg border border-[#f0f3f6] justify-center items-center gap-2 flex cursor-pointer"
-            onClick={toggleEditOptionsDropdown}
-          >
-            <Image
-              src={"/assets/icons/More.svg"}
-              alt={"..."}
-              width={18}
-              height={18}
-            />
-          </div>
-          {isOpenEditOptions && (
-            <DropDownMenu
-              isOpen={isOpenEditOptions}
-              options={editOptions}
-              className="absolute top-10 p-3 w-[98px] gap-[10px] "
-              optionStyle=" py-1 gap-1"
-              smallText
-              onClose={closeEditDropdown}
-            />
-          )}
-        </div>
+      <div className=" h-[274px] flex-col justify-start items-end gap-3 flex">
+        <OptionsDropdown
+          trigger={
+            <EllipsisButton className="  bg-white rounded-lg  border-[#f0f3f6] w-[32px] h-[32px]" />
+          }
+          options={editOptions}
+          higlightTrigger={false}
+          orientation=""
+          triggerHandler={() => console.log("Trigger clicked")}
+        />
 
-        <div className="self-stretch h-[230px] flex-col justify-start items-start gap-3 flex">
-          <div className="self-stretch h-[150px] rounded flex-col justify-start items-start flex">
+        <div className=" h-[230px] flex-col justify-start items-start gap-3 flex">
+          <div className=" h-[150px] rounded flex-col justify-start items-start flex">
             <img
               src={resumePreview}
-              alt={"..."}
+              alt={"resumePreview"}
               className="w-full h-full object-cover"
             />
           </div>
@@ -106,26 +72,20 @@ const PreviewResumeBox = ({ resumePreview, resumeTitle }) => {
             </span>
           </div>
 
-          <div className="justify-end items-center gap-2 flex relative">
-            <div
-              className="w-[165px] h-8 px-[8.5px] py-2 bg-white rounded-lg border border-[#f0f3f6] justify-between items-center flex cursor-pointer"
-              onClick={toggleDownloadDropdown}
-            >
-              <span className="text-[#928e9e] text-sm font-semibold leading-[21px]">
-                Download pdf
-              </span>
-              <DropDownIcon />
-            </div>
-            {isOpenDownload && (
-              <DropDownMenu
-                isOpen={isOpenDownload}
-                options={downloadOptions}
-                className="absolute top-10 p-3 w-[193px] h-[98px] gap-[10px] flex flex-col"
-                optionStyle="px-2 py-1 gap-[10px]"
-                onClose={closeDownloadDropdown}
-              />
-            )}
-          </div>
+          <OptionsDropdown
+            trigger={
+              <div className="w-[165px] h-8 px-[8.5px] py-2 bg-white rounded-lg border border-[#f0f3f6] justify-between items-center flex cursor-pointer">
+                <span className="text-[#928e9e] text-sm font-semibold leading-[21px]">
+                  Download pdf
+                </span>
+                <DropDownIcon />
+              </div>
+            }
+            options={downloadOptions}
+            higlightTrigger={false}
+            orientation=""
+            triggerHandler={() => console.log("Trigger clicked")}
+          />
         </div>
       </div>
     </div>
