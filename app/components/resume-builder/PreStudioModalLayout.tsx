@@ -1,8 +1,6 @@
 "use client";
-import WhitePlusIcon from "../icons/WhitePlusIcon";
 import FolderDirectoryCont from "../shared/FolderDirectoryCont";
 import GreyResumeBuilderIcon from "../icons/GreyResumeBuilderIcon";
-import PreStudioBtn from "./PreStudioBtn";
 import { useState } from "react";
 import PreStudioModalContainer from "./PreStudioModalContainer";
 import EmptyResumeBox from "./EmptyResumeBox";
@@ -10,7 +8,7 @@ import PopulatedResumeBox from "./PopulatedResumeBox";
 import Button from "../shared/Button";
 
 const resumes = [
-  // { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },
+  { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },
 ];
 
 const ResumeBuilderWrapper = () => {
@@ -40,12 +38,6 @@ const ResumeBuilderWrapper = () => {
         >
           Add Resume
         </Button>
-
-        {/* 
-          btnClass={
-            " px-8 py-2 "
-          }
-  */}
       </div>
       <section className="sm:h-[699px] h-full">
         {resumes.length === 0 ? (
@@ -57,7 +49,6 @@ const ResumeBuilderWrapper = () => {
           />
         )}
         <div className="flex justify-center items-center ">
-          {/* Modal */}
           <PreStudioModalContainer
             open={isOpen}
             config={{

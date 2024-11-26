@@ -11,35 +11,34 @@ const PreviewResumeBox = ({ resumePreview, resumeTitle }) => {
   const downloadOptions = [
     {
       label: "Download as Pdf",
-      icon: "PdfIcon",
+      icon: PdfIcon,
       onClick: () => alert("Downloading as PDF"),
       styles: "text-gray-600 hover:text-gray-800",
     },
     {
       label: "Download as Docx",
-      icon: "DocxIcon",
+      icon: DocxIcon,
       onClick: () => alert("Downloading as Doc"),
       styles: "text-gray-600 hover:text-gray-800 text-sm",
     },
   ];
 
-  // Pencil color="#605a72" width="17" height="16" viewBox="0 0 17 16"
   const editOptions = [
     {
       label: "Edit",
-      icon: `Pencil`,
+      icon: Pencil,
       onClick: () => alert("edit"),
       styles: "text-jkitt-dark-300 hover:text-gray-800",
     },
     {
       label: "Rename",
-      icon: `RenamePencil`,
+      icon: RenamePencil,
       onClick: () => alert("rename"),
       styles: "text-jkitt-dark-300 hover:text-gray-800",
     },
     {
       label: "Delete",
-      icon: `DeleteTrashIcon`,
+      icon: DeleteTrashIcon,
       onClick: () => alert("delete"),
       styles: "text-jkitt-dark-300 hover:text-gray-800",
     },
@@ -53,7 +52,7 @@ const PreviewResumeBox = ({ resumePreview, resumeTitle }) => {
             <EllipsisButton className="  bg-white rounded-lg  border-[#f0f3f6] w-[32px] h-[32px]" />
           }
           options={editOptions}
-          higlightTrigger={false}
+          highlightTrigger={false}
           orientation=""
           triggerHandler={() => console.log("Trigger clicked")}
         />
@@ -82,7 +81,7 @@ const PreviewResumeBox = ({ resumePreview, resumeTitle }) => {
               </div>
             }
             options={downloadOptions}
-            higlightTrigger={false}
+            highlightTrigger={false}
             orientation=""
             triggerHandler={() => console.log("Trigger clicked")}
           />
