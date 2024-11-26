@@ -79,7 +79,7 @@ const SupportWidget = () => {
 
 
   return (
-    <div className="fixed bottom-4 left-4">
+    <div className="fixed bottom-4 left-[100px]">
         <BasicInputModal open={openFeedbackModal} config={config}/>
       {isOpen && (
         <div className="bg-black text-white p-4 rounded-lg shadow-lg mb-2 px-4 py-4">
@@ -92,9 +92,7 @@ const SupportWidget = () => {
           </ul>
         </div>
       )}
-      <Tooltip id="support-widget-tooltip" />
       <button
-        data-tooltip-id="support-widget-tooltip" data-tooltip-content="Get help"
         onClick={toggleWidget}
         className="bg-black text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg focus:outline-none hover:bg-gray-800"
       >
