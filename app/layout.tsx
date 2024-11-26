@@ -5,15 +5,15 @@ import "./globals.css";
 import "react-tooltip/dist/react-tooltip.css";
 import { SpinnerProvider } from "@/app/context/SpinnerContext";
 import JobKittLayout from "@/app/layouts/JobkittLayout";
-import usePathSegment from "@/app/hooks/usePathSegment";
 import { Toaster } from "react-hot-toast";
 import Spinner from "@/app/components/shared/Spinner";
 import { IsClientCtxProvider } from "./context/IsClientContext";
 import { KanbanProvider } from "@/app/context/KanbanContext";
 import useUser from "@/app/hooks/useUser";
 import useNavigation from "@/app/hooks/useNavigation";
-import Script from 'next/script';
+import Script from "next/script";
 import SupportWidget from "@/app/components/shared/GlobalSupportWidget";
+import { usePathname } from "next/navigation";
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
@@ -22,13 +22,14 @@ const figtree = Figtree({
 });
 
 const pagesThatDoNotShareGlobalLayout = [
-  "landing",
-  "auth",
-  "verify-authentication",
-  "onboarding",
+  "/",
+  "/auth",
+  "/verify-authentication",
+  "/onboarding",
+  "/resume-builder/studio",
 ];
 
-const protectedPages = ["settings", "boards"];
+const protectedPages = ["/settings", "/boards"];
 
 export default function RootLayout({
   children,
@@ -37,32 +38,28 @@ export default function RootLayout({
 }>) {
   const { loading, user } = useUser();
   const navigateTo = useNavigation();
-  const page = usePathSegment(0);
+  const path = usePathname();
 
-  
-  const isProtected = protectedPages.includes(page);
+  const isProtected = protectedPages.includes(path);
 
   if (!loading && !user && isProtected) {
     navigateTo("/sign-in");
     return;
   }
 
-  const currentPage = usePathSegment(0) || "landing";
-  const shouldWrapWithLayout =
-    !pagesThatDoNotShareGlobalLayout.includes(currentPage);
+  const shouldWrapWithoutLayout =
+    pagesThatDoNotShareGlobalLayout.includes(path);
+
   return (
     <html lang="en">
       <body className={figtree.className}>
         <IsClientCtxProvider>
           <KanbanProvider>
-            <SpinnerProvider>
-              {shouldWrapWithLayout ? (
-                <JobKittLayout>{children}</JobKittLayout>
-              ) : (
+              {shouldWrapWithoutLayout ? (
                 children
+              ) : (
+                <JobKittLayout>{children}</JobKittLayout>
               )}
-              <Spinner />
-            </SpinnerProvider>
           </KanbanProvider>
         </IsClientCtxProvider>
         <Toaster position="top-center" />

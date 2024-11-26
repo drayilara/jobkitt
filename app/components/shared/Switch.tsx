@@ -2,12 +2,12 @@
 
 import { Switch } from '@headlessui/react'
 
-export default function CustomSwitch({ enabled, setEnabled }) {
+export default function CustomSwitch({ enabled, setEnabled, scale="100" }) {
   return (
     <Switch
       checked={enabled}
       onChange={setEnabled}
-      className="group relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-gray-200 transition-colors duration-200 ease-in-out data-[checked]:bg-jkitt-purple-500"
+      className={`scale-${scale} group relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-gray-200 transition-colors duration-200 ease-in-out data-[checked]:bg-jkitt-purple-500`}
     >
       <span
         aria-hidden="true"
