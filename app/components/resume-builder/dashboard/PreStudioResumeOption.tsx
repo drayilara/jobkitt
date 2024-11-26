@@ -1,8 +1,8 @@
 import { useState } from "react";
-import UploadResumeIcon from "../icons/UploadResumeIcon";
+import UploadResumeIcon from "../../icons/UploadResumeIcon";
 import ResumeOptionCard from "./ResumeOptionCard";
-import PreStudioBtn from "./PreStudioBtn";
-import DocumentWithPlusIcon from "../shared/DocumentWithPlusIcon";
+import DocumentWithPlusIcon from "../../shared/DocumentWithPlusIcon";
+import Button from "../../shared/Button";
 
 const PreStudioResumeOption = ({ setActiveModal }) => {
   const [activeCard, setActiveCard] = useState(null);
@@ -42,14 +42,15 @@ const PreStudioResumeOption = ({ setActiveModal }) => {
           setActive={() => setActiveCard("upload")}
         />
       </div>
-      <div className="flex justify-end">
-        <PreStudioBtn
+      <div className="flex justify-end lg:mt-[60px] lg:mb-[76px] my-10 ">
+        <Button
+          type="button"
+          colorScheme={!activeCard ? "disabled" : "primary"}
           onClick={changeModal}
-          btnClass={"lg:mt-[60px] lg:mb-[76px] my-10 disabled:bg-gray-300"}
-          cta={"Next"}
-          isNextBtn
           disabled={!activeCard}
-        />
+        >
+          Next
+        </Button>
       </div>
     </section>
   );

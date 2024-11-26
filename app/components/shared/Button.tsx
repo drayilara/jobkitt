@@ -5,10 +5,17 @@ import { motion } from "framer-motion";
 interface ButtonProps {
   type?: "submit" | "button" | "reset";
   onClick?: () => void;
-  colorScheme: "primary" | "light" | "dark" | "gray";
+  colorScheme:
+    | "primary"
+    | "light"
+    | "dark"
+    | "gray"
+    | "disabled"
+    | "transparent";
   iconPath?: string | ReactNode;
   iconPosition?: "left" | "right";
   children: ReactNode;
+  disabled?: boolean;
 }
 
 const Button = ({
@@ -18,6 +25,7 @@ const Button = ({
   children,
   colorScheme,
   iconPosition = "left", // default value
+  disabled = false,
 }: PropsWithChildren<ButtonProps>) => {
   const getColorSchemeStyles = (scheme: string) => {
     switch (scheme) {
@@ -50,6 +58,20 @@ const Button = ({
           bg: "bg-jkitt-dark-700",
           border: "",
           hover: "hover:bg-jkitt-dark-800",
+        };
+      case "disabled":
+        return {
+          text: "text-white",
+          bg: "bg-gray-300",
+          border: "",
+          hover: "",
+        };
+      case "transparent":
+        return {
+          text: "text-jkitt-purple-500",
+          bg: "",
+          border: "border-[1.5px] border-jkitt-purple-500 ",
+          hover: "",
         };
       default:
         return {
@@ -84,14 +106,11 @@ const Button = ({
       className={`rounded-[12px] min-w-max flex items-center justify-center gap-[8px] py-[8px] px-[12px] font-[500] ${styles.text} ${styles.bg} ${styles.border} ${styles.hover} transition-colors duration-300`}
       onClick={onClick}
       type={type}
+      disabled={disabled}
     >
-      {iconPosition === "left" && (
-        <span>{getIcon()}</span>
-      )}
+      {iconPosition === "left" && <span>{getIcon()}</span>}
       <span className="text-[14px]">{children}</span>
-      {iconPosition === "right" && (
-        <span>{getIcon()}</span>
-      )}
+      {iconPosition === "right" && <span>{getIcon()}</span>}
     </motion.button>
   );
 };
