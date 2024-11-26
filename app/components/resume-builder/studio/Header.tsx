@@ -6,11 +6,8 @@ import DownloadSection from "./HeaderDownloadSection"
 
 const Header = () => {
   return (
-    <header className="flex bg-jkitt-neutral-50 rounded-[24px] items-center justify-between px-[32px] w-full h-[96px]">
+    <header className="flex bg-jkitt-neutral-50 rounded-[24px] items-center justify-between px-[32px] w-full h-[75px] shadow-sm">
       <HeaderLogoAndSavingSection />
-
-      {/* <ResumeTailorIndicator /> */} {/* Move to other part of the ui */}
-
       <DownloadSection />
     </header>
   );

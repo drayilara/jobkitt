@@ -14,6 +14,7 @@ export const IsClientCtxProvider = ({ children }) => {
   );
 };
 
-export function useIsClient() {
-  return useContext(IsClientCtx);
-}
+
+  export const useIsClient = () => {
+    return useContext(IsClientCtx);
+  }
