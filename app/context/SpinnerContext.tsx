@@ -7,6 +7,7 @@ const SpinnerContext = createContext(null);
 export const SpinnerProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(false);
 
+  
   const showSpinner = () => setIsLoading(true);
   const hideSpinner = () => setIsLoading(false);
 
