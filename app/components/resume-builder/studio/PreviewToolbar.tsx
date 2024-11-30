@@ -16,7 +16,7 @@ const optionsFont = [
   }
 ];
 
-const PreviewToolbar = () => {
+const PreviewToolbar = ({handleToggleTemplatePane}) => {
   return (
     <div style={{boxShadow: "0px 4px 14px 0px rgba(0, 0, 0, 0.10)"}} className="flex items-center bg-white border rounded-[12px] px-[16px] py-[8px] space-x-[24px] text-[12px] font-[500] text-jkitt-dark-400">
       {/* Font Selector */}
@@ -75,7 +75,7 @@ const PreviewToolbar = () => {
         </div>
       </div>
 
-      {/* Hidden Icon here - to be added later v1.1? */}
+      <span className="cursor-pointer" onClick={handleToggleTemplatePane}>Templates</span>
 
     </div>
   );
