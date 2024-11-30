@@ -2,7 +2,7 @@ import SectionBadge from "@/app/components/resume-builder/studio/SectionBadge"
 
 const TemplatePaneWrapper = ({ children }) => {
   return (
-    <div className="flex flex-col p-[24px]  bg-jkitt-neutral-50 rounded-2xl overflow-scroll shadow-md">
+    <div className="flex flex-col p-[24px] bg-jkitt-neutral-50 rounded-2xl overflow-scroll shadow-md">
       <div className="mb-[24px] p-0 mt-0">
       <SectionBadge label="Templates" icon={TemplatesIcon}/>
       </div>
