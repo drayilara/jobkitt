@@ -75,7 +75,7 @@ const PreviewToolbar = ({handleToggleTemplatePane}) => {
         </div>
       </div>
 
-      <span className="cursor-pointer" onClick={handleToggleTemplatePane}>Templates</span>
+      <span className="cursor-pointer hover:bg-jkitt-neutral-300 px-[10px] py-[4px] rounded-[4px]" onClick={handleToggleTemplatePane}>Templates</span>
 
     </div>
   );
