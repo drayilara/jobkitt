@@ -1,16 +1,21 @@
-import Image from 'next/image';
-import React from 'react';
-import { UseFormRegisterReturn } from 'react-hook-form';
+import Image from "next/image";
+import React from "react";
+import { UseFormRegisterReturn } from "react-hook-form";
 
 interface InputFieldProps {
   label: string;
   name: string;
-  type: "text" | "email" | "textarea" ;
+  type: "text" | "email" | "textarea";
+  inputStyle?: string;
+  smallPlaceHolder?: boolean;
   register?: UseFormRegisterReturn;
+  labelWeight?: string;
   error?: string;
   auto_focus?: boolean;
   place_holder: string;
   rightIconPath?: string;
+  width?: number;
+  height?: number;
 }
 
 const InputField: React.FC<InputFieldProps> = ({
@@ -22,40 +27,53 @@ const InputField: React.FC<InputFieldProps> = ({
   auto_focus,
   place_holder,
   rightIconPath,
+  smallPlaceHolder = false,
+  labelWeight,
+  width = 24,
+  height = 24,
 }) => {
   return (
     <div className="flex flex-col items-start gap-[8px] w-full">
-      <label htmlFor={name} className="text-[#11092D] text-[12px] font-[500]">
+      <label
+        htmlFor={name}
+        className={`text-[#11092D] text-[12px]  ${
+          labelWeight ? labelWeight : "font-[500]"
+        }`}
+      >
         {label}
       </label>
 
       <div className="flex items-center w-full">
         {type === "textarea" ? (
-        <textarea
-          autoFocus={auto_focus}
-          placeholder={place_holder}
-          id={name}
-          {...register}
-          className={`py-[8px] min-h-[150px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px]`}
-        />
-      ) : (
-        <input
-          autoFocus={auto_focus}
-          placeholder={place_holder}
-          id={name}
-          type={type}
-          {...register}
-          className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px]`}
-        />
-      )}
+          <textarea
+            autoFocus={auto_focus}
+            placeholder={place_holder}
+            id={name}
+            {...register}
+            className={`py-[8px] min-h-[150px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px]${
+              smallPlaceHolder ? "text-xs leading-none" : ""
+            }`}
+          />
+        ) : (
+          <input
+            autoFocus={auto_focus}
+            placeholder={place_holder}
+            id={name}
+            type={type}
+            {...register}
+            className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px] ${
+              smallPlaceHolder ? "text-xs" : ""
+            }`}
+          />
+        )}
 
         {rightIconPath && (
           <Image
             className="-ml-[35px]"
             src={rightIconPath}
             alt="button icon"
-            width={24}
-            height={24}
+            width={width}
+            height={height}
           />
         )}
       </div>

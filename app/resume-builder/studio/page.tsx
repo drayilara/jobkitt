@@ -5,6 +5,7 @@ import FormPreviewAndTemplateWrapper from "@/app/components/resume-builder/studi
 import FormPaneWrapper from "@/app/components/resume-builder/studio/FormPaneWrapper";
 import TemplatePaneWrapper from "@/app/components/resume-builder/studio/TemplatePaneWrapper";
 import PreviewWrapper from "@/app/components/resume-builder/studio/PreviewWrapper";
+import FormSectionWrapper from "@/app/components/resume-builder/studio/form-section/FormSectionWrapper";
 
 const ResumeStudio = () => {
   return (
@@ -12,7 +13,7 @@ const ResumeStudio = () => {
       <Header />
       <FormPreviewAndTemplateWrapper>
         <FormPaneWrapper>
-          <p>hello</p>
+          <FormSectionWrapper />
         </FormPaneWrapper>
 
         <PreviewWrapper>

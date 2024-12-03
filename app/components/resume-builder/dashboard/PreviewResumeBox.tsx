@@ -49,7 +49,10 @@ const PreviewResumeBox = ({ resumePreview, resumeTitle }) => {
       <div className=" h-[274px] flex-col justify-start items-end gap-3 flex">
         <OptionsDropdown
           trigger={
-            <EllipsisButton className="  bg-white rounded-lg  border-[#f0f3f6] w-[32px] h-[32px]" />
+            <EllipsisButton
+              className="  bg-white rounded-lg  border-[#f0f3f6] "
+              square
+            />
           }
           options={editOptions}
           highlightTrigger={false}
