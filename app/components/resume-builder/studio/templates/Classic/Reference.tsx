@@ -23,7 +23,7 @@ const ReferenceSection = () => {
         REFERENCE
       </h2>
       {references.map((ref, index) => (
-        <div key={index} className="mb-[24px] text-[12px] font-[400] last:mb-0">
+        <div key={index} className="mb-[24px] text-[12px] font-[400] text-[#8A8A8A] last:mb-0">
           <p>{ref.name}</p>
           <p>{ref.title}</p>
           <p>{ref.company}</p>

@@ -23,7 +23,7 @@ const WorkExperience = () => {
   ];
 
   return (
-    <div>
+    <div className="">
       <h2 className="text-[16px] font-[600] text-jkitt-dark-500 mb-[16px]">
         WORK EXPERIENCE
       </h2>

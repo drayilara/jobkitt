@@ -23,7 +23,7 @@ const HeroSection = () => {
   ];
 
   return (
-    <div className="flex justify-between items-center mb-[16px]">
+    <div className="section flex justify-between mb-[16px]">
       {/* Left Section: Name and Title */}
       <div>
         <h1 className="text-[32px] font-[700] text-jkitt-dark-500 mb-[8px]">
@@ -35,11 +35,11 @@ const HeroSection = () => {
       </div>
 
       {/* Right Section: Contact Details */}
-      <div className="flex flex-col gap-[12px] text-jkitt-dark-200">
+      <div className="flex flex-col text-jkitt-dark-200 gap-[12px]">
         {contactDetails.map((detail, index) => (
           <div key={index} className="flex items-center gap-[8px]">
             {detail.icon}
-            <p>{detail.text}</p>
+            <p className="text-[10px] text-jkitt-dark-200 font-[400]">{detail.text}</p>
           </div>
         ))}
       </div>
