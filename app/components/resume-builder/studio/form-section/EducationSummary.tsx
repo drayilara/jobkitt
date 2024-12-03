@@ -3,9 +3,17 @@ import AddSectionBtn from "./AddSectionBtn";
 import InputField from "@/app/components/shared/InputField";
 import DateFieldWithToggle from "./DateFieldWithToggle";
 import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
-import QuillTextArea from "@/app/components/shared/QuillTextArea";
 import TipsAndGenerate from "./Tips";
 import FieldPreview from "./FieldPreview";
+import dynamic from "next/dynamic";
+
+const DynamicQuillTextArea = dynamic(
+  () => import("@/app/components/shared/QuillTextArea"),
+  {
+    ssr: false,
+    loading: () => <p className="text-xs font-semibold">Loading Editor...</p>,
+  }
+);
 
 const EducationSummary = ({ register, error = "", handleSubmit, setValue }) => {
   const [content, setContent] = useState("");
@@ -181,7 +189,7 @@ const EducationSummary = ({ register, error = "", handleSubmit, setValue }) => {
             register={register("grade")}
           />
           <div className="relative">
-            <QuillTextArea
+            <DynamicQuillTextArea
               onContentChange={handleContentChange}
               name={"achievements"}
               label={"Achievements"}
