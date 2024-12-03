@@ -7,9 +7,13 @@ import UploadResumeBox from "./UploadResumeBox";
 import TailorResumeBox from "./TailorResumeBox";
 import { useState } from "react";
 
-export default function PreStudioModalContainer({ open, config }) {
+export default function PreStudioModalContainer({
+  open,
+  config,
+  activeModal,
+  setActiveModal,
+}) {
   const { handleCancel } = config;
-  const [activeModal, setActiveModal] = useState("resumeOption");
 
   return (
     <AnimatePresence>

@@ -13,6 +13,7 @@ const resumes = [
 
 const ResumeBuilderWrapper = () => {
   const [isOpen, setIsOpen] = useState(resumes.length === 0);
+  const [activeModal, setActiveModal] = useState("resumeOption");
 
   const handleCancel = () => {
     setIsOpen(false);
@@ -54,6 +55,8 @@ const ResumeBuilderWrapper = () => {
             config={{
               handleCancel: handleCancel,
             }}
+            activeModal={activeModal}
+            setActiveModal={setActiveModal}
           />
         </div>
       </section>
