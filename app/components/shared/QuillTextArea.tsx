@@ -1,0 +1,126 @@
+import React, { useEffect, useRef } from "react";
+import Quill from "quill";
+import "quill/dist/quill.snow.css"; // Import Quill's Snow theme
+import AISuggestionFlow from "../resume-builder/studio/form-section/AISuggestionFlow";
+
+const QuillTextArea = ({
+  placeholder = "Type here...",
+  onContentChange,
+  name,
+  label,
+  aiButton = true,
+  setOpenModal = null,
+  experienceArr = [""],
+  openModal = null,
+  description = null,
+  AiSuggestions = [],
+  userText = null,
+  editContent = "",
+  selectMultiple = true,
+}) => {
+  const editorRef = useRef(null); // Reference to the DOM container for the editor
+  const quillInstance = useRef(null); // Reference to the Quill instance
+
+  const stripHTMLTags = (html) => {
+    return html.replace(/<\/?[^>]+(>|$)/g, ""); // Remove all HTML tags
+  };
+
+  useEffect(() => {
+    if (!quillInstance.current && editorRef.current) {
+      // Initialize Quill only if it hasn’t been initialized yet
+      quillInstance.current = new Quill(editorRef.current, {
+        theme: "snow",
+        placeholder: placeholder,
+        modules: {
+          toolbar: [
+            ["bold", "underline", "italic"], // Formatting group
+            [
+              { align: "" },
+              { align: "center" },
+              { align: "right" },
+              { align: "justify" },
+            ], // Alignment options
+            [{ list: "ordered" }, { list: "bullet" }], // Lists group
+            ["link"], // Link insertion
+          ],
+        },
+      });
+
+      // Attach the "text-change" event listener
+      quillInstance.current.on("text-change", () => {
+        if (onContentChange) {
+          onContentChange(quillInstance.current.root.innerHTML);
+        }
+      });
+    }
+
+    // Add class to .ql-editor
+    const editorElement = editorRef.current.querySelector(".ql-editor");
+    editorElement.classList.add("sidebar_scrollbar");
+  }, [onContentChange, placeholder]); // Dependencies ensure this runs only once
+
+  // Function to set the content of the editor
+  const setContent = (text) => {
+    if (quillInstance.current) {
+      quillInstance.current.setContents([{ insert: text }]); // Replace the editor content with the given text
+    }
+  };
+
+  useEffect(() => {
+    // Update Quill content when editContent changes
+    if (quillInstance.current && editContent.length > 4) {
+      const plainText = stripHTMLTags(editContent); // Remove HTML tags
+      quillInstance.current.setContents([{ insert: plainText }]); // Set plain text
+    }
+  }, [editContent]);
+
+  return (
+    <div>
+      <div className={` flex justify-between items-center mb-3`}>
+        <label
+          htmlFor={name}
+          className={`text-[#11092D] text-[12px]  font-semibold  `}
+        >
+          {label}
+        </label>
+        {aiButton && (
+          <AISuggestionFlow
+            setOpenModal={setOpenModal}
+            openModal={openModal}
+            AiSuggestions={AiSuggestions}
+            experienceArr={experienceArr}
+            userText={userText}
+            setContent={onContentChange}
+            setEditorContent={setContent}
+            selectMultiple={selectMultiple}
+          />
+        )}
+      </div>
+
+      <span
+        className={` font-medium text-jkitt-dark-300 leading-[150%] flex ${
+          openModal ? "text-[10px] mb-2" : "opacity-0 text-[0px]"
+        }`}
+      >
+        {description}
+      </span>
+
+      <div
+        ref={editorRef}
+        style={{
+          height: "107px",
+          backgroundColor: "#F9FAFB",
+          borderBottomLeftRadius: "12px",
+          borderBottomRightRadius: "12px",
+          border: "none",
+          fontSize: "12px",
+          color: "#928E9E",
+        }}
+      />
+
+      {/* Editor container */}
+    </div>
+  );
+};
+
+export default QuillTextArea;

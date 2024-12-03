@@ -13,7 +13,10 @@
     background: linear-gradient(180deg, #6b41f6 0%, #8967f8 132.32%);
   }
   .text-gradient {
-    background: var(--primary-grad, linear-gradient(180deg, #6B41F6 0%, #8967F8 100%));
+    background: var(
+      --primary-grad,
+      linear-gradient(180deg, #6b41f6 0%, #8967f8 100%)
+    );
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -21,7 +24,7 @@
   }
 }
 
-.previewer-div{
+.previewer-div {
   padding: 50px;
   background-color: #dedede;
   margin-top: 50px;
@@ -29,4 +32,146 @@
 
 canvas.react-pdf__Page__canvas {
   margin-bottom: 50px;
+}
+
+/* react-day-tool override styles */
+
+.rdp-caption_label {
+  font-size: 14px;
+  color: #11092d;
+  padding-left: 10px;
+}
+.rdp-day,
+.rdp-weekday {
+  font-size: 12px !important;
+}
+
+.rdp-day,
+.rdp-day_button {
+  width: 32px !important;
+  height: 32px !important;
+}
+.rdp-day:hover {
+  background-color: #f9fafb;
+  color: #6b41f6;
+  border-radius: 50%;
+}
+
+.rdp-chevron {
+  fill: #6b41f6 !important;
+  width: 14px;
+  height: 14px;
+}
+
+.rdp-selected .rdp-day_button {
+  border: 1.5px solid #6b41f6 !important;
+}
+
+/* quill style override */
+
+.ql-toolbar.ql-snow {
+  box-sizing: border-box;
+  font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+  padding: 16px 12px 8px 12px !important;
+  background-color: #f9fafb;
+  border: none !important;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.ql-toolbar.ql-snow button {
+  width: 12px !important;
+  height: 12px !important;
+  padding: 0px !important;
+}
+
+.ql-snow.ql-toolbar button:hover .ql-stroke,
+.ql-snow .ql-toolbar button:hover .ql-stroke,
+.ql-snow.ql-toolbar button:focus .ql-stroke,
+.ql-snow .ql-toolbar button:focus .ql-stroke,
+.ql-snow.ql-toolbar button.ql-active .ql-stroke,
+.ql-snow .ql-toolbar button.ql-active .ql-stroke,
+.ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke,
+.ql-snow .ql-toolbar .ql-picker-label:hover .ql-stroke,
+.ql-snow.ql-toolbar .ql-picker-label.ql-active .ql-stroke,
+.ql-snow .ql-toolbar .ql-picker-label.ql-active .ql-stroke,
+.ql-snow.ql-toolbar .ql-picker-item:hover .ql-stroke,
+.ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke,
+.ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke,
+.ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke,
+.ql-snow.ql-toolbar button:hover .ql-stroke-miter,
+.ql-snow .ql-toolbar button:hover .ql-stroke-miter,
+.ql-snow.ql-toolbar button:focus .ql-stroke-miter,
+.ql-snow .ql-toolbar button:focus .ql-stroke-miter,
+.ql-snow.ql-toolbar button.ql-active .ql-stroke-miter,
+.ql-snow .ql-toolbar button.ql-active .ql-stroke-miter,
+.ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke-miter,
+.ql-snow .ql-toolbar .ql-picker-label:hover .ql-stroke-miter,
+.ql-snow.ql-toolbar .ql-picker-label.ql-active .ql-stroke-miter,
+.ql-snow .ql-toolbar .ql-picker-label.ql-active .ql-stroke-miter,
+.ql-snow.ql-toolbar .ql-picker-item:hover .ql-stroke-miter,
+.ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke-miter,
+.ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter,
+.ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter {
+  stroke: #6b41f6 !important;
+}
+
+.ql-snow.ql-toolbar button:hover .ql-fill,
+.ql-snow .ql-toolbar button:hover .ql-fill,
+.ql-snow.ql-toolbar button:focus .ql-fill,
+.ql-snow .ql-toolbar button:focus .ql-fill,
+.ql-snow.ql-toolbar button.ql-active .ql-fill,
+.ql-snow .ql-toolbar button.ql-active .ql-fill,
+.ql-snow.ql-toolbar .ql-picker-label:hover .ql-fill,
+.ql-snow .ql-toolbar .ql-picker-label:hover .ql-fill,
+.ql-snow.ql-toolbar .ql-picker-label.ql-active .ql-fill,
+.ql-snow .ql-toolbar .ql-picker-label.ql-active .ql-fill,
+.ql-snow.ql-toolbar .ql-picker-item:hover .ql-fill,
+.ql-snow .ql-toolbar .ql-picker-item:hover .ql-fill,
+.ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-fill,
+.ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-fill,
+.ql-snow.ql-toolbar button:hover .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar button:hover .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar button:focus .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar button:focus .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar button.ql-active .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar button.ql-active .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar .ql-picker-label:hover .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar .ql-picker-label.ql-active .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar .ql-picker-label.ql-active .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar .ql-picker-item:hover .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke.ql-fill {
+  stroke: #6b41f6 !important;
+}
+
+.ql-toolbar.ql-snow,
+.ql-toolbar.ql-snow .ql-formats {
+  display: flex;
+  gap: 8px;
+  margin: 0 !important;
+}
+
+.ql-editor p {
+  font-size: 12px;
+  color: #928e9e;
+}
+
+/* Custom scrollbar for AI Suggestions */
+.sidebar_scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 0px;
+  margin-left: 10px;
+}
+
+.sidebar_scrollbar::-webkit-scrollbar-thumb {
+  background: #928e9e;
+  border-radius: 2px;
+}
+
+.sidebar_scrollbar::-webkit-scrollbar-track {
+  background: #e7e6ea;
+  border-radius: 2px;
 }
