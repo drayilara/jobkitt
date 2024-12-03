@@ -1,9 +1,17 @@
 import InputField from "@/app/components/shared/InputField";
 import { useState } from "react";
 import DateFieldWithToggle from "./DateFieldWithToggle";
-import QuillTextArea from "@/app/components/shared/QuillTextArea";
 import AddSectionBtn from "./AddSectionBtn";
 import FieldPreview from "./FieldPreview";
+import dynamic from "next/dynamic";
+
+const DynamicQuillTextArea = dynamic(
+  () => import("@/app/components/shared/QuillTextArea"),
+  {
+    ssr: false,
+    loading: () => <p className="text-xs font-semibold">Loading Editor...</p>,
+  }
+);
 
 const Project = ({ register, handleSubmit, setValue }) => {
   const [content, setContent] = useState("");
@@ -91,7 +99,7 @@ const Project = ({ register, handleSubmit, setValue }) => {
             />
           </div>
           <div className="relative">
-            <QuillTextArea
+            <DynamicQuillTextArea
               onContentChange={handleContentChange}
               name={"projectDescription"}
               label={"Project Description"}

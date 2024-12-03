@@ -1,9 +1,9 @@
 import InputField from "@/app/components/shared/InputField";
 import DateFieldWithToggle from "./DateFieldWithToggle";
-import QuillTextArea from "@/app/components/shared/QuillTextArea";
 import { useState } from "react";
 import AddSectionBtn from "./AddSectionBtn";
 import TipsAndGenerate from "./Tips";
+import dynamic from "next/dynamic";
 
 const AiSuggestions = [
   {
@@ -15,6 +15,14 @@ const AiSuggestions = [
     match: "80%",
   },
 ];
+
+const DynamicQuillTextArea = dynamic(
+  () => import("@/app/components/shared/QuillTextArea"),
+  {
+    ssr: false,
+    loading: () => <p className="text-xs font-semibold">Loading Editor...</p>,
+  }
+);
 
 const ExperienceDialog = ({
   register,
@@ -86,7 +94,7 @@ const ExperienceDialog = ({
       />
 
       <div className="relative">
-        <QuillTextArea
+        <DynamicQuillTextArea
           onContentChange={handleContentChange}
           name={"achievements"}
           label={"Achievements"}
