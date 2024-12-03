@@ -1,11 +1,11 @@
 import PreviewToolbar from "@/app/components/resume-builder/studio/PreviewToolbar"
 
-const PreviewWrapper = ({ children }) => {
+const PreviewWrapper = ({ children, handleToggleTemplatePane }) => {
   return (
     <>
     
     <div className="flex flex-col items-center px-[64px] bg-jkitt-neutral-200"> {/* this is the preview itself */}
-      <PreviewToolbar />
+      <PreviewToolbar handleToggleTemplatePane={handleToggleTemplatePane}/>
       {children}
     </div>
 

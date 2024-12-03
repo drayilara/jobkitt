@@ -16,8 +16,8 @@ const DateFieldWithToggle = ({
 }) => {
   const [active, setActive] = useState(false);
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex gap-3">
+    <div className="flex flex-col gap-3 w-full">
+      <div className="flex gap-3 w-full">
         {showStateState ? (
           <CustomDatePicker
             label="Start Date"
@@ -27,7 +27,7 @@ const DateFieldWithToggle = ({
             setValue={setValue}
           />
         ) : (
-          input
+          <div className="w-full">{input}</div>
         )}
         {active === false ? (
           <CustomDatePicker

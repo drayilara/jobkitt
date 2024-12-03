@@ -32,7 +32,7 @@ const CustomDatePicker = ({
   );
 
   return (
-    <div className="relative">
+    <div className="relative w-full">
       {/* Input Field */}
       <label
         className={`text-[#11092D] text-[12px] font-semibold ${marginBottom} block`}

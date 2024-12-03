@@ -1,6 +1,10 @@
-const FormPreviewAndTemplateWrapper = ({ children }) => {
+"use client"
+
+const FormPreviewAndTemplateWrapper = ({ children, showTemplates }) => {
+
+  const templateToggleStyles = showTemplates ? "md:grid-cols-[1fr_2fr_1fr]" : "md:grid-cols-[1fr_2fr]"
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr_1fr] gap-[17px] py-[12px] h-[92%]"> {/*  try some complex calculation to get this to be full height w/o scroll */}
+    <div className={`grid grid-cols-1 ${templateToggleStyles} gap-[17px] py-[12px] h-[92%]`}>
       {children}
     </div>
   );
