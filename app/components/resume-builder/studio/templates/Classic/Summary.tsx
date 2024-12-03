@@ -1,6 +1,6 @@
 const ProfessionalSummary = () => {
   return (
-    <div className="border-jkitt-dark-500 mb-[16px]">
+    <div className="section border-jkitt-dark-500 mb-[16px]">
       <h2 className="text-[16px] font-[600] text-jkitt-dark-500 mb-[16px]">
         PROFESSIONAL SUMMARY
       </h2>
