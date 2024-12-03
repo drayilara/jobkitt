@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import Quill from "quill";
 import "quill/dist/quill.snow.css"; // Import Quill's Snow theme
+import { useIsClient } from "@/app/context/IsClientContext";
 import AISuggestionFlow from "../resume-builder/studio/form-section/AISuggestionFlow";
 
 const QuillTextArea = ({
@@ -18,6 +19,7 @@ const QuillTextArea = ({
   editContent = "",
   selectMultiple = true,
 }) => {
+  const isClient = useIsClient(); // Use the isClient context
   const editorRef = useRef(null); // Reference to the DOM container for the editor
   const quillInstance = useRef(null); // Reference to the Quill instance
 
@@ -26,7 +28,7 @@ const QuillTextArea = ({
   };
 
   useEffect(() => {
-    if (!quillInstance.current && editorRef.current) {
+    if (isClient && !quillInstance.current && editorRef.current) {
       // Initialize Quill only if it hasn’t been initialized yet
       quillInstance.current = new Quill(editorRef.current, {
         theme: "snow",
@@ -52,27 +54,32 @@ const QuillTextArea = ({
           onContentChange(quillInstance.current.root.innerHTML);
         }
       });
-    }
 
-    // Add class to .ql-editor
-    const editorElement = editorRef.current.querySelector(".ql-editor");
-    editorElement.classList.add("sidebar_scrollbar");
-  }, [onContentChange, placeholder]); // Dependencies ensure this runs only once
+      // Add class to .ql-editor
+      const editorElement = editorRef.current.querySelector(".ql-editor");
+      editorElement?.classList.add("sidebar_scrollbar");
+    }
+  }, [isClient, onContentChange, placeholder]); // Dependencies ensure this runs only once
 
   // Function to set the content of the editor
   const setContent = (text) => {
-    if (quillInstance.current) {
+    if (isClient && quillInstance.current) {
       quillInstance.current.setContents([{ insert: text }]); // Replace the editor content with the given text
     }
   };
 
   useEffect(() => {
     // Update Quill content when editContent changes
-    if (quillInstance.current && editContent.length > 4) {
+    if (isClient && quillInstance.current && editContent.length > 4) {
       const plainText = stripHTMLTags(editContent); // Remove HTML tags
       quillInstance.current.setContents([{ insert: plainText }]); // Set plain text
     }
-  }, [editContent]);
+  }, [editContent, isClient]);
+
+  if (!isClient) {
+    // Render nothing or a fallback if not on the client
+    return null;
+  }
 
   return (
     <div>
