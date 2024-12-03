@@ -1,6 +1,6 @@
-import QuillTextArea from "@/app/components/shared/QuillTextArea";
 import { useState } from "react";
 import TipsAndGenerate from "./Tips";
+import dynamic from "next/dynamic";
 
 //api call gets suggestion
 const AiSuggestions = [
@@ -13,6 +13,14 @@ const AiSuggestions = [
     match: "80%",
   },
 ];
+
+const DynamicQuillTextArea = dynamic(
+  () => import("@/app/components/shared/QuillTextArea"),
+  {
+    ssr: false,
+    loading: () => <p className="text-xs font-semibold">Loading Editor...</p>,
+  }
+);
 const ProfessionalSummary = ({ experienceArr }) => {
   const [content, setContent] = useState("");
   const [openModal, setOpenModal] = useState(false);
@@ -25,7 +33,7 @@ const ProfessionalSummary = ({ experienceArr }) => {
   return (
     <section className="flex flex-col gap-3">
       <div className="relative ">
-        <QuillTextArea
+        <DynamicQuillTextArea
           onContentChange={handleContentChange}
           name={"professionalSummary"}
           label={"About yourself"}
