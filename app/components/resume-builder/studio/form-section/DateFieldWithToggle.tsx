@@ -38,7 +38,7 @@ const DateFieldWithToggle = ({
             marginBottom={marginBottom}
           />
         ) : (
-          <div>
+          <div className="w-full">
             {/* Disable input Field */}
             <label className="text-jkitt-dark-100 text-[12px] font-semibold mb-2 block">
               {EndDateLabel}
