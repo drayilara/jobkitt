@@ -17,7 +17,6 @@ import toast from "react-hot-toast";
 import { firestore } from "@/firebase";
 import { doc, updateDoc } from "firebase/firestore";
 import useNavigation from "@/app/hooks/useNavigation";
-import {useSpinner} from "@/app/context/SpinnerContext";
 
 const schema = z.object({
   firstName: z.string().min(2, { message: "Please complete your first name" }),
@@ -49,7 +48,6 @@ export default function Onboarding() {
   const [skills, setSkills] = useState<string[]>([]);
   const [currentStep, setCurrentStep] = useState<string>("getStarted");
   const navigateTo = useNavigation();
-  const {showSpinner, hideSpinner} = useSpinner();
 
   const handleSliderChange = (event) => {
     const value = Number(event.target.value);
@@ -57,7 +55,6 @@ export default function Onboarding() {
   };
 
   const onSubmit = async (data) => {
-      showSpinner();
     try {
       const payload = {
         ...data,
@@ -82,7 +79,6 @@ export default function Onboarding() {
       console.log("error storing onboarding data: ", error);
       toast.error("There was a problem storing your data, please try again");
     } finally {
-      hideSpinner()
     }
   };
 

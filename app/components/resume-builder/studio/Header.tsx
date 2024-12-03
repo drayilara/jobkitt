@@ -1,14 +1,20 @@
 "use client"
 
 import HeaderLogoAndSavingSection from "./HeaderLogoAndSavingSection"
-import ResumeTailorIndicator from "./ResumeTailorIndicator"
 import DownloadSection from "./HeaderDownloadSection"
+import useIsMobile from "@/app/hooks/useIsMobile";
+import useIsXs from '@/app/hooks/useIsXs';
 
 const Header = () => {
+  const isMobile = useIsMobile();
+  const isXs = useIsXs()
+
+  const containerStyles = `${isMobile ? "bg-jkitt-neutral-200" : "bg-jkitt-neutral-50 rounded-[24px] shadow-sm" }`
+
   return (
-    <header className="flex bg-jkitt-neutral-50 rounded-[24px] items-center justify-between px-[32px] w-full h-[75px] shadow-sm">
+    <header className={`flex items-center justify-between w-full min-h-[75px] px-[32px] ${containerStyles}`}>
       <HeaderLogoAndSavingSection />
-      <DownloadSection />
+     { !isMobile && <DownloadSection />}
     </header>
   );
 };

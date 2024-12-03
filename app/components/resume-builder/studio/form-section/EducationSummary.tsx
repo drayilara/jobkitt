@@ -150,21 +150,24 @@ const EducationSummary = ({ register, error = "", handleSubmit, setValue }) => {
             input={
               <OptionsDropdown
                 trigger={
-                  <InputField
-                    label={"Degree"}
-                    name={"degree"}
-                    type={"text"}
-                    rightIconPath="/assets/icons/Down.svg"
-                    labelWeight="font-semibold"
-                    place_holder={"e.g. Bsc..."}
-                    smallPlaceHolder
-                    register={register("degree")}
-                  />
+                  <div className="w-full">
+                    <InputField
+                      label={"Degree"}
+                      name={"degree"}
+                      type={"text"}
+                      rightIconPath="/assets/icons/Down.svg"
+                      labelWeight="font-semibold"
+                      place_holder={"e.g. Bsc..."}
+                      smallPlaceHolder
+                      register={register("degree")}
+                    />
+                  </div>
                 }
                 options={options}
                 highlightTrigger={false}
                 orientation="right"
                 triggerHandler={() => console.log("Trigger clicked")}
+                wFull="w-full"
               />
             }
           />

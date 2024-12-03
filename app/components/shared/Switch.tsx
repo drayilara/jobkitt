@@ -1,7 +1,5 @@
 "use client";
-
 import { Switch } from "@headlessui/react";
-
 export default function CustomSwitch({
   enabled,
   setEnabled,
