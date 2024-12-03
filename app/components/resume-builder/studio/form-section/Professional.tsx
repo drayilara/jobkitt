@@ -1,0 +1,54 @@
+import QuillTextArea from "@/app/components/shared/QuillTextArea";
+import { useState } from "react";
+import TipsAndGenerate from "./Tips";
+
+//api call gets suggestion
+const AiSuggestions = [
+  {
+    text: "Creative and detail-oriented Product Designer with expertise in crafting user-centered designs for web and mobile platforms. Skilled in UX research, prototyping, and delivering intuitive interfaces that drive engagement. Experienced in collaborating with cross-functional teams to bring ideas to life and solve complex problems. Passionate about creating seamless user experiences that align with business goals.",
+    match: "98%",
+  },
+  {
+    text: "Results-driven Senior Product Designer with over 7 years of experience crafting user-centered designs for SaaS, e-commerce, and fintech platforms. Skilled in design systems, prototyping, and user research, with a proven track record of delivering impactful solutions that enhance user satisfaction and business growth. Adept at collaborating with cross-functional teams to create innovative and scalable products.",
+    match: "80%",
+  },
+];
+const ProfessionalSummary = ({ experienceArr }) => {
+  const [content, setContent] = useState("");
+  const [openModal, setOpenModal] = useState(false);
+  const [userText, setUserText] = useState(content);
+
+  const handleContentChange = (newContent) => {
+    setContent(newContent);
+  };
+
+  return (
+    <section className="flex flex-col gap-3">
+      <div className="relative ">
+        <QuillTextArea
+          onContentChange={handleContentChange}
+          name={"professionalSummary"}
+          label={"About yourself"}
+          setOpenModal={setOpenModal}
+          openModal={openModal}
+          description={
+            "Write 2-6 short sentences about yourself. Talk about your role, what you did, and any big achievements. Share what inspires you and the skills you’re good at."
+          }
+          AiSuggestions={AiSuggestions}
+          userText={userText}
+          experienceArr={experienceArr}
+          selectMultiple={false}
+        />
+      </div>
+      {openModal && (
+        <TipsAndGenerate
+          setUserText={setUserText}
+          content={content}
+          textCta="Here are some examples of excellent professional summaries"
+        />
+      )}
+    </section>
+  );
+};
+
+export default ProfessionalSummary;
