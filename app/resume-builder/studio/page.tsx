@@ -12,6 +12,9 @@ import FormSectionWrapper from "@/app/components/resume-builder/studio/form-sect
 import useIsMobile from "@/app/hooks/useIsMobile";
 import TabDownloadTailorToolbar from "@/app/components/resume-builder/studio/mobile/TabDownloadTailorToolbar";
 import TemplateSelectionSection from "@/app/components/resume-builder/studio/TemplateSelectionSection";
+import Wrapper from "@/app/components/resume-builder/studio/templates/Classic/Wrapper";
+import HeroSection from "@/app/components/resume-builder/studio/templates/Classic/Hero";
+import ProfessionalSummary from "@/app/components/resume-builder/studio/templates/Classic/Summary";
 
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
@@ -39,7 +42,10 @@ const ResumeStudio = () => {
           </FormPaneWrapper>
 
           <PreviewWrapper handleToggleTemplatePane={handleToggleTemplatePane}>
-            <p></p>
+            <Wrapper>
+              <HeroSection />
+              <ProfessionalSummary />
+            </Wrapper>
           </PreviewWrapper>
 
           {showTemplates && (
