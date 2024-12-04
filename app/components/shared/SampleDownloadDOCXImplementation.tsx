@@ -3,34 +3,24 @@
 import React from 'react';
 import ReactDOMServer from 'react-dom/server';
 
-const sampleResumeData = {
-  name: 'John Doe',
-  summary: 'A highly motivated software engineer with 5 years of experience in full-stack development.',
-  experience: [
-    {
-      title: 'Senior Software Engineer',
-      company: 'Tech Solutions Inc.',
-      dates: 'Jan 2021 - Present',
-      description: 'Lead a team of developers in building scalable web applications using modern technologies such as React, Node.js, and GraphQL.',
-    },
-    {
-      title: 'Software Engineer',
-      company: 'Web Innovators Ltd.',
-      dates: 'Jun 2018 - Dec 2020',
-      description: 'Developed and maintained various web applications, collaborated with cross-functional teams to define and design new features.',
-    },
-    {
-      title: 'Junior Developer',
-      company: 'Startup Hub',
-      dates: 'Jan 2017 - May 2018',
-      description: 'Worked on multiple projects involving front-end and back-end development, gaining experience in JavaScript, HTML, and CSS.',
-    },
-  ],
-};
-
-const DownloadDOCXResumeButton = () => {
+const DownloadDOCXResumeButton = ({resume}) => {
   const handleDownload = async () => {
-    const htmlContent = ReactDOMServer.renderToString(<Resume data={sampleResumeData} />);
+    const htmlContent = ReactDOMServer.renderToString(resume);
+
+    const fullHtmlContent = `
+        <!DOCTYPE html>
+        <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <script src="https://cdn.tailwindcss.com"></script>
+          </head>
+          <body>
+            ${htmlContent}
+          </body>
+        </html>
+      `;
+
 
     try {
       const response = await fetch('/api/converters/html-to-docx', {
@@ -38,7 +28,7 @@ const DownloadDOCXResumeButton = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ htmlContent }),
+        body: JSON.stringify({ htmlContent: fullHtmlContent }),
       });
 
       if (!response.ok) {
@@ -49,7 +39,7 @@ const DownloadDOCXResumeButton = () => {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'resume.docx';
+      a.download = 'resume-new2.docx';
       document.body.appendChild(a);
       a.click();
       a.remove();
