@@ -25,12 +25,7 @@ const ResumeStudio = () => {
   return (
     <StudioWrapper>
       <Header />
-      {isMobile && (
-        <MobileFormPreviewAndTemplateWrapper>
-          <TemplateSelectionSection />
-          <TabDownloadTailorToolbar />
-        </MobileFormPreviewAndTemplateWrapper>
-      )}
+      {isMobile && <MobileFormPreviewAndTemplateWrapper />}
 
       {!isMobile && (
         <FormPreviewAndTemplateWrapper showTemplates={showTemplates}>

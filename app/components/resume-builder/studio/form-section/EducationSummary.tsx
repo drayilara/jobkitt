@@ -6,6 +6,7 @@ import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
 import TipsAndGenerate from "./Tips";
 import FieldPreview from "./FieldPreview";
 import dynamic from "next/dynamic";
+import useIsMobile from "@/app/hooks/useIsMobile";
 
 const DynamicQuillTextArea = dynamic(
   () => import("@/app/components/shared/QuillTextArea"),
@@ -23,6 +24,7 @@ const EducationSummary = ({ register, error = "", handleSubmit, setValue }) => {
   const [summaryCards, setSummaryCards] = useState([]);
   const [showForm, setShowForm] = useState(true);
   const [editContent, setEditContent] = useState("");
+  const isMobile = useIsMobile();
 
   //Degree dropdown options
   const options = [
@@ -201,11 +203,12 @@ const EducationSummary = ({ register, error = "", handleSubmit, setValue }) => {
               editContent={editContent}
             />
           </div>
-          {openModal && (
+          {(isMobile || openModal) && (
             <TipsAndGenerate
               setUserText={setUserText}
               content={content}
               textCta="Here are some examples of excellent educational summaries"
+              setOpenModal={setOpenModal}
             />
           )}
           <AddSectionBtn onClick={() => {}} submitBtn={submitBtn} formBtn />
