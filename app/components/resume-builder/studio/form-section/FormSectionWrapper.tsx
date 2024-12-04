@@ -23,14 +23,11 @@ import Reference from "./Reference";
 import ResumeTailorIndicator from "../ResumeTailorIndicator";
 import useIsMobile from "@/app/hooks/useIsMobile";
 import { FaPen } from "react-icons/fa6";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 
 const FormSectionWrapper = ({ setShowPreview = null }) => {
-  const {
-    handleSubmit,
-    register,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useForm();
+  const { form } = useResumeBuilder();
+  const { handleSubmit, register, setValue, formState, watch } = form;
   const error = ["This is required"];
   const [expandField, setExpandField] = useState("importantFields");
   const isMobile = useIsMobile();
@@ -39,6 +36,11 @@ const FormSectionWrapper = ({ setShowPreview = null }) => {
       setShowPreview(true);
     }
   };
+  const { errors, isSubmitting } = formState;
+
+  const values = watch();
+
+  console.log("allValues: ", values);
 
   //api call gets experience from backend.
   const experienceArr = [""];
@@ -71,7 +73,7 @@ const FormSectionWrapper = ({ setShowPreview = null }) => {
               <Accordion
                 icon={<Info />}
                 label={"Personal Info"}
-                children={<PersonalInfo register={register} error={error[0]} />}
+                children={<PersonalInfo />}
               />
               <Accordion
                 icon={<BriefCase />}

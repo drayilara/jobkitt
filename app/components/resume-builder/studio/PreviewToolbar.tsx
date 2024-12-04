@@ -1,7 +1,6 @@
 "use client";
 import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
 import useIsMobile from "@/app/hooks/useIsMobile";
-import { FaRegEyeSlash } from "react-icons/fa6";
 
 const optionsFont = [
   {
@@ -23,7 +22,7 @@ const PreviewToolbar = ({ handleToggleTemplatePane }) => {
   return (
     <div
       style={{ boxShadow: "0px 4px 14px 0px rgba(0, 0, 0, 0.10)" }}
-      className="flex items-center bg-white border rounded-[12px] px-[16px] py-[8px] space-x-[24px] max-sm:space-x-[12px] max-xsm:space-x-[4.5px] text-[12px] font-[500] text-jkitt-dark-400"
+      className="flex items-center fixed center bg-white border rounded-[12px] px-[16px] py-[8px] space-x-[24px] max-sm:space-x-[12px] max-xsm:space-x-[4.5px] text-[12px] font-[500] text-jkitt-dark-400"
     >
       {/* Font Selector */}
       <div className="flex items-center justify-center space-x-[4px]">
@@ -82,7 +81,11 @@ const PreviewToolbar = ({ handleToggleTemplatePane }) => {
       </div>
 
       <span
-        className={`${isMobile ? "hidden" : "cursor-pointer"}`}
+        className={`${
+          isMobile
+            ? "hidden"
+            : "cursor-pointer hover:bg-jkitt-neutral-300 px-[10px] py-[4px] rounded-[4px]"
+        }`}
         onClick={handleToggleTemplatePane}
       >
         Templates

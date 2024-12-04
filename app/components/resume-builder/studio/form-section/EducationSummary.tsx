@@ -215,7 +215,7 @@ const EducationSummary = ({ register, error = "", handleSubmit, setValue }) => {
         </form>
       )}
 
-      {/* Button to add a new summary */}
+
       {!showForm && (
         <AddSectionBtn
           onClick={() => {
@@ -230,3 +230,4 @@ const EducationSummary = ({ register, error = "", handleSubmit, setValue }) => {
 };
 
 export default EducationSummary;
+ 

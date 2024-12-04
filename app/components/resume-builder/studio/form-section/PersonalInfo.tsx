@@ -1,7 +1,11 @@
 import InputField from "@/app/components/shared/InputField";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 
-const PersonalInfo = ({ register, error = "" }) => {
-  //   const onSubmit = (data: any) => {};
+const PersonalInfo = () => {
+  const {
+    form: { register, formState: { errors } },
+  } = useResumeBuilder();
+
   return (
     <form className="w-full flex flex-col gap-3">
       <div className="flex gap-3">
@@ -12,10 +16,14 @@ const PersonalInfo = ({ register, error = "" }) => {
           labelWeight="font-semibold"
           place_holder={"Clifford"}
           smallPlaceHolder
-          register={register("firstName", {
-            required: true,
+          register={register("personalInfo.firstName", {
+            required: "First Name is required", 
           })}
         />
+        {errors?.personalInfo?.firstName && (
+          <p className="text-red-500">{errors.personalInfo.firstName.message}</p>
+        )}
+
         <InputField
           label={"Last Name"}
           name={"lastName"}
@@ -23,10 +31,13 @@ const PersonalInfo = ({ register, error = "" }) => {
           place_holder={"Elega"}
           smallPlaceHolder
           labelWeight="font-semibold"
-          register={register("lastName", {
-            required: true,
+          register={register("personalInfo.lastName", {
+            required: "Last Name is required",
           })}
         />
+        {errors?.personalInfo?.lastName && (
+          <p className="text-red-500">{errors.personalInfo.lastName.message}</p>
+        )}
       </div>
       <div>
         <InputField
@@ -36,8 +47,13 @@ const PersonalInfo = ({ register, error = "" }) => {
           type={"text"}
           place_holder={"Senior Product Designer"}
           smallPlaceHolder
-          register={register("targetJobTitle")}
+          register={register("personalInfo.jobTitle"), {
+            required: "Job title is required",
+          }}
         />
+        {errors?.personalInfo?.jobTitle && (
+          <p className="text-red-500">{errors.personalInfo.jobTitle.message}</p>
+        )}
       </div>
     </form>
   );
