@@ -12,6 +12,8 @@ import FormSectionWrapper from "@/app/components/resume-builder/studio/form-sect
 import useIsMobile from "@/app/hooks/useIsMobile";
 import TabDownloadTailorToolbar from "@/app/components/resume-builder/studio/mobile/TabDownloadTailorToolbar";
 import TemplateSelectionSection from "@/app/components/resume-builder/studio/TemplateSelectionSection";
+import ClassicResume from "@/app/components/resume-builder/studio/templates/Classic/ClassicResume";
+import {ResumeBuilderProvider, useResumeBuilder} from "@/app/context/ResumeBuilderContext";
 
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
@@ -23,6 +25,7 @@ const ResumeStudio = () => {
   };
 
   return (
+    <ResumeBuilderProvider>
     <StudioWrapper>
       <Header />
       {isMobile && (
@@ -39,7 +42,7 @@ const ResumeStudio = () => {
           </FormPaneWrapper>
 
           <PreviewWrapper handleToggleTemplatePane={handleToggleTemplatePane}>
-            <p></p>
+            <ClassicResume />
           </PreviewWrapper>
 
           {showTemplates && (
@@ -50,6 +53,7 @@ const ResumeStudio = () => {
         </FormPreviewAndTemplateWrapper>
       )}
     </StudioWrapper>
+    </ResumeBuilderProvider>
   );
 };
 

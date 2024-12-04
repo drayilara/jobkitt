@@ -21,8 +21,9 @@ const dropdownOptions = [
 
 const TabDownloadTailorToolbar = () => {
   return (
-    <div className="space-y-[16px]">
-    <div className="flex items-center gap-[8px] bg-jkitt-neutral-50 w-full flex-wrap">
+    <>
+    <div className="space-y-[16px] bg-jkitt-neutral-50 w-full">
+    <div className="flex items-center justify-center gap-[8px] bg-jkitt-neutral-50 w-full flex-wrap">
       {/* Edit Button */}
       <Button colorScheme="light" iconPath={<FaPen />}>
         Edit
@@ -39,14 +40,17 @@ const TabDownloadTailorToolbar = () => {
       </Button>
 
       <OptionsDropdown
-        trigger={<Button colorScheme="light" iconPath={<EllipseIcon />} />}
+        trigger={<Button children="" colorScheme="light" iconPath={<EllipseIcon />} />}
         options={dropdownOptions}
         highlightTrigger={false}
       />
     </div>
-
-      <TailorResumeToggle />
     </div>
+
+    <div className="flex items-center justify-center w-max">
+    <TailorResumeToggle />
+    </div>
+    </>
   );
 };
 

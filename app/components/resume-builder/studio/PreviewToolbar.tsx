@@ -18,7 +18,7 @@ const optionsFont = [
 
 const PreviewToolbar = ({handleToggleTemplatePane}) => {
   return (
-    <div style={{boxShadow: "0px 4px 14px 0px rgba(0, 0, 0, 0.10)"}} className="flex items-center bg-white border rounded-[12px] px-[16px] py-[8px] space-x-[24px] text-[12px] font-[500] text-jkitt-dark-400">
+    <div style={{boxShadow: "0px 4px 14px 0px rgba(0, 0, 0, 0.10)"}} className="flex items-center fixed center bg-white border rounded-[12px] px-[16px] py-[8px] space-x-[24px] text-[12px] font-[500] text-jkitt-dark-400">
       {/* Font Selector */}
       <div className="flex items-center justify-center space-x-[4px]">
         <p>Inter</p>
@@ -75,7 +75,7 @@ const PreviewToolbar = ({handleToggleTemplatePane}) => {
         </div>
       </div>
 
-      <span className="cursor-pointer" onClick={handleToggleTemplatePane}>Templates</span>
+      <span className="cursor-pointer hover:bg-jkitt-neutral-300 px-[10px] py-[4px] rounded-[4px]" onClick={handleToggleTemplatePane}>Templates</span>
 
     </div>
   );
