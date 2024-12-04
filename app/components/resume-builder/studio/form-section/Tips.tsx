@@ -2,16 +2,22 @@ import Button from "@/app/components/shared/Button";
 import { LightBulbIcon } from "./FormIcons";
 import { useState } from "react";
 import AISuggestionSampleModal from "@/app/components/shared/AISuggestionSampleModal";
+import useIsMobile from "@/app/hooks/useIsMobile";
 
 export default function TipsAndGenerate({
   setUserText,
   content,
   textCta = "Here are some examples of excellent achievements",
+  setOpenModal,
 }) {
+  const isMobile = useIsMobile();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const handleGenerate = () => {
     setUserText(content);
     //passes content to backend for ai suggestions
+    if (isMobile) {
+      setOpenModal(true);
+    }
   };
 
   const handleCancel = () => {
@@ -34,12 +40,16 @@ export default function TipsAndGenerate({
 
       <button
         type="button"
-        className="text-[10px] text-[#5856D6] underline leading-[150%] font-medium mb-10 text-left"
+        className="text-[10px] text-[#5856D6] underline leading-[150%] font-medium  text-left"
         onClick={() => setIsModalOpen(true)}
       >
         {textCta}.
       </button>
-      <div className="flex justify-end">
+      <div
+        className={`flex ${
+          isMobile ? "justify-start mt-7" : "justify-end mt-10"
+        } `}
+      >
         <Button type="button" colorScheme="primary" onClick={handleGenerate}>
           Generate
         </Button>

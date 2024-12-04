@@ -4,6 +4,7 @@ import { useState } from "react";
 import AddSectionBtn from "./AddSectionBtn";
 import TipsAndGenerate from "./Tips";
 import dynamic from "next/dynamic";
+import useIsMobile from "@/app/hooks/useIsMobile";
 
 const AiSuggestions = [
   {
@@ -37,6 +38,7 @@ const ExperienceDialog = ({
   const [content, setContent] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [userText, setUserText] = useState(content);
+  const isMobile = useIsMobile();
 
   const handleContentChange = (newContent) => {
     setContent(newContent);
@@ -106,8 +108,12 @@ const ExperienceDialog = ({
           editContent={editContent}
         />
       </div>
-      {openModal && (
-        <TipsAndGenerate setUserText={setUserText} content={content} />
+      {(isMobile || openModal) && (
+        <TipsAndGenerate
+          setUserText={setUserText}
+          content={content}
+          setOpenModal={setOpenModal}
+        />
       )}
 
       <AddSectionBtn
