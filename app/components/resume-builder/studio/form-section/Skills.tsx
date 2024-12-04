@@ -25,3 +25,6 @@ const Skills = ({ experienceArr }) => {
 };
 
 export default Skills;
+
+
+
