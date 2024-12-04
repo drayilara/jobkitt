@@ -18,8 +18,6 @@ const DownloadPDFResumeButton = ({ resume }) => {
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <script src="https://cdn.tailwindcss.com"></script>
-            <script src="https://unpkg.com/pagedjs/dist/paged.polyfill.js"></script>
-           
           </head>
           <body>
             ${htmlContent}
