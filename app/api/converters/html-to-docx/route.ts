@@ -13,7 +13,7 @@ export async function POST(request) {
       header: true,
       footer: true,
       orientation: 'portrait',
-      margins: { top: 720, bottom: 720, left: 720, right: 720 }, // customize as needed
+      /* margins: { top: 720, bottom: 720, left: 720, right: 720 }, */
     });
 
     return new NextResponse(docxBuffer, {

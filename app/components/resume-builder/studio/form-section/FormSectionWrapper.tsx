@@ -21,16 +21,25 @@ import Project from "./Project";
 import Courses from "./Courses";
 import Reference from "./Reference";
 import ResumeTailorIndicator from "../ResumeTailorIndicator";
+import {useResumeBuilder} from "@/app/context/ResumeBuilderContext";
 
 const FormSectionWrapper = () => {
+  const { form } = useResumeBuilder();
   const {
     handleSubmit,
     register,
     setValue,
-    formState: { errors, isSubmitting },
-  } = useForm();
+    formState,
+    watch,
+  } = form;
   const error = ["This is required"];
   const [expandField, setExpandField] = useState("importantFields");
+  const { errors, isSubmitting } = formState;
+
+  const values = watch()
+
+  console.log("allValues: ", values)
+
 
   //api call gets experience from backend.
   const experienceArr = [""];
@@ -46,7 +55,7 @@ const FormSectionWrapper = () => {
               <Accordion
                 icon={<Info />}
                 label={"Personal Info"}
-                children={<PersonalInfo register={register} error={error[0]} />}
+                children={<PersonalInfo />}
               />
               <Accordion
                 icon={<BriefCase />}
