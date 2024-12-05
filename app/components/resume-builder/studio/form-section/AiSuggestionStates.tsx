@@ -34,7 +34,7 @@ export const AiNoExperienceState = ({ setOpenModal }) => {
 
 export const AiEmptyState = ({ setOpenModal }) => {
   return (
-    <div className="px-6 py-4 max-w-[445px] w-full bg-jkitt-neutral-200 rounded-xl border-jkitt-neutral-700 border">
+    <div className="px-6 max-[1000px]:px-4 py-4  max-w-[445px] max-[1000px]:max-w-full w-full bg-jkitt-neutral-200 rounded-xl border-jkitt-neutral-700 border">
       <div className="flex justify-between">
         <div className="flex flex-col leading-[150%] text-[10px] gap-1">
           <span className="text-jkitt-dark-500">AI Suggestions</span>
@@ -50,7 +50,7 @@ export const AiEmptyState = ({ setOpenModal }) => {
           <GreyCancelIcon />
         </span>
       </div>
-      <div className="bg-white h-[265px] py-4 px-2 rounded-lg flex flex-col items-center justify-center w-full gap-8 sm:w-[394px] mb-2 mt-4">
+      <div className="bg-white h-[265px] py-4 px-2 rounded-lg flex flex-col items-center justify-center max-[1000px]:w-full gap-8 w-[394px] mb-2 mt-4">
         <Image
           src={"/assets/icons/ai.svg"}
           alt={""}
@@ -97,7 +97,7 @@ export const AiPopulatedState = ({
   };
 
   return (
-    <div className="px-6 py-4 max-w-[445px] w-full bg-jkitt-neutral-200 rounded-xl border-jkitt-neutral-700 border h-[343px]">
+    <div className="px-6 max-xsm:px-4 py-4 max-w-[445px] max-[1000px]:max-w-full w-full bg-jkitt-neutral-200 rounded-xl border-jkitt-neutral-700 border h-[343px]">
       <div className="flex justify-between">
         <div className="flex flex-col leading-[150%] text-[10px] gap-1">
           <span className="text-jkitt-dark-500">AI Suggestions</span>

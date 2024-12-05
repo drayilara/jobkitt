@@ -3,6 +3,7 @@ import Quill from "quill";
 import "quill/dist/quill.snow.css"; // Import Quill's Snow theme
 import { useIsClient } from "@/app/context/IsClientContext";
 import AISuggestionFlow from "../resume-builder/studio/form-section/AISuggestionFlow";
+import useIsMobile from "@/app/hooks/useIsMobile";
 
 const QuillTextArea = ({
   placeholder = "Type here...",
@@ -22,6 +23,8 @@ const QuillTextArea = ({
   const isClient = useIsClient(); // Use the isClient context
   const editorRef = useRef(null); // Reference to the DOM container for the editor
   const quillInstance = useRef(null); // Reference to the Quill instance
+
+  const isMobile = useIsMobile();
 
   const stripHTMLTags = (html) => {
     return html.replace(/<\/?[^>]+(>|$)/g, ""); // Remove all HTML tags
@@ -106,7 +109,7 @@ const QuillTextArea = ({
 
       <span
         className={` font-medium text-jkitt-dark-300 leading-[150%] flex ${
-          openModal ? "text-[10px] mb-2" : "opacity-0 text-[0px]"
+          isMobile || openModal ? "text-[10px] mb-2" : "opacity-0 text-[0px]"
         }`}
       >
         {description}

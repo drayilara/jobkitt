@@ -21,31 +21,49 @@ import Project from "./Project";
 import Courses from "./Courses";
 import Reference from "./Reference";
 import ResumeTailorIndicator from "../ResumeTailorIndicator";
-import {useResumeBuilder} from "@/app/context/ResumeBuilderContext";
+import useIsMobile from "@/app/hooks/useIsMobile";
+import { FaPen } from "react-icons/fa6";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 
-const FormSectionWrapper = () => {
+const FormSectionWrapper = ({ setShowPreview = null }) => {
   const { form } = useResumeBuilder();
-  const {
-    handleSubmit,
-    register,
-    setValue,
-    formState,
-    watch,
-  } = form;
+  const { handleSubmit, register, setValue, formState, watch } = form;
   const error = ["This is required"];
   const [expandField, setExpandField] = useState("importantFields");
+  const isMobile = useIsMobile();
+  const handlePreview = () => {
+    if (setShowPreview) {
+      setShowPreview(true);
+    }
+  };
   const { errors, isSubmitting } = formState;
 
-  const values = watch()
+  const values = watch();
 
-  console.log("allValues: ", values)
-
+  console.log("allValues: ", values);
 
   //api call gets experience from backend.
   const experienceArr = [""];
   return (
-    <section className="flex flex-col gap-[27px]">
-      <ResumeTailorIndicator />
+    <section
+      className={`flex flex-col gap-[27px] w-full ${isMobile ? "mb-10" : ""}`}
+    >
+      {isMobile ? (
+        <div className="flex justify-between items-center text-xs font-semibold h-[29px]">
+          <p className="flex items-center gap-2  text-jkitt-dark-500 cursor-pointer">
+            <FaPen />
+            Editing
+          </p>
+          <span
+            className="text-jkitt-purple-500 cursor-pointer"
+            onClick={handlePreview}
+          >
+            Preview
+          </span>
+        </div>
+      ) : (
+        <ResumeTailorIndicator />
+      )}
       <section className="flex flex-col gap-10">
         <FieldsWrapper
           field={"Important Fields"}

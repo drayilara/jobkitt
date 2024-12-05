@@ -8,28 +8,29 @@ const HeaderLogoAndSavingSection = () => {
   const isXs = useIsXs();
 
   return (
-    <div className={`flex items-center space-x-[${isXs ? "12px" : "24px"}] flex-wrap gap-y-1 ${isXs && "py-5"}`}>
+    <div
+      className={`flex items-center space-x-[${
+        isXs ? "12px" : "24px"
+      }] flex-wrap gap-y-1 ${isXs && "py-5"} max-xsm:space-x-2`}
+    >
       {/* Logo and Studio Name */}
-      {
-        isXs ? (
-          <div className="m-0 ml-[11px]">
+      {isXs ? (
+        <div className="m-0 ml-[11px]">
           <Logo />
+        </div>
+      ) : (
+        <div className="flex items-center space-x-[8px] py-[5px]">
+          <Logo />
+          <div className={`flex font-[600] space-x-[4px] text-[16px]`}>
+            <span className="text-jkitt-dark-500">Jobkitt</span>
+            <span className="text-gradient">Studio</span>
           </div>
-        ) : (
-          <div className="flex items-center space-x-[8px] py-[5px]">
-            <Logo />
-            <div className={`flex font-[600] space-x-[4px] text-[16px]`}>
-              <span className="text-jkitt-dark-500">Jobkitt</span>
-              <span className="text-gradient">Studio</span>
-            </div>
-          </div>
-        )
-      }
-      
+        </div>
+      )}
 
       {/* Breadcrumb Navigation */}
       <div
-        className={`flex items-center space-x-[12px] text-[14px] font-[500] text-jkitt-dark-200 ${
+        className={`flex items-center space-x-[12px] max-xsm:space-x-[6px] text-[14px] font-[500] text-jkitt-dark-200 ${
           isMobile ? "bg-jkitt-neutral-200" : "bg-jkitt-neutral-50"
         }`}
       >
@@ -39,7 +40,7 @@ const HeaderLogoAndSavingSection = () => {
           <input
             type="text"
             placeholder="Untitled"
-            className={`placeholder:font-[500] placeholder:text-[14px] placeholder:text-jkitt-dark-200 focus:outline-none focus:ring-0 focus:border-none border-none w-[100px] ${
+            className={`placeholder:font-[500] placeholder:text-[14px] max-xsm:px-0 max-xsm:w-[75px] placeholder:text-jkitt-dark-200 focus:outline-none focus:ring-0 focus:border-none border-none w-[100px] ${
               isMobile ? "bg-jkitt-neutral-200" : "bg-jkitt-neutral-50"
             }`}
           />
