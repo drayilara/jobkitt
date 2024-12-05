@@ -1,5 +1,5 @@
 import PreStudioModalLayout from "@/app/components/resume-builder/dashboard/PreStudioModalLayout";
-import {ResumeBuilderProvider, useResumeBuilder} from "@/app/components/context/ResumeBuilderContext";
+import {ResumeBuilderProvider, useResumeBuilder} from "@/app/context/ResumeBuilderContext";
 
 const page = () => {
   return (

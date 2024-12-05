@@ -1,12 +1,12 @@
-import React, { createContext, useContext, useState } from 'react';
+"use client";
+
+import React, { createContext, useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 
 // Create the ResumeBuilderContext
 const ResumeBuilderContext = createContext(null);
 
-
 export const ResumeBuilderProvider = ({ children }) => {
-
   const form = useForm({
     defaultValues: {
       personalInfo: {
@@ -14,11 +14,11 @@ export const ResumeBuilderProvider = ({ children }) => {
         lastName: "",
         jobTitle: "",
       },
-      experience: [], // Array of objects  
+      experience: [], // Array of objects
       education: [], // Array of objects
       skills: {
-      ai: [],
-      manual: [],
+        ai: [],
+        manual: [],
       },
       projects: [], // Array of objects
       contactInformation: {
@@ -37,7 +37,6 @@ export const ResumeBuilderProvider = ({ children }) => {
     },
     mode: "onChange", // Track changes in real-time
   });
-  
 
   const value = {
     form,
@@ -50,12 +49,11 @@ export const ResumeBuilderProvider = ({ children }) => {
   );
 };
 
-
 export const useResumeBuilder = () => {
   const context = useContext(ResumeBuilderContext);
   if (!context) {
     throw new Error(
-      'useResumeBuilder must be used within a ResumeBuilderProvider'
+      "useResumeBuilder must be used within a ResumeBuilderProvider"
     );
   }
   return context;
