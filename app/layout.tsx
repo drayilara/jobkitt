@@ -55,11 +55,11 @@ export default function RootLayout({
       <body className={figtree.className}>
         <IsClientCtxProvider>
           <KanbanProvider>
-              {shouldWrapWithoutLayout ? (
-                children
-              ) : (
-                <JobKittLayout>{children}</JobKittLayout>
-              )}
+            {shouldWrapWithoutLayout ? (
+              children
+            ) : (
+              <JobKittLayout>{children}</JobKittLayout>
+            )}
           </KanbanProvider>
         </IsClientCtxProvider>
         <Toaster position="top-center" />
@@ -80,6 +80,10 @@ export default function RootLayout({
             })();
           `,
           }}
+        />
+        <Script
+          src="https://cdn.paddle.com/paddle/v2/paddle.js"
+          strategy="afterInteractive"
         />
         {/* <SupportWidget /> */}
       </body>
