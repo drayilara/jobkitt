@@ -28,12 +28,7 @@ const ResumeStudio = () => {
     <ResumeBuilderProvider>
     <StudioWrapper>
       <Header />
-      {isMobile && (
-        <MobileFormPreviewAndTemplateWrapper>
-          <TemplateSelectionSection />
-          <TabDownloadTailorToolbar />
-        </MobileFormPreviewAndTemplateWrapper>
-      )}
+      {isMobile && <MobileFormPreviewAndTemplateWrapper />}
 
       {!isMobile && (
         <FormPreviewAndTemplateWrapper showTemplates={showTemplates}>

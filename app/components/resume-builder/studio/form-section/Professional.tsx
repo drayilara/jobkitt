@@ -1,6 +1,7 @@
 import { useState } from "react";
 import TipsAndGenerate from "./Tips";
 import dynamic from "next/dynamic";
+import useIsMobile from "@/app/hooks/useIsMobile";
 
 //api call gets suggestion
 const AiSuggestions = [
@@ -25,6 +26,7 @@ const ProfessionalSummary = ({ experienceArr }) => {
   const [content, setContent] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [userText, setUserText] = useState(content);
+  const isMobile = useIsMobile();
 
   const handleContentChange = (newContent) => {
     setContent(newContent);
@@ -48,11 +50,12 @@ const ProfessionalSummary = ({ experienceArr }) => {
           selectMultiple={false}
         />
       </div>
-      {openModal && (
+      {(isMobile || openModal) && (
         <TipsAndGenerate
           setUserText={setUserText}
           content={content}
           textCta="Here are some examples of excellent professional summaries"
+          setOpenModal={setOpenModal}
         />
       )}
     </section>
