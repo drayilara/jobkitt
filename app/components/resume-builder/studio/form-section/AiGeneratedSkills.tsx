@@ -4,8 +4,6 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 const AiGeneratedSkills = () => {
   const {
     form: { setValue, getValues },
-    skills,
-    setSkills,
     selectedTags,
     setSelectedTags,
   } = useResumeBuilder();
@@ -32,12 +30,10 @@ const AiGeneratedSkills = () => {
         "skills.ai",
         selectedTags.filter((t) => t !== tag)
       );
-      setSkills(skills.filter((skill) => skill !== tag)); // Remove from skills
     } else {
       // Otherwise, add the tag to both selectedTags and skills
       setSelectedTags([...selectedTags, tag]);
       setValue("skills.ai", [...selectedTags, tag]);
-      setSkills([...skills, tag]); // Add to skills
     }
   };
 
@@ -58,7 +54,7 @@ const AiGeneratedSkills = () => {
         <div className="flex flex-wrap gap-x-1 gap-y-4">
           {AiSuggestions.map((tag, index) => (
             <div
-              key={index}
+              key={`${tag}-${index}`}
               className={`flex items-center ${
                 selectedTags.includes(tag)
                   ? "text-white bg-gradient-to-b from-[#6b41f6] to-[#8967f8]"

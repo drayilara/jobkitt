@@ -6,8 +6,6 @@ const ManualSkills = () => {
   const [manualSkills, setManualSkills] = useState([]);
   const {
     form: { setValue },
-    skills,
-    setSkills,
     selectedTags,
     setSelectedTags,
   } = useResumeBuilder();
@@ -16,7 +14,6 @@ const ManualSkills = () => {
   const handleKeyDown = (e) => {
     if (e.key === "Enter" && inputValue.trim() !== "") {
       e.preventDefault();
-      setSkills([...skills, inputValue.trim()]);
       setManualSkills([...manualSkills, inputValue.trim()]);
       setValue("skills.manual", [...manualSkills, inputValue.trim()]);
       setInputValue(""); // Clear the input
@@ -24,7 +21,7 @@ const ManualSkills = () => {
   };
 
   // Handle removing a tag
-  const removeTag = (tag, indexToRemove) => {
+  const removeTag = (tag) => {
     // Filter out the manual skill to remove
     const updatedManualSkills = manualSkills.filter((t) => t !== tag);
     setManualSkills(updatedManualSkills); // Update manualSkills state
@@ -36,22 +33,20 @@ const ManualSkills = () => {
     const updatedSelectedTags = selectedTags.filter((t) => t !== tag);
     setSelectedTags(updatedSelectedTags);
     setValue("skills.ai", updatedSelectedTags);
-
-    // Update general skills
-    const updatedSkills = skills.filter((_, index) => index !== indexToRemove);
-    setSkills(updatedSkills);
   };
+
+  const skills = [...selectedTags, ...manualSkills];
 
   return (
     <div className="flex flex-wrap items-center gap-1 bg-jkitt-neutral-200 rounded-xl px-3 py-2 text-jkitt-dark-500 text-xs font-medium ">
       {skills.map((tag, index) => (
         <div
-          key={index}
+          key={`${tag}-${index}`}
           className="flex items-center bg-jkitt-neutral-50  px-2 py-1 rounded-[6px]"
         >
           {tag}
           <button
-            onClick={() => removeTag(tag, index)}
+            onClick={() => removeTag(tag)}
             className="ml-2 text-jkitt-dark-300 text-[8px] focus:outline-none"
           >
             ✕
