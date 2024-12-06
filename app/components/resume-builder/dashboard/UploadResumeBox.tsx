@@ -6,41 +6,78 @@ import GreenCheckMark from "../../icons/GreenCheckMark";
 import ImproveResumeToggleBtn from "./ImproveResumeToggleBtn";
 import { Tooltip } from "react-tooltip";
 import Button from "../../shared/Button";
+import toast from 'react-hot-toast';
+import extractTextFromPDF from "@/app/lib/pdf-to-text-parser";
+import readTextFile from "@/app/lib/read-txt-file";
+import docxToTextRequest from "@/app/lib/docx-to-text-request"
+import parseResumeRequest from "@/app/lib/parse-resume-request"
 
 const UploadResumeBox = ({ setActiveModal }) => {
-  const {
-    handleSubmit,
-    register,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useForm();
   const [isLoading, setIsLoading] = useState(false);
-  const [fileUrl, setFileUrl] = useState<string | null>(null);
-  const [fileName, setFileName] = useState<string | null>(null);
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [errors, setErrors] = useState({ resume: false });
+  const [autoImproveResume, setAutoImproveResume] = useState(true);
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      const url = URL.createObjectURL(file);
-      setFileUrl(url);
-      setFileName(file.name);
+
+    const validExtensions = [".pdf", ".docx", ".txt"];
+    const fileName = file.name.toLowerCase();
+
+    if (!validExtensions.some((ext) => fileName.endsWith(ext))) {
+      toast("Invalid file type. Please upload a .docx, .pdf, or .txt file.");
+      return;
+    }
+
+      setResumeFile(file);
+      setErrors({ ...errors, resume: false });
     }
   };
 
   const clearFile = () => {
-    setFileUrl(null);
-    setFileName(null);
-    setValue("resume", null);
+    setResumeFile(null);
   };
 
-  const onSubmit = (data: any) => {
-    setIsLoading(true);
-    // Simulate a task (e.g., API call)
-    setTimeout(() => {
-      console.log("Action confirmed!");
-      setIsLoading(false);
-      setActiveModal("tailorResume");
-    }, 2000);
-  };
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  setIsLoading(true);
+
+  try {
+    if (!resumeFile) {
+      setErrors({ ...errors, resume: true });
+      return;
+    }
+
+    const fileName = resumeFile.name.toLowerCase();
+    let resumeText;
+
+    if (fileName.endsWith(".pdf")) {
+      resumeText = await extractTextFromPDF(URL.createObjectURL(resumeFile));
+      console.log("pdf text:", resumeText);
+    } else if (fileName.endsWith(".docx")) {
+      resumeText = await docxToTextRequest(resumeFile);
+      console.log("docx text:", resumeText);
+    } else if (fileName.endsWith(".txt")) {
+      resumeText = await readTextFile(resumeFile);
+      console.log("txt text:", resumeText);
+    } else {
+      toast("Unsupported file type. Please upload a .docx, .pdf, or .txt file.");
+      return;
+    }
+
+    const parsedResume = await parseResumeRequest(resumeText, autoImproveResume)
+
+    console.log("Parsed resume: ", parsedResume);
+    setActiveModal("tailorResume");
+  } catch (error) {
+    console.error("Error processing file:", error);
+    toast.error("An error occured, please try again")
+  } finally {
+    setIsLoading(false);
+  }
+};
+
   return (
     <section className="text-center w-full lg:mt-[100px] mt-16 px-[78px] max-sm:px-5 max-xsm:px-3 lg:min-w-[962px]">
       <h2 className="text-[25px] text-jkitt-dark-500 font-semibold leading-[120%]">
@@ -52,24 +89,21 @@ const UploadResumeBox = ({ setActiveModal }) => {
         opportunity.
       </p>
       <form
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={onSubmit}
         className="flex flex-col items-center mt-11 w-full"
       >
         <div
           className={`sm:w-[377px] w-full h-[241px] border  border-[#DEDEDE] rounded-[10px] ${
-            fileUrl ? "" : "border-dashed"
+            resumeFile ? "" : "border-dashed"
           } relative flex justify-center items-center`}
         >
           <input
             type="file"
-            accept=".pdf, .doc, .docx, .txt"
+            accept=".pdf, .docx, .txt"
             className="h-full w-full opacity-0 absolute top-0 cursor-pointer"
-            {...register("resume", {
-              required: true,
-            })}
             onChange={handleFileChange}
           />
-          {fileUrl ? (
+          {resumeFile ? (
             <div className="flex flex-col items-center gap-[14px]">
               <Image
                 className="cursor-pointer"
@@ -81,7 +115,7 @@ const UploadResumeBox = ({ setActiveModal }) => {
               <div className="flex gap-3 items-center">
                 <GreenCheckMark />
                 <span className="text-sm  font-medium text-center text-jkitt-dark-500">
-                  {fileName}
+                  {resumeFile?.name}
                 </span>
               </div>
               <div
@@ -109,7 +143,12 @@ const UploadResumeBox = ({ setActiveModal }) => {
             </div>
           )}
         </div>
-        {fileUrl && (
+        {errors.resume && (
+          <span className="text-red-500 text-sm mt-2">
+            Please upload a resume file before proceeding.
+          </span>
+        )}
+        {resumeFile && (
           <div
             className="flex gap-[15px]  items-center mt-[13px] sm:w-[377px] w-full"
             data-tooltip-id="resume-improvement-ttip"
@@ -128,19 +167,18 @@ const UploadResumeBox = ({ setActiveModal }) => {
             type="button"
             colorScheme={"transparent"}
             onClick={() => setActiveModal("resumeOption")}
-            disabled={isSubmitting}
+            disabled={isLoading}
             iconPath="/assets/icons/purple_left_arrow.svg"
             iconPosition="left"
           >
             Back
           </Button>
 
-          {fileUrl && (
+          {resumeFile && (
             <Button
               type="submit"
               colorScheme={"primary"}
-              onClick={() => {}}
-              disabled={isSubmitting}
+              disabled={isLoading}
               iconPath={isLoading ? "/assets/icons/spinner.gif" : ""}
               iconPosition="left"
             >

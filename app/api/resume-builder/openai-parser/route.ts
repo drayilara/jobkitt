@@ -11,6 +11,8 @@ export async function POST(request) {
   try {
     const { resumeText, autoImproveResume } = await request.json();
 
+    console.log({ resumeText, autoImproveResume })
+
     if (!resumeText) {
       return NextResponse.json(
         { error: "Resume text is required" },
@@ -36,6 +38,8 @@ export async function POST(request) {
       ],
       schema: resumeSchema,
     });
+
+    console.log("Data: ", structuredData)
 
     return NextResponse.json({ data: structuredData });
   } catch (error) {
