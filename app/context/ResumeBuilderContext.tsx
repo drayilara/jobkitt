@@ -7,7 +7,6 @@ import { useForm } from "react-hook-form";
 const ResumeBuilderContext = createContext(null);
 
 export const ResumeBuilderProvider = ({ children }) => {
-  const [skills, setSkills] = useState([]);
   const [selectedTags, setSelectedTags] = useState([]);
 
   const form = useForm({
@@ -98,8 +97,6 @@ export const ResumeBuilderProvider = ({ children }) => {
 
   const value = {
     form,
-    skills,
-    setSkills,
     selectedTags,
     setSelectedTags,
   };
