@@ -11,7 +11,6 @@ import BriefCase, {
   Telephone,
 } from "./FormIcons";
 import PersonalInfo from "./PersonalInfo";
-import { useForm } from "react-hook-form";
 import WorkingExperience from "./WorkingExperience";
 import Skills from "./Skills";
 import ProfessionalSummary from "./Professional";
@@ -41,9 +40,6 @@ const FormSectionWrapper = ({ setShowPreview = null }) => {
   const values = watch();
 
   console.log("allValues: ", values);
-
-  //api call gets experience from backend.
-  const experienceArr = [""];
   return (
     <section
       className={`flex flex-col gap-[27px] w-full ${isMobile ? "mb-10" : ""}`}
@@ -78,39 +74,27 @@ const FormSectionWrapper = ({ setShowPreview = null }) => {
               <Accordion
                 icon={<BriefCase />}
                 label={"Working Experience"}
-                children={
-                  <WorkingExperience
-                    register={register}
-                    handleSubmit={handleSubmit}
-                    setValue={setValue}
-                  />
-                }
+                children={<WorkingExperience />}
               />
               <Accordion
                 icon={<Ruler />}
                 label={"Skills"}
-                children={<Skills experienceArr={experienceArr} />}
+                children={<Skills />}
               />
               <Accordion
                 icon={<BriefCase />}
                 label={"Professional Summary"}
-                children={<ProfessionalSummary experienceArr={experienceArr} />}
+                children={<ProfessionalSummary />}
               />
               <Accordion
                 icon={<GraduateCapIcon />}
                 label={"Educational Summary"}
-                children={
-                  <EducationSummary
-                    register={register}
-                    handleSubmit={handleSubmit}
-                    setValue={setValue}
-                  />
-                }
+                children={<EducationSummary />}
               />
               <Accordion
                 icon={<Telephone />}
                 label={"Contact Info"}
-                children={<ContactInfo register={register} />}
+                children={<ContactInfo />}
               />
             </section>
           }
@@ -124,29 +108,17 @@ const FormSectionWrapper = ({ setShowPreview = null }) => {
               <Accordion
                 icon={<Microscope />}
                 label={"Project"}
-                children={
-                  <Project
-                    register={register}
-                    handleSubmit={handleSubmit}
-                    setValue={setValue}
-                  />
-                }
+                children={<Project />}
               />
               <Accordion
                 icon={<GraduateCapIcon />}
                 label={"Courses"}
-                children={
-                  <Courses
-                    register={register}
-                    setValue={setValue}
-                    handleSubmit={handleSubmit}
-                  />
-                }
+                children={<Courses />}
               />
               <Accordion
                 icon={<SecurityUser />}
                 label={"Reference"}
-                children={<Reference register={register} />}
+                children={<Reference />}
               />
             </section>
           }

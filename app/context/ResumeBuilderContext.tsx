@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 const ResumeBuilderContext = createContext(null);
 
 export const ResumeBuilderProvider = ({ children }) => {
+  const [selectedTags, setSelectedTags] = useState([]);
   const [jobDescription, setJobDescription] = useState("");
   const [inTailorMode, setInTailorMode] = useState(false)
   const form = useForm({
@@ -17,16 +18,56 @@ export const ResumeBuilderProvider = ({ children }) => {
         lastName: "",
         jobTitle: "",
       },
-      experience: [], // Array of objects
-      education: [], // Array of objects
+      experience: [
+        {
+          jobTitle: "",
+          location: "",
+          startDate: "",
+          endDate: "",
+          achievements: {
+            text: "",
+            html: "",
+          },
+        },
+      ], // Array of objects
+      education: [
+        {
+          institutionName: "",
+          fieldOfStudy: "",
+          graduationDate: "",
+          degree: "",
+          grade: "",
+          achievements: {
+            text: "",
+            html: "",
+          },
+        },
+      ], // Array of objects
+      professional: {
+        text: "",
+        html: "",
+      },
       skills: {
         ai: [],
         manual: [],
       },
-      projects: [], // Array of objects
+      projects: [
+        {
+          projectTitle: "",
+          toolsUsed: "",
+          projectStartDate: "",
+          projectEndDate: "",
+          url: "",
+          projectDescription: {
+            text: "",
+            html: "",
+          },
+        },
+      ], // Array of objects
       contactInformation: {
         email: "",
         phone: "",
+        linkedIn: "",
         website: "",
         otherLinks: [],
         address: {
@@ -35,14 +76,31 @@ export const ResumeBuilderProvider = ({ children }) => {
           state: "",
         },
       },
-      courses: [], // Array of objects
-      references: [], // Array of objects
+      courses: [
+        {
+          courseName: "",
+          instituition: "",
+          certificateURL: "",
+          completionDate: "",
+        },
+      ], // Array of objects
+      references: [
+        {
+          refName: "",
+          relationship: "",
+          company: "",
+          email: "",
+          phone: "",
+        },
+      ], // Array of objects
     },
     mode: "onChange", // Track changes in real-time
   });
 
   const value = {
     form,
+    selectedTags,
+    setSelectedTags,
     jobDescription, 
     setJobDescription, 
     inTailorMode, 

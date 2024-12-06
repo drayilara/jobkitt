@@ -1,29 +1,41 @@
 import CustomDatePicker from "@/app/components/shared/CustomDatePicker";
 import FormSwitch from "./FormSwitch";
 import { useState } from "react";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 
 const DateFieldWithToggle = ({
   label,
-  startDateRegister,
-  endDateRegister,
-  startDateName,
-  endDateName,
-  setValue,
-  showStateState = true,
+  showStartDate = true,
   EndDateLabel = "End Date",
   input = null,
   marginBottom = "mb-2",
+  fieldNameAndIndex = "",
 }) => {
   const [active, setActive] = useState(false);
+
+  const handleEnabled = () => {
+    setActive((prevActive) => {
+      const newActive = !prevActive;
+      setValue(
+        `${fieldNameAndIndex}.endDate`,
+        newActive ? "present" : "dd/mm/yyyy"
+      );
+      return newActive;
+    });
+  };
+
+  const {
+    form: { register, setValue },
+  } = useResumeBuilder();
   return (
     <div className="flex flex-col gap-3 w-full">
       <div className="flex gap-3 w-full">
-        {showStateState ? (
+        {showStartDate ? (
           <CustomDatePicker
             label="Start Date"
             left
-            register={startDateRegister}
-            name={startDateName}
+            register={register(`${fieldNameAndIndex}.startDate`)}
+            name={`${fieldNameAndIndex}.startDate`}
             setValue={setValue}
           />
         ) : (
@@ -32,8 +44,16 @@ const DateFieldWithToggle = ({
         {active === false ? (
           <CustomDatePicker
             label={EndDateLabel}
-            register={endDateRegister}
-            name={endDateName}
+            register={
+              showStartDate
+                ? register(`${fieldNameAndIndex}.endDate`)
+                : register(`${fieldNameAndIndex}.graduationDate`)
+            }
+            name={
+              showStartDate
+                ? `${fieldNameAndIndex}.endDate`
+                : `${fieldNameAndIndex}.graduationDate`
+            }
             setValue={setValue}
             marginBottom={marginBottom}
           />
@@ -52,11 +72,7 @@ const DateFieldWithToggle = ({
           </div>
         )}
       </div>
-      <FormSwitch
-        enabled={active}
-        setEnabled={() => setActive(!active)}
-        label={label}
-      />
+      <FormSwitch enabled={active} setEnabled={handleEnabled} label={label} />
     </div>
   );
 };
