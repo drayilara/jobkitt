@@ -20,7 +20,7 @@ const AISuggestionFlow = ({
   setContent = null,
   userText,
   AiSuggestions = [],
-  experienceArr = [""],
+  experienceArrCheck = false,
   setEditorContent,
   selectMultiple = true,
 }) => {
@@ -47,7 +47,7 @@ const AISuggestionFlow = ({
           anchor="right start"
           className="ml-[40px] max-[1000px]:hidden flex items-center justify-center  transition duration-200 ease-in-out data-[closed]:-translate-y-1 data-[closed]:opacity-0  "
         >
-          {experienceArr.length === 0 ? (
+          {experienceArrCheck ? (
             <AiNoExperienceState setOpenModal={setOpenModal} />
           ) : userText.length < 15 ? (
             <AiEmptyState setOpenModal={setOpenModal} />
@@ -85,7 +85,7 @@ const AISuggestionFlow = ({
                   exit={{ opacity: 0, scale: 0.95 }}
                   className="relative transform overflow-hidden rounded-[16px] bg-jkitt-neutral-50 p-4  text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg sm:p-6 data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
                 >
-                  {experienceArr.length === 0 ? (
+                  {experienceArrCheck ? (
                     <AiNoExperienceState setOpenModal={setOpenModal} />
                   ) : userText.length < 15 ? (
                     <AiEmptyState setOpenModal={setOpenModal} />

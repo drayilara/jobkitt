@@ -2,6 +2,7 @@ import { useState } from "react";
 import TipsAndGenerate from "./Tips";
 import dynamic from "next/dynamic";
 import useIsMobile from "@/app/hooks/useIsMobile";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 
 //api call gets suggestion
 const AiSuggestions = [
@@ -22,7 +23,16 @@ const DynamicQuillTextArea = dynamic(
     loading: () => <p className="text-xs font-semibold">Loading Editor...</p>,
   }
 );
-const ProfessionalSummary = ({ experienceArr }) => {
+const ProfessionalSummary = () => {
+  const {
+    form: {
+      formState: { errors },
+      setValue,
+      getValues,
+    },
+  } = useResumeBuilder();
+  const experienceArr = getValues("experience");
+
   const [content, setContent] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [userText, setUserText] = useState(content);
@@ -30,6 +40,8 @@ const ProfessionalSummary = ({ experienceArr }) => {
 
   const handleContentChange = (newContent) => {
     setContent(newContent);
+    setValue(`professional.text`, newContent.replace(/<\/?[^>]+(>|$)/g, ""));
+    setValue(`professional.html`, newContent);
   };
 
   return (
@@ -46,7 +58,9 @@ const ProfessionalSummary = ({ experienceArr }) => {
           }
           AiSuggestions={AiSuggestions}
           userText={userText}
-          experienceArr={experienceArr}
+          experienceArrCheck={
+            experienceArr.length === 0 || !experienceArr[0]?.jobTitle
+          }
           selectMultiple={false}
         />
       </div>

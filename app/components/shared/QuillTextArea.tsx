@@ -12,7 +12,7 @@ const QuillTextArea = ({
   label,
   aiButton = true,
   setOpenModal = null,
-  experienceArr = [""],
+  experienceArrCheck = false,
   openModal = null,
   description = null,
   AiSuggestions = [],
@@ -98,7 +98,7 @@ const QuillTextArea = ({
             setOpenModal={setOpenModal}
             openModal={openModal}
             AiSuggestions={AiSuggestions}
-            experienceArr={experienceArr}
+            experienceArrCheck={experienceArrCheck}
             userText={userText}
             setContent={onContentChange}
             setEditorContent={setContent}

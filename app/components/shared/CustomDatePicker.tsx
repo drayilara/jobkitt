@@ -41,8 +41,9 @@ const CustomDatePicker = ({
       </label>
       <input
         type="text"
-        className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-xs font-[500] leading-[19.6px] text-[#928E9E] rounded-[12px] cursor-pointer `}
+        className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-xs font-[500] leading-[19.6px] text-[#928E9E] placeholder:text-[#928E9E] rounded-[12px] cursor-pointer `}
         readOnly
+        placeholder="dd/mm/yyyy"
         value={selected ? format(selected, "dd/MM/yyyy") : "dd/mm/yyyy"}
         onClick={() => {
           setIsPickerOpen(!isPickerOpen);
