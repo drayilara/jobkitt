@@ -1,6 +1,7 @@
 import Image from "next/image";
 import React, { PropsWithChildren, ReactNode } from "react";
 import { motion } from "framer-motion";
+import LoadingIcon from "@/app/components/icons/LoadingIcon"
 
 interface ButtonProps {
   type?: "submit" | "button" | "reset";
@@ -16,6 +17,7 @@ interface ButtonProps {
   iconPosition?: "left" | "right";
   children: ReactNode;
   disabled?: boolean;
+  loading?: boolean
 }
 
 const Button = ({
@@ -26,6 +28,7 @@ const Button = ({
   colorScheme,
   iconPosition = "left", // default value
   disabled = false,
+  loading = false
 }: PropsWithChildren<ButtonProps>) => {
   const getColorSchemeStyles = (scheme: string) => {
     switch (scheme) {
@@ -103,13 +106,21 @@ const Button = ({
     <motion.button
       whileHover={{ scale: 1.01, translateY: -1 }}
       transition={{ type: "spring", stiffness: 300 }}
-      className={`rounded-[12px] min-w-max flex items-center justify-center gap-[8px] py-[8px] px-[12px] font-[500] ${styles.text} ${styles.bg} ${styles.border} ${styles.hover} transition-colors duration-300`}
+      className={`rounded-[12px] min-w-max flex items-center justify-center ${
+        iconPath ? "gap-[8px]" : ""
+      } py-[8px] px-[12px] font-[500] ${styles.text} ${styles.bg} ${styles.border} ${
+        styles.hover
+      } transition-colors duration-300`}
+
       onClick={onClick}
       type={type}
       disabled={disabled}
     >
       {iconPosition === "left" && <span>{getIcon()}</span>}
-      <span className="text-[14px]">{children}</span>
+       <span className="text-[14px] flex items-center gap-[6px]">
+        {loading && <LoadingIcon />}
+        {children}
+      </span>
       {iconPosition === "right" && <span>{getIcon()}</span>}
     </motion.button>
   );

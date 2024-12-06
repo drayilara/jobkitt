@@ -3,10 +3,13 @@
 import React, { createContext, useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 
+
 // Create the ResumeBuilderContext
 const ResumeBuilderContext = createContext(null);
 
 export const ResumeBuilderProvider = ({ children }) => {
+  const [jobDescription, setJobDescription] = useState("");
+  const [inTailorMode, setInTailorMode] = useState(false)
   const form = useForm({
     defaultValues: {
       personalInfo: {
@@ -40,6 +43,10 @@ export const ResumeBuilderProvider = ({ children }) => {
 
   const value = {
     form,
+    jobDescription, 
+    setJobDescription, 
+    inTailorMode, 
+    setInTailorMode
   };
 
   return (
