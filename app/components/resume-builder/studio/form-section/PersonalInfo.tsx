@@ -3,41 +3,52 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 
 const PersonalInfo = () => {
   const {
-    form: { register, formState: { errors } },
+    form: {
+      register,
+      formState: { errors },
+    },
   } = useResumeBuilder();
 
   return (
     <form className="w-full flex flex-col gap-3">
       <div className="flex gap-3">
-        <InputField
-          label={"First Name"}
-          name={"firstName"}
-          type={"text"}
-          labelWeight="font-semibold"
-          place_holder={"Clifford"}
-          smallPlaceHolder
-          register={register("personalInfo.firstName", {
-            required: "First Name is required", 
-          })}
-        />
-        {errors?.personalInfo?.firstName && (
-          <p className="text-red-500">{errors.personalInfo.firstName.message}</p>
-        )}
+        <div className="basis-1/2">
+          <InputField
+            label={"First Name"}
+            name={"firstName"}
+            type={"text"}
+            labelWeight="font-semibold"
+            place_holder={"Clifford"}
+            smallPlaceHolder
+            register={register("personalInfo.firstName", {
+              required: "First Name is required",
+            })}
+          />
+          {errors?.personalInfo?.firstName && (
+            <p className="text-red-500 text-xs">
+              {errors.personalInfo.firstName.message}
+            </p>
+          )}
+        </div>
 
-        <InputField
-          label={"Last Name"}
-          name={"lastName"}
-          type={"text"}
-          place_holder={"Elega"}
-          smallPlaceHolder
-          labelWeight="font-semibold"
-          register={register("personalInfo.lastName", {
-            required: "Last Name is required",
-          })}
-        />
-        {errors?.personalInfo?.lastName && (
-          <p className="text-red-500">{errors.personalInfo.lastName.message}</p>
-        )}
+        <div className="basis-1/2">
+          <InputField
+            label={"Last Name"}
+            name={"lastName"}
+            type={"text"}
+            place_holder={"Elega"}
+            smallPlaceHolder
+            labelWeight="font-semibold"
+            register={register("personalInfo.lastName", {
+              required: "Last Name is required",
+            })}
+          />
+          {errors?.personalInfo?.lastName && (
+            <p className="text-red-500 text-xs">
+              {errors.personalInfo.lastName.message}
+            </p>
+          )}
+        </div>
       </div>
       <div>
         <InputField
@@ -47,12 +58,14 @@ const PersonalInfo = () => {
           type={"text"}
           place_holder={"Senior Product Designer"}
           smallPlaceHolder
-          register={register("personalInfo.jobTitle"), {
+          register={register("personalInfo.jobTitle", {
             required: "Job title is required",
-          }}
+          })}
         />
         {errors?.personalInfo?.jobTitle && (
-          <p className="text-red-500">{errors.personalInfo.jobTitle.message}</p>
+          <p className="text-red-500 text-xs">
+            {errors.personalInfo.jobTitle.message}
+          </p>
         )}
       </div>
     </form>

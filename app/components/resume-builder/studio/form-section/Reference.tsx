@@ -1,66 +1,147 @@
 import InputField from "@/app/components/shared/InputField";
 import AddSectionBtn from "./AddSectionBtn";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import { useState } from "react";
+import FieldPreview from "./FieldPreview";
 
-const Reference = ({ register }) => {
+const Reference = () => {
+  const {
+    form: { register, setValue, getValues },
+  } = useResumeBuilder();
+  const referenceArr = getValues("references");
+  const [showForm, setShowForm] = useState(true);
+  const [referenceCards, setReferenceCards] = useState([]);
+  const [submitBtn, setSubmitBtn] = useState(true);
+  const [currentIndex, setCurrentIndex] = useState(referenceArr.length - 1);
+
+  const handleAddReference = () => {
+    const newReference = {
+      refName: "",
+      relationship: "",
+      company: "",
+      email: "",
+      phone: "",
+    };
+    // Add the new Reference to the existing array
+    const updatedReference = [...referenceCards, newReference];
+    setValue("references", updatedReference);
+    setCurrentIndex(updatedReference.length - 1);
+    setShowForm(true);
+    setSubmitBtn(true);
+  };
+
+  const handleEditReference = (index) => {
+    const selectedReference = referenceCards[index];
+    setCurrentIndex(index);
+    // Pre-fill form fields
+    setValue(`references.${index}.refName`, selectedReference.refName);
+    setValue(
+      `references.${index}.relationship`,
+      selectedReference.relationship
+    );
+    setValue(`references.${index}.company`, selectedReference.company);
+    setValue(`references.${index}.email`, selectedReference.email);
+    setValue(`references.${index}.phone`, selectedReference.phone);
+    setReferenceCards((prev) => prev.filter((_, idx) => idx !== index));
+    // Open form in edit mode
+    setShowForm(true);
+    setSubmitBtn(true);
+  };
+
+  const handleRemoveCard = (indexToRemove) => {
+    const updatedCards = referenceCards.filter(
+      (_, index) => index !== indexToRemove
+    );
+    setReferenceCards(updatedCards);
+    setValue("references", updatedCards);
+  };
+
+  const onSubmit = () => {
+    const updatedReference = getValues("references");
+    setReferenceCards(updatedReference);
+    setShowForm(false);
+    setSubmitBtn(false);
+    setCurrentIndex(null);
+  };
   return (
-    <form className="w-full flex flex-col gap-3">
-      <div>
-        <InputField
-          label={"Name"}
-          name={"refName"}
-          type={"text"}
-          labelWeight="font-semibold"
-          place_holder={"e.g. Lateef Jakande"}
-          smallPlaceHolder
-          register={register("refName")}
+    <section className="w-full flex flex-col gap-3">
+      {referenceCards.map((_, index) => (
+        <FieldPreview
+          key={index}
+          handleRemoveCard={() => handleRemoveCard(index)}
+          mainText={referenceCards[index].refName}
+          subText={`${referenceCards[index].relationship} `}
+          range={`${referenceCards[index].email}—${referenceCards[index].phone} `}
+          description={referenceCards[index].company}
+          modalTitle={"Delete Reference?"}
+          modalSubtext="By deleting this list you will lose all the data you have inputed..."
+          editFunc={() => handleEditReference(index)}
         />
-      </div>
-      <div>
-        <InputField
-          label={"Relationship"}
-          name={"relationship"}
-          type={"text"}
-          labelWeight="font-semibold"
-          place_holder={"e.g. Line Manager"}
-          smallPlaceHolder
-          register={register("relationship")}
-        />
-      </div>
-      <div>
-        <InputField
-          label={"Company"}
-          name={"company"}
-          type={"text"}
-          labelWeight="font-semibold"
-          place_holder={"e.g. Radane"}
-          smallPlaceHolder
-          register={register("company")}
-        />
-      </div>
-      <div>
-        <InputField
-          label={"Email"}
-          name={"refEmail"}
-          type={"text"}
-          labelWeight="font-semibold"
-          place_holder={"e.g. lateef@gmail.com"}
-          smallPlaceHolder
-          register={register("refEmail")}
-        />
-      </div>
-      <div>
-        <InputField
-          label={"PhoneNumber"}
-          name={"refPhoneNumber"}
-          type={"text"}
-          labelWeight="font-semibold"
-          place_holder={"e.g. rise.jkx.com"}
-          smallPlaceHolder
-          register={register("080135524313")}
-        />
-      </div>
-      <AddSectionBtn onClick={() => {}} submitBtn={true} formBtn />
-    </form>
+      ))}
+      {showForm && (
+        <form className="w-full flex flex-col gap-3">
+          <div>
+            <InputField
+              label={"Name"}
+              name={"refName"}
+              type={"text"}
+              labelWeight="font-semibold"
+              place_holder={"e.g. Lateef Jakande"}
+              smallPlaceHolder
+              register={register(`references.${currentIndex}.refName`)}
+            />
+          </div>
+          <div>
+            <InputField
+              label={"Relationship"}
+              name={"relationship"}
+              type={"text"}
+              labelWeight="font-semibold"
+              place_holder={"e.g. Line Manager"}
+              smallPlaceHolder
+              register={register(`references.${currentIndex}.relationship`)}
+            />
+          </div>
+          <div>
+            <InputField
+              label={"Company"}
+              name={"company"}
+              type={"text"}
+              labelWeight="font-semibold"
+              place_holder={"e.g. Radane"}
+              smallPlaceHolder
+              register={register(`references.${currentIndex}.company`)}
+            />
+          </div>
+          <div>
+            <InputField
+              label={"Email"}
+              name={"email"}
+              type={"text"}
+              labelWeight="font-semibold"
+              place_holder={"e.g. lateef@gmail.com"}
+              smallPlaceHolder
+              register={register(`references.${currentIndex}.email`)}
+            />
+          </div>
+          <div>
+            <InputField
+              label={"PhoneNumber"}
+              name={"phone"}
+              type={"text"}
+              labelWeight="font-semibold"
+              place_holder={"e.g. 080135524313"}
+              smallPlaceHolder
+              register={register(`references.${currentIndex}.phone`)}
+            />
+          </div>
+          <AddSectionBtn onClick={onSubmit} submitBtn={true} formBtn />
+        </form>
+      )}
+      {!showForm && (
+        <AddSectionBtn onClick={handleAddReference} submitBtn={submitBtn} />
+      )}
+    </section>
   );
 };
 
