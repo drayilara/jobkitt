@@ -1,19 +1,19 @@
 /* @ts-nocheck */
 import { Dialog, DialogPanel } from "@headlessui/react";
+import {useState} from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import CancelIcon from "@/app/components/icons/Cancel";
 import PreStudioResumeOption from "./PreStudioResumeOption";
 import UploadResumeBox from "./UploadResumeBox";
 import TailorResumeBox from "./TailorResumeBox";
-import { useState } from "react";
 
 export default function PreStudioModalContainer({
   open,
   config,
   activeModal,
-  setActiveModal,
+  setActiveModal
 }) {
-  const { handleCancel } = config;
+  const { handleCancel, activeMode, setActiveMode, changeModal, creatingResume, setCreatingResume} = config;
 
   return (
     <AnimatePresence>
@@ -43,11 +43,11 @@ export default function PreStudioModalContainer({
               </div>
               <div className="w-full flex justify-center items-center">
                 {activeModal === "resumeOption" ? (
-                  <PreStudioResumeOption setActiveModal={setActiveModal} />
+                  <PreStudioResumeOption changeModal={changeModal} setActiveModal={setActiveModal} activeMode={activeMode} setActiveMode={setActiveMode} />
                 ) : activeModal === "uploadResume" ? (
                   <UploadResumeBox setActiveModal={setActiveModal} />
                 ) : activeModal === "tailorResume" ? (
-                  <TailorResumeBox />
+                  <TailorResumeBox activeMode={activeMode} creatingResume={creatingResume} setCreatingResume={setCreatingResume} />
                 ) : null}
               </div>
             </DialogPanel>

@@ -11,13 +11,19 @@ const resumes = [
   { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },
 ];
 
-const ResumeBuilderWrapper = () => {
-  const [isOpen, setIsOpen] = useState(resumes.length === 0);
-  const [activeModal, setActiveModal] = useState("resumeOption");
-
-  const handleCancel = () => {
-    setIsOpen(false);
-  };
+const ResumeBuilderWrapper = ({config}) => {
+  const {
+    isOpen,
+    setIsOpen,
+    activeModal,
+    setActiveModal,
+    activeMode,
+    setActiveMode,
+    handleCancel,
+    changeModal,
+    creatingResume, 
+    setCreatingResume
+  } = config;
 
   return (
     <main className="w-full">
@@ -54,6 +60,11 @@ const ResumeBuilderWrapper = () => {
             open={isOpen}
             config={{
               handleCancel: handleCancel,
+              setActiveMode,
+              activeMode,
+              changeModal,
+              creatingResume, 
+              setCreatingResume
             }}
             activeModal={activeModal}
             setActiveModal={setActiveModal}
