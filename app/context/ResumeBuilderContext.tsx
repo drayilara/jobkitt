@@ -1,11 +1,12 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 
 // Create the ResumeBuilderContext
 const ResumeBuilderContext = createContext(null);
 
-
 export const ResumeBuilderProvider = ({ children }) => {
+  const [skills, setSkills] = useState([]);
+  const [selectedTags, setSelectedTags] = useState([]);
 
   const form = useForm({
     defaultValues: {
@@ -14,16 +15,56 @@ export const ResumeBuilderProvider = ({ children }) => {
         lastName: "",
         jobTitle: "",
       },
-      experience: [], // Array of objects  
-      education: [], // Array of objects
-      skills: {
-      ai: [],
-      manual: [],
+      experience: [
+        {
+          jobTitle: "",
+          location: "",
+          startDate: "",
+          endDate: "",
+          achievements: {
+            text: "",
+            html: "",
+          },
+        },
+      ], // Array of objects
+      education: [
+        {
+          institutionName: "",
+          fieldOfStudy: "",
+          graduationDate: "",
+          degree: "",
+          grade: "",
+          achievements: {
+            text: "",
+            html: "",
+          },
+        },
+      ], // Array of objects
+      professional: {
+        text: "",
+        html: "",
       },
-      projects: [], // Array of objects
+      skills: {
+        ai: [],
+        manual: [],
+      },
+      projects: [
+        {
+          projectTitle: "",
+          toolsUsed: "",
+          projectStartDate: "",
+          projectEndDate: "",
+          url: "",
+          projectDescription: {
+            text: "",
+            html: "",
+          },
+        },
+      ], // Array of objects
       contactInformation: {
         email: "",
         phone: "",
+        linkedIn: "",
         website: "",
         otherLinks: [],
         address: {
@@ -32,15 +73,33 @@ export const ResumeBuilderProvider = ({ children }) => {
           state: "",
         },
       },
-      courses: [], // Array of objects
-      references: [], // Array of objects
+      courses: [
+        {
+          courseName: "",
+          instituition: "",
+          certificateURL: "",
+          completionDate: "",
+        },
+      ], // Array of objects
+      references: [
+        {
+          refName: "",
+          relationship: "",
+          company: "",
+          email: "",
+          phone: "",
+        },
+      ], // Array of objects
     },
     mode: "onChange", // Track changes in real-time
   });
-  
 
   const value = {
     form,
+    skills,
+    setSkills,
+    selectedTags,
+    setSelectedTags,
   };
 
   return (
@@ -50,12 +109,11 @@ export const ResumeBuilderProvider = ({ children }) => {
   );
 };
 
-
 export const useResumeBuilder = () => {
   const context = useContext(ResumeBuilderContext);
   if (!context) {
     throw new Error(
-      'useResumeBuilder must be used within a ResumeBuilderProvider'
+      "useResumeBuilder must be used within a ResumeBuilderProvider"
     );
   }
   return context;

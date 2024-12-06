@@ -1,22 +1,24 @@
 /* @ts-nocheck */
-import {
-  Dialog,
-  DialogPanel,
-  DialogTitle,
-} from "@headlessui/react";
+import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from "framer-motion";
 import CancelIcon from "@/app/components/icons/Cancel";
-import LoadingIcon from "@/app/components/icons/LoadingIcon"
+import LoadingIcon from "@/app/components/icons/LoadingIcon";
 
 export default function ConfirmationModal({ open, config }) {
-  const { title, subtext, cancelText, okText, handleOk, handleCancel, loading } = config;
-
-  console.log("Loading from confirm modal: ", loading)
+  const {
+    title,
+    subtext,
+    cancelText,
+    okText,
+    handleOk,
+    handleCancel,
+    loading,
+  } = config;
 
   return (
     <AnimatePresence>
-      <Dialog className="z-100 fixed inset-0" open={open} onClose={() => { }}>
+      <Dialog className="z-100 fixed inset-0" open={open} onClose={() => {}}>
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -48,15 +50,16 @@ export default function ConfirmationModal({ open, config }) {
                       {title}
                     </DialogTitle>
                   </div>
-                  <div onClick={() => handleCancel()} className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center cursor-pointer">
+                  <div
+                    onClick={() => handleCancel()}
+                    className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center cursor-pointer"
+                  >
                     <CancelIcon />
                   </div>
                 </div>
                 <div className="text-center sm:ml-12 sm:mt-0 sm:text-left">
                   <div className="mt-[16px] mb-[36px]">
-                    <p className="text-sm text-gray-500">
-                      {subtext}
-                    </p>
+                    <p className="text-sm text-gray-500">{subtext}</p>
                   </div>
                 </div>
               </div>

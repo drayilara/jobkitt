@@ -1,12 +1,17 @@
 import AIicon from "@/app/components/icons/AIicon";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 
-const AiGeneratedSkills = ({
-  skills,
-  setSkills,
-  experienceArr,
-  selectedTags,
-  setSelectedTags,
-}) => {
+const AiGeneratedSkills = () => {
+  const {
+    form: { setValue, getValues },
+    skills,
+    setSkills,
+    selectedTags,
+    setSelectedTags,
+  } = useResumeBuilder();
+
+  const experienceArr = getValues("experience");
+  //from backend
   const AiSuggestions = [
     "Prototype",
     "Wireframes",
@@ -18,17 +23,20 @@ const AiGeneratedSkills = ({
     "Prototyping",
   ];
 
-  // State to track which tags are selected
-
   // Handle click for toggling the selection of a tag
   const handleClick = (tag) => {
     if (selectedTags.includes(tag)) {
       // If the tag is already selected, remove it from both selectedTags and skills
       setSelectedTags(selectedTags.filter((t) => t !== tag));
+      setValue(
+        "skills.ai",
+        selectedTags.filter((t) => t !== tag)
+      );
       setSkills(skills.filter((skill) => skill !== tag)); // Remove from skills
     } else {
       // Otherwise, add the tag to both selectedTags and skills
       setSelectedTags([...selectedTags, tag]);
+      setValue("skills.ai", [...selectedTags, tag]);
       setSkills([...skills, tag]); // Add to skills
     }
   };
@@ -41,7 +49,7 @@ const AiGeneratedSkills = ({
           AI Generated Skills
         </span>
       </div>
-      {experienceArr.length === 0 ? (
+      {experienceArr.length === 0 || !experienceArr[0]?.jobTitle ? (
         <p className="text-[10px] text-jkitt-dark-200 font-medium leading-[150%]">
           Note that you need to add at least one work experience in order for AI
           to provide skill suggestions.
