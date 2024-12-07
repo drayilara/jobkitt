@@ -21,8 +21,16 @@ const ResumeBuilderWrapper = ({config}) => {
     setActiveMode,
     handleCancel,
     changeModal,
-    creatingResume, 
-    setCreatingResume
+    creatingResume,
+    setCreatingResume,
+    handleFileChange,
+    clearFile,
+    handleParseResume,
+    autoImproveResume,
+    setAutoImproveResume,
+    resumeFile,
+    parsingResume,
+    handleCreateResume
   } = config;
 
   return (
@@ -63,8 +71,15 @@ const ResumeBuilderWrapper = ({config}) => {
               setActiveMode,
               activeMode,
               changeModal,
-              creatingResume, 
-              setCreatingResume
+              creatingResume,
+              handleFileChange,
+              clearFile,
+              handleParseResume,
+              autoImproveResume,
+              setAutoImproveResume,
+              resumeFile,
+              parsingResume,
+              handleCreateResume
             }}
             activeModal={activeModal}
             setActiveModal={setActiveModal}
