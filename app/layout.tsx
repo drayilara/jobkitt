@@ -14,6 +14,7 @@ import useNavigation from "@/app/hooks/useNavigation";
 import Script from "next/script";
 import SupportWidget from "@/app/components/shared/GlobalSupportWidget";
 import { usePathname } from "next/navigation";
+import {ResumeBuilderProvider} from "@/app/context/ResumeBuilderContext"
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
@@ -55,11 +56,13 @@ export default function RootLayout({
       <body className={figtree.className}>
         <IsClientCtxProvider>
           <KanbanProvider>
+            <ResumeBuilderProvider>
             {shouldWrapWithoutLayout ? (
               children
             ) : (
               <JobKittLayout>{children}</JobKittLayout>
             )}
+            </ResumeBuilderProvider>
           </KanbanProvider>
         </IsClientCtxProvider>
         <Toaster position="top-center" />

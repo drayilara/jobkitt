@@ -24,12 +24,13 @@ export const ResumeBuilderProvider = ({ children }) => {
           location: "",
           startDate: "",
           endDate: "",
+          companyName: "", /* I added this missing field */
           achievements: {
             text: "",
             html: "",
-          },
+          }, /* this actually needs to become an array of object */
         },
-      ], // Array of objects
+      ], 
       education: [
         {
           institutionName: "",
@@ -40,9 +41,9 @@ export const ResumeBuilderProvider = ({ children }) => {
           achievements: {
             text: "",
             html: "",
-          },
+          }, /* this actually needs to become an array of object */
         },
-      ], // Array of objects
+      ], 
       professional: {
         text: "",
         html: "",
@@ -63,7 +64,7 @@ export const ResumeBuilderProvider = ({ children }) => {
             html: "",
           },
         },
-      ], // Array of objects
+      ],
       contactInformation: {
         email: "",
         phone: "",
@@ -83,7 +84,7 @@ export const ResumeBuilderProvider = ({ children }) => {
           certificateURL: "",
           completionDate: "",
         },
-      ], // Array of objects
+      ], 
       references: [
         {
           refName: "",
@@ -92,9 +93,9 @@ export const ResumeBuilderProvider = ({ children }) => {
           email: "",
           phone: "",
         },
-      ], // Array of objects
+      ],
     },
-    mode: "onChange", // Track changes in real-time
+    mode: "onChange",
   });
 
   const value = {
