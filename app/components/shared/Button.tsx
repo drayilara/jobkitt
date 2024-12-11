@@ -7,12 +7,13 @@ interface ButtonProps {
   type?: "submit" | "button" | "reset";
   onClick?: () => void;
   colorScheme:
-    | "primary"
-    | "light"
-    | "dark"
-    | "gray"
-    | "disabled"
-    | "transparent";
+  | "primary"
+  | "light"
+  | "dark"
+  | "gray"
+  | "disabled"
+  | "transparent"
+  | "white";
   iconPath?: string | ReactNode;
   iconPosition?: "left" | "right";
   children: ReactNode;
@@ -38,6 +39,14 @@ const Button = ({
           bg: "bg-jkitt-neutral-500",
           border: "border-[1.5px] border-jkitt-neutral-800",
           hover: "hover:bg-jkitt-neutral-600 hover:text-jkitt-dark-500",
+        };
+      
+      case "white":
+        return {
+          text: "text-jkitt-dark-400",
+          bg: "bg-jkitt-neutral-200",
+          border: "border-[1.5px] border-jkitt-neutral-600",
+          hover: "hover:bg-jkitt-neutral-700 hover:text-jkitt-dark-500",
         };
       case "primary":
         return {
