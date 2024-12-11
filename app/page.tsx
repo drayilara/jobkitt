@@ -1,23 +1,20 @@
 "use client"
-import { useSignOut } from 'react-firebase-hooks/auth';
-import { auth } from '@/firebase';
+import Navbar from "@/app/components/landing-page/Navbar";
+import Hero from "@/app/components/landing-page/Hero";
+import HowItWorks from "@/app/components/landing-page/HowItWorks";
 
-export default function Home() {
-  const [signOut, loading, error] = useSignOut(auth);
 
-  const handleSignOut = async () => {
-    try {
-      await signOut();
-      console.log("Sign out complete");
-    } catch (e) {
-      console.log("Error signing out: ", e);
-    }
-  };
+function LandingPage() {
+ 
 
   return (
-    <div>
-      <h1>This is the landing page</h1>
-      <button onClick={handleSignOut}>Sign out</button>
-    </div>
+    <main>
+      <Navbar />
+      <Hero />
+      <HowItWorks />
+    </main>
   );
 }
+
+
+export default LandingPage
