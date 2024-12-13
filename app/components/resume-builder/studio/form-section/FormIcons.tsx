@@ -179,3 +179,7 @@ export function LightBulbIcon() {
     </svg>
   );
 }
+
+export const stripHTMLTags = (html) => {
+  return html.replace(/<\/?[^>]+(>|$)/g, ""); // Remove all HTML tags
+};

@@ -1,14 +1,16 @@
-const SkillsSection = () => {
-  const skills = [
-    "Graphics Design",
-    "Logo Design",
-    "Frontend Development",
-    "Design Thinking",
-    "Visual Design",
-    "Wireframing",
-  ];
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import { renderIfNotEmpty } from "../ModularFunc";
 
-  return (
+const SkillsSection = () => {
+  const {
+    form: { getValues },
+  } = useResumeBuilder();
+
+  const manualSkills = getValues("skills.manual");
+  const aiSkills = getValues("skills.ai");
+  const skills = [...aiSkills, ...manualSkills];
+  return renderIfNotEmpty(
+    skills,
     <div className="border-r border-jkitt-dark-50">
       <h2 className="text-[16px] font-[500] text-jkitt-dark-500 mb-[16px]">
         SKILLS
