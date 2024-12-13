@@ -5,6 +5,7 @@ import AddSectionBtn from "./AddSectionBtn";
 import FieldPreview from "./FieldPreview";
 import dynamic from "next/dynamic";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import debounce from "lodash/debounce";
 
 const DynamicQuillTextArea = dynamic(
   () => import("@/app/components/shared/QuillTextArea"),
@@ -17,32 +18,35 @@ const DynamicQuillTextArea = dynamic(
 const Project = () => {
   const {
     form: { register, setValue, getValues },
+    projectCards,
+    setProjectCards,
   } = useResumeBuilder();
   const projectArr = getValues("projects");
   const [content, setContent] = useState("");
-  const [submitBtn, setSubmitBtn] = useState(true);
-  const [projectCards, setProjectCards] = useState([]);
-  const [showForm, setShowForm] = useState(true);
+  const [submitBtn, setSubmitBtn] = useState(projectCards.length === 0);
+  const [showForm, setShowForm] = useState(projectCards.length === 0);
   const [editContent, setEditContent] = useState("");
-  const [currentIndex, setCurrentIndex] = useState(projectArr.length - 1);
+  const [currentIndex, setCurrentIndex] = useState(
+    projectArr.length != 0 ? projectArr.length - 1 : projectArr.length
+  );
 
   const handleContentChange = (newContent) => {
     setContent(newContent);
     setValue(
-      `projects.${currentIndex}.projectDescription.text`,
+      `projects.${currentIndex}.description.text`,
       newContent.replace(/<\/?[^>]+(>|$)/g, "")
     );
-    setValue(`projects.${currentIndex}.projectDescription.html`, newContent);
+    setValue(`projects.${currentIndex}.description.html`, newContent);
   };
-
+  const debouncedHandleContentChange = debounce(handleContentChange, 300);
   const handleAddProject = () => {
     const newProject = {
-      projectTitle: "",
-      toolsUsed: "",
-      startDate: "dd/mm/yyyy",
-      endDate: "dd/mm/yyyy",
+      title: "",
+      tools: "",
+      startDate: "dd-mm-yyyy",
+      endDate: "dd-mm-yyyy",
       url: "",
-      projectDescription: {
+      description: {
         text: "",
         html: "",
       },
@@ -59,12 +63,12 @@ const Project = () => {
     const selectedProject = projectCards[index];
     setCurrentIndex(index);
     // Pre-fill form fields
-    setValue(`projects.${index}.projectTitle`, selectedProject.projectTitle);
-    setValue(`projects.${index}.toolsUsed`, selectedProject.toolsUsed);
+    setValue(`projects.${index}.title`, selectedProject.title);
+    setValue(`projects.${index}.tools`, selectedProject.tools);
     setValue(`projects.${index}.startDate`, selectedProject.startDate);
     setValue(`projects.${index}.endDate`, selectedProject.endDate);
     setValue(`projects.${index}.url`, selectedProject.url);
-    setEditContent(selectedProject.projectDescription.html);
+    setEditContent(selectedProject.description.html);
     setProjectCards((prev) => prev.filter((_, idx) => idx !== index));
     // Open form in edit mode
     setShowForm(true);
@@ -93,21 +97,22 @@ const Project = () => {
         <FieldPreview
           key={index}
           handleRemoveCard={() => handleRemoveCard(index)}
-          mainText={projectCards[index].projectTitle}
-          subText={`${projectCards[index].toolsUsed} ・ ${projectCards[index].url} `}
+          mainText={projectCards[index].title}
+          subText={`${projectCards[index].tools} ・ ${projectCards[index].url} `}
           range={`${
-            projectCards[index].startDate !== "dd/mm/yyyy"
+            projectCards[index].startDate !== "dd-mm-yyyy"
               ? projectCards[index].startDate
               : ""
           } — ${
-            projectCards[index].endDate !== "dd/mm/yyyy"
+            projectCards[index].endDate !== "dd-mm-yyyy"
               ? projectCards[index].endDate
               : "Present"
           } `}
-          description={projectCards[index].projectDescription.html}
+          description={projectCards[index].description.html}
           modalTitle={"Delete Project?"}
           modalSubtext="By deleting this list you will lose all the data you have inputed for this project.."
           editFunc={() => handleEditProject(index)}
+          mapped={false}
         />
       ))}
       {showForm && (
@@ -115,18 +120,18 @@ const Project = () => {
           <div>
             <InputField
               label={"Project Title"}
-              name={"projectTitle"}
+              name={"title"}
               type={"text"}
               labelWeight="font-semibold"
               place_holder={"Project..."}
               smallPlaceHolder
-              register={register(`projects.${currentIndex}.projectTitle`)}
+              register={register(`projects.${currentIndex}.title`)}
             />
           </div>
           <div className="relative">
             <DynamicQuillTextArea
-              onContentChange={handleContentChange}
-              name={"projectDescription"}
+              onContentChange={debouncedHandleContentChange}
+              name={"description"}
               label={"Project Description"}
               aiButton={false}
               editContent={editContent}
@@ -135,12 +140,12 @@ const Project = () => {
           <div className="flex gap-3">
             <InputField
               label={"Tools Used"}
-              name={"toolsUsed"}
+              name={"tools"}
               type={"text"}
               labelWeight="font-semibold"
               place_holder={"e.g. Figma"}
               smallPlaceHolder
-              register={register(`projects.${currentIndex}.toolsUsed`)}
+              register={register(`projects.${currentIndex}.tools`)}
             />
             <InputField
               label={"URL"}

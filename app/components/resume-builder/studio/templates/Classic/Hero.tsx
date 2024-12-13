@@ -1,47 +1,81 @@
-const HeroSection = () => {
-  const contactDetails = [
-    {
-      icon: <HomeIcon />,
-      text: "10, Landary Street, Lagos State, Nigeria",
-    },
-    {
-      icon: <PhoneIcon />,
-      text: "+234-810-203-4981",
-    },
-    {
-      icon: <MailIcon />,
-      text: "Clifford8@gmail.com",
-    },
-    {
-      icon: <LinkedinIcon />,
-      text: "https://linkedin/clifford-elega",
-    },
-    {
-      icon: <WebIcon />,
-      text: "https://super/clifford",
-    },
-  ];
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import { renderIfNotEmpty } from "../ModularFunc";
 
+const HeroSection = () => {
+  const {
+    form: { getValues },
+  } = useResumeBuilder();
+  const contactInformation = getValues("contactInformation");
+  const personalInfo = getValues("personalInfo");
   return (
-    <div className="section flex justify-between mb-[16px]">
+    <div
+      className={`section flex justify-between  ${
+        personalInfo?.firstName ? "border-jkitt-dark-50 border-b" : ""
+      } mb-[16px] pb-4`}
+    >
       {/* Left Section: Name and Title */}
       <div>
-        <h1 className="text-[32px] font-[700] text-jkitt-dark-500 mb-[8px]">
-          CLIFFORD ELEGA
+        <h1 className="text-[32px] font-[700] text-jkitt-dark-500 mb-[8px] uppercase">
+          {`${personalInfo.firstName} ${personalInfo.lastName}`}
         </h1>
-        <p className="text-[14px] text-[#8A8A8A] font-[500]">
-          PRODUCT DESIGNER
+        <p className="text-[14px] text-[#8A8A8A] font-[500] uppercase">
+          {personalInfo.jobTitle}
         </p>
       </div>
 
       {/* Right Section: Contact Details */}
       <div className="flex flex-col text-jkitt-dark-200 gap-[12px]">
-        {contactDetails.map((detail, index) => (
-          <div key={index} className="flex items-center gap-[8px]">
-            {detail.icon}
-            <p className="text-[10px] text-jkitt-dark-200 font-[400]">{detail.text}</p>
+        {renderIfNotEmpty(
+          contactInformation?.address?.city,
+          <div className="flex items-center gap-[8px]">
+            <HomeIcon />
+            <p className="text-[10px] text-jkitt-dark-200 font-[400]">{`${contactInformation.address.city}, ${contactInformation.address.state}, ${contactInformation.address.country}`}</p>
           </div>
-        ))}
+        )}
+        {renderIfNotEmpty(
+          contactInformation?.phone,
+          <div className="flex items-center gap-[8px]">
+            <PhoneIcon />
+            <p className="text-[10px] text-jkitt-dark-200 font-[400]">
+              {contactInformation.phone}
+            </p>
+          </div>
+        )}
+        {renderIfNotEmpty(
+          contactInformation?.email,
+          <div className="flex items-center gap-[8px]">
+            <MailIcon />
+            <p className="text-[10px] text-jkitt-dark-200 font-[400]">
+              {contactInformation.email}
+            </p>
+          </div>
+        )}
+        {renderIfNotEmpty(
+          contactInformation?.linkedIn,
+          <div className="flex items-center gap-[8px]">
+            <LinkedinIcon />
+            <p className="text-[10px] text-jkitt-dark-200 font-[400]">
+              {contactInformation.linkedIn}
+            </p>
+          </div>
+        )}
+        {renderIfNotEmpty(
+          contactInformation?.website,
+          <div className="flex items-center gap-[8px]">
+            <WebIcon />
+            <p className="text-[10px] text-jkitt-dark-200 font-[400]">
+              {contactInformation.website}
+            </p>
+          </div>
+        )}
+        {contactInformation.otherLinks.length > 0 && (
+          <div className="flex items-center gap-[8px]">
+            <WebIcon />
+            <p className="text-[10px] text-jkitt-dark-200 font-[400]">
+              {contactInformation.otherLinks}
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );
