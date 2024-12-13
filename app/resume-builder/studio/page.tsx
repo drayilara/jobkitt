@@ -41,8 +41,8 @@ const ResumeStudio = () => {
             </FormPaneWrapper>
 
             <PreviewWrapper handleToggleTemplatePane={handleToggleTemplatePane}>
-              <ClassicResume />
-              {/* <ClassicCustomizableResume /> */}
+              {/* <ClassicResume /> */}
+              <ClassicCustomizableResume />
             </PreviewWrapper>
 
             {showTemplates && (
