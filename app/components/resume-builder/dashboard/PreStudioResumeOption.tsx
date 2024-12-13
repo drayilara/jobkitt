@@ -4,16 +4,7 @@ import ResumeOptionCard from "./ResumeOptionCard";
 import DocumentWithPlusIcon from "../../shared/DocumentWithPlusIcon";
 import Button from "../../shared/Button";
 
-const PreStudioResumeOption = ({ setActiveModal }) => {
-  const [activeCard, setActiveCard] = useState(null);
-  const changeModal = () => {
-    if (activeCard === "build") {
-      console.log("navigate to build modal");
-    } else if (activeCard === "upload") {
-      setActiveModal("uploadResume");
-    }
-  };
-
+const PreStudioResumeOption = ({ setActiveModal, setActiveMode, activeMode, changeModal }) => {
   return (
     <section className="text-center lg:mt-[100px] mt-16 px-[78px] max-sm:px-5 max-xsm:px-3">
       <h2 className="text-[25px] text-jkitt-dark-500 font-semibold leading-[120%]">
@@ -29,8 +20,8 @@ const PreStudioResumeOption = ({ setActiveModal }) => {
           icon={<DocumentWithPlusIcon />}
           title={"Build From Scratch"}
           description={"Create your own resume using our studio platform."}
-          isActive={activeCard === "build"}
-          setActive={() => setActiveCard("build")}
+          isActive={activeMode === "build"}
+          setActive={() => setActiveMode("build")}
         />
         <ResumeOptionCard
           icon={<UploadResumeIcon />}
@@ -38,16 +29,16 @@ const PreStudioResumeOption = ({ setActiveModal }) => {
           description={
             "Easily enhance and personalize your resume by uploading it to our platform."
           }
-          isActive={activeCard === "upload"}
-          setActive={() => setActiveCard("upload")}
+          isActive={activeMode === "upload"}
+          setActive={() => setActiveMode("upload")}
         />
       </div>
       <div className="flex justify-end lg:mt-[60px] lg:mb-[76px] my-10 ">
         <Button
           type="button"
-          colorScheme={!activeCard ? "disabled" : "primary"}
+          colorScheme={!activeMode ? "disabled" : "primary"}
           onClick={changeModal}
-          disabled={!activeCard}
+          disabled={!activeMode}
         >
           Next
         </Button>

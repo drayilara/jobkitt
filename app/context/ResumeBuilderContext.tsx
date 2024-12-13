@@ -14,6 +14,8 @@ export const ResumeBuilderProvider = ({ children }) => {
   const [summaryCards, setSummaryCards] = useState([]);
   const [referenceCards, setReferenceCards] = useState([]);
   const [projectCards, setProjectCards] = useState([]);
+  const [jobDescription, setJobDescription] = useState("");
+  const [inTailorMode, setInTailorMode] = useState(false);
   const form = useForm({
     defaultValues: {
       personalInfo: {
@@ -128,6 +130,10 @@ export const ResumeBuilderProvider = ({ children }) => {
     projectCards,
     setProjectCards,
     debouncedHandleInputChange,
+    jobDescription,
+    setJobDescription,
+    inTailorMode,
+    setInTailorMode,
   };
 
   return (
