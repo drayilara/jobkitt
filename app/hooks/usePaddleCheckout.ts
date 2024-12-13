@@ -1,5 +1,5 @@
 import { useEffect, useCallback } from "react";
-
+/* TO DO: Figure out how to handle introductory price */
 export const usePaddleCheckout = () => {
   useEffect(() => {
     if (typeof window !== "undefined" && window.Paddle) {
@@ -43,7 +43,6 @@ export const usePaddleCheckout = () => {
 
   return openCheckout;
 };
-
 
 /* sample usage:
 
