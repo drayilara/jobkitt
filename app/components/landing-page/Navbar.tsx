@@ -11,27 +11,28 @@ import {
 } from "@headlessui/react";
 import { Bars3Icon, BellIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import Button from "@/app/components/shared/Button"
+import Link from 'next/link'
 
 const navigation = [
-  { name: "Home", href: "#", current: true },
-  { name: "Resume", href: "#", current: false },
-  { name: "Cover Letter", href: "#", current: false },
-  { name: "Pricing", href: "#", current: false },
-  { name: "FAQ", href: "#", current: false },
+  { name: "Home", href: "#"},
+  /* { name: "Resume", href: "#", current: false }, */
+  { name: "Cover Letter", href: ""},
+  { name: "Pricing", href: ""},
+  { name: "FAQ", href: ""},
 ];
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
-export default function Navbar() {
+export default function Navbar({handleNavChange, current}) {
   return (
     <Disclosure as="nav" className="bg-jkitt-neutral-50">
       <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8"> {/* this would wrap all other container to align with the navbar */}
         <div className="relative flex h-16 items-center justify-between">
           {/* Mobile menu button*/}
           <div className="absolute inset-y-0 left-0 flex items-center sm:hidden gap-1">
-            <DisclosureButton className="group relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+            <DisclosureButton className="group relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
               <span className="absolute -inset-0.5" />
               <span className="sr-only">Open main menu</span>
               <Bars3Icon
@@ -56,19 +57,19 @@ export default function Navbar() {
           <div className="hidden sm:ml-6 sm:block">
             <div className="flex space-x-[32px]">
               {navigation.map((item) => (
-                <a
+                <Link
                   key={item.name}
                   href={item.href}
-                  aria-current={item.current ? "page" : undefined}
+                  onClick={() => handleNavChange(item.name)}
                   className={classNames(
-                    item.current
+                    item.name === current
                       ? "text-jkitt-purple-500"
                       : "text-jkitt-dark-400",
                     "text-[14px] font-[400]"
                   )}
                 >
                   {item.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -90,20 +91,20 @@ export default function Navbar() {
       <DisclosurePanel className="sm:hidden">
         <div className="space-y-1 px-2 pb-3 pt-2">
           {navigation.map((item) => (
-            <DisclosureButton
+            <Link
               key={item.name}
-              as="a"
+              onClick={() => handleNavChange(item.name)}
               href={item.href}
               aria-current={item.current ? "page" : undefined}
               className={classNames(
-                item.current
-                  ? "bg-gray-900 text-white"
-                  : "text-gray-300 hover:bg-gray-700 hover:text-white",
+                item.name === current
+                  ? "bg-jkitt-purple-500 text-white"
+                  : "text-jkitt-dark-500 hover:bg-jkitt-purple-500 hover:text-white",
                 "block rounded-md px-3 py-2 text-base font-medium"
               )}
             >
               {item.name}
-            </DisclosureButton>
+            </Link>
           ))}
         </div>
       </DisclosurePanel>
