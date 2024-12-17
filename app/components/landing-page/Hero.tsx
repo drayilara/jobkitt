@@ -24,7 +24,7 @@ const HeroSection = () => {
     ];
   return (
     <section
-      className="relative bg-cover bg-center py-[120px] pl-[120px] pr-[135px] lg:flex lg:items-center justify-between"
+      className="relative bg-cover bg-center p-[120px] lg:flex lg:items-center justify-between"
       style={{
         backgroundImage: `url('/assets/icons/landing-hero-bg.png')`,
       }}
