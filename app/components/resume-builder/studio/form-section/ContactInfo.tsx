@@ -7,6 +7,7 @@ const ContactInfo = () => {
       register,
       formState: { errors },
     },
+    debouncedHandleInputChange,
   } = useResumeBuilder();
   return (
     <form className="w-full flex flex-col gap-3">
@@ -18,12 +19,20 @@ const ContactInfo = () => {
           labelWeight="font-semibold"
           place_holder={"example@gmail.com"}
           smallPlaceHolder
-          register={register("contactInformation.email")}
+          register={register("contactInformation.email", {
+            required: "This is required.",
+            onChange: (e) => {
+              debouncedHandleInputChange(
+                "contactInformation.email",
+                e.target.value
+              );
+            },
+          })}
           rightIconPath="/assets/icons/sms.svg"
           width={18}
           height={18}
         />
-        {errors?.contactInformation.email && (
+        {errors?.contactInformation?.email && (
           <p className="text-red-500 text-xs mt-1">This is required</p>
         )}
       </div>
@@ -35,7 +44,14 @@ const ContactInfo = () => {
           labelWeight="font-semibold"
           place_holder={"e.g. xxx - xxx -xxx"}
           smallPlaceHolder
-          register={register("contactInformation.phone")}
+          register={register("contactInformation.phone", {
+            onChange: (e) => {
+              debouncedHandleInputChange(
+                "contactInformation.phone",
+                e.target.value
+              );
+            },
+          })}
         />
       </div>
       <div>
@@ -46,7 +62,14 @@ const ContactInfo = () => {
           labelWeight="font-semibold"
           place_holder={"e.g. https//www.cliffordelega.com"}
           smallPlaceHolder
-          register={register("contactInformation.linkedIn")}
+          register={register("contactInformation.linkedIn", {
+            onChange: (e) => {
+              debouncedHandleInputChange(
+                "contactInformation.linkedIn",
+                e.target.value
+              );
+            },
+          })}
           rightIconPath="/assets/icons/LinkedIn.svg"
           width={18}
           height={18}
@@ -60,7 +83,14 @@ const ContactInfo = () => {
           labelWeight="font-semibold"
           place_holder={"e.g. https//www.cliffordelega.com"}
           smallPlaceHolder
-          register={register("contactInformation.website")}
+          register={register("contactInformation.website", {
+            onChange: (e) => {
+              debouncedHandleInputChange(
+                "contactInformation.website",
+                e.target.value
+              );
+            },
+          })}
           rightIconPath="/assets/icons/Web.svg"
           width={18}
           height={18}
@@ -74,21 +104,17 @@ const ContactInfo = () => {
           labelWeight="font-semibold"
           place_holder={"e.g. https//www.cliffordelega.com"}
           smallPlaceHolder
-          register={register("contactInformation.otherLinks")}
+          register={register("contactInformation.otherLinks", {
+            onChange: (e) => {
+              debouncedHandleInputChange(
+                "contactInformation.otherLinks",
+                e.target.value
+              );
+            },
+          })}
           rightIconPath="/assets/icons/Link.svg"
           width={18}
           height={18}
-        />
-      </div>
-      <div>
-        <InputField
-          label={"Country"}
-          name={"country"}
-          type={"text"}
-          labelWeight="font-semibold"
-          place_holder={"e.g. Canada"}
-          smallPlaceHolder
-          register={register("contactInformation.address.country")}
         />
       </div>
       <div className="flex gap-3">
@@ -100,7 +126,14 @@ const ContactInfo = () => {
             place_holder={"city"}
             labelWeight="font-semibold"
             smallPlaceHolder
-            register={register("contactInformation.address.city")}
+            register={register("contactInformation.address.city", {
+              onChange: (e) => {
+                debouncedHandleInputChange(
+                  "contactInformation.address.city",
+                  e.target.value
+                );
+              },
+            })}
           />
         </div>
 
@@ -112,9 +145,34 @@ const ContactInfo = () => {
             place_holder={"state"}
             smallPlaceHolder
             labelWeight="font-semibold"
-            register={register("contactInformation.address.state")}
+            register={register("contactInformation.address.state", {
+              onChange: (e) => {
+                debouncedHandleInputChange(
+                  "contactInformation.address.state",
+                  e.target.value
+                );
+              },
+            })}
           />
         </div>
+      </div>
+      <div>
+        <InputField
+          label={"Country"}
+          name={"country"}
+          type={"text"}
+          labelWeight="font-semibold"
+          place_holder={"e.g. Canada"}
+          smallPlaceHolder
+          register={register("contactInformation.address.country", {
+            onChange: (e) => {
+              debouncedHandleInputChange(
+                "contactInformation.address.country",
+                e.target.value
+              );
+            },
+          })}
+        />
       </div>
     </form>
   );

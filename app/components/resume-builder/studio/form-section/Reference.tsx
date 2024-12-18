@@ -7,17 +7,20 @@ import FieldPreview from "./FieldPreview";
 const Reference = () => {
   const {
     form: { register, setValue, getValues },
+    referenceCards,
+    setReferenceCards,
   } = useResumeBuilder();
   const referenceArr = getValues("references");
-  const [showForm, setShowForm] = useState(true);
-  const [referenceCards, setReferenceCards] = useState([]);
-  const [submitBtn, setSubmitBtn] = useState(true);
-  const [currentIndex, setCurrentIndex] = useState(referenceArr.length - 1);
+  const [showForm, setShowForm] = useState(referenceCards.length === 0);
+  const [submitBtn, setSubmitBtn] = useState(referenceCards.length === 0);
+  const [currentIndex, setCurrentIndex] = useState(
+    referenceArr.length != 0 ? referenceArr.length - 1 : referenceArr.length
+  );
 
   const handleAddReference = () => {
     const newReference = {
-      refName: "",
-      relationship: "",
+      name: "",
+      title: "",
       company: "",
       email: "",
       phone: "",
@@ -34,11 +37,8 @@ const Reference = () => {
     const selectedReference = referenceCards[index];
     setCurrentIndex(index);
     // Pre-fill form fields
-    setValue(`references.${index}.refName`, selectedReference.refName);
-    setValue(
-      `references.${index}.relationship`,
-      selectedReference.relationship
-    );
+    setValue(`references.${index}.name`, selectedReference.name);
+    setValue(`references.${index}.title`, selectedReference.title);
     setValue(`references.${index}.company`, selectedReference.company);
     setValue(`references.${index}.email`, selectedReference.email);
     setValue(`references.${index}.phone`, selectedReference.phone);
@@ -69,13 +69,14 @@ const Reference = () => {
         <FieldPreview
           key={index}
           handleRemoveCard={() => handleRemoveCard(index)}
-          mainText={referenceCards[index].refName}
-          subText={`${referenceCards[index].relationship} `}
+          mainText={referenceCards[index].name}
+          subText={`${referenceCards[index].title} `}
           range={`${referenceCards[index].email}—${referenceCards[index].phone} `}
           description={referenceCards[index].company}
           modalTitle={"Delete Reference?"}
           modalSubtext="By deleting this list you will lose all the data you have inputed..."
           editFunc={() => handleEditReference(index)}
+          mapped={false}
         />
       ))}
       {showForm && (
@@ -83,23 +84,23 @@ const Reference = () => {
           <div>
             <InputField
               label={"Name"}
-              name={"refName"}
+              name={"name"}
               type={"text"}
               labelWeight="font-semibold"
               place_holder={"e.g. Lateef Jakande"}
               smallPlaceHolder
-              register={register(`references.${currentIndex}.refName`)}
+              register={register(`references.${currentIndex}.name`)}
             />
           </div>
           <div>
             <InputField
-              label={"Relationship"}
-              name={"relationship"}
+              label={"Title"}
+              name={"title"}
               type={"text"}
               labelWeight="font-semibold"
               place_holder={"e.g. Line Manager"}
               smallPlaceHolder
-              register={register(`references.${currentIndex}.relationship`)}
+              register={register(`references.${currentIndex}.title`)}
             />
           </div>
           <div>

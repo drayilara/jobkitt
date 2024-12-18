@@ -14,6 +14,7 @@ const FieldPreview = ({
   modalTitle,
   modalSubtext,
   editFunc = null,
+  mapped = true,
 }) => {
   const options = [
     {
@@ -78,10 +79,22 @@ const FieldPreview = ({
           className="w-full h-[17px]"
         />
       </div>
-      <p
-        className="text-xs font-medium text-jkitt-dark-200 leading-[18px]"
-        dangerouslySetInnerHTML={{ __html: description }}
-      />
+      {mapped ? (
+        <ul>
+          {description.map((ach, idx) => (
+            <li
+              key={idx}
+              className="list-disc list-inside text-[#8A8A8A] text-[12px] font-[400] mt-[12px]"
+              dangerouslySetInnerHTML={{ __html: ach.html }}
+            />
+          ))}
+        </ul>
+      ) : (
+        <p
+          className="text-xs font-medium text-jkitt-dark-200 leading-[18px]"
+          dangerouslySetInnerHTML={{ __html: description }}
+        />
+      )}
 
       <ConfirmationModal
         open={isModalOpen}

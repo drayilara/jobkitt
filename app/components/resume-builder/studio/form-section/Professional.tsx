@@ -3,6 +3,7 @@ import TipsAndGenerate from "./Tips";
 import dynamic from "next/dynamic";
 import useIsMobile from "@/app/hooks/useIsMobile";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import debounce from "lodash/debounce";
 
 //api call gets suggestion
 const AiSuggestions = [
@@ -32,6 +33,7 @@ const ProfessionalSummary = () => {
     },
   } = useResumeBuilder();
   const experienceArr = getValues("experience");
+  const professionalArr = getValues("professional");
 
   const [content, setContent] = useState("");
   const [openModal, setOpenModal] = useState(false);
@@ -43,12 +45,13 @@ const ProfessionalSummary = () => {
     setValue(`professional.text`, newContent.replace(/<\/?[^>]+(>|$)/g, ""));
     setValue(`professional.html`, newContent);
   };
+  const debouncedHandleContentChange = debounce(handleContentChange, 300);
 
   return (
     <section className="flex flex-col gap-3">
       <div className="relative ">
         <DynamicQuillTextArea
-          onContentChange={handleContentChange}
+          onContentChange={debouncedHandleContentChange}
           name={"professionalSummary"}
           label={"About yourself"}
           setOpenModal={setOpenModal}

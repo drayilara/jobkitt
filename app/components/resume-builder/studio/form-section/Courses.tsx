@@ -8,12 +8,15 @@ import FieldPreview from "./FieldPreview";
 const Courses = () => {
   const {
     form: { register, setValue, getValues },
+    courseCards,
+    setCourseCards,
   } = useResumeBuilder();
   const courseArr = getValues("courses");
-  const [showForm, setShowForm] = useState(true);
-  const [courseCards, setCourseCards] = useState([]);
-  const [submitBtn, setSubmitBtn] = useState(true);
-  const [currentIndex, setCurrentIndex] = useState(courseArr.length - 1);
+  const [showForm, setShowForm] = useState(courseCards.length === 0);
+  const [submitBtn, setSubmitBtn] = useState(courseCards.length === 0);
+  const [currentIndex, setCurrentIndex] = useState(
+    courseArr.length != 0 ? courseArr.length - 1 : courseArr.length
+  );
 
   const handleAddCourse = () => {
     const newCourse = {
@@ -76,6 +79,7 @@ const Courses = () => {
           modalTitle={"Delete Course?"}
           modalSubtext="By deleting this list you will lose all the data you have inputed..."
           editFunc={() => handleEditCourse(index)}
+          mapped={false}
         />
       ))}
       {showForm && (

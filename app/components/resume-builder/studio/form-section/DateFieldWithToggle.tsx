@@ -6,6 +6,7 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 const DateFieldWithToggle = ({
   label,
   showStartDate = true,
+  endDate = true,
   EndDateLabel = "End Date",
   input = null,
   marginBottom = "mb-2",
@@ -17,7 +18,9 @@ const DateFieldWithToggle = ({
     setActive((prevActive) => {
       const newActive = !prevActive;
       setValue(
-        `${fieldNameAndIndex}.endDate`,
+        endDate
+          ? `${fieldNameAndIndex}.endDate`
+          : `${fieldNameAndIndex}.graduationDate`,
         newActive ? "present" : "dd/mm/yyyy"
       );
       return newActive;
@@ -45,12 +48,12 @@ const DateFieldWithToggle = ({
           <CustomDatePicker
             label={EndDateLabel}
             register={
-              showStartDate
+              endDate
                 ? register(`${fieldNameAndIndex}.endDate`)
                 : register(`${fieldNameAndIndex}.graduationDate`)
             }
             name={
-              showStartDate
+              endDate
                 ? `${fieldNameAndIndex}.endDate`
                 : `${fieldNameAndIndex}.graduationDate`
             }
