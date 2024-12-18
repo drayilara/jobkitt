@@ -1,18 +1,18 @@
 function ComingSoon() {
   return (
-    <div className="flex flex-col items-center justify-center h-screen bg-[#FAFAF9] px-[215px]">
+    <div className="flex flex-col items-center justify-center h-screen bg-[#FAFAF9] lg:p-[120px] px-[20px] py-[120px]">
       {/* Heading */}
       <div className="max-w-[900px] text-center  space-y-[12px]">
-      <h1 className="text-3xl md:text-[40px] font-[600] text-[#413A57]">
-        COMING SOON!
-      </h1>
+        <h1 className="text-3xl md:text-[40px] font-[600] text-[#413A57]">
+          COMING SOON!
+        </h1>
 
-      {/* Subheading */}
-      <p className="text-center text-gray-600 mb-8 px-4">
-        Generate personalized, job-specific cover letters that align with your
-        resume, highlight your strengths, and enhance your application with a
-        cohesive, professional touch.
-      </p>
+        {/* Subheading */}
+        <p className="text-center text-gray-600 mb-8 px-4">
+          Generate personalized, job-specific cover letters that align with your
+          resume, highlight your strengths, and enhance your application with a
+          cohesive, professional touch.
+        </p>
       </div>
 
       {/* CTA Button */}
@@ -25,7 +25,7 @@ function ComingSoon() {
         <div className="relative w-52 h-52 md:w-72 md:h-72 flex items-center justify-center">
           {/* Image */}
           <img
-            src="/assets/icons/cover-letter-coming-soon.svg" // Replace with your actual image URL
+            src="/assets/icons/cover-letter-coming-soon.svg"
             alt="Coming Soon"
           />
         </div>

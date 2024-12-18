@@ -8,38 +8,46 @@ import Pricing from "@/app/components/landing-page/Pricing";
 import FAQ from "@/app/components/landing-page/FAQ";
 import SpecialCTA from "@/app/components/landing-page/SpecialCTA";
 import Footer from "@/app/components/landing-page/Footer";
-import CoverLetter from "@/app/components/landing-page/CoverLetter"
+import CoverLetter from "@/app/components/landing-page/CoverLetter";
 import { useRouter } from "next/navigation";
-import Legal from "@/app/components/landing-page/Legal"
-import {termsData, privacyPolicy} from "@/app/components/landing-page/data"
+import Legal from "@/app/components/landing-page/Legal";
+import { termsData, privacyPolicy } from "@/app/components/landing-page/data";
+import PricingModal from "@/app/components/shared/PricingConversion";
 
 function LandingPage() {
   const [current, setCurrent] = useState("Privacy");
+  const [openPricingModal, setOpenPricingModal] = useState(false);
   const router = useRouter();
 
   const scrollToSection = (id) => {
-    router.push(`#${id}`, undefined, {shallow: true});
+    router.push(`#${id}`, undefined);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   const handleNavChange = (nav) => {
-       setCurrent(nav)
-       
-      if(nav === "FAQ" || nav === "Pricing") {
-        scrollToSection(nav)
-        return;
-      }
+    setCurrent(nav);
 
-      if(nav === "Privacy" || nav === "Terms") {
-        scrollToSection("Legal")
-      }
-  }
+    if (nav === "FAQ" || nav === "Pricing") {
+      scrollToSection(nav);
+      return;
+    }
 
-  console.log("nav: ", current)
+    if (nav === "Privacy" || nav === "Terms") {
+      scrollToSection("Legal");
+    }
+  };
+
+  const handleClosePricingModal = () => {
+    setOpenPricingModal(false);
+  };
 
   return (
     <main>
-      <Navbar handleNavChange={handleNavChange} current={current}/>
+      <PricingModal
+        open={openPricingModal}
+        handleClose={handleClosePricingModal}
+      />
+      <Navbar handleNavChange={handleNavChange} current={current} />
       {(current === "Home" || current === "FAQ" || current === "Pricing") && (
         <>
           <Hero />
@@ -50,19 +58,15 @@ function LandingPage() {
         </>
       )}
 
-
       {current === "Cover Letter" && <CoverLetter />}
 
-      {current === "Terms" && <Legal data={termsData}/>}
+      {current === "Terms" && <Legal data={termsData} />}
 
-      {current === "Privacy" && <Legal data={privacyPolicy}/>}
+      {current === "Privacy" && <Legal data={privacyPolicy} />}
       <SpecialCTA />
-      <Footer handleNavChange={handleNavChange}/>
+      <Footer handleNavChange={handleNavChange} />
     </main>
   );
 }
 
-
 export default LandingPage;
-
- 

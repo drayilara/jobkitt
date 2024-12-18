@@ -37,7 +37,7 @@ const FAQ = () => {
   };
 
   return (
-    <div id="FAQ" className="p-[120px] bg-jkitt-neutral-50">
+    <div id="FAQ" className="lg:p-[120px] px-[20px] py-[120px] bg-jkitt-neutral-50">
       <h2 className="text-[64px] font-[600] text-jkitt-dark-500 text-center mb-[40px]">
         Frequently asked questions
       </h2>
