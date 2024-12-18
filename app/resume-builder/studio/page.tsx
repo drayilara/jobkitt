@@ -13,7 +13,12 @@ import useIsMobile from "@/app/hooks/useIsMobile";
 import TabDownloadTailorToolbar from "@/app/components/resume-builder/studio/mobile/TabDownloadTailorToolbar";
 import TemplateSelectionSection from "@/app/components/resume-builder/studio/TemplateSelectionSection";
 import ClassicResume from "@/app/components/resume-builder/studio/templates/Classic/ClassicResume";
-import {useResumeBuilder} from "@/app/context/ResumeBuilderContext";
+import {
+  ResumeBuilderProvider,
+  useResumeBuilder,
+} from "@/app/context/ResumeBuilderContext";
+import ClassicCustomizableResume from "@/app/components/resume-builder/studio/templates/ClassicCustomizable/ClassicCustomizableResume";
+import templates from "@/app/lib/templates";
 
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
@@ -25,28 +30,30 @@ const ResumeStudio = () => {
   };
 
   return (
-    <StudioWrapper>
-      <Header />
-      {isMobile && <MobileFormPreviewAndTemplateWrapper />}
+    <ResumeBuilderProvider>
+      <StudioWrapper>
+        <Header />
+        {isMobile && <MobileFormPreviewAndTemplateWrapper />}
 
-      {!isMobile && (
-        <FormPreviewAndTemplateWrapper showTemplates={showTemplates}>
-          <FormPaneWrapper>
-            <FormSectionWrapper />
-          </FormPaneWrapper>
+        {!isMobile && (
+          <FormPreviewAndTemplateWrapper showTemplates={showTemplates}>
+            <FormPaneWrapper>
+              <FormSectionWrapper />
+            </FormPaneWrapper>
 
-          <PreviewWrapper handleToggleTemplatePane={handleToggleTemplatePane}>
-            <ClassicResume />
-          </PreviewWrapper>
+            <PreviewWrapper
+              handleToggleTemplatePane={handleToggleTemplatePane}
+            />
 
-          {showTemplates && (
-            <TemplatePaneWrapper>
-              <TemplateSelectionSection />
-            </TemplatePaneWrapper>
-          )}
-        </FormPreviewAndTemplateWrapper>
-      )}
-    </StudioWrapper>
+            {showTemplates && (
+              <TemplatePaneWrapper>
+                <TemplateSelectionSection />
+              </TemplatePaneWrapper>
+            )}
+          </FormPreviewAndTemplateWrapper>
+        )}
+      </StudioWrapper>
+    </ResumeBuilderProvider>
   );
 };
 
