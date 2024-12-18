@@ -16,6 +16,13 @@ export const ResumeBuilderProvider = ({ children }) => {
   const [projectCards, setProjectCards] = useState([]);
   const [jobDescription, setJobDescription] = useState("");
   const [inTailorMode, setInTailorMode] = useState(false);
+  const [template, setTemplate] = useState(1);
+  const [toolbarProps, setToolbarProps] = useState({
+    font: "Roboto",
+    lineHeight: "1.5",
+    fontSize: 14,
+    variant: "Classic Original",
+  });
   const form = useForm({
     defaultValues: {
       personalInfo: {
@@ -129,6 +136,10 @@ export const ResumeBuilderProvider = ({ children }) => {
     setReferenceCards,
     projectCards,
     setProjectCards,
+    toolbarProps,
+    setToolbarProps,
+    template,
+    setTemplate,
     debouncedHandleInputChange,
     jobDescription,
     setJobDescription,

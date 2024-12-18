@@ -1,16 +1,30 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { renderIfNotEmpty } from "../ModularFunc";
+import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
-const Courses = () => {
+const Courses = ({
+  headlineBorderBottom = "border-jkitt-dark-500",
+  paragraphText = "text-[#8A8A8A]",
+  wavy = false,
+}) => {
   const {
     form: { getValues },
+    toolbarProps,
   } = useResumeBuilder();
   const courses = getValues("courses");
   return (
-    <div className="section  font-['Palatino']">
+    <div className="section">
       {renderIfNotEmpty(
         courses[0]?.courseName,
-        <h2 className="text-base font-bold leading-normal text-jkitt-dark-500 mb-2 tracking-wider w-[72px] h-6 border-b-2 border-jkitt-dark-500 fex items-start">
+        <h2
+          className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
+            wavy
+              ? "relative border-wavy"
+              : `leading-[1.4] border-b-2 ${headlineBorderBottom}`
+          }`}
+          style={{
+            fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
+          }}
+        >
           COURSE
         </h2>
       )}
@@ -19,14 +33,17 @@ const Courses = () => {
         {courses.map((course, index) => (
           <div
             key={`${course.courseName}-${index}`}
-            className=" text-[#8A8A8A] text-[12px] font-[400] col-span-1 leading-[18px] flex flex-col gap-1"
+            className={`${paragraphText}  font-[400] col-span-1  flex flex-col gap-1`}
+            style={{
+              fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
+            }}
           >
             <p>{course.instituition}</p>
             <p>{course.courseName}</p>
             <p>{course.completionDate}</p>
             <a
               href={course.certificateURL}
-              className="text-[#8A8A8A]"
+              className={`${paragraphText}`}
               target="_blank"
               rel="noopener noreferrer"
             >

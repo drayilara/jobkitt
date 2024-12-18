@@ -1,11 +1,25 @@
-import React from 'react';
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import React from "react";
 
 const TemplateCard = ({ template }) => {
-  const { name, supported_formats, use_case, SvgComponent } = template;
+  const { id, name, supported_formats, use_case, SvgComponent, variants } =
+    template;
+  const { setTemplate, setToolbarProps } = useResumeBuilder();
 
   return (
-    <div className="p-[12px] rounded-[12px] bg-jkitt-neutral-200 cursor-pointer">
-      <div className="mb-[16px] flex justify-center">
+    <div
+      className="p-[12px] rounded-[12px] bg-jkitt-neutral-200 cursor-pointer"
+      onClick={() => {
+        setTemplate(id);
+        setToolbarProps((prev) => ({
+          font: "Roboto",
+          lineHeight: "1.5",
+          fontSize: 14,
+          variant: variants[0].name,
+        }));
+      }}
+    >
+      <div className="mb-[16px] flex justify-ce nter">
         <SvgComponent className="w-full h-auto" />
       </div>
       <div className="flex items-center justify-between mb-[8px]">

@@ -1,24 +1,48 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { renderIfNotEmpty } from "../ModularFunc";
+import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
-const Experience = () => {
+const Experience = ({
+  paragraphText = "text-[#8A8A8A]",
+  headlineBorderBottom = "border-jkitt-dark-500",
+  wavy = false,
+}) => {
   const {
     form: { getValues },
+    toolbarProps,
   } = useResumeBuilder();
   const experiences = getValues("experience");
   return (
-    <div className="section  font-['Palatino']">
+    <div className="section  ">
       {renderIfNotEmpty(
         experiences[0]?.jobTitle,
-        <h2 className="text-base font-bold leading-normal text-jkitt-dark-500 mb-2 tracking-wider w-[174px] h-6 border-b-2 border-jkitt-dark-500 fex items-start">
+        <h2
+          className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
+            wavy
+              ? "relative border-wavy"
+              : `leading-[1.4] border-b-2 ${headlineBorderBottom}`
+          }`}
+          style={{
+            fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
+          }}
+        >
           WORK EXPERIENCE
         </h2>
       )}
       <div className="mt-4 flex flex-col gap-6">
         {experiences.map((exp, index) => (
           <div key={`${exp.company}-${index}`} className="flex flex-col gap-3">
-            <div className="flex justify-between items-center h-[18px] text-[#8A8A8A]">
-              <div className="flex gap-2 h-[18px] text-sm">
+            <div
+              className={`flex justify-between items-center h-[18px] ${paragraphText}`}
+            >
+              <div
+                className="flex gap-2 h-[18px]"
+                style={{
+                  fontSize: calculateFontSize(
+                    toolbarProps.fontSize,
+                    "bodyText"
+                  ),
+                }}
+              >
                 {renderIfNotEmpty(
                   experiences[index]?.jobTitle,
                   <span className="h-[18px] border-r border-[#928e9e] pr-[7px]">
@@ -34,7 +58,14 @@ const Experience = () => {
               </div>
               {renderIfNotEmpty(
                 experiences[index]?.startDate,
-                <p className="text-xs">
+                <p
+                  style={{
+                    fontSize: calculateFontSize(
+                      toolbarProps.fontSize,
+                      "smallText"
+                    ),
+                  }}
+                >
                   {exp.startDate} - {exp.endDate}
                 </p>
               )}
@@ -45,8 +76,14 @@ const Experience = () => {
                 {exp.achievements?.map((ach, idx) => (
                   <li
                     key={idx}
-                    className="list-disc list-inside text-[#8A8A8A] text-[12px] font-[400] mt-[12px] text-wrap"
+                    className={`list-disc list-inside ${paragraphText}  font-[400] mt-[12px] text-wrap`}
                     dangerouslySetInnerHTML={{ __html: ach.html }}
+                    style={{
+                      fontSize: calculateFontSize(
+                        toolbarProps.fontSize,
+                        "bulletPoints"
+                      ),
+                    }}
                   />
                 ))}
               </ul>
