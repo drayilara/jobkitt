@@ -11,9 +11,33 @@ export default function PreStudioModalContainer({
   open,
   config,
   activeModal,
-  setActiveModal
+  setActiveModal,
 }) {
-  const { handleCancel, activeMode, setActiveMode, changeModal, creatingResume, setCreatingResume} = config;
+  const {
+    handleCancel, 
+    activeMode,
+    setActiveMode, 
+    changeModal,
+    creatingResume, 
+    handleFileChange,
+    clearFile,
+    handleParseResume,
+    autoImproveResume,
+    setAutoImproveResume,
+    resumeFile,
+    parsingResume,
+    handleCreateResume
+  } = config;
+
+  const uploadResumeConfig = {
+    handleFileChange,
+    clearFile,
+    handleParseResume,
+    autoImproveResume,
+    setAutoImproveResume,
+    resumeFile,
+    parsingResume,
+  }
 
   return (
     <AnimatePresence>
@@ -45,9 +69,9 @@ export default function PreStudioModalContainer({
                 {activeModal === "resumeOption" ? (
                   <PreStudioResumeOption changeModal={changeModal} setActiveModal={setActiveModal} activeMode={activeMode} setActiveMode={setActiveMode} />
                 ) : activeModal === "uploadResume" ? (
-                  <UploadResumeBox setActiveModal={setActiveModal} />
+                  <UploadResumeBox setActiveModal={setActiveModal} config={uploadResumeConfig} />
                 ) : activeModal === "tailorResume" ? (
-                  <TailorResumeBox activeMode={activeMode} creatingResume={creatingResume} setCreatingResume={setCreatingResume} />
+                  <TailorResumeBox activeMode={activeMode} creatingResume={creatingResume} handleCreateResume={handleCreateResume} />
                 ) : null}
               </div>
             </DialogPanel>

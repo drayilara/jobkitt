@@ -1,35 +1,11 @@
 import { useForm } from "react-hook-form";
 import Image from "next/image";
 import Button from "../../shared/Button";
-import {createResume} from "@/app/lib/db";
 import {useState} from "react";
 import {useResumeBuilder} from "@/app/context/ResumeBuilderContext";
-import toast from 'react-hot-toast';
 
-const TailorResumeBox = ({activeMode, setCreatingResume, creatingResume}) => {
-  const {jobDescription, setJobDescription, setInTailorMode} = useResumeBuilder();
-
-  const onSubmit = async (e) => {
-    try{
-        e.preventDefault();
-        const resumeData = {
-            jobDescription: jobDescription,
-            tailorMode: jobDescription ? true : false,
-            method: activeMode === "build" ? "build" : "upload" ,
-            title: "",
-            userId: "123"
-        }
-        setInTailorMode(jobDescription ? true : false)
-        setCreatingResume(true)
-        const resumeId = await createResume(resumeData)
-        setCreatingResume(false)
-        /* push to studio here */
-    }catch(e) {
-      console.log("error creating resume: ", e)
-      toast.error("There was an issue, please try again.")
-    }
-  };
-
+const TailorResumeBox = ({activeMode, creatingResume, handleCreateResume}) => {
+  const {jobDescription, setJobDescription} = useResumeBuilder();
   return (
     <section className="w-full mt-[66px] px-[52px] max-sm:px-5 max-xsm:px-3 lg:min-w-[962px]">
       <h2 className="text-[25px] leading-[30px] text-jkitt-dark-500 font-semibold max-lg:text-center">
@@ -41,7 +17,7 @@ const TailorResumeBox = ({activeMode, setCreatingResume, creatingResume}) => {
         most relevant skills and <br className="max-sm:hidden" />
         experiences.
       </p>
-      <form onSubmit={onSubmit} className="mt-[42px]">
+      <form onSubmit={handleCreateResume} className="mt-[42px]">
         <section className="flex justify-between w-full">
           <div className="flex  flex-col w-full">
             <label className="font-semibold text-xs leading-[18px] text-jkitt-dark-500">
@@ -69,7 +45,7 @@ const TailorResumeBox = ({activeMode, setCreatingResume, creatingResume}) => {
             type="submit"
             colorScheme={"primary"}
             disabled={creatingResume}
-            loading = {creatingResume}
+            loading={creatingResume}
           >
             Go to studio
           </Button>

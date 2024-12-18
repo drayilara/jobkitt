@@ -1,23 +1,72 @@
-"use client"
-import { useSignOut } from 'react-firebase-hooks/auth';
-import { auth } from '@/firebase';
+"use client";
+import { useState } from "react";
+import Navbar from "@/app/components/landing-page/Navbar";
+import Hero from "@/app/components/landing-page/Hero";
+import HowItWorks from "@/app/components/landing-page/HowItWorks";
+import WhyJobkitt from "@/app/components/landing-page/WhyJobkitt";
+import Pricing from "@/app/components/landing-page/Pricing";
+import FAQ from "@/app/components/landing-page/FAQ";
+import SpecialCTA from "@/app/components/landing-page/SpecialCTA";
+import Footer from "@/app/components/landing-page/Footer";
+import CoverLetter from "@/app/components/landing-page/CoverLetter";
+import { useRouter } from "next/navigation";
+import Legal from "@/app/components/landing-page/Legal";
+import { termsData, privacyPolicy } from "@/app/components/landing-page/data";
+import PricingModal from "@/app/components/shared/PricingConversion";
 
-export default function Home() {
-  const [signOut, loading, error] = useSignOut(auth);
+function LandingPage() {
+  const [current, setCurrent] = useState("Privacy");
+  const [openPricingModal, setOpenPricingModal] = useState(false);
+  const router = useRouter();
 
-  const handleSignOut = async () => {
-    try {
-      await signOut();
-      console.log("Sign out complete");
-    } catch (e) {
-      console.log("Error signing out: ", e);
+  const scrollToSection = (id) => {
+    router.push(`#${id}`, undefined);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleNavChange = (nav) => {
+    setCurrent(nav);
+
+    if (nav === "FAQ" || nav === "Pricing") {
+      scrollToSection(nav);
+      return;
+    }
+
+    if (nav === "Privacy" || nav === "Terms") {
+      scrollToSection("Legal");
     }
   };
 
+  const handleClosePricingModal = () => {
+    setOpenPricingModal(false);
+  };
+
   return (
-    <div>
-      <h1>This is the landing page</h1>
-      <button onClick={handleSignOut}>Sign out</button>
-    </div>
+    <main>
+      <PricingModal
+        open={openPricingModal}
+        handleClose={handleClosePricingModal}
+      />
+      <Navbar handleNavChange={handleNavChange} current={current} />
+      {(current === "Home" || current === "FAQ" || current === "Pricing") && (
+        <>
+          <Hero />
+          <HowItWorks />
+          <WhyJobkitt />
+          <Pricing />
+          <FAQ />
+        </>
+      )}
+
+      {current === "Cover Letter" && <CoverLetter />}
+
+      {current === "Terms" && <Legal data={termsData} />}
+
+      {current === "Privacy" && <Legal data={privacyPolicy} />}
+      <SpecialCTA />
+      <Footer handleNavChange={handleNavChange} />
+    </main>
   );
 }
+
+export default LandingPage;
