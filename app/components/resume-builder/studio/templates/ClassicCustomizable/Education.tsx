@@ -2,9 +2,14 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
 const Education = ({
-  paragraphText = "text-[#8A8A8A]",
-  headlineBorderBottom = "border-jkitt-dark-500",
-  wavy = false,
+  config = {
+    headlineText: "text-[#8A8A8A]",
+    paragraphText: "text-jkitt-dark-200",
+    border: "border-[#928e9e]",
+    headlineBorderBottom: "border-jkitt-dark-500",
+    wavy: false,
+    squareBg: "bg-[#ebeef2]",
+  },
 }) => {
   const {
     form: { getValues },
@@ -18,9 +23,9 @@ const Education = ({
         educationData[0]?.institution,
         <h2
           className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
-            wavy
+            config.wavy
               ? "relative border-wavy"
-              : `leading-[1.4] border-b-2 ${headlineBorderBottom}`
+              : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
           }`}
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
@@ -34,7 +39,7 @@ const Education = ({
         {educationData.map((edu, index) => (
           <div
             key={`edu-${index}`}
-            className={` font-[400] col-span-1 ] ${paragraphText}`}
+            className={` font-[400] col-span-1 ] ${config.paragraphText}`}
             style={{
               fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
             }}
@@ -74,7 +79,7 @@ const Education = ({
                 {edu?.achievements?.map((ach, idx) => (
                   <li
                     key={idx}
-                    className={`list-disc list-inside ${paragraphText} font-[400] mt-[12px]`}
+                    className={`list-disc list-inside ${config.paragraphText} font-[400] mt-[12px]`}
                     style={{
                       padding: "0px",
                       fontSize: calculateFontSize(

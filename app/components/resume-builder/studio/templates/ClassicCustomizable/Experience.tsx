@@ -2,9 +2,14 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
 const Experience = ({
-  paragraphText = "text-[#8A8A8A]",
-  headlineBorderBottom = "border-jkitt-dark-500",
-  wavy = false,
+  config = {
+    headlineText: "text-[#8A8A8A]",
+    paragraphText: "text-jkitt-dark-200",
+    border: "border-[#928e9e]",
+    headlineBorderBottom: "border-jkitt-dark-500",
+    wavy: false,
+    squareBg: "bg-[#ebeef2]",
+  },
 }) => {
   const {
     form: { getValues },
@@ -17,9 +22,9 @@ const Experience = ({
         experiences[0]?.jobTitle,
         <h2
           className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
-            wavy
+            config.wavy
               ? "relative border-wavy"
-              : `leading-[1.4] border-b-2 ${headlineBorderBottom}`
+              : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
           }`}
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
@@ -32,7 +37,7 @@ const Experience = ({
         {experiences.map((exp, index) => (
           <div key={`${exp.company}-${index}`} className="flex flex-col gap-3">
             <div
-              className={`flex justify-between items-center h-[18px] ${paragraphText}`}
+              className={`flex justify-between items-center h-[18px] ${config.paragraphText}`}
             >
               <div
                 className="flex gap-2 h-[18px]"
@@ -76,7 +81,7 @@ const Experience = ({
                 {exp.achievements?.map((ach, idx) => (
                   <li
                     key={idx}
-                    className={`list-disc list-inside ${paragraphText}  font-[400] mt-[12px] text-wrap`}
+                    className={`list-disc list-inside ${config.paragraphText}  font-[400] mt-[12px] text-wrap`}
                     dangerouslySetInnerHTML={{ __html: ach.html }}
                     style={{
                       fontSize: calculateFontSize(

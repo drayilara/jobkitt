@@ -2,9 +2,14 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
 const Projects = ({
-  paragraphText = "text-[#8A8A8A]",
-  headlineBorderBottom = "border-jkitt-dark-500",
-  wavy = false,
+  config = {
+    headlineText: "text-[#8A8A8A]",
+    paragraphText: "text-jkitt-dark-200",
+    border: "border-[#928e9e]",
+    headlineBorderBottom: "border-jkitt-dark-500",
+    wavy: false,
+    squareBg: "bg-[#ebeef2]",
+  },
 }) => {
   const {
     form: { getValues },
@@ -17,9 +22,9 @@ const Projects = ({
         projects[0]?.title,
         <h2
           className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
-            wavy
+            config.wavy
               ? "relative border-wavy"
-              : `leading-[1.4] border-b-2 ${headlineBorderBottom}`
+              : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
           }`}
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
@@ -48,21 +53,21 @@ const Projects = ({
             </h3>
             {renderIfNotEmpty(
               projects[index]?.startDate,
-              <p className={`${paragraphText}  font-[500] `}>
+              <p className={`${config.paragraphText}  font-[500] `}>
                 {`${project.startDate} - ${project.endDate}`}
               </p>
             )}
             {renderIfNotEmpty(
               projects[index]?.tools,
               <div className="flex items-start gap-[12px] font-[500]  ">
-                <span className={`${paragraphText}`}>Tools Used:</span>{" "}
+                <span className={`${config.paragraphText}`}>Tools Used:</span>{" "}
                 <span className="text-jkitt-dark-400">{project.tools}</span>
               </div>
             )}
             {renderIfNotEmpty(
               projects[index]?.url,
               <div className="flex items-start gap-[12px] font-[500] ">
-                <span className={`${paragraphText}`}>URL:</span>{" "}
+                <span className={`${config.paragraphText}`}>URL:</span>{" "}
                 <a
                   href={project.url}
                   className="text-jkitt-dark-400"
@@ -76,14 +81,14 @@ const Projects = ({
 
             {renderIfNotEmpty(
               projects[index]?.description?.html,
-              <p className={` font-[500] mt-2 ${paragraphText}`}>
+              <p className={` font-[500] mt-2 ${config.paragraphText}`}>
                 Description :
               </p>
             )}
             {renderIfNotEmpty(
               projects[index]?.description?.html,
               <p
-                className={` font-[400]  ${paragraphText} ql-editor`}
+                className={` font-[400]  ${config.paragraphText} ql-editor`}
                 dangerouslySetInnerHTML={{
                   __html: project.description?.html,
                 }}
