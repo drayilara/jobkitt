@@ -5,6 +5,7 @@ import OriginalClassicTemplate from "../components/resume-builder/studio/templat
 import ClassicCustomizableTemplate from "../components/resume-builder/studio/templateImages/ClassicCustomizableTemplate";
 import ClassicResume from "../components/resume-builder/studio/templates/Classic/ClassicResume";
 import ClassicCustomizableResume from "../components/resume-builder/studio/templates/ClassicCustomizable/ClassicCustomizableResume";
+import ModernCustomizableResume from "../components/resume-builder/studio/templates/ModernCustomizable/ModernCustomizableResume";
 
 export const templates = [
   {
@@ -66,7 +67,7 @@ export const templates = [
     use_case:
       "Ideal for showcasing key skills and experience in a clear, concise format, perfect for entry-level roles.",
     SvgComponent: ModernTemplate,
-    MainComponent: null,
+    MainComponent: ModernCustomizableResume,
     variants: [
       {
         id: "modern-default",
