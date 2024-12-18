@@ -8,6 +8,8 @@ import FieldPreview from "./FieldPreview";
 import dynamic from "next/dynamic";
 import useIsMobile from "@/app/hooks/useIsMobile";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import debounce from "lodash/debounce";
+import { stripHTMLTags } from "./FormIcons";
 
 const AiSuggestions = [
   {
@@ -36,16 +38,20 @@ const EducationSummary = () => {
       getValues,
       formState: { errors },
     },
+    debouncedHandleInputChange,
+    summaryCards,
+    setSummaryCards,
   } = useResumeBuilder();
   const educationArr = getValues("education");
   const [content, setContent] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [userText, setUserText] = useState(content);
-  const [submitBtn, setSubmitBtn] = useState(true);
-  const [summaryCards, setSummaryCards] = useState([]);
-  const [showForm, setShowForm] = useState(true);
+  const [submitBtn, setSubmitBtn] = useState(summaryCards.length === 0);
+  const [showForm, setShowForm] = useState(summaryCards.length === 0);
   const [editContent, setEditContent] = useState("");
-  const [currentIndex, setCurrentIndex] = useState(educationArr.length - 1);
+  const [currentIndex, setCurrentIndex] = useState(
+    educationArr.length != 0 ? educationArr.length - 1 : educationArr.length
+  );
   const isMobile = useIsMobile();
 
   //Degree dropdown options
@@ -70,29 +76,31 @@ const EducationSummary = () => {
     },
   ];
 
-  const stripHTMLTags = (html) => {
-    return html.replace(/<\/?[^>]+(>|$)/g, ""); // Remove all HTML tags
-  };
   const handleContentChange = (newContent) => {
     setContent(newContent);
-    setValue(
-      `education.${currentIndex}.achievements.text`,
-      stripHTMLTags(newContent)
-    );
-    setValue(`education.${currentIndex}.achievements.html`, newContent);
+    const cleanedContent = newContent.replace(/<\/?ol[^>]*>/g, ""); // Remove <ol> and </ol> tags
+    const segments = cleanedContent
+      .split(/<\/?li[^>]*>|<br\s*\/?>|<\/?p[^>]*>/i) // Split content into segments based on <li>, <br>, and <p> tags
+      .map((segment) => segment.trim())
+      .filter((segment) => segment !== "");
+    const achievements = segments.map((segment) => ({
+      text: stripHTMLTags(segment),
+      html: segment,
+    }));
+    setValue(`education.${currentIndex}.achievements`, achievements);
   };
-
+  const debouncedHandleContentChange = debounce(handleContentChange, 300);
   const handleAddSummary = () => {
     const newSummary = {
-      institutionName: "",
+      institution: "",
       fieldOfStudy: "",
+      startDate: "dd/mm/yyyy",
       graduationDate: "dd/mm/yyyy",
       degree: "",
       grade: "",
-      achievements: { text: "", html: "" },
+      achievements: [{ text: "", html: "" }],
     };
-    // Add the new Summary to the existing array
-    const updatedSummary = [...summaryCards, newSummary];
+    const updatedSummary = [...summaryCards, newSummary]; // Add the new Summary to the existing array
     setValue("education", updatedSummary);
     setCurrentIndex(updatedSummary.length - 1);
     setShowForm(true);
@@ -103,20 +111,20 @@ const EducationSummary = () => {
 
   const handleEditSummary = (index) => {
     const selectedSummary = summaryCards[index];
+    const editContent = selectedSummary.achievements
+      .map((achievement) => achievement.text)
+      .join(" ");
     setCurrentIndex(index);
-    // Pre-fill form fields
-    setValue(
-      `education.${index}.institutionName`,
-      selectedSummary.institutionName
-    );
+    setValue(`education.${index}.institution`, selectedSummary.institution);
     setValue(`education.${index}.fieldOfStudy`, selectedSummary.fieldOfStudy);
+    setValue(`education.${index}.startDate`, selectedSummary.startDate);
     setValue(
       `education.${index}.graduationDate`,
       selectedSummary.graduationDate
     );
     setValue(`education.${index}.degree`, selectedSummary.degree);
     setValue(`education.${index}.grade`, selectedSummary.grade);
-    setEditContent(selectedSummary.achievements.html);
+    setEditContent(editContent);
     setSummaryCards((prev) => prev.filter((_, idx) => idx !== index));
     // Open form in edit mode
     setShowForm(true);
@@ -136,7 +144,6 @@ const EducationSummary = () => {
     setSummaryCards(updatedSummary);
     setShowForm(false);
     setSubmitBtn(false);
-    // Reset currentIndex to null after submission
     setCurrentIndex(null);
   };
 
@@ -147,13 +154,17 @@ const EducationSummary = () => {
           key={index}
           handleRemoveCard={() => handleRemoveCard(index)}
           mainText={summaryCards[index].fieldOfStudy}
-          subText={`${summaryCards[index].institutionName} ・ ${summaryCards[index].grade} CGPA`}
+          subText={`${summaryCards[index].institution} ・ ${summaryCards[index].grade} CGPA ・ ${summaryCards[index].degree}`}
           range={`${
+            summaryCards[index].startDate !== "dd/mm/yyyy"
+              ? summaryCards[index].startDate
+              : ""
+          } — ${
             summaryCards[index].graduationDate !== "dd/mm/yyyy"
               ? summaryCards[index].graduationDate
               : ""
-          } — ${summaryCards[index].degree}`}
-          description={summaryCards[index].achievements.html}
+          }`}
+          description={summaryCards[index].achievements}
           modalTitle={"Delete Education Summary?"}
           modalSubtext="By deleting this list you will lose all the data you have inputed for this summary.."
           editFunc={() => handleEditSummary(index)}
@@ -165,16 +176,16 @@ const EducationSummary = () => {
           <div>
             <InputField
               label={"Institution Name"}
-              name={"institutionName"}
+              name={"institution"}
               type={"text"}
               labelWeight="font-semibold"
               place_holder={"e.g. Caltech.."}
               smallPlaceHolder
-              register={register(`education.${currentIndex}.institutionName`, {
+              register={register(`education.${currentIndex}.institution`, {
                 required: true,
               })}
             />
-            {errors?.education?.[currentIndex]?.institutionName && (
+            {errors?.education?.[currentIndex]?.institution && (
               <p className="text-red-500 text-xs mt-1">This is required</p>
             )}
           </div>
@@ -187,59 +198,68 @@ const EducationSummary = () => {
               place_holder={"e.g. Software Engineering"}
               smallPlaceHolder
               register={register(`education.${currentIndex}.fieldOfStudy`, {
-                required: true,
+                required: "Job title is required.",
+                onChange: (e) => {
+                  debouncedHandleInputChange(
+                    `education.${currentIndex}.fieldOfStudy`,
+                    e.target.value
+                  );
+                },
               })}
             />
+            {errors?.education?.[currentIndex]?.fieldOfStudy && (
+              <p className="text-red-500 text-xs mt-1">This is required</p>
+            )}
           </div>
+
           <DateFieldWithToggle
             label={"Currently pursuing"}
             fieldNameAndIndex={`education.${currentIndex}`}
-            showStartDate={false}
+            endDate={false}
             EndDateLabel="Graduation Date"
-            marginBottom="mb-[12px]"
-            input={
-              <OptionsDropdown
-                trigger={
-                  <div className="w-full">
-                    <InputField
-                      label={"Degree"}
-                      name={"degree"}
-                      type={"text"}
-                      rightIconPath="/assets/icons/Down.svg"
-                      labelWeight="font-semibold"
-                      place_holder={"e.g. Bsc..."}
-                      smallPlaceHolder
-                      register={register(`education.${currentIndex}.degree`, {
-                        required: true,
-                      })}
-                    />
-                    {errors?.education?.[currentIndex]?.degree && (
-                      <p className="text-red-500 text-xs mt-1">
-                        This is required
-                      </p>
-                    )}
-                  </div>
-                }
-                options={options}
-                highlightTrigger={false}
-                orientation="right"
-                triggerHandler={() => console.log("Trigger clicked")}
-                wFull="w-full"
-              />
-            }
           />
-          <InputField
-            label={"Grade"}
-            name={"grade"}
-            type={"text"}
-            labelWeight="font-semibold"
-            place_holder={"e.g. 5.0"}
-            smallPlaceHolder
-            register={register(`education.${currentIndex}.grade`)}
-          />
+          <div className="flex gap-3">
+            <OptionsDropdown
+              trigger={
+                <div className="w-full">
+                  <InputField
+                    label={"Degree"}
+                    name={"degree"}
+                    type={"text"}
+                    rightIconPath="/assets/icons/Down.svg"
+                    labelWeight="font-semibold"
+                    place_holder={"e.g. Bsc..."}
+                    smallPlaceHolder
+                    register={register(`education.${currentIndex}.degree`, {
+                      required: true,
+                    })}
+                  />
+                  {errors?.education?.[currentIndex]?.degree && (
+                    <p className="text-red-500 text-xs mt-1">
+                      This is required
+                    </p>
+                  )}
+                </div>
+              }
+              options={options}
+              highlightTrigger={false}
+              orientation="right"
+              triggerHandler={() => console.log("Trigger clicked")}
+              wFull="w-full"
+            />
+            <InputField
+              label={"Grade"}
+              name={"grade"}
+              type={"text"}
+              labelWeight="font-semibold mb-1"
+              place_holder={"e.g. 5.0"}
+              smallPlaceHolder
+              register={register(`education.${currentIndex}.grade`)}
+            />
+          </div>
           <div className="relative">
             <DynamicQuillTextArea
-              onContentChange={handleContentChange}
+              onContentChange={debouncedHandleContentChange}
               name={"achievements"}
               label={"Achievements"}
               setOpenModal={setOpenModal}
