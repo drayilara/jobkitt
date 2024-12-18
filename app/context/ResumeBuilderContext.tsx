@@ -1,16 +1,28 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useCallback, useContext, useState } from "react";
+import debounce from "lodash/debounce";
 import { useForm } from "react-hook-form";
-
 
 // Create the ResumeBuilderContext
 const ResumeBuilderContext = createContext(null);
 
 export const ResumeBuilderProvider = ({ children }) => {
   const [selectedTags, setSelectedTags] = useState([]);
+  const [experienceCards, setExperienceCards] = useState([]);
+  const [courseCards, setCourseCards] = useState([]);
+  const [summaryCards, setSummaryCards] = useState([]);
+  const [referenceCards, setReferenceCards] = useState([]);
+  const [projectCards, setProjectCards] = useState([]);
   const [jobDescription, setJobDescription] = useState("");
-  const [inTailorMode, setInTailorMode] = useState(false)
+  const [inTailorMode, setInTailorMode] = useState(false);
+  const [template, setTemplate] = useState(1);
+  const [toolbarProps, setToolbarProps] = useState({
+    font: "Roboto",
+    lineHeight: "1.5",
+    fontSize: 14,
+    variant: "Classic Original",
+  });
   const form = useForm({
     defaultValues: {
       personalInfo: {
@@ -21,27 +33,32 @@ export const ResumeBuilderProvider = ({ children }) => {
       experience: [
         {
           jobTitle: "",
+          company: "",
           location: "",
           startDate: "",
           endDate: "",
-          companyName: "", /* I added this missing field */
-          achievements: {
-            text: "",
-            html: "",
-          }, /* this actually needs to become an array of object */
+          achievements: [
+            {
+              text: "",
+              html: "",
+            },
+          ],
         },
       ], 
       education: [
         {
           institutionName: "",
           fieldOfStudy: "",
+          startDate: "",
           graduationDate: "",
           degree: "",
           grade: "",
-          achievements: {
-            text: "",
-            html: "",
-          }, /* this actually needs to become an array of object */
+          achievements: [
+            {
+              text: "",
+              html: "",
+            },
+          ],
         },
       ], 
       professional: {
@@ -56,10 +73,10 @@ export const ResumeBuilderProvider = ({ children }) => {
         {
           projectTitle: "",
           toolsUsed: "",
-          projectStartDate: "",
-          projectEndDate: "",
+          startDate: "",
+          endDate: "",
           url: "",
-          projectDescription: {
+          description: {
             text: "",
             html: "",
           },
@@ -87,25 +104,47 @@ export const ResumeBuilderProvider = ({ children }) => {
       ], 
       references: [
         {
-          refName: "",
-          relationship: "",
+          name: "",
+          title: "",
           company: "",
           email: "",
           phone: "",
         },
       ],
     },
-    mode: "onChange",
+    mode: "onChange", // Track changes in real-time
   });
+
+  const debouncedHandleInputChange = useCallback(
+    debounce((field, value) => {
+      form.setValue(field, value, { shouldValidate: true });
+    }, 300),
+    [form]
+  );
 
   const value = {
     form,
     selectedTags,
     setSelectedTags,
-    jobDescription, 
-    setJobDescription, 
-    inTailorMode, 
-    setInTailorMode
+    experienceCards,
+    setExperienceCards,
+    courseCards,
+    setCourseCards,
+    summaryCards,
+    setSummaryCards,
+    referenceCards,
+    setReferenceCards,
+    projectCards,
+    setProjectCards,
+    toolbarProps,
+    setToolbarProps,
+    template,
+    setTemplate,
+    debouncedHandleInputChange,
+    jobDescription,
+    setJobDescription,
+    inTailorMode,
+    setInTailorMode,
   };
 
   return (

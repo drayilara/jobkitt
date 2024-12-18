@@ -21,6 +21,14 @@ const config: Config = {
       screens: {
         xsm: "375px",
       },
+      fontFamily: {
+        Roboto: ["Roboto", "sans-serif"],
+        Montserrat: ["Montserrat", "sans-serif"],
+        Playfair: ["Playfair Display", "serif"],
+        Lora: ["Lora", "serif"],
+        Palatino: ["Palatino", "serif"],
+        Parisienne: ["Parisienne", "cursive"],
+      },
       colors: {
         "jkitt-purple-50": "#f0ecfe",
         "jkitt-purple-100": "#d1c4fc",
@@ -112,8 +120,8 @@ const config: Config = {
         "jkitt-forest-50": "#eff9e7",
         "jkitt-forest-100": "#62c611",
         "jkitt-forest-200": "#295307",
-        'gradient-purple-start': '#6B41F6',
-        'gradient-purple-end': '#8967F8',
+        "gradient-purple-start": "#6B41F6",
+        "gradient-purple-end": "#8967F8",
       },
     },
   },
