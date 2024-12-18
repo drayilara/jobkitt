@@ -28,7 +28,7 @@ function classNames(...classes) {
 export default function Navbar({handleNavChange, current}) {
   return (
     <Disclosure as="nav" className="bg-jkitt-neutral-50">
-      <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8"> {/* this would wrap all other container to align with the navbar */}
+      <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-[120px] md:max-w-full"> {/* this would wrap all other container to align with the navbar */}
         <div className="relative flex h-16 items-center justify-between">
           {/* Mobile menu button*/}
           <div className="absolute inset-y-0 left-0 flex items-center sm:hidden gap-1">
@@ -95,7 +95,6 @@ export default function Navbar({handleNavChange, current}) {
               key={item.name}
               onClick={() => handleNavChange(item.name)}
               href={item.href}
-              aria-current={item.current ? "page" : undefined}
               className={classNames(
                 item.name === current
                   ? "bg-jkitt-purple-500 text-white"

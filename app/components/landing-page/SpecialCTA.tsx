@@ -3,7 +3,7 @@ import React from "react";
 const HeroSection = () => {
   return (
     <div
-      className="relative w-full bg-cover bg-center pl-[120px] pr-[135px] pb-[117px]"
+      className="relative w-full bg-cover bg-center lg:p-[120px] px-[20px] py-[120px]"
       style={{
         backgroundImage: "url('/assets/icons/new-cta-bg.png')"
       }}

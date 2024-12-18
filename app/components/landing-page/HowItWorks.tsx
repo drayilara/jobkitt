@@ -2,23 +2,23 @@ import Button from "@/app/components/shared/Button";
 
 function HowItWorks() {
   return (
-    <section className="p-[120px] text-jkitt-dark-500 bg-jkitt-50">
+    <section className="px-[20px] py-[120px] text-jkitt-dark-500 bg-jkitt-50">
       <div className="w-full flex justify-center items-center flex-col gap-[8px]">
-        <h2 className="text-jkitt-dark-500 text-[36px] font-[600]">
+        <h2 className="text-jkitt-dark-500 text-center text-[36px] font-[600]">
           How It Works
         </h2>
-        <p className="text-[18px] font-[400]">
+        <p className="text-[18px] text-center font-[400]">
           Simple and straightforward: Follow these 3 easy steps to get started.
         </p>
       </div>
 
       {/* get started section */}
-      <div className="flex items-center justify-between py-[100px]">
+      <div className="flex flex-wrap flex-col-reverse items-center justify-center lg:flex-row lg:px-[60px] gap-4 lg:gap-[100px] py-[100px] z-1000">
         <div className="">
           <div className="absolute left-0">
             <SemicircleTop />
           </div>
-          <img src="/assets/icons/hero-build-icon.svg" />
+          <img className="hidden lg:block" src="/assets/icons/hero-build-icon.svg" />
           <div className="mt-[25px]">
             <h3 className="text-[24px] font-[600] mb-[8px]">
               Build From Scratch/Upload Existing Resume
@@ -43,13 +43,13 @@ function HowItWorks() {
       </div>
 
       {/* details and customisation section */}
-      <div className="flex items-center justify-between py-[100px]">
+      <div className="flex flex-wrap items-center justify-center lg:flex-row lg:px-[60px] lg:gap-[100px] gap-4 py-[100px]">
         <div>
           <img src="/assets/icons/landing-hiw-customise.svg" />
         </div>
 
         <div className="">
-          <img src="/assets/icons/landing-hiw-edit.svg" />
+          <img className="hidden lg:block" src="/assets/icons/landing-hiw-edit.svg" />
           <div className="mt-[25px]">
             <h3 className="text-[24px] font-[600] mb-[8px]">
               Add Your Details & Customize with Ease
@@ -70,9 +70,9 @@ function HowItWorks() {
       </div>
 
       {/* download section */}
-      <div className="flex items-center justify-between py-[100px] relative">           
+      <div className="flex flex-wrap flex-col-reverse items-center justify-center lg:flex-row lg:px-[60px] lg:gap-[100px] gap-4 py-[100px] relative">           
         <div>
-          <img src="/assets/icons/landing-download-icon.svg" />
+          <img className="hidden lg:block" src="/assets/icons/landing-download-icon.svg" />
           
           <div className="mt-[25px]">
             <h3 className="text-[24px] font-[600] mb-[8px]">

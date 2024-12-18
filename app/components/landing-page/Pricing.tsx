@@ -50,7 +50,7 @@ function PricingSection() {
  ];
 
   return (
-    <section id="Pricing" className="p-[120px] text-jkitt-dark-500 bg-jkitt-neutral-50 relative">
+    <section id="Pricing" className="py-[120px] sm:px-[10px] p-[20px] text-jkitt-dark-500 bg-jkitt-neutral-50 relative">
       <div className="py-[80px] w-full flex justify-center items-center flex-col gap-[8px]">
         <h2 className="text-jkitt-dark-500 text-[60px] font-[600]">
           Pricing

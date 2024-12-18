@@ -19,12 +19,12 @@ const HeroSection = () => {
       },
       {
         icon: <TemplatesImage />,
-        text: "Templates & Variants",
+        text: "Templates",
       },
     ];
   return (
     <section
-      className="relative bg-cover bg-center p-[120px] lg:flex lg:items-center justify-between"
+      className="relative bg-cover bg-center px-[20px] py-[60px] [@media(min-width:1020px)]:p-[120px] flex items-start justify-between gap-[50px]"
       style={{
         backgroundImage: `url('/assets/icons/landing-hero-bg.png')`,
       }}
@@ -47,9 +47,9 @@ const HeroSection = () => {
           </Button>
         </div>
         {/* Features */}
-        <div className="mt-[80px] space-y-[32px]">
+        <div className="mt-[80px] grid grid-cols-2 gap-[30px]">
           {features.map((feature, index) => (
-            <div key={index} className="flex items-center gap-[8px]">
+            <div key={index} className="flex items-start gap-[8px]">
               <span>{feature.icon}</span>
               <p className="text-jkitt-dark-400 text-[18px] font-[500]">
                 {feature.text}
