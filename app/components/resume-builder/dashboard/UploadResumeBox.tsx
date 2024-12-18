@@ -1,46 +1,23 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
 import Image from "next/image";
 import WhitePlusIcon from "../../icons/WhitePlusIcon";
 import GreenCheckMark from "../../icons/GreenCheckMark";
-import ImproveResumeToggleBtn from "./ImproveResumeToggleBtn";
+import CustomSwitch from "@/app/components/shared/Switch"
 import { Tooltip } from "react-tooltip";
 import Button from "../../shared/Button";
 
-const UploadResumeBox = ({ setActiveModal }) => {
+const UploadResumeBox = ({ setActiveModal, config }) => {
+  
   const {
-    handleSubmit,
-    register,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useForm();
-  const [isLoading, setIsLoading] = useState(false);
-  const [fileUrl, setFileUrl] = useState<string | null>(null);
-  const [fileName, setFileName] = useState<string | null>(null);
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const url = URL.createObjectURL(file);
-      setFileUrl(url);
-      setFileName(file.name);
-    }
-  };
+    handleFileChange,
+    clearFile,
+    handleParseResume,
+    autoImproveResume,
+    setAutoImproveResume,
+    resumeFile,
+    parsingResume
+  } = config;
 
-  const clearFile = () => {
-    setFileUrl(null);
-    setFileName(null);
-    setValue("resume", null);
-  };
-
-  const onSubmit = (data: any) => {
-    setIsLoading(true);
-    // Simulate a task (e.g., API call)
-    setTimeout(() => {
-      console.log("Action confirmed!");
-      setIsLoading(false);
-      setActiveModal("tailorResume");
-    }, 2000);
-  };
   return (
     <section className="text-center w-full lg:mt-[100px] mt-16 px-[78px] max-sm:px-5 max-xsm:px-3 lg:min-w-[962px]">
       <h2 className="text-[25px] text-jkitt-dark-500 font-semibold leading-[120%]">
@@ -52,24 +29,21 @@ const UploadResumeBox = ({ setActiveModal }) => {
         opportunity.
       </p>
       <form
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleParseResume}
         className="flex flex-col items-center mt-11 w-full"
       >
         <div
           className={`sm:w-[377px] w-full h-[241px] border  border-[#DEDEDE] rounded-[10px] ${
-            fileUrl ? "" : "border-dashed"
+            resumeFile ? "" : "border-dashed"
           } relative flex justify-center items-center`}
         >
           <input
             type="file"
-            accept=".pdf, .doc, .docx, .txt"
+            accept=".pdf, .docx, .txt"
             className="h-full w-full opacity-0 absolute top-0 cursor-pointer"
-            {...register("resume", {
-              required: true,
-            })}
             onChange={handleFileChange}
           />
-          {fileUrl ? (
+          {resumeFile ? (
             <div className="flex flex-col items-center gap-[14px]">
               <Image
                 className="cursor-pointer"
@@ -81,7 +55,7 @@ const UploadResumeBox = ({ setActiveModal }) => {
               <div className="flex gap-3 items-center">
                 <GreenCheckMark />
                 <span className="text-sm  font-medium text-center text-jkitt-dark-500">
-                  {fileName}
+                  {resumeFile?.name}
                 </span>
               </div>
               <div
@@ -109,14 +83,17 @@ const UploadResumeBox = ({ setActiveModal }) => {
             </div>
           )}
         </div>
-        {fileUrl && (
+        {resumeFile && (
           <div
             className="flex gap-[15px]  items-center mt-[13px] sm:w-[377px] w-full"
             data-tooltip-id="resume-improvement-ttip"
             data-tooltip-content="We will make every single section the best version it can be."
           >
             <Tooltip id="resume-improvement-ttip" />
-            <ImproveResumeToggleBtn />
+            <CustomSwitch
+              enabled={autoImproveResume}
+              setEnabled={setAutoImproveResume}
+            />
             <span className="leading-[150%] text-sm font-medium text-jkitt-dark-500">
               Automatically improve your resume.
             </span>
@@ -128,21 +105,19 @@ const UploadResumeBox = ({ setActiveModal }) => {
             type="button"
             colorScheme={"transparent"}
             onClick={() => setActiveModal("resumeOption")}
-            disabled={isSubmitting}
+            disabled={parsingResume}
             iconPath="/assets/icons/purple_left_arrow.svg"
             iconPosition="left"
           >
             Back
           </Button>
 
-          {fileUrl && (
+          {resumeFile && (
             <Button
               type="submit"
               colorScheme={"primary"}
-              onClick={() => {}}
-              disabled={isSubmitting}
-              iconPath={isLoading ? "/assets/icons/spinner.gif" : ""}
-              iconPosition="left"
+              disabled={parsingResume}
+              loading={parsingResume}
             >
               Next
             </Button>

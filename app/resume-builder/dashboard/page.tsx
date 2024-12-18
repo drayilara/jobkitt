@@ -1,25 +1,43 @@
 "use client"
 import { useState } from "react";
 import PreStudioModalLayout from "@/app/components/resume-builder/dashboard/PreStudioModalLayout";
-import {ResumeBuilderProvider, useResumeBuilder} from "@/app/context/ResumeBuilderContext";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import toast from "react-hot-toast";
+import extractTextFromPDF from "@/app/lib/pdf-to-text-parser";
+import readTextFile from "@/app/lib/read-txt-file";
+import docxToTextRequest from "@/app/lib/docx-to-text-request";
+import parseResumeRequest from "@/app/lib/parse-resume-request";
+import mapParsedResumeToForm from "@/app/lib/map-parsed-resume";
+import {createResume} from "@/app/lib/db";
+import {useRouter} from "next/navigation";
+import useUser from "@/app/hooks/useUser"
 
 const resumes = [
   { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },
 ];
 
 const ResumeDashboard = () => {
-
+  const router = useRouter()
+  const {user, error} = useUser()
   /* this states relate to the resume creation flow */
   const [isOpen, setIsOpen] = useState(resumes.length === 0);
   const [activeModal, setActiveModal] = useState("resumeOption");
   const [activeMode, setActiveMode] = useState(null);
-  const [jobDescription, setJobDescription] = useState("");
   const [creatingResume, setCreatingResume] = useState(false);
 
-  /* this utilities relate to the resume creation flow */
+  const [parsingResume, setParsingResume] = useState(false);
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [autoImproveResume, setAutoImproveResume] = useState(true);
+
+  const {form, jobDescription, setJobDescription, setInTailorMode} = useResumeBuilder();
+
+  console.log({user, error})
+
+  /* this utilities relate to modal state mgt flow */
   const handleCancel = () => {
     setIsOpen(false);
     setActiveModal("resumeOption")
+    setJobDescription("")
     setActiveMode(null);
   };
 
@@ -31,6 +49,98 @@ const ResumeDashboard = () => {
     }
   };
 
+  /* this utilities relate to file parsing flow */
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+
+    const validExtensions = [".pdf", ".docx", ".txt"];
+    const fileName = file.name.toLowerCase();
+
+    if (!validExtensions.some((ext) => fileName.endsWith(ext))) {
+      toast("Invalid file type. Please upload a .docx, .pdf, or .txt file.");
+      return;
+    }
+
+      setResumeFile(file);
+    }
+  };
+
+  const clearFile = () => {
+    setResumeFile(null);
+  };
+
+  const handleParseResume = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  setParsingResume(true);
+
+  try {
+    if (!resumeFile) {
+      return;
+    }
+
+    const fileName = resumeFile.name.toLowerCase();
+    let resumeText;
+
+    if (fileName.endsWith(".pdf")) {
+      resumeText = await extractTextFromPDF(URL.createObjectURL(resumeFile));
+      console.log("pdf text:", resumeText);
+    } else if (fileName.endsWith(".docx")) {
+      resumeText = await docxToTextRequest(resumeFile);
+      console.log("docx text:", resumeText);
+    } else if (fileName.endsWith(".txt")) {
+      resumeText = await readTextFile(resumeFile);
+      console.log("txt text:", resumeText);
+    } else {
+      toast.error("Unsupported file type. Please upload a .docx, .pdf, or .txt file.");
+      return;
+    }
+
+    const parsedResume = await parseResumeRequest(resumeText, autoImproveResume)
+    const mappedResume = mapParsedResumeToForm(parsedResume);
+    /* form.reset(mappedFormValues); */  /* turn this on when ui form is ready. */
+
+    console.log("Parsed resume: ", parsedResume);
+    setActiveModal("tailorResume");
+  } catch (error) {
+    console.error("Error processing file:", error);
+    toast.error("An error occured, please try again")
+  } finally {
+    setParsingResume(false);
+  }
+};
+
+  /* create resume in db */
+
+  const handleCreateResume = async (e) => {
+  e.preventDefault();
+
+  try {
+    setCreatingResume(true);
+
+    const resumeData = {
+      jobDescription: jobDescription,
+      tailorMode: !!jobDescription,
+      method: activeMode === "build" ? "build" : "upload",
+      title: "",
+      userId: user?.uid,
+    };
+
+    setInTailorMode(!!jobDescription);
+
+    const resumeId = await createResume(resumeData);
+
+    console.log("resumeId: ", resumeId);
+
+    router.push(`/resume-builder/studio?resumeId=${resumeId}`)
+  } catch (error) {
+    console.log("Error creating resume: ", error);
+    toast.error("There was an issue, please try again.");
+  } finally {
+    setCreatingResume(false);
+  }
+};
+
 
   const resumeCreationConfig = {
     isOpen,
@@ -41,18 +151,20 @@ const ResumeDashboard = () => {
     setActiveMode,
     handleCancel,
     changeModal,
-    creatingResume, 
-    setCreatingResume
+    creatingResume,
+    setCreatingResume,
+    handleFileChange,
+    clearFile,
+    handleParseResume,
+    autoImproveResume,
+    setAutoImproveResume,
+    resumeFile,
+    parsingResume,
+    handleCreateResume
   };
 
 
-  return (
-    <main>
-      <ResumeBuilderProvider>
-      <PreStudioModalLayout config={resumeCreationConfig}/>
-      </ResumeBuilderProvider>
-    </main>
-  );
+  return  <PreStudioModalLayout config={resumeCreationConfig}/>
 };
 
 export default ResumeDashboard;

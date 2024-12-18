@@ -44,7 +44,7 @@ export const ResumeBuilderProvider = ({ children }) => {
             },
           ],
         },
-      ], // Array of objects
+      ], 
       education: [
         {
           institutionName: "",
@@ -60,7 +60,7 @@ export const ResumeBuilderProvider = ({ children }) => {
             },
           ],
         },
-      ], // Array of objects
+      ], 
       professional: {
         text: "",
         html: "",
@@ -81,7 +81,7 @@ export const ResumeBuilderProvider = ({ children }) => {
             html: "",
           },
         },
-      ], // Array of objects
+      ],
       contactInformation: {
         email: "",
         phone: "",
@@ -101,7 +101,7 @@ export const ResumeBuilderProvider = ({ children }) => {
           certificateURL: "",
           completionDate: "",
         },
-      ], // Array of objects
+      ], 
       references: [
         {
           name: "",
@@ -110,7 +110,7 @@ export const ResumeBuilderProvider = ({ children }) => {
           email: "",
           phone: "",
         },
-      ], // Array of objects
+      ],
     },
     mode: "onChange", // Track changes in real-time
   });
