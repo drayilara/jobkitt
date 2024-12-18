@@ -1,25 +1,27 @@
-import Courses from "./Courses";
-import Education from "./Education";
-import Experience from "./Experience";
-import Hero from "./Hero";
-import Projects from "./Projects";
-import References from "./References";
-import Skills from "./Skills";
-import ProfessionalSummary from "./Summary";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import ClassicVariantOne from "./ClassicVariantOne";
+import ClassicVariantTwo from "./ClassicVariantTwo";
+import ClassicVariantThree from "./ClassicVariantThree";
+import ClassicVariantFour from "./ClassicVariantFour";
+import ClassicVariantFive from "./ClassicVariantFive";
 
 const ClassicCustomizableResume = () => {
-  return (
-    <div className="gap-y-[24px] flex flex-col w-[736px] p-12  bg-jkitt-neutral-50 rounded-[6px] mt-[50px] overlow-scroll">
-      <Hero />
-      <ProfessionalSummary />
-      <Education />
-      <Experience />
-      <Skills />
-      <Courses />
-      <Projects />
-      <References />
-    </div>
-  );
+  const { toolbarProps } = useResumeBuilder();
+
+  switch (toolbarProps.variant) {
+    case "Classic Variant 1":
+      return <ClassicVariantOne />;
+    case "Classic Variant 2":
+      return <ClassicVariantTwo />;
+    case "Classic Variant 3":
+      return <ClassicVariantThree />;
+    case "Classic Variant 4":
+      return <ClassicVariantFour />;
+    case "Classic Variant 5":
+      return <ClassicVariantFive />;
+    default:
+      return <div>No Variant Selected</div>;
+  }
 };
 
 export default ClassicCustomizableResume;

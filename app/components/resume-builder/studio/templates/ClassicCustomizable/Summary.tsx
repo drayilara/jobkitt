@@ -1,21 +1,38 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { renderIfNotEmpty } from "../ModularFunc";
+import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
-const ProfessionalSummary = () => {
+const ProfessionalSummary = ({
+  paragraphText = "text-[#8a8a8a]",
+  headlineBorderBottom = "border-jkitt-dark-500",
+  wavy = false,
+}) => {
   const {
     form: { getValues },
+    toolbarProps,
   } = useResumeBuilder();
   const professional = getValues("professional");
   return renderIfNotEmpty(
     professional?.html,
-    <div className="section  font-['Palatino']">
-      <h2 className="text-base font-bold leading-normal text-jkitt-dark-500 mb-2 tracking-wider w-[229px] h-6 border-b-2 border-jkitt-dark-500 fex items-start">
+    <div className="section  ">
+      <h2
+        className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
+          wavy
+            ? "relative border-wavy"
+            : `leading-[1.4] border-b-2 ${headlineBorderBottom}`
+        }`}
+        style={{
+          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
+        }}
+      >
         PROFESSIONAL SUMMARY
       </h2>
       <p
-        className="text-[#8a8a8a] font-normal text-xs  ql-editor leading-[18px]"
+        className={`${paragraphText} font-normal  ql-editor `}
         dangerouslySetInnerHTML={{ __html: professional.html }}
-        style={{ padding: "0px" }}
+        style={{
+          padding: "0px",
+          fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
+        }}
       />
     </div>
   );

@@ -1,16 +1,30 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { renderIfNotEmpty } from "../ModularFunc";
+import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
-const References = () => {
+const References = ({
+  paragraphText = "text-[#8A8A8A]",
+  headlineBorderBottom = "border-jkitt-dark-500",
+  wavy = false,
+}) => {
   const {
     form: { getValues },
+    toolbarProps,
   } = useResumeBuilder();
   const references = getValues("references");
   return (
-    <div className="section  font-['Palatino']">
+    <div className="section  ">
       {renderIfNotEmpty(
         references[0]?.name,
-        <h2 className="text-base font-bold leading-normal text-jkitt-dark-500 mb-4 tracking-wider w-[107px] h-6 border-b-2 border-jkitt-dark-500 fex items-start">
+        <h2
+          className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
+            wavy
+              ? "relative border-wavy"
+              : `leading-[1.4] border-b-2 ${headlineBorderBottom}`
+          }`}
+          style={{
+            fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
+          }}
+        >
           REFERENCE
         </h2>
       )}
@@ -18,7 +32,10 @@ const References = () => {
         {references.map((ref, index) => (
           <div
             key={index}
-            className="text-[12px] font-[400] text-[#8A8A8A] flex flex-col gap-1"
+            className={` font-[400] ${paragraphText} flex flex-col gap-1`}
+            style={{
+              fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
+            }}
           >
             <p>{ref.name}</p>
             <p>{ref.title}</p>

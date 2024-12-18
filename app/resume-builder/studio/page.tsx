@@ -18,6 +18,7 @@ import {
   useResumeBuilder,
 } from "@/app/context/ResumeBuilderContext";
 import ClassicCustomizableResume from "@/app/components/resume-builder/studio/templates/ClassicCustomizable/ClassicCustomizableResume";
+import templates from "@/app/lib/templates";
 
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
@@ -40,10 +41,9 @@ const ResumeStudio = () => {
               <FormSectionWrapper />
             </FormPaneWrapper>
 
-            <PreviewWrapper handleToggleTemplatePane={handleToggleTemplatePane}>
-              {/* <ClassicResume /> */}
-              <ClassicCustomizableResume />
-            </PreviewWrapper>
+            <PreviewWrapper
+              handleToggleTemplatePane={handleToggleTemplatePane}
+            />
 
             {showTemplates && (
               <TemplatePaneWrapper>

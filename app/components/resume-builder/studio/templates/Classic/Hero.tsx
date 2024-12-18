@@ -1,9 +1,10 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { renderIfNotEmpty } from "../ModularFunc";
+import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
 const HeroSection = () => {
   const {
     form: { getValues },
+    toolbarProps,
   } = useResumeBuilder();
   const contactInformation = getValues("contactInformation");
   const personalInfo = getValues("personalInfo");
@@ -15,28 +16,43 @@ const HeroSection = () => {
     >
       {/* Left Section: Name and Title */}
       <div>
-        <h1 className="text-[32px] font-[700] text-jkitt-dark-500 mb-[8px] uppercase">
+        <h1
+          className=" font-[700] text-jkitt-dark-500 mb-[8px] uppercase"
+          style={{
+            fontSize: calculateFontSize(toolbarProps.fontSize, "heading"),
+          }}
+        >
           {`${personalInfo.firstName} ${personalInfo.lastName}`}
         </h1>
-        <p className="text-[14px] text-[#8A8A8A] font-[500] uppercase">
+        <p
+          className=" text-[#8A8A8A] font-[500] uppercase"
+          style={{
+            fontSize: calculateFontSize(toolbarProps.fontSize, "subheading"),
+          }}
+        >
           {personalInfo.jobTitle}
         </p>
       </div>
 
       {/* Right Section: Contact Details */}
-      <div className="flex flex-col text-jkitt-dark-200 gap-[12px]">
+      <div
+        className="flex flex-col text-jkitt-dark-200 gap-[12px]"
+        style={{
+          fontSize: calculateFontSize(toolbarProps.fontSize, "contactValue"),
+        }}
+      >
         {renderIfNotEmpty(
           contactInformation?.address?.city,
           <div className="flex items-center gap-[8px]">
             <HomeIcon />
-            <p className="text-[10px] text-jkitt-dark-200 font-[400]">{`${contactInformation.address.city}, ${contactInformation.address.state}, ${contactInformation.address.country}`}</p>
+            <p className=" text-jkitt-dark-200 font-[400]">{`${contactInformation.address.city}, ${contactInformation.address.state}, ${contactInformation.address.country}`}</p>
           </div>
         )}
         {renderIfNotEmpty(
           contactInformation?.phone,
           <div className="flex items-center gap-[8px]">
             <PhoneIcon />
-            <p className="text-[10px] text-jkitt-dark-200 font-[400]">
+            <p className=" text-jkitt-dark-200 font-[400]">
               {contactInformation.phone}
             </p>
           </div>
@@ -45,7 +61,7 @@ const HeroSection = () => {
           contactInformation?.email,
           <div className="flex items-center gap-[8px]">
             <MailIcon />
-            <p className="text-[10px] text-jkitt-dark-200 font-[400]">
+            <p className=" text-jkitt-dark-200 font-[400]">
               {contactInformation.email}
             </p>
           </div>
@@ -54,7 +70,7 @@ const HeroSection = () => {
           contactInformation?.linkedIn,
           <div className="flex items-center gap-[8px]">
             <LinkedinIcon />
-            <p className="text-[10px] text-jkitt-dark-200 font-[400]">
+            <p className=" text-jkitt-dark-200 font-[400]">
               {contactInformation.linkedIn}
             </p>
           </div>
@@ -63,7 +79,7 @@ const HeroSection = () => {
           contactInformation?.website,
           <div className="flex items-center gap-[8px]">
             <WebIcon />
-            <p className="text-[10px] text-jkitt-dark-200 font-[400]">
+            <p className=" text-jkitt-dark-200 font-[400]">
               {contactInformation.website}
             </p>
           </div>
@@ -71,7 +87,7 @@ const HeroSection = () => {
         {contactInformation.otherLinks.length > 0 && (
           <div className="flex items-center gap-[8px]">
             <WebIcon />
-            <p className="text-[10px] text-jkitt-dark-200 font-[400]">
+            <p className=" text-jkitt-dark-200 font-[400]">
               {contactInformation.otherLinks}
             </p>
           </div>
