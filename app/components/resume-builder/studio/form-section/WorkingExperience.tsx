@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import AddSectionBtn from "./AddSectionBtn";
 import FieldPreview from "./FieldPreview";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
@@ -37,6 +37,7 @@ const WorkingExperience = () => {
       formState: { errors },
       setValue,
       getValues,
+      reset
     },
     experienceCards,
     setExperienceCards,
@@ -49,7 +50,7 @@ const WorkingExperience = () => {
     experienceCards.length === 0
   );
   const [submitBtn, setSubmitBtn] = useState(experienceCards.length === 0);
-  const [editContent, setEditContent] = useState("");
+  const [editContent, setEditContent] = useState([]);
   const [content, setContent] = useState("");
   const [userText, setUserText] = useState(content);
   const [openModal, setOpenModal] = useState(false);
@@ -77,6 +78,7 @@ const WorkingExperience = () => {
   const debouncedHandleContentChange = debounce(handleContentChange, 300);
 
   const handleAddExperience = () => {
+    console.log("called add..")
     const newExperience = {
       jobTitle: "",
       location: "",
@@ -84,21 +86,46 @@ const WorkingExperience = () => {
       endDate: "dd/mm/yyyy",
       achievements: [{ text: "", html: "" }],
     };
-    const updatedExperience = [...experienceCards, newExperience]; // Add the new experience to the existing array
+
+    const updatedExperience = [...experienceArr, newExperience];
+    console.log("updatedExperience: ", updatedExperience);
     setValue("experience", updatedExperience);
     setCurrentIndex(updatedExperience.length - 1);
     setexperienceDialog(true);
+    setEditContent([])
     setSubmitBtn(true);
     setUserText("");
     setOpenModal(false);
   };
 
+  useEffect(() => { 
+
+    const defaultExperience = getValues("experience");
+
+    console.log("defaultExperience: ", defaultExperience)
+
+    const hasTruthyField = defaultExperience.some((experience) =>
+      Object.values(experience).some((value) => {
+        if (Array.isArray(value)) {
+          return value.some((achievement) =>
+            Object.values(achievement).some((achievementValue) => !!achievementValue)
+          );
+        }
+        return !!value;
+      })
+    );
+
+    if (hasTruthyField) {
+      setExperienceCards(defaultExperience);
+      setexperienceDialog(false);
+      setSubmitBtn(false);
+    }
+}, []);
+
+
   const handleEditExperience = (index) => {
     const selectedExperience = experienceCards[index];
-    const editContent = selectedExperience.achievements
-      .map((achievement) => achievement.text) // Extract the `text` property
-      .filter((text) => text.trim() !== "") // Remove empty or whitespace-only strings
-      .join(" ");
+    const editContent = selectedExperience.achievements|| [{text: "", html: ""}];
     setCurrentIndex(index);
     // Pre-fill form fields
     setValue(`experience.${index}.jobTitle`, selectedExperience.jobTitle);
@@ -113,18 +140,25 @@ const WorkingExperience = () => {
   };
 
   const handleRemoveCard = (indexToRemove) => {
-    const updatedCards = experienceCards.filter(
-      (_, index) => index !== indexToRemove
-    );
-    setExperienceCards(updatedCards);
-    setValue("experience", updatedCards);
-  };
+  console.log("Remove called....");
+  const updatedCards = experienceArr.filter((_, index) => index !== indexToRemove);
+  setExperienceCards(updatedCards);
+  const currentValues = getValues();
+  const updatedValues = { ...currentValues, experience: updatedCards };
+  reset(updatedValues);
+};
+
+
+   console.log("experienceArr: ", experienceArr);
+
 
   const onSubmit = () => {
+    console.log("called submit")
     if (content.length === 0) {
       setError(true);
     } else {
       const updatedExperience = getValues("experience");
+      /* console.log("updatedExperience: ", updatedExperience); */
       setExperienceCards(updatedExperience);
       setexperienceDialog(false);
       setSubmitBtn(false);
@@ -251,7 +285,7 @@ const WorkingExperience = () => {
             />
           )}
 
-          <AddSectionBtn onClick={onSubmit} submitBtn={submitBtn} formBtn />
+          <AddSectionBtn onClick={onSubmit} submitBtn={submitBtn} formBtn submitText={"add experience"} />
         </form>
       )}
       <AddSectionBtn onClick={handleAddExperience} submitBtn={submitBtn} />

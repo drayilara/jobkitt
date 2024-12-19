@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TipsAndGenerate from "./Tips";
 import dynamic from "next/dynamic";
 import useIsMobile from "@/app/hooks/useIsMobile";
@@ -41,17 +41,30 @@ const ProfessionalSummary = () => {
   const isMobile = useIsMobile();
 
   const handleContentChange = (newContent) => {
+    console.log("newContent: ", newContent)
     setContent(newContent);
     setValue(`professional.text`, newContent.replace(/<\/?[^>]+(>|$)/g, ""));
     setValue(`professional.html`, newContent);
   };
   const debouncedHandleContentChange = debounce(handleContentChange, 300);
 
+    useEffect(() => {
+      const defaultProfessionalSummary = getValues("professional");
+
+      const hasSomeSummary = defaultProfessionalSummary.text.length > 0
+
+      if (hasSomeSummary) {
+            setContent([{text:defaultProfessionalSummary.text, html: defaultProfessionalSummary.text}])
+      }
+    }, []);
+
+
   return (
     <section className="flex flex-col gap-3">
       <div className="relative ">
         <DynamicQuillTextArea
           onContentChange={debouncedHandleContentChange}
+          editContent={content}
           name={"professionalSummary"}
           label={"About yourself"}
           setOpenModal={setOpenModal}

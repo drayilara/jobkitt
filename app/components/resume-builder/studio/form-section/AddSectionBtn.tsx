@@ -1,6 +1,6 @@
 import { FaPlus } from "react-icons/fa6";
 
-const AddSectionBtn = ({ onClick, submitBtn, formBtn = false }) => {
+const AddSectionBtn = ({ onClick, submitBtn, formBtn = false, submitText="" }) => {
   return (
     <div>
       {!submitBtn && (
@@ -18,7 +18,7 @@ const AddSectionBtn = ({ onClick, submitBtn, formBtn = false }) => {
           type="button"
           onClick={onClick}
         >
-          <FaPlus className="text-jkitt-dark-500 text-xs " />
+          {submitText}
         </button>
       )}
     </div>
