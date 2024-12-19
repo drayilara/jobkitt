@@ -2,9 +2,14 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
 const References = ({
-  paragraphText = "text-[#8A8A8A]",
-  headlineBorderBottom = "border-jkitt-dark-500",
-  wavy = false,
+  config = {
+    headlineText: "text-[#8A8A8A]",
+    paragraphText: "text-jkitt-dark-200",
+    border: "border-[#928e9e]",
+    headlineBorderBottom: "border-jkitt-dark-500",
+    wavy: false,
+    squareBg: "bg-[#ebeef2]",
+  },
 }) => {
   const {
     form: { getValues },
@@ -17,9 +22,9 @@ const References = ({
         references[0]?.name,
         <h2
           className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
-            wavy
+            config.wavy
               ? "relative border-wavy"
-              : `leading-[1.4] border-b-2 ${headlineBorderBottom}`
+              : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
           }`}
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
@@ -32,7 +37,7 @@ const References = ({
         {references.map((ref, index) => (
           <div
             key={index}
-            className={` font-[400] ${paragraphText} flex flex-col gap-1`}
+            className={` font-[400] ${config.paragraphText} flex flex-col gap-1`}
             style={{
               fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
             }}

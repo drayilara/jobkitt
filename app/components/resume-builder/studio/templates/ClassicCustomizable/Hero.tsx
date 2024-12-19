@@ -2,9 +2,14 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
 const Hero = ({
-  headlineText = "text-[#8A8A8A]",
-  paragraphText = "text-jkitt-dark-200",
-  border = "border-[#928e9e]",
+  config = {
+    headlineText: "text-[#8A8A8A]",
+    paragraphText: "text-jkitt-dark-200",
+    border: "border-[#928e9e]",
+    headlineBorderBottom: "border-jkitt-dark-500",
+    wavy: false,
+    squareBg: "bg-[#ebeef2]",
+  },
 }) => {
   const {
     form: { getValues },
@@ -12,6 +17,7 @@ const Hero = ({
   } = useResumeBuilder();
   const contactInformation = getValues("contactInformation");
   const personalInfo = getValues("personalInfo");
+
   return (
     <div className="section    ">
       {/* Top Section: Name and Title */}
@@ -25,7 +31,7 @@ const Hero = ({
           {`${personalInfo.firstName} ${personalInfo.lastName}`}
         </h1>
         <p
-          className={` ${headlineText}  font-normal  tracking-wide uppercase`}
+          className={` ${config.headlineText}  font-normal  tracking-wide uppercase`}
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "subheading"),
           }}
@@ -35,14 +41,14 @@ const Hero = ({
       </div>
       {/* Bottom Section: Contact Details */}
       <div
-        className={`h-3 justify-start items-center gap-1.5 flex ${paragraphText} font-normal  flex-wrap mt-[6.5px]`}
+        className={`h-3 justify-start items-center gap-1.5 flex ${config.paragraphText} font-normal  flex-wrap mt-[6.5px]`}
         style={{
           fontSize: calculateFontSize(toolbarProps.fontSize, "contactValue"),
         }}
       >
         {renderIfNotEmpty(
           contactInformation?.address?.city,
-          <div className={`h-3 border-r ${border} pr-[7px]`}>
+          <div className={`h-3 border-r ${config.border} pr-[7px]`}>
             <span>
               {(contactInformation.address.city.length > 0 ||
                 contactInformation.address.state.length > 0 ||
@@ -53,19 +59,19 @@ const Hero = ({
         )}
         {renderIfNotEmpty(
           contactInformation?.phone,
-          <div className={`h-3 border-r ${border} pr-[7px]`}>
+          <div className={`h-3 border-r ${config.border} pr-[7px]`}>
             <span>{contactInformation.phone}</span>
           </div>
         )}
         {renderIfNotEmpty(
           contactInformation?.email,
-          <div className={`h-3 border-r ${border} pr-[7px]`}>
+          <div className={`h-3 border-r ${config.border} pr-[7px]`}>
             <span>{contactInformation.email}</span>
           </div>
         )}
         {renderIfNotEmpty(
           contactInformation?.linkedIn,
-          <div className={`h-3 border-r ${border} pr-[7px]`}>
+          <div className={`h-3 border-r ${config.border} pr-[7px]`}>
             <span>{contactInformation.linkedIn}</span>
           </div>
         )}
@@ -73,7 +79,7 @@ const Hero = ({
         <div
           className={`h-3 ${
             contactInformation.otherLinks.length > 0
-              ? `border-r ${border} pr-[7px]`
+              ? `border-r ${config.border} pr-[7px]`
               : ""
           } `}
         >
