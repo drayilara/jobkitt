@@ -1,0 +1,98 @@
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+
+const Project = ({ config }) => {
+  const {
+    form: { getValues },
+    toolbarProps,
+  } = useResumeBuilder();
+  const projects = getValues("projects");
+  return (
+    <div className="section  ">
+      {renderIfNotEmpty(
+        projects[0]?.title,
+        <h2
+          className={` font-bold  ${config.heading} mb-2 tracking-wider `}
+          style={{
+            fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
+          }}
+        >
+          PROJECTS
+        </h2>
+      )}
+
+      <div className="flex flex-col gap-4">
+        {projects.map((project, index) => (
+          <div
+            key={`${project.title}-${index}`}
+            className="flex flex-col gap-1"
+            style={{
+              fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
+            }}
+          >
+            <div className="flex justify-between">
+              <h3
+                className={`font-bold ${config.heading}`}
+                style={{
+                  fontSize: calculateFontSize(
+                    toolbarProps.fontSize,
+                    "bodyText"
+                  ),
+                }}
+              >
+                {project.title}
+              </h3>
+              {renderIfNotEmpty(
+                projects[index]?.startDate,
+                <p className={`${config.lightText}   `}>
+                  {`${project.startDate} - ${project.endDate}`}
+                </p>
+              )}
+            </div>
+
+            {renderIfNotEmpty(
+              projects[index]?.description?.html,
+              <p className={` font-[500] mt-2 ${config.boldText}`}>
+                Description :
+              </p>
+            )}
+            {renderIfNotEmpty(
+              projects[index]?.description?.html,
+              <p
+                className={` font-[400]  ${config.paragraphText} ql-editor`}
+                dangerouslySetInnerHTML={{
+                  __html: project.description?.html,
+                }}
+                style={{ padding: 0 }}
+              />
+            )}
+
+            {renderIfNotEmpty(
+              projects[index]?.tools,
+              <div className="flex items-start gap-[12px] font-[500]  ">
+                <span className={`${config.paragraphText}`}>Tools Used:</span>{" "}
+                <span className={`${config.boldText}`}>{project.tools}</span>
+              </div>
+            )}
+            {renderIfNotEmpty(
+              projects[index]?.url,
+              <div className="flex items-start gap-[12px] font-[500] ">
+                <span className={`${config.paragraphText}`}>URL:</span>{" "}
+                <a
+                  href={project.url}
+                  className={`${config.boldText}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {project.url}
+                </a>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Project;

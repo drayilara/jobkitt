@@ -12,7 +12,7 @@ const Experience = ({ config }) => {
       {renderIfNotEmpty(
         experiences[0]?.jobTitle,
         <h2
-          className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider `}
+          className={` font-bold  ${config.heading} mb-2 tracking-wider `}
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
           }}
@@ -20,14 +20,14 @@ const Experience = ({ config }) => {
           WORK EXPERIENCE
         </h2>
       )}
-      <div className="mt-4 flex flex-col gap-6">
+      <div className="mt-4 flex flex-col gap-4">
         {experiences.map((exp, index) => (
           <div key={`${exp.company}-${index}`} className="flex flex-col gap-3">
             <div
               className={`flex justify-between items-center h-[18px] ${config.paragraphText}`}
             >
               <div
-                className="flex gap-2 h-[18px]"
+                className="flex flex-col gap-1"
                 style={{
                   fontSize: calculateFontSize(
                     toolbarProps.fontSize,
@@ -37,13 +37,19 @@ const Experience = ({ config }) => {
               >
                 {renderIfNotEmpty(
                   experiences[index]?.jobTitle,
-                  <span className="h-[18px] border-r border-[#928e9e] pr-[7px]">
-                    {exp.jobTitle}
-                  </span>
+                  <span className="font-bold h-[18px]">{exp.jobTitle}</span>
                 )}
                 {renderIfNotEmpty(
                   experiences[index]?.company,
-                  <span className="h-[18px]">
+                  <span
+                    className={`${config.lightText} h-[18px]`}
+                    style={{
+                      fontSize: calculateFontSize(
+                        toolbarProps.fontSize,
+                        "smallText"
+                      ),
+                    }}
+                  >
                     {exp.company}, {exp.location}
                   </span>
                 )}
@@ -51,6 +57,7 @@ const Experience = ({ config }) => {
               {renderIfNotEmpty(
                 experiences[index]?.startDate,
                 <p
+                  className={config.lightText}
                   style={{
                     fontSize: calculateFontSize(
                       toolbarProps.fontSize,

@@ -1,27 +1,15 @@
-import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import Courses from "./Courses";
-import Education from "./Education";
-import Experience from "./Experience";
-import Hero from "./Hero";
-import Projects from "./Projects";
-import References from "./References";
-import Skills from "./Skills";
-import ProfessionalSummary from "./Summary";
 import ClassicContainer from "./ClassicContainer";
 
 const ClassicVariantOne = () => {
-  return (
-    <ClassicContainer>
-      <Hero />
-      <ProfessionalSummary />
-      <Education />
-      <Experience />
-      <Skills />
-      <Courses />
-      <Projects />
-      <References />
-    </ClassicContainer>
-  );
+  const config = {
+    headlineText: "text-[#8A8A8A]",
+    paragraphText: "text-jkitt-dark-200",
+    border: "border-[#928e9e]",
+    headlineBorderBottom: "border-jkitt-dark-500",
+    wavy: false,
+    squareBg: "bg-[#ebeef2]",
+  };
+  return <ClassicContainer config={config} />;
 };
 
 export default ClassicVariantOne;
