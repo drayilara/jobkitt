@@ -75,13 +75,13 @@ const WorkExperience = () => {
             )}
           </div>
           {renderIfNotEmpty(
-            experiences[index]?.achievements?.[0]?.html,
+            experiences[index]?.achievements?.[0]?.html || experiences[index]?.achievements?.[0]?.text,
             <ul>
               {exp?.achievements?.map((ach, idx) => (
                 <li
                   key={idx}
                   className="list-disc list-inside text-[#8A8A8A]  font-[400] mt-[12px]"
-                  dangerouslySetInnerHTML={{ __html: ach.html }}
+                  dangerouslySetInnerHTML={{ __html: ach.html || ach.text }}
                   style={{
                     fontSize: calculateFontSize(
                       toolbarProps.fontSize,
