@@ -2,10 +2,6 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
 const Hero = ({ config }) => {
-  const heading = config.heading;
-  const headlineText = config.headlineText;
-  const outerFill = config.outerFill;
-  const innerFill = config.innerFill;
   const {
     form: { getValues },
     toolbarProps,
@@ -17,33 +13,47 @@ const Hero = ({ config }) => {
       {/* Top Section: Name and Title */}
       <div className="mb-4">
         <h1
-          className={`font-bold  mb-[8px]  tracking-[2.56px]  uppercase ${heading}`}
+          className={`font-bold  mb-[8px]  tracking-[2.56px]  uppercase ${
+            config.darkHeading === "" ? config.heading : config.darkHeading
+          }`}
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "heading"),
           }}
         >
           {`${personalInfo.firstName} ${personalInfo.lastName}`}
         </h1>
-        <div className=" h-[29px] p-2 inline-flex justify-center items-center bg-[#232020]">
-          <p
-            className={` ${headlineText}  font-normal  tracking-wide uppercase`}
-            style={{
-              fontSize: calculateFontSize(toolbarProps.fontSize, "subheading"),
-            }}
+        {renderIfNotEmpty(
+          personalInfo.jobTitle,
+          <div
+            className={`h-[29px] p-2 inline-flex justify-center items-center ${config.headlineBg}`}
           >
-            {personalInfo.jobTitle}
-          </p>
-        </div>
+            <p
+              className={` ${config.headlineText}  font-normal  tracking-wide uppercase`}
+              style={{
+                fontSize: calculateFontSize(
+                  toolbarProps.fontSize,
+                  "subheading"
+                ),
+              }}
+            >
+              {personalInfo.jobTitle}
+            </p>
+          </div>
+        )}
       </div>
       <div
-        className={` justify-start items-center gap-3 flex  font-normal  flex-wrap`}
+        className={` justify-start items-center gap-3 flex  font-normal  flex-wrap ${config.paragraphText}`}
         style={{
           fontSize: calculateFontSize(toolbarProps.fontSize, "contactValue"),
         }}
       >
         {renderIfNotEmpty(
           contactInformation?.address?.city,
-          <div className={``}>
+          <div className={`flex gap-1.5 items-center`}>
+            <HomeIcon
+              outerFill={config.outerFill}
+              innerFill={config.innerFill}
+            />
             <span>
               {(contactInformation.address.city.length > 0 ||
                 contactInformation.address.state.length > 0 ||
@@ -54,32 +64,50 @@ const Hero = ({ config }) => {
         )}
         {renderIfNotEmpty(
           contactInformation?.phone,
-          <div className={``}>
+          <div className={`flex gap-1.5 items-center`}>
+            <PhoneIcon
+              outerFill={config.outerFill}
+              innerFill={config.innerFill}
+            />
             <span>{contactInformation.phone}</span>
           </div>
         )}
         {renderIfNotEmpty(
           contactInformation?.email,
-          <div className={``}>
+          <div className={`flex gap-1.5 items-center`}>
+            <MailIcon
+              outerFill={config.outerFill}
+              innerFill={config.innerFill}
+            />
             <span>{contactInformation.email}</span>
           </div>
         )}
         {renderIfNotEmpty(
           contactInformation?.linkedIn,
-          <div className={``}>
+          <div className={`flex gap-1.5 items-center`}>
+            <LinkedinIcon
+              outerFill={config.outerFill}
+              innerFill={config.innerFill}
+            />
             <span>{contactInformation.linkedIn}</span>
           </div>
         )}
-
-        <div
-          className={`h-3 ${
-            contactInformation.otherLinks.length > 0 ? `border-r  pr-[7px]` : ""
-          } `}
-        >
-          <span>{contactInformation.website} </span>
-        </div>
+        {renderIfNotEmpty(
+          contactInformation?.website,
+          <div className={`flex gap-1.5 items-center`}>
+            <WebIcon
+              outerFill={config.outerFill}
+              innerFill={config.innerFill}
+            />
+            <span>{contactInformation.website} </span>
+          </div>
+        )}
         {contactInformation.otherLinks.length > 0 && (
-          <div className="h-3 ">
+          <div className={`flex gap-1.5 items-center`}>
+            <WebIcon
+              outerFill={config.outerFill}
+              innerFill={config.innerFill}
+            />
             <span>{contactInformation.otherLinks}</span>
           </div>
         )}
