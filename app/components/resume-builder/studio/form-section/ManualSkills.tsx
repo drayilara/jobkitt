@@ -1,14 +1,24 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const ManualSkills = () => {
   const [inputValue, setInputValue] = useState(""); // Store the current input
   const [manualSkills, setManualSkills] = useState([]);
   const {
-    form: { setValue },
+    form: { setValue, getValues },
     selectedTags,
     setSelectedTags,
   } = useResumeBuilder();
+
+   useEffect(() => {
+  const defaultSkills = getValues("skills");
+
+  const hasAtleastOneUploadedSkill = defaultSkills.manual.length > 0
+
+  if (hasAtleastOneUploadedSkill) {
+        setManualSkills(defaultSkills.manual)
+  }
+}, []);
 
   // Handle adding a tag when pressing Enter
   const handleKeyDown = (e) => {
@@ -35,7 +45,7 @@ const ManualSkills = () => {
     setValue("skills.ai", updatedSelectedTags);
   };
 
-  const skills = [...selectedTags, ...manualSkills];
+  const skills = [...manualSkills, ...selectedTags];
 
   return (
     <div className="flex flex-wrap items-center gap-1 bg-jkitt-neutral-200 rounded-xl px-3 py-2 text-jkitt-dark-500 text-xs font-medium ">

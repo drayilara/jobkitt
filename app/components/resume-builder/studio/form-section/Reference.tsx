@@ -1,20 +1,21 @@
+import { useState, useEffect } from "react";
 import InputField from "@/app/components/shared/InputField";
 import AddSectionBtn from "./AddSectionBtn";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { useState } from "react";
 import FieldPreview from "./FieldPreview";
 
 const Reference = () => {
   const {
-    form: { register, setValue, getValues },
+    form: { register, setValue, getValues, reset },
     referenceCards,
     setReferenceCards,
   } = useResumeBuilder();
+
   const referenceArr = getValues("references");
   const [showForm, setShowForm] = useState(referenceCards.length === 0);
   const [submitBtn, setSubmitBtn] = useState(referenceCards.length === 0);
   const [currentIndex, setCurrentIndex] = useState(
-    referenceArr.length != 0 ? referenceArr.length - 1 : referenceArr.length
+    referenceArr.length !== 0 ? referenceArr.length - 1 : referenceArr.length
   );
 
   const handleAddReference = () => {
@@ -25,8 +26,7 @@ const Reference = () => {
       email: "",
       phone: "",
     };
-    // Add the new Reference to the existing array
-    const updatedReference = [...referenceCards, newReference];
+    const updatedReference = [...referenceArr, newReference];
     setValue("references", updatedReference);
     setCurrentIndex(updatedReference.length - 1);
     setShowForm(true);
@@ -36,24 +36,26 @@ const Reference = () => {
   const handleEditReference = (index) => {
     const selectedReference = referenceCards[index];
     setCurrentIndex(index);
-    // Pre-fill form fields
-    setValue(`references.${index}.name`, selectedReference.name);
-    setValue(`references.${index}.title`, selectedReference.title);
-    setValue(`references.${index}.company`, selectedReference.company);
-    setValue(`references.${index}.email`, selectedReference.email);
-    setValue(`references.${index}.phone`, selectedReference.phone);
+
+    // Pre-fill fields with safe fallbacks
+    setValue(`references.${index}.name`, selectedReference.name || "");
+    setValue(`references.${index}.title`, selectedReference.title || "");
+    setValue(`references.${index}.company`, selectedReference.company || "");
+    setValue(`references.${index}.email`, selectedReference.email || "");
+    setValue(`references.${index}.phone`, selectedReference.phone || "");
+
+    // Remove the old card and open form in edit mode
     setReferenceCards((prev) => prev.filter((_, idx) => idx !== index));
-    // Open form in edit mode
     setShowForm(true);
     setSubmitBtn(true);
   };
 
   const handleRemoveCard = (indexToRemove) => {
-    const updatedCards = referenceCards.filter(
-      (_, index) => index !== indexToRemove
-    );
+    const updatedCards = referenceCards.filter((_, index) => index !== indexToRemove);
     setReferenceCards(updatedCards);
-    setValue("references", updatedCards);
+    const currentValues = getValues();
+    const updatedValues = { ...currentValues, references: updatedCards };
+    reset(updatedValues); // Ensure form state is in sync
   };
 
   const onSubmit = () => {
@@ -63,22 +65,47 @@ const Reference = () => {
     setSubmitBtn(false);
     setCurrentIndex(null);
   };
+
+  useEffect(() => {
+    const defaultReferences = getValues("references");
+    console.log("defaultReferences: ", defaultReferences);
+
+    // Check if any object in the array has a truthy field
+    const hasTruthyField = defaultReferences.some((ref) =>
+      Object.values(ref).some((value) => !!value)
+    );
+
+    if (hasTruthyField) {
+      setReferenceCards(defaultReferences);
+      setShowForm(false);
+      setSubmitBtn(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <section className="w-full flex flex-col gap-3">
+      {referenceArr.length === 0 && (
+        <span className="text-xs leading-[150%] text-jkitt-dark-100 font-medium">
+          Please enter some references
+        </span>
+      )}
+
       {referenceCards.map((_, index) => (
         <FieldPreview
           key={index}
           handleRemoveCard={() => handleRemoveCard(index)}
-          mainText={referenceCards[index].name}
-          subText={`${referenceCards[index].title} `}
-          range={`${referenceCards[index].email}—${referenceCards[index].phone} `}
-          description={referenceCards[index].company}
+          mainText={referenceCards[index].name || ""}
+          subText={`${referenceCards[index].title || ""}`}
+          range={`${referenceCards[index].email || ""} — ${referenceCards[index].phone || ""}`}
+          description={referenceCards[index].company || ""}
           modalTitle={"Delete Reference?"}
           modalSubtext="By deleting this list you will lose all the data you have inputed..."
           editFunc={() => handleEditReference(index)}
           mapped={false}
         />
       ))}
+
       {showForm && (
         <form className="w-full flex flex-col gap-3">
           <div>
@@ -136,9 +163,15 @@ const Reference = () => {
               register={register(`references.${currentIndex}.phone`)}
             />
           </div>
-          <AddSectionBtn onClick={onSubmit} submitBtn={true} formBtn />
+          <AddSectionBtn
+            onClick={onSubmit}
+            submitBtn={submitBtn}
+            formBtn
+            submitText="Add Reference" // Updated text
+          />
         </form>
       )}
+
       {!showForm && (
         <AddSectionBtn onClick={handleAddReference} submitBtn={submitBtn} />
       )}
