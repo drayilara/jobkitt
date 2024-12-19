@@ -3,12 +3,12 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 
 const ContactInfo = () => {
   const {
-    form: {
-      register,
-      formState: { errors },
-    },
+    form: { register, getValues },
     debouncedHandleInputChange,
   } = useResumeBuilder();
+
+  const currentValues = getValues("contactInformation");
+
   return (
     <form className="w-full flex flex-col gap-3">
       <div>
@@ -28,13 +28,11 @@ const ContactInfo = () => {
               );
             },
           })}
+          defaultValue={currentValues?.email || ""}
           rightIconPath="/assets/icons/sms.svg"
           width={18}
           height={18}
         />
-        {errors?.contactInformation?.email && (
-          <p className="text-red-500 text-xs mt-1">This is required</p>
-        )}
       </div>
       <div>
         <InputField
@@ -52,6 +50,7 @@ const ContactInfo = () => {
               );
             },
           })}
+          defaultValue={currentValues?.phone || ""}
         />
       </div>
       <div>
@@ -70,6 +69,7 @@ const ContactInfo = () => {
               );
             },
           })}
+          defaultValue={currentValues?.linkedIn || ""}
           rightIconPath="/assets/icons/LinkedIn.svg"
           width={18}
           height={18}
@@ -91,28 +91,8 @@ const ContactInfo = () => {
               );
             },
           })}
+          defaultValue={currentValues?.website || ""}
           rightIconPath="/assets/icons/Web.svg"
-          width={18}
-          height={18}
-        />
-      </div>
-      <div>
-        <InputField
-          label={"Other Links"}
-          name={"otherLinks"}
-          type={"text"}
-          labelWeight="font-semibold"
-          place_holder={"e.g. https//www.cliffordelega.com"}
-          smallPlaceHolder
-          register={register("contactInformation.otherLinks", {
-            onChange: (e) => {
-              debouncedHandleInputChange(
-                "contactInformation.otherLinks",
-                e.target.value
-              );
-            },
-          })}
-          rightIconPath="/assets/icons/Link.svg"
           width={18}
           height={18}
         />
@@ -134,6 +114,7 @@ const ContactInfo = () => {
                 );
               },
             })}
+            defaultValue={currentValues?.address?.city || ""}
           />
         </div>
 
@@ -153,6 +134,7 @@ const ContactInfo = () => {
                 );
               },
             })}
+            defaultValue={currentValues?.address?.state || ""}
           />
         </div>
       </div>
@@ -172,6 +154,7 @@ const ContactInfo = () => {
               );
             },
           })}
+          defaultValue={currentValues?.address?.country || ""}
         />
       </div>
     </form>
