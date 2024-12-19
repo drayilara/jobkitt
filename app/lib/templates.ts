@@ -74,6 +74,26 @@ export const templates = [
         name: "Modern Default",
         defaultVariant: true,
       },
+      {
+        id: "modern-black",
+        name: "Modern Black",
+        defaultVariant: true,
+      },
+      {
+        id: "modern-neutral",
+        name: "Modern Neutral",
+        defaultVariant: true,
+      },
+      {
+        id: "modern-purple",
+        name: "Modern Purple",
+        defaultVariant: true,
+      },
+      {
+        id: "modern-primary",
+        name: "Modern Primary",
+        defaultVariant: true,
+      },
     ],
   },
 ];

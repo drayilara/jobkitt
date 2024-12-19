@@ -13,7 +13,7 @@ const Education = ({ config }) => {
       {renderIfNotEmpty(
         educationData[0]?.institution,
         <h2
-          className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider  `}
+          className={` font-bold  ${config.heading} mb-2 tracking-wider  `}
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
           }}
@@ -48,7 +48,7 @@ const Education = ({ config }) => {
             {renderIfNotEmpty(
               educationData[index]?.achievements?.[0]?.html,
               <p
-                className=" font-[500] mt-[12px] text-jkitt-dark-300"
+                className={`font-[500] mt-[12px] ${config.boldText}`}
                 style={{
                   padding: "0px",
                   fontSize: calculateFontSize(

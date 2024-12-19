@@ -1,6 +1,14 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import Courses from "./Courses";
+import Education from "./Education";
+import Experience from "./Experience";
+import Hero from "./Hero";
+import Projects from "./Projects";
+import References from "./References";
+import Skills from "./Skills";
+import ProfessionalSummary from "./Summary";
 
-const ClassicContainer = ({ children, background = "bg-jkitt-neutral-50" }) => {
+const ClassicContainer = ({ background = "bg-jkitt-neutral-50", config }) => {
   const { toolbarProps } = useResumeBuilder();
   const fontClass =
     {
@@ -21,7 +29,14 @@ const ClassicContainer = ({ children, background = "bg-jkitt-neutral-50" }) => {
     <div
       className={`gap-y-[24px] flex flex-col w-[736px] min-h-screen p-12 ${background}  rounded-[6px] mt-[50px] overlow-scroll ${fontClass} ${lineHeightClass}`}
     >
-      {children}
+      <Hero config={config} />
+      <ProfessionalSummary config={config} />
+      <Education config={config} />
+      <Experience config={config} />
+      <Skills config={config} />
+      <Courses config={config} />
+      <Projects config={config} />
+      <References config={config} />
     </div>
   );
 };

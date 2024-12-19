@@ -7,12 +7,12 @@ const ProfessionalSummary = ({ config }) => {
     toolbarProps,
   } = useResumeBuilder();
   const professional = getValues("professional");
-  console.log(config);
+
   return renderIfNotEmpty(
     professional?.html,
     <div className="section">
       <h2
-        className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider`}
+        className={` font-bold  ${config.heading} mb-2 tracking-wider `}
         style={{
           fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
         }}
