@@ -15,7 +15,7 @@ import { termsData, privacyPolicy } from "@/app/components/landing-page/data";
 import PricingModal from "@/app/components/shared/PricingConversion";
 
 function LandingPage() {
-  const [current, setCurrent] = useState("Privacy");
+  const [current, setCurrent] = useState("Home");
   const [openPricingModal, setOpenPricingModal] = useState(false);
   const router = useRouter();
 
