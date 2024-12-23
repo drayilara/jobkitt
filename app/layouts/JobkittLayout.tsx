@@ -43,6 +43,8 @@ import _ from "lodash";
 import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
 import Pencil from "@/app/components/icons/Pencil";
 import DeleteBasket from "@/app/components/icons/DeleteBasket";
+import SignOutUI from "@/app/components/shared/SignOut";
+import handleSignOutGoogle from '../lib/handle-signout-google';
 
 const boardNameSchema = z.object({
   boardName: z.string().nonempty({ message: "Board name can't be empty" }),
@@ -649,21 +651,7 @@ export default function JobKittLayout({ children }) {
                         </li> */}
 
                         <li className="mt-auto">
-                          <div className="top flex gap-[8px] w-full">
-                            <div className="flex items-center justify-center text-[14px] font-[700] text-white bg-[#6B41F6] p-[6px] rounded-[4px] text-center">
-                              <p className="w-[20px] h-[20px]">CE</p>
-                            </div>
-                            <div className="section-wrapper flex justify-between items-center w-full">
-                              <div className="section w-full cursor-pointer">
-                                <p className="text-[14px] font-[700] leading-[19.6px] text-[#11092D]">
-                                  Clifford Elegra
-                                </p>
-                                <p className="text-[12px] font-[500] leading-[19.6px] text-[#928E9E]">
-                                  elegaclifford@jobkitt.co
-                                </p>
-                              </div>
-                            </div>
-                          </div>
+                          <SignOutUI user={user} />
                           <VersionAndCopyright />
                         </li>
                       </ul>
@@ -861,50 +849,27 @@ export default function JobKittLayout({ children }) {
                 {!widenSidebar ? (
                   <div>
                     <div className="top flex gap-[8px] w-full">
-                      <div className="flex items-center justify-center text-[14px] font-[700] text-white bg-[#6B41F6] p-[6px] rounded-[4px] text-center">
-                        <p className="w-[20px] h-[20px]">CE</p>
-                      </div>
-                      <div className="section-wrapper flex justify-between items-center w-full">
-                        <motion.div
-                          initial={{ opacity: 1, y: 0 }}
-                          animate={{
-                            opacity: widenSidebar ? 0 : 1,
-                            y: widenSidebar ? 20 : 0,
-                          }}
-                          transition={{ duration: 0.1 }}
-                          className="section w-full cursor-pointer"
-                        >
-                          <p className="text-[14px] font-[700] leading-[19.6px] text-[#11092D]">
-                            Clifford Elegra
-                          </p>
-                          <p className="text-[12px] font-[500] leading-[19.6px] text-[#928E9E]">
-                            elegaclifford@jobkitt.co
-                          </p>
-                        </motion.div>
-                        <motion.div
-                          variants={button}
-                          initial="rest"
-                          whileHover="hover"
-                          whileTap="pressed"
-                        >
-                          <Image
-                            alt="layout toggler"
-                            width={24}
-                            height={25}
-                            src="/assets/icons/layout_toggler.svg"
-                            className="cursor-pointer"
-                            onClick={() => setWidenSidebar(true)}
-                          />
-                        </motion.div>
-                      </div>
+                      <SignOutUI user={user} />
+                      <motion.div
+                        variants={button}
+                        initial="rest"
+                        whileHover="hover"
+                        whileTap="pressed"
+                      >
+                        <Image
+                          alt="layout toggler"
+                          width={24}
+                          height={25}
+                          src="/assets/icons/layout_toggler.svg"
+                          className="cursor-pointer"
+                          onClick={() => setWidenSidebar(true)}
+                        />
+                      </motion.div>
                     </div>
                     <VersionAndCopyright />
                   </div>
                 ) : (
                   <div className="top flex flex-col gap-[24px] justify-start items-start w-full">
-                    <div className="flex items-center justify-center text-[14px] font-[700] text-white bg-[#6B41F6] p-[6px] rounded-[4px] text-center">
-                      <p className="w-[20px] h-[20px]">CE</p>
-                    </div>
                     <motion.div
                       variants={button}
                       initial="rest"

@@ -1,6 +1,8 @@
 import React from "react";
+import usePushToAuth from "@/app/lib/push-to-auth";
 
-const HeroSection = () => {
+const SpecialCTA = () => {
+  const pushToSignUp = usePushToAuth("sign-up");
   return (
     <div
       className="relative w-full bg-cover bg-center lg:p-[120px] px-[20px] py-[120px]"
@@ -20,7 +22,7 @@ const HeroSection = () => {
           Create, customize, and land your next opportunity in minutes!
         </p>
         <div className="mt-[24px]">
-          <button className="bg-white text-indigo-600 font-[600] text-[14px] py-[8px] px-[32px] rounded-[12px]">
+          <button onClick={pushToSignUp} className="bg-white text-indigo-600 font-[600] text-[14px] py-[8px] px-[32px] rounded-[12px]">
             Build your Resume now
           </button>
         </div>
@@ -29,4 +31,4 @@ const HeroSection = () => {
   );
 };
 
-export default HeroSection;
+export default SpecialCTA;
