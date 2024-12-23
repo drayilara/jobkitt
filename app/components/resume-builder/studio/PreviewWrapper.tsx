@@ -1,15 +1,26 @@
 import PreviewToolbar from "@/app/components/resume-builder/studio/PreviewToolbar";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import useIsMobile from "@/app/hooks/useIsMobile";
 import templates from "@/app/lib/templates";
 
-const PreviewWrapper = ({ handleToggleTemplatePane }) => {
+const PreviewWrapper = ({ handleToggleTemplatePane, showTemplates }) => {
   const { template } = useResumeBuilder();
+  const isMobile = useIsMobile();
 
   return (
     <>
-      <div className="flex flex-col items-center px-[64px] max-sm:px-4 bg-jkitt-neutral-200">
+      <div
+        className={`flex flex-col items-center  max-sm:px-0 bg-jkitt-neutral-200   ${
+          isMobile
+            ? "max-w-full  overflow-y-scroll md:min-h-[290px] min-h-[230px]"
+            : "px-[64px] max-[1200px]:px-[20px] min-w-[630px]"
+        }`}
+      >
         {/* this is the preview itself */}
-        <PreviewToolbar handleToggleTemplatePane={handleToggleTemplatePane} />
+        <PreviewToolbar
+          handleToggleTemplatePane={handleToggleTemplatePane}
+          showTemplates={showTemplates}
+        />
         {templates.map((t) =>
           t.id === template && t.MainComponent ? (
             <t.MainComponent key={t.id} />

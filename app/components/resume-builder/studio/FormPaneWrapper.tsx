@@ -1,12 +1,19 @@
 import SectionBadge from "@/app/components/resume-builder/studio/SectionBadge";
-const FormPaneWrapper = ({ children }) => {
+import { motion } from "framer-motion";
+const FormPaneWrapper = ({ children, showTemplates }) => {
   return (
-    <div className="flex flex-col px-[32px] py-[24px] bg-jkitt-neutral-50 rounded-2xl max-h-full overflow-scroll shadow-md sidebar_scrollbar">
+    <motion.div
+      initial={{ x: showTemplates ? "0%" : "-100%" }}
+      animate={{ x: showTemplates ? "-100%" : "0%" }}
+      exit={{ x: showTemplates ? "0%" : "-100%" }}
+      transition={{ duration: 0.5, ease: "easeInOut" }}
+      className="flex flex-col px-[32px] py-[24px] bg-jkitt-neutral-50 rounded-2xl max-h-full overflow-scroll shadow-md sidebar_scrollbar min-w-[330px]"
+    >
       <div className="mb-[24px] p-0 mt-0">
         <SectionBadge label="Editing" icon={EditIcon} />
       </div>
       {children}
-    </div>
+    </motion.div>
   );
 };
 

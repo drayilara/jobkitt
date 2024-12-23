@@ -22,7 +22,7 @@ const TabDownloadTailorToolbar = ({
   setShowPreview,
 }) => {
   return (
-    <div className="space-y-[16px]">
+    <div className="space-y-[16px]" style={{ marginBottom: "auto" }}>
       <div className="flex items-center justify-center gap-[8px] bg-jkitt-neutral-50 w-full flex-wrap">
         {/* Edit Button */}
         <Button

@@ -6,7 +6,7 @@ import CustomSwitch from "@/app/components/shared/Switch";
 import PreStudioModalContainer from "../../dashboard/PreStudioModalContainer";
 
 const TailorResumeToggle = () => {
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, setEnabled] = useState(false);
   const handleCancel = () => {
     setEnabled(false);
   };
@@ -17,7 +17,6 @@ const TailorResumeToggle = () => {
           ? "bg-jkitt-neutral-50 border border-jkitt-neutral-600"
           : "bg-jkitt-neutral-300"
       }`}
-      style={{ marginBottom: "24px" }}
     >
       <CustomSwitch
         enabled={enabled}
