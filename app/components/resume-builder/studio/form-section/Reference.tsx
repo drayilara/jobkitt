@@ -97,7 +97,7 @@ const Reference = () => {
           handleRemoveCard={() => handleRemoveCard(index)}
           mainText={referenceCards[index].name || ""}
           subText={`${referenceCards[index].title || ""}`}
-          range={`${referenceCards[index].email || ""} — ${referenceCards[index].phone || ""}`}
+          range={`${referenceCards[index].email || ""} | ${referenceCards[index].phone || ""}`}
           description={referenceCards[index].company || ""}
           modalTitle={"Delete Reference?"}
           modalSubtext="By deleting this list you will lose all the data you have inputed..."

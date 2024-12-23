@@ -11,6 +11,8 @@ export async function POST(request) {
 
     const availableData = { userText, skills, experience, description }
 
+    console.log({ userText, skills, experience, description })
+
     // Prepare AI generation with proper prompt and precautions
     const { object: structuredData } = await generateObject({
       model: openai(process.env.OPENAI_API_STRUCTURED_OUTPUT_MODEL, {
@@ -34,7 +36,7 @@ export async function POST(request) {
     });
 
 
-    return NextResponse.json({ data: structuredData });
+    return NextResponse.json(structuredData);
   } catch (error) {
     console.error("Error processing request:", error);
 

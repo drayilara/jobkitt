@@ -1,19 +1,53 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import FormSwitch from "./form-section/FormSwitch";
 import PreStudioModalContainer from "../dashboard/PreStudioModalContainer";
+import { useResumeBuilder } from '@/app/context/ResumeBuilderContext';
+import toast from 'react-hot-toast';
+import { Tooltip } from 'react-tooltip'
 
 const ResumeTailorIndicator = () => {
-  /* To be moved to global studio state later */
-  const [enabled, setEnabled] = useState(false);
+  const { jobDescription, setJobDescription, inTailorMode, setInTailorMode } = useResumeBuilder();
+  const [openJobDescriptionModal, setOpenJobDescriptionModal] = useState(false);
+  const [loading, setLoading] = useState(false);
+
   const handleCancel = () => {
-    setEnabled(false);
+    setOpenJobDescriptionModal(false);
   };
 
+  const handleUpdateJobDescription = () => {
+    // Update job description in context/state (if needed)
+    setJobDescription(jobDescription);
+
+    // Set tailor mode based on whether we have a job description
+    setInTailorMode(jobDescription ? true : false);
+
+    // Close modal after updating
+    handleCancel();
+
+    // TODO: Add your db update logic here
+  };
+
+  useEffect(() => {
+      if(jobDescription) {
+        setInTailorMode(true)
+      }
+  }, [])
+
+  useEffect(() => {
+      if(!jobDescription && inTailorMode) {
+        setInTailorMode(false);
+        setOpenJobDescriptionModal(true)
+      }
+  }, [inTailorMode])
+
+
   return (
-    <div className="flex h-8 items-center justify-center gap-2 bg-jkitt-neutral-300 px-3 py-1 rounded-lg">
+    <div>
+      <Tooltip id="tailorModetip" />
+    <div data-tooltip-id="tailorModetip" data-tooltip-content="This allow you tailor our AI suggestions to a specific job description" className="flex h-8 items-center justify-center gap-2 bg-jkitt-neutral-300 px-3 py-1 rounded-lg max-w-max mx-auto">
       <FormSwitch
-        enabled={enabled}
-        setEnabled={setEnabled}
+        enabled={inTailorMode}
+        setEnabled={setInTailorMode}
         label={"Tailor Resume"}
         gap={"gap-2"}
         size="w-[24px] h-[12px]"
@@ -21,16 +55,20 @@ const ResumeTailorIndicator = () => {
         customTranslate="group-data-[checked]:translate-x-[11px]"
       />
       <MagicWandIcon width="14" height="14" />
-      <div className="flex justify-center items-center ">
+      <div className="flex justify-center items-center">
         <PreStudioModalContainer
-          open={enabled}
+          open={openJobDescriptionModal}
           config={{
             handleCancel: handleCancel,
+            tailorResumeModalButtonText: jobDescription ? "Update job description" : "Add job description",
+            tailorResumeModalAction: handleUpdateJobDescription,
+            tailorResumeLoadingState: loading
           }}
           activeModal={"tailorResume"}
-          setActiveModal={undefined}
         />
       </div>
+    </div>
+      <p className="text-[12px] font-medium text-indigo-600 underline text-center cursor-pointer mt-1" onClick={() => setOpenJobDescriptionModal(true)}>update job description</p>
     </div>
   );
 };

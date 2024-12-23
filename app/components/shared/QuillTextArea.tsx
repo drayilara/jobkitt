@@ -12,13 +12,14 @@ const QuillTextArea = ({
   label,
   aiButton = true,
   setOpenModal = null,
-  experienceArrCheck = false,
+  generatedSuggestions = [],
   openModal = null,
   description = null,
   AiSuggestions = [],
   userText = null,
   editContent = [],
-  selectMultiple = true,
+  selectableSuggestions,
+  section
 }) => {
   const isClient = useIsClient(); // Use the isClient context
   const editorRef = useRef(null); // Reference to the DOM container for the editor
@@ -100,11 +101,10 @@ const QuillTextArea = ({
             setOpenModal={setOpenModal}
             openModal={openModal}
             AiSuggestions={AiSuggestions}
-            experienceArrCheck={experienceArrCheck}
             userText={userText}
-            setContent={onContentChange}
             setEditorContent={setContent}
-            selectMultiple={selectMultiple}
+            selectableSuggestions={selectableSuggestions}
+            section={section}
           />
         )}
       </div>

@@ -19,6 +19,7 @@ const mapParsedResumeToForm = (parsedResume) => {
     education: parsedResume.education?.map((edu) => ({
       institutionName: edu.institutionName || "",
       fieldOfStudy: edu.fieldOfStudy || "",
+      startDate: edu.startDate || "",
       graduationDate: edu.graduationDate || "",
       degree: edu.degree || "",
       grade: edu.grade || "",
@@ -38,12 +39,12 @@ const mapParsedResumeToForm = (parsedResume) => {
     projects: parsedResume.projects?.map((proj) => ({
       projectTitle: proj.projectTitle || "",
       toolsUsed: proj.toolsUsed || "",
-      projectStartDate: proj.projectStartDate || "",
-      projectEndDate: proj.projectEndDate || "",
+      startDate: proj.startDate || "",
+      endDate: proj.endDate || "",
       url: proj.url || "",
-      projectDescription: {
+      description: {
         text: proj.projectDescription || "",
-        html: "", // No HTML provided in the response, so leave it empty
+        html: "",
       },
     })) || [],
     contactInformation: {
@@ -59,17 +60,17 @@ const mapParsedResumeToForm = (parsedResume) => {
       },
     },
     courses: parsedResume.courses?.map((course) => ({
-      courseName: course.name || "",
-      instituition: course.institution || "",
-      certificateURL: course.certificate_url || "",
-      completionDate: course.completion_date || "",
+      courseName: course.courseName || "",
+      instituition: course.instituition || "",
+      certificateURL: course.certificateURL || "",
+      completionDate: course.completionDate || "",
     })) || [],
     references: parsedResume.references?.map((ref) => ({
-      refName: ref.name || "",
-      relationship: ref.relationship || "",
+      name: ref.name || "",
       company: ref.company || "",
       email: ref.email || "",
       phone: ref.phone || "",
+      title: ref.title || ""
     })) || [],
   };
 };

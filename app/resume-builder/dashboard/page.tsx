@@ -134,8 +134,6 @@ const ResumeDashboard = () => {
         userId: user?.uid,
       };
 
-      setInTailorMode(!!jobDescription);
-
       const resumeId = await createResume(resumeData);
 
       console.log("resumeId: ", resumeId);
@@ -158,8 +156,8 @@ const ResumeDashboard = () => {
     setActiveMode,
     handleCancel,
     changeModal,
-    creatingResume,
-    setCreatingResume,
+    tailorResumeLoadingState: creatingResume,
+    tailorResumeLoadingStateUpdater: setCreatingResume,
     handleFileChange,
     clearFile,
     handleParseResume,
@@ -167,7 +165,7 @@ const ResumeDashboard = () => {
     setAutoImproveResume,
     resumeFile,
     parsingResume,
-    handleCreateResume,
+    tailorResumeModalAction: handleCreateResume,
   };
 
   return <PreStudioModalLayout config={resumeCreationConfig} />;
