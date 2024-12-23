@@ -1,17 +1,16 @@
 "use client";
-import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
 import useIsMobile from "@/app/hooks/useIsMobile";
 import VariantsSelector from "./preview-tools/VariantsSelector";
 import LineHeightAdjuster from "./preview-tools/LineHeightAdjuster";
 import FontPicker from "./preview-tools/FontPicker";
 import FontSizeAdjuster from "./preview-tools/FontSizeAdjuster";
 
-const PreviewToolbar = ({ handleToggleTemplatePane }) => {
+const PreviewToolbar = ({ handleToggleTemplatePane, showTemplates }) => {
   const isMobile = useIsMobile();
   return (
     <div
       style={{ boxShadow: "0px 4px 14px 0px rgba(0, 0, 0, 0.10)" }}
-      className="flex items-center fixed center  z-50 bg-white border rounded-[12px] px-[16px] py-[8px] space-x-[24px] max-sm:space-x-[12px] max-xsm:space-x-[4.5px] text-[12px] font-[500] text-jkitt-dark-400"
+      className="flex items-center fixed center  z-50 bg-white border rounded-[12px] px-[16px] py-[8px] space-x-[24px] max-sm:space-x-[12px] max-xsm:space-x-[4.5px] text-[12px] font-[500] text-jkitt-dark-400 max-sm:scale-[0.85]"
     >
       {/* Font Selector */}
       <FontPicker />
@@ -33,7 +32,7 @@ const PreviewToolbar = ({ handleToggleTemplatePane }) => {
         }`}
         onClick={handleToggleTemplatePane}
       >
-        Templates
+        {showTemplates ? "Templates" : "Editing"}
       </span>
     </div>
   );
