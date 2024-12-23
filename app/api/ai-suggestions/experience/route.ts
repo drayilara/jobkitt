@@ -6,9 +6,11 @@ import { generateAIWorkExperiencePrompt } from "@/app/lib/prompts";
 
 export async function POST(request) {
   try {
-    const { userText, description } = await request.json();
+    const { userText, jobTitle, description } = await request.json();
 
-    const availableData = { userText, description }
+    const availableData = { userText, description, jobTitle }
+
+    console.log({ userText, description })
 
     const { object: structuredData } = await generateObject({
       model: openai(process.env.OPENAI_API_STRUCTURED_OUTPUT_MODEL, {
@@ -30,7 +32,7 @@ export async function POST(request) {
     });
 
 
-    return NextResponse.json({ data: structuredData });
+    return NextResponse.json(structuredData);
   } catch (error) {
     console.error("Error processing request:", error);
 

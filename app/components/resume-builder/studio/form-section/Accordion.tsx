@@ -1,37 +1,38 @@
-import {
-  Disclosure,
-  DisclosureButton,
-  DisclosurePanel,
-} from "@headlessui/react";
+import { useState } from "react";
 import { FaPlus, FaMinus } from "react-icons/fa6";
 
 const Accordion = ({ icon, label, children }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleToggle = () => {
+    setIsOpen((prev) => !prev);
+  };
+
   return (
-    <Disclosure as="div" className="py-2 w-full">
+    <div className="py-2 w-full">
       <dt>
-        <DisclosureButton className="group flex w-full items-center justify-between">
+        <button
+          onClick={handleToggle}
+          aria-expanded={isOpen}
+          className="group flex w-full items-center justify-between"
+        >
           <div className="flex items-center justify-center gap-2">
             <span className="flex-shrink-0">{icon}</span>
             <span className="text-jkitt-dark-200 text-sm font-medium leading-none">
               {label}
             </span>
           </div>
-          <span className="flex  items-center text-jkitt-dark-200">
-            <FaPlus
-              aria-hidden="true"
-              className="size-[14px] group-data-[open]:hidden "
-            />
-            <FaMinus
-              aria-hidden="true"
-              className="size-[14px] [.group:not([data-open])_&]:hidden"
-            />
+          <span className="flex items-center text-jkitt-dark-200">
+            {isOpen ? (
+              <FaMinus aria-hidden="true" className="size-[14px]" />
+            ) : (
+              <FaPlus aria-hidden="true" className="size-[14px]" />
+            )}
           </span>
-        </DisclosureButton>
+        </button>
       </dt>
-      <DisclosurePanel as="div" className="mt-4 ">
-        {children}
-      </DisclosurePanel>
-    </Disclosure>
+      <div className={`mt-4 ${!isOpen ? "hidden" : ""}`}>{children}</div>
+    </div>
   );
 };
 

@@ -1,21 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TipsAndGenerate from "./Tips";
 import dynamic from "next/dynamic";
 import useIsMobile from "@/app/hooks/useIsMobile";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import debounce from "lodash/debounce";
+import toast from 'react-hot-toast';
+import professionalSummarySuggestionRequest from "@/app/lib/professionalSummarySuggestionRequest";
 
-//api call gets suggestion
-const AiSuggestions = [
-  {
-    text: "Creative and detail-oriented Product Designer with expertise in crafting user-centered designs for web and mobile platforms. Skilled in UX research, prototyping, and delivering intuitive interfaces that drive engagement. Experienced in collaborating with cross-functional teams to bring ideas to life and solve complex problems. Passionate about creating seamless user experiences that align with business goals.",
-    match: "98%",
-  },
-  {
-    text: "Results-driven Senior Product Designer with over 7 years of experience crafting user-centered designs for SaaS, e-commerce, and fintech platforms. Skilled in design systems, prototyping, and user research, with a proven track record of delivering impactful solutions that enhance user satisfaction and business growth. Adept at collaborating with cross-functional teams to create innovative and scalable products.",
-    match: "80%",
-  },
-];
 
 const DynamicQuillTextArea = dynamic(
   () => import("@/app/components/shared/QuillTextArea"),
@@ -24,6 +15,7 @@ const DynamicQuillTextArea = dynamic(
     loading: () => <p className="text-xs font-semibold">Loading Editor...</p>,
   }
 );
+
 const ProfessionalSummary = () => {
   const {
     form: {
@@ -31,27 +23,93 @@ const ProfessionalSummary = () => {
       setValue,
       getValues,
     },
+    jobDescription,
+    inTailorMode,
   } = useResumeBuilder();
   const experienceArr = getValues("experience");
-  const professionalArr = getValues("professional");
-
+  const skills = getValues("skills")
+  const professionalSummary = getValues("professional");
+  const [generating, setGenerating] = useState(false);
   const [content, setContent] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [userText, setUserText] = useState(content);
   const isMobile = useIsMobile();
+  const [AiSuggestions, setAiSuggestions] = useState([]);
+
+  function hasValidAchievements(jobs) {
+  // We return true as soon as we find one achievement with non-empty text or html
+  return jobs.some((job) =>
+    job.achievements.some(
+      (achievement) =>
+        (achievement.text && achievement.text.trim().length > 0) ||
+        (achievement.html && achievement.html.trim().length > 0)
+    )
+  );
+}
+
 
   const handleContentChange = (newContent) => {
+    console.log("newContent: ", newContent)
     setContent(newContent);
     setValue(`professional.text`, newContent.replace(/<\/?[^>]+(>|$)/g, ""));
     setValue(`professional.html`, newContent);
   };
   const debouncedHandleContentChange = debounce(handleContentChange, 300);
 
+    useEffect(() => {
+      const defaultProfessionalSummary = getValues("professional");
+
+      const hasSomeSummary = defaultProfessionalSummary.text.length > 0
+
+      if (hasSomeSummary) {
+            setContent([{text:defaultProfessionalSummary.text, html: defaultProfessionalSummary.text}])
+      }
+    }, []);
+
+    const handleGenerate = async () => {
+    try {
+      setGenerating(true);
+
+      const isValid = hasValidAchievements(experienceArr);
+      if (!isValid) {
+        toast(
+          "You need to complete at least one experience to generate a professional summary"
+        );
+        return;
+      }
+
+      if (!professionalSummary.text || !professionalSummary.html) {
+        toast("Please enter a little more info about yourself");
+        return;
+      }
+
+      const payload = {
+        userText: professionalSummary,
+        description: inTailorMode ? jobDescription : "",
+        experience: experienceArr,
+        skills: skills,
+      };
+
+      const summary = await professionalSummarySuggestionRequest(payload);
+      console.log({summary})
+      setOpenModal(true);
+      setAiSuggestions(summary.data);
+    } catch (error) {
+      // Optional: log the error or display a toast
+      console.error(error);
+      toast("An error occurred while generating the summary");
+    } finally {
+      setGenerating(false);
+    }
+  };
+
+
   return (
     <section className="flex flex-col gap-3">
       <div className="relative ">
         <DynamicQuillTextArea
           onContentChange={debouncedHandleContentChange}
+          editContent={content}
           name={"professionalSummary"}
           label={"About yourself"}
           setOpenModal={setOpenModal}
@@ -61,17 +119,14 @@ const ProfessionalSummary = () => {
           }
           AiSuggestions={AiSuggestions}
           userText={userText}
-          experienceArrCheck={
-            experienceArr.length === 0 || !experienceArr[0]?.jobTitle
-          }
-          selectMultiple={false}
+          selectableSuggestions = "single"
+          section="professionalSummary"
         />
       </div>
       {(isMobile || openModal) && (
         <TipsAndGenerate
-          setUserText={setUserText}
-          content={content}
-          textCta="Here are some examples of excellent professional summaries"
+          action={handleGenerate}
+          loading={generating}
           setOpenModal={setOpenModal}
         />
       )}

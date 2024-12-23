@@ -1,25 +1,37 @@
+"use client"
+
+import {useState} from "react";
 import AIicon from "@/app/components/icons/AIicon";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import skillsSuggestionRequest from "@/app/lib/skillsSuggestionRequest";
+import Icon from "@/app/components/icons/PurpleLoadingIcon";
+import toast from "react-hot-toast";
+
 
 const AiGeneratedSkills = () => {
   const {
     form: { setValue, getValues },
     selectedTags,
     setSelectedTags,
+    jobDescription,
+    inTailorMode,
   } = useResumeBuilder();
 
   const experienceArr = getValues("experience");
-  //from backend
-  const AiSuggestions = [
-    "Prototype",
-    "Wireframes",
-    "Logo",
-    "Design System",
-    "User Persona",
-    "Logo design",
-    "UX Research",
-    "Prototyping",
-  ];
+  const professionalSummary = getValues("professional");
+  const projects = getValues("projects");
+  const [generating, setGenerating] = useState(false);
+  const [AiSuggestions, setAiSuggestions] = useState([]);
+
+  function hasValidAchievements(jobs) {
+    return jobs.some((job) =>
+      job.achievements.some(
+        (achievement) =>
+          (achievement.text && achievement.text.trim().length > 0) ||
+          (achievement.html && achievement.html.trim().length > 0)
+      )
+    );
+  }
 
   // Handle click for toggling the selection of a tag
   const handleClick = (tag) => {
@@ -37,32 +49,62 @@ const AiGeneratedSkills = () => {
     }
   };
 
+  const handleGenerate = async () => {
+    try {
+      setGenerating(true);
+
+      const isValid = hasValidAchievements(experienceArr);
+      if (!isValid) {
+        toast(
+          "You need to complete at least one experience to generate skills"
+        );
+        return;
+      }
+
+      const payload = {
+        experience: experienceArr,
+        projects,
+        description: inTailorMode ? jobDescription : "",
+      };
+
+      const skills = await skillsSuggestionRequest(payload);
+      setAiSuggestions(skills.data)
+      console.log({ skills });
+    } catch (error) {
+      // Optional: log the error or display a toast
+      console.error(error);
+      toast("An error occurred while generating the skills");
+    } finally {
+      setGenerating(false);
+    }
+  };
+
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex gap-[6px]">
+      <div className="flex gap-[6px]" onClick={handleGenerate}>
         <AIicon />
-        <span className="text-xs font-medium text-jkitt-dark-200">
-          AI Generated Skills
+        <span className="text-xs font-medium text-jkitt-dark-200 text-jkitt-purple-500 underline cursor-pointer">
+          Generate skills with AI
         </span>
       </div>
-      {experienceArr.length === 0 || !experienceArr[0]?.jobTitle ? (
-        <p className="text-[10px] text-jkitt-dark-200 font-medium leading-[150%]">
-          Note that you need to add at least one work experience in order for AI
-          to provide skill suggestions.
-        </p>
+      
+      {generating ? (
+        <div>
+            <Icon />
+        </div>
       ) : (
         <div className="flex flex-wrap gap-x-1 gap-y-4">
-          {AiSuggestions.map((tag, index) => (
+          {AiSuggestions?.map((tag, index) => (
             <div
-              key={`${tag}-${index}`}
+              key={`${tag.skill}-${index}`}
               className={`flex items-center ${
-                selectedTags.includes(tag)
+                selectedTags.includes(tag.skill)
                   ? "text-white bg-gradient-to-b from-[#6b41f6] to-[#8967f8]"
                   : "bg-jkitt-neutral-300 text-jkitt-dark-300"
               } text-[10px] px-2 py-1 rounded-[6px] cursor-pointer`}
-              onClick={() => handleClick(tag)}
+              onClick={() => handleClick(tag.skill)}
             >
-              {tag}
+              {tag.skill}
             </div>
           ))}
         </div>
@@ -72,3 +114,4 @@ const AiGeneratedSkills = () => {
 };
 
 export default AiGeneratedSkills;
+

@@ -12,7 +12,7 @@ const ProjectsSection = () => {
   return (
     <div className="">
       {renderIfNotEmpty(
-        projects[0]?.title,
+        projects[0]?.projectTitle,
         <h2
           className="font-[600] text-jkitt-dark-500 mb-[16px]"
           style={{
@@ -32,7 +32,7 @@ const ProjectsSection = () => {
                 fontSize: calculateFontSize(toolbarProps.fontSize, "bodyText"),
               }}
             >
-              {project.title}
+              {project.projectTitle}
             </h3>
             {renderIfNotEmpty(
               projects[index]?.startDate,
@@ -42,7 +42,7 @@ const ProjectsSection = () => {
             )}
           </div>
           {renderIfNotEmpty(
-            projects[index]?.tools,
+            projects[index]?.toolsUsed,
             <div
               className="flex items-start gap-[12px] font-[500]  mb-[4px]"
               style={{
@@ -50,7 +50,7 @@ const ProjectsSection = () => {
               }}
             >
               <span className=" text-[#8A8A8A]">Tools Used:</span>{" "}
-              <span className="text-jkitt-dark-400">{project.tools}</span>
+              <span className="text-jkitt-dark-400">{project.toolsUsed}</span>
             </div>
           )}
           {renderIfNotEmpty(

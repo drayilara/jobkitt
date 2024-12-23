@@ -36,7 +36,7 @@ const FieldPreview = ({
   const handleOk = async () => {
     setLoading(true);
     // Perform your confirmation action here
-    await new Promise((resolve) => setTimeout(resolve, 2000)); // Simulate async action
+    await new Promise((resolve) => setTimeout(resolve, 500)); // Simulate async action
     handleRemoveCard();
     setLoading(false);
     setIsModalOpen(false); // Close the modal after action
@@ -72,29 +72,6 @@ const FieldPreview = ({
       </div>
 
       <p className="text-xs font-medium text-jkitt-dark-200">{range}</p>
-      <div className="w-full">
-        <img
-          src="/assets/icons/wavy_line.svg"
-          alt=""
-          className="w-full h-[17px]"
-        />
-      </div>
-      {mapped ? (
-        <ul>
-          {description.map((ach, idx) => (
-            <li
-              key={idx}
-              className="list-disc list-inside text-[#8A8A8A] text-[12px] font-[400] mt-[12px]"
-              dangerouslySetInnerHTML={{ __html: ach.html }}
-            />
-          ))}
-        </ul>
-      ) : (
-        <p
-          className="text-xs font-medium text-jkitt-dark-200 leading-[18px]"
-          dangerouslySetInnerHTML={{ __html: description }}
-        />
-      )}
 
       <ConfirmationModal
         open={isModalOpen}

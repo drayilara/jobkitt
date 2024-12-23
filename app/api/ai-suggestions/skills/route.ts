@@ -32,7 +32,7 @@ export async function POST(request) {
     });
 
 
-    return NextResponse.json({ data: structuredData });
+    return NextResponse.json(structuredData);
   } catch (error) {
     console.error("Error processing request:", error);
 

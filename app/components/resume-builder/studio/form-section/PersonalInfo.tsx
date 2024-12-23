@@ -5,10 +5,12 @@ const PersonalInfo = () => {
   const {
     form: {
       register,
+      getValues,
       formState: { errors },
     },
   } = useResumeBuilder();
 
+  const allFields = getValues();
   return (
     <form className="w-full flex flex-col gap-3">
       <div className="flex gap-3">
@@ -19,6 +21,7 @@ const PersonalInfo = () => {
             type={"text"}
             labelWeight="font-semibold"
             place_holder={"Clifford"}
+            defaultValue={allFields.personalInfo.firstName}
             smallPlaceHolder
             register={register("personalInfo.firstName", {
               required: "First Name is required",
@@ -37,6 +40,7 @@ const PersonalInfo = () => {
             name={"lastName"}
             type={"text"}
             place_holder={"Elega"}
+            defaultValue={allFields.personalInfo.lastName}
             smallPlaceHolder
             labelWeight="font-semibold"
             register={register("personalInfo.lastName", {

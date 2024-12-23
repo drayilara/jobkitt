@@ -21,8 +21,8 @@ const ResumeBuilderWrapper = ({config}) => {
     setActiveMode,
     handleCancel,
     changeModal,
-    creatingResume,
-    setCreatingResume,
+    tailorResumeLoadingState,
+    tailorResumeLoadingStateUpdater,
     handleFileChange,
     clearFile,
     handleParseResume,
@@ -30,7 +30,7 @@ const ResumeBuilderWrapper = ({config}) => {
     setAutoImproveResume,
     resumeFile,
     parsingResume,
-    handleCreateResume
+    tailorResumeModalAction
   } = config;
 
   return (
@@ -71,7 +71,7 @@ const ResumeBuilderWrapper = ({config}) => {
               setActiveMode,
               activeMode,
               changeModal,
-              creatingResume,
+              tailorResumeLoadingState,
               handleFileChange,
               clearFile,
               handleParseResume,
@@ -79,7 +79,7 @@ const ResumeBuilderWrapper = ({config}) => {
               setAutoImproveResume,
               resumeFile,
               parsingResume,
-              handleCreateResume
+              tailorResumeModalAction
             }}
             activeModal={activeModal}
             setActiveModal={setActiveModal}

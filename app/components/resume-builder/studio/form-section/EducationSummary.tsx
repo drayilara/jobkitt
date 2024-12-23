@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import AddSectionBtn from "./AddSectionBtn";
 import InputField from "@/app/components/shared/InputField";
 import DateFieldWithToggle from "./DateFieldWithToggle";
@@ -13,11 +13,11 @@ import { stripHTMLTags } from "./FormIcons";
 
 const AiSuggestions = [
   {
-    text: "Creative and detail-oriented Product Designer with expertise in crafting user-centered designs for web and mobile platforms. Skilled in UX research, prototyping, and delivering intuitive interfaces that drive engagement. Experienced in collaborating with cross-functional teams to bring ideas to life and solve complex problems. Passionate about creating seamless user experiences that align with business goals.",
+    text: "Creative and detail-oriented Product Designer with expertise...",
     match: "98%",
   },
   {
-    text: "Results-driven Senior Product Designer with over 7 years of Summarycrafting user-centered designs for SaaS, e-commerce, and fintech platforms. Skilled in design systems, prototyping, and user research, with a proven track record of delivering impactful solutions that enhance user satisfaction and business growth. Adept at collaborating with cross-functional teams to create innovative and scalable products.",
+    text: "Results-driven Senior Product Designer with over 7 years...",
     match: "80%",
   },
 ];
@@ -37,40 +37,39 @@ const EducationSummary = () => {
       setValue,
       getValues,
       formState: { errors },
+      reset,
     },
     debouncedHandleInputChange,
     summaryCards,
     setSummaryCards,
   } = useResumeBuilder();
+
   const educationArr = getValues("education");
+
   const [content, setContent] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [userText, setUserText] = useState(content);
-  const [submitBtn, setSubmitBtn] = useState(summaryCards.length === 0);
   const [showForm, setShowForm] = useState(summaryCards.length === 0);
-  const [editContent, setEditContent] = useState("");
+  const [submitBtn, setSubmitBtn] = useState(summaryCards.length === 0);
+  const [editContent, setEditContent] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(
-    educationArr.length != 0 ? educationArr.length - 1 : educationArr.length
+    educationArr.length !== 0 ? educationArr.length - 1 : educationArr.length
   );
   const isMobile = useIsMobile();
 
-  //Degree dropdown options
   const options = [
     {
       label: "Bsc",
-      icon: "",
       onClick: () => setValue(`education.${currentIndex}.degree`, "Bsc"),
       styles: "text-jkitt-dark-300 hover:text-gray-800",
     },
     {
       label: "Msc",
-      icon: "",
       onClick: () => setValue(`education.${currentIndex}.degree`, "Msc"),
       styles: "text-jkitt-dark-300 hover:text-gray-800",
     },
     {
       label: "Phd",
-      icon: "",
       onClick: () => setValue(`education.${currentIndex}.degree`, "Phd"),
       styles: "text-jkitt-dark-300 hover:text-gray-800",
     },
@@ -78,11 +77,12 @@ const EducationSummary = () => {
 
   const handleContentChange = (newContent) => {
     setContent(newContent);
-    const cleanedContent = newContent.replace(/<\/?ol[^>]*>/g, ""); // Remove <ol> and </ol> tags
+    const cleanedContent = newContent.replace(/<\/?ol[^>]*>/g, "");
     const segments = cleanedContent
-      .split(/<\/?li[^>]*>|<br\s*\/?>|<\/?p[^>]*>/i) // Split content into segments based on <li>, <br>, and <p> tags
+      .split(/<\/?li[^>]*>|<br\s*\/?>|<\/?p[^>]*>/i)
       .map((segment) => segment.trim())
       .filter((segment) => segment !== "");
+
     const achievements = segments.map((segment) => ({
       text: stripHTMLTags(segment),
       html: segment,
@@ -90,31 +90,36 @@ const EducationSummary = () => {
     setValue(`education.${currentIndex}.achievements`, achievements);
   };
   const debouncedHandleContentChange = debounce(handleContentChange, 300);
+
   const handleAddSummary = () => {
     const newSummary = {
       institution: "",
       fieldOfStudy: "",
-      startDate: "dd/mm/yyyy",
-      graduationDate: "dd/mm/yyyy",
+      startDate: "",
+      graduationDate: "",
       degree: "",
       grade: "",
       achievements: [{ text: "", html: "" }],
     };
-    const updatedSummary = [...summaryCards, newSummary]; // Add the new Summary to the existing array
+
+    const updatedSummary = [...educationArr, newSummary];
     setValue("education", updatedSummary);
     setCurrentIndex(updatedSummary.length - 1);
     setShowForm(true);
     setSubmitBtn(true);
     setUserText("");
     setOpenModal(false);
+    setEditContent([]);
   };
 
   const handleEditSummary = (index) => {
     const selectedSummary = summaryCards[index];
-    const editContent = selectedSummary.achievements
-      .map((achievement) => achievement.text)
-      .join(" ");
+    const editContent = selectedSummary.achievements || [
+      { text: "", html: "" },
+    ];
     setCurrentIndex(index);
+
+    // Pre-fill fields
     setValue(`education.${index}.institution`, selectedSummary.institution);
     setValue(`education.${index}.fieldOfStudy`, selectedSummary.fieldOfStudy);
     setValue(`education.${index}.startDate`, selectedSummary.startDate);
@@ -124,9 +129,9 @@ const EducationSummary = () => {
     );
     setValue(`education.${index}.degree`, selectedSummary.degree);
     setValue(`education.${index}.grade`, selectedSummary.grade);
+
     setEditContent(editContent);
-    setSummaryCards((prev) => prev.filter((_, idx) => idx !== index));
-    // Open form in edit mode
+    setSummaryCards([]);
     setShowForm(true);
     setSubmitBtn(true);
   };
@@ -136,10 +141,17 @@ const EducationSummary = () => {
       (_, index) => index !== indexToRemove
     );
     setSummaryCards(updatedCards);
-    setValue("education", updatedCards);
+    const currentValues = getValues();
+    const updatedValues = { ...currentValues, education: updatedCards };
+    reset(updatedValues); // Ensure form state is updated
   };
 
   const onSubmit = () => {
+    // If needed, ensure content is not empty:
+    // if (content.length === 0) {
+    //   // handle error
+    // }
+
     const updatedSummary = getValues("education");
     setSummaryCards(updatedSummary);
     setShowForm(false);
@@ -147,20 +159,51 @@ const EducationSummary = () => {
     setCurrentIndex(null);
   };
 
+  useEffect(() => {
+    const defaultEducation = getValues("education");
+    console.log("DefaultEducation: ", defaultEducation);
+
+    const hasTruthyField = defaultEducation.some((education) =>
+      Object.values(education).some((value) => {
+        if (Array.isArray(value)) {
+          return value.some((achievement) =>
+            Object.values(achievement).some(
+              (achievementValue) => !!achievementValue
+            )
+          );
+        }
+        return !!value;
+      })
+    );
+
+    if (hasTruthyField) {
+      setSummaryCards(defaultEducation);
+      setShowForm(false);
+      setSubmitBtn(false);
+    }
+  }, []); // Runs only on initial mount
+
+  console.log("Summary", educationArr)
+
   return (
     <section className="w-full flex flex-col gap-3">
+      {educationArr.length === 0 && (
+        <span className="text-xs leading-[150%] text-jkitt-dark-100 font-medium">
+          Please enter your education
+        </span>
+      )}
       {summaryCards.map((_, index) => (
         <FieldPreview
           key={index}
           handleRemoveCard={() => handleRemoveCard(index)}
           mainText={summaryCards[index].fieldOfStudy}
-          subText={`${summaryCards[index].institution} ・ ${summaryCards[index].grade} CGPA ・ ${summaryCards[index].degree}`}
+          subText={`${summaryCards[index].institutionName} ・ ${summaryCards[index].grade} CGPA ・ ${summaryCards[index].degree}`}
           range={`${
-            summaryCards[index].startDate !== "dd/mm/yyyy"
+            summaryCards[index].startDate
               ? summaryCards[index].startDate
               : ""
           } — ${
-            summaryCards[index].graduationDate !== "dd/mm/yyyy"
+            summaryCards[index].graduationDate
               ? summaryCards[index].graduationDate
               : ""
           }`}
@@ -176,12 +219,12 @@ const EducationSummary = () => {
           <div>
             <InputField
               label={"Institution Name"}
-              name={"institution"}
+              name={"institutionName"}
               type={"text"}
               labelWeight="font-semibold"
               place_holder={"e.g. Caltech.."}
               smallPlaceHolder
-              register={register(`education.${currentIndex}.institution`, {
+              register={register(`education.${currentIndex}.institutionName`, {
                 required: true,
               })}
             />
@@ -198,7 +241,7 @@ const EducationSummary = () => {
               place_holder={"e.g. Software Engineering"}
               smallPlaceHolder
               register={register(`education.${currentIndex}.fieldOfStudy`, {
-                required: "Job title is required.",
+                required: "Field of Study is required.",
                 onChange: (e) => {
                   debouncedHandleInputChange(
                     `education.${currentIndex}.fieldOfStudy`,
@@ -268,17 +311,15 @@ const EducationSummary = () => {
               AiSuggestions={AiSuggestions}
               userText={userText}
               editContent={editContent}
+              section="education"
             />
           </div>
-          {(isMobile || openModal) && (
-            <TipsAndGenerate
-              setUserText={setUserText}
-              content={content}
-              textCta="Here are some examples of excellent educational summaries"
-              setOpenModal={setOpenModal}
-            />
-          )}
-          <AddSectionBtn onClick={onSubmit} submitBtn={submitBtn} formBtn />
+          <AddSectionBtn
+            onClick={onSubmit}
+            submitBtn={submitBtn}
+            formBtn
+            submitText="Add Education"
+          />
         </form>
       )}
 

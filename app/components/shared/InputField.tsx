@@ -16,6 +16,7 @@ interface InputFieldProps {
   rightIconPath?: string;
   width?: number;
   height?: number;
+  defaultValue?: any
 }
 
 const InputField: React.FC<InputFieldProps> = ({
@@ -25,6 +26,7 @@ const InputField: React.FC<InputFieldProps> = ({
   register,
   error,
   auto_focus,
+  defaultValue,
   place_holder,
   rightIconPath,
   smallPlaceHolder = false,
@@ -49,6 +51,7 @@ const InputField: React.FC<InputFieldProps> = ({
             autoFocus={auto_focus}
             placeholder={place_holder}
             id={name}
+            default_value={defaultValue || ""}
             {...register}
             className={`py-[8px] min-h-[150px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px]${
               smallPlaceHolder ? "text-xs leading-none" : ""
@@ -60,6 +63,7 @@ const InputField: React.FC<InputFieldProps> = ({
             placeholder={place_holder}
             id={name}
             type={type}
+            default_value={defaultValue || ""}
             {...register}
             className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-[#11092D] text-[14px] font-[500] leading-[19.6px] placeholder:text-[#928E9E] rounded-[12px] ${
               smallPlaceHolder ? "text-xs" : ""

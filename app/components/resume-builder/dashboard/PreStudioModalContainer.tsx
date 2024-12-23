@@ -18,7 +18,7 @@ export default function PreStudioModalContainer({
     activeMode,
     setActiveMode, 
     changeModal,
-    creatingResume, 
+    tailorResumeLoadingState, 
     handleFileChange,
     clearFile,
     handleParseResume,
@@ -26,7 +26,8 @@ export default function PreStudioModalContainer({
     setAutoImproveResume,
     resumeFile,
     parsingResume,
-    handleCreateResume
+    tailorResumeModalAction,
+    tailorResumeModalButtonText = "Go to studio"
   } = config;
 
   const uploadResumeConfig = {
@@ -71,7 +72,7 @@ export default function PreStudioModalContainer({
                 ) : activeModal === "uploadResume" ? (
                   <UploadResumeBox setActiveModal={setActiveModal} config={uploadResumeConfig} />
                 ) : activeModal === "tailorResume" ? (
-                  <TailorResumeBox activeMode={activeMode} creatingResume={creatingResume} handleCreateResume={handleCreateResume} />
+                  <TailorResumeBox loading={tailorResumeLoadingState} action={tailorResumeModalAction} buttonText={tailorResumeModalButtonText}/>
                 ) : null}
               </div>
             </DialogPanel>
