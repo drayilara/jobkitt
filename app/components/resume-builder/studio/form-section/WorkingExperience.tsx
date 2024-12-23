@@ -9,18 +9,8 @@ import DateFieldWithToggle from "./DateFieldWithToggle";
 import TipsAndGenerate from "./Tips";
 import debounce from "lodash/debounce";
 import { stripHTMLTags } from "./FormIcons";
-
-//comes from backend
-const AiSuggestions = [
-  {
-    text: "Creative and detail-oriented Product Designer with expertise in crafting user-centered designs for web and mobile platforms. Skilled in UX research, prototyping, and delivering intuitive interfaces that drive engagement. Experienced in collaborating with cross-functional teams to bring ideas to life and solve complex problems. Passionate about creating seamless user experiences that align with business goals.",
-    match: "98%",
-  },
-  {
-    text: "Results-driven Senior Product Designer with over 7 years of experience crafting user-centered designs for SaaS, e-commerce, and fintech platforms. Skilled in design systems, prototyping, and user research, with a proven track record of delivering impactful solutions that enhance user satisfaction and business growth. Adept at collaborating with cross-functional teams to create innovative and scalable products.",
-    match: "80%",
-  },
-];
+import generateExperience from "@/app/lib/experienceSuggestionRequest";
+import toast from 'react-hot-toast';
 
 const DynamicQuillTextArea = dynamic(
   () => import("@/app/components/shared/QuillTextArea"),
@@ -42,6 +32,8 @@ const WorkingExperience = () => {
     experienceCards,
     setExperienceCards,
     debouncedHandleInputChange,
+    jobDescription,
+    inTailorMode
   } = useResumeBuilder();
 
   const experienceArr = getValues("experience");
@@ -53,12 +45,14 @@ const WorkingExperience = () => {
   const [editContent, setEditContent] = useState([]);
   const [content, setContent] = useState("");
   const [userText, setUserText] = useState(content);
-  const [openModal, setOpenModal] = useState(false);
+  const [openModal, setOpenModal] = useState(false); /* this state actually represents the popover with the generated ai suggestions */
   const [currentIndex, setCurrentIndex] = useState(
     experienceArr.length != 0 ? experienceArr.length - 1 : experienceArr.length
   );
   const [error, setError] = useState(false);
   const isMobile = useIsMobile();
+  const [generating, setGenerating] = useState(false);
+  const [AiSuggestions, setAiSuggestions] = useState([]);
 
   const handleContentChange = (newContent) => {
     setError(false);
@@ -75,6 +69,7 @@ const WorkingExperience = () => {
     }));
     setValue(`experience.${currentIndex}.achievements`, achievements);
   };
+
   const debouncedHandleContentChange = debounce(handleContentChange, 300);
 
   const handleAddExperience = () => {
@@ -82,8 +77,8 @@ const WorkingExperience = () => {
     const newExperience = {
       jobTitle: "",
       location: "",
-      startDate: "dd/mm/yyyy",
-      endDate: "dd/mm/yyyy",
+      startDate: "",
+      endDate: "",
       achievements: [{ text: "", html: "" }],
     };
 
@@ -134,10 +129,16 @@ const WorkingExperience = () => {
     setValue(`experience.${index}.startDate`, selectedExperience.startDate);
     setValue(`experience.${index}.endDate`, selectedExperience.endDate);
     setEditContent(editContent);
-    setExperienceCards((prev) => prev.filter((_, idx) => idx !== index));
+    setExperienceCards([]); /* Let only the currently edited card show */
     setexperienceDialog(true);
     setSubmitBtn(true);
+    setAiSuggestions([]);
+    setOpenModal(false)
   };
+
+
+  console.log("openModal: ", openModal)
+  console.log("aiSuggestions: ", AiSuggestions)
 
   const handleRemoveCard = (indexToRemove) => {
   console.log("Remove called....");
@@ -162,9 +163,46 @@ const WorkingExperience = () => {
       setExperienceCards(updatedExperience);
       setexperienceDialog(false);
       setSubmitBtn(false);
+      setOpenModal(false)
+      setAiSuggestions([]);
       setCurrentIndex(null);
     }
   };
+
+  console.log("content: ", content)
+
+  const handleAiSuggestions = async () => {
+  try {
+    setGenerating(true);
+
+    // Combine all 'text' fields into a single string with line breaks
+    const combinedText = editContent.map(item => item.text).join('\n');
+
+    console.log("COMBINED TEXT: ", combinedText)
+
+    const jobTitle = experienceArr[currentIndex].jobTitle;
+
+    if(!jobTitle) {
+      toast("Please enter a job title");
+      return;
+    }
+
+    const payload = {
+      description: inTailorMode ? jobDescription : "",
+      userText: content,
+      jobTitle
+    };
+
+    const response = await generateExperience(payload);
+    setAiSuggestions(response.data)
+    console.log("generatedExperiences: ", response);
+  } catch (error) {
+    console.error("Error generating AI suggestions:", error);
+    // Handle additional error logging or UI updates here if needed
+  } finally {
+    setGenerating(false); // Ensure the generating state is reset
+  }
+};
 
   return (
     <div className="flex flex-col gap-3">
@@ -217,7 +255,9 @@ const WorkingExperience = () => {
               })}
             />
             {errors?.experience?.[currentIndex]?.jobTitle && (
-              <p className="text-red-500 text-xs mt-1">This is required</p>
+              <p className="text-red-500 text-xs mt-1">
+                {errors.experience[currentIndex].jobTitle.message}
+              </p>
             )}
           </div>
           <div>
@@ -272,6 +312,8 @@ const WorkingExperience = () => {
               AiSuggestions={AiSuggestions}
               userText={userText}
               editContent={editContent}
+              selectableSuggestions="multiple"
+              section="experience"
             />
             {error && (
               <p className="text-red-500 text-xs mt-1">This is required</p>
@@ -279,13 +321,18 @@ const WorkingExperience = () => {
           </div>
           {(isMobile || openModal) && (
             <TipsAndGenerate
-              setUserText={setUserText}
-              content={content}
+              loading={generating}
               setOpenModal={setOpenModal}
+              action={handleAiSuggestions}
             />
           )}
 
-          <AddSectionBtn onClick={onSubmit} submitBtn={submitBtn} formBtn submitText={"add experience"} />
+          <AddSectionBtn
+            onClick={onSubmit}
+            submitBtn={submitBtn}
+            formBtn
+            submitText={"Add experience"}
+          />
         </form>
       )}
       <AddSectionBtn onClick={handleAddExperience} submitBtn={submitBtn} />
