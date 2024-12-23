@@ -199,12 +199,8 @@ canvas.react-pdf__Page__canvas {
   transform-origin: center;
   transition: transform 0.3s ease;
 }
-@media (max-width: 1200px) {
-  .scalable-container > div {
-    transform: scale(0.8);
-  }
-}
-@media (max-width: 1000px) {
+
+@media (max-width: 1300px) {
   .scalable-container > div {
     transform: scale(0.9);
   }

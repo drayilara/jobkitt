@@ -26,6 +26,7 @@ const ScalableTemplateContainer = ({ children }) => {
     sm: 0,
     md: 0,
     lg: 0,
+    xlg: 0,
   });
 
   useEffect(() => {
@@ -37,6 +38,7 @@ const ScalableTemplateContainer = ({ children }) => {
           sm: originalHeight * 0.4 + 95,
           md: originalHeight * 0.5 + 95,
           lg: originalHeight * 0.9 + 95,
+          xlg: originalHeight * 0.9 + 120,
         });
       }
     }, 200);
@@ -52,7 +54,7 @@ const ScalableTemplateContainer = ({ children }) => {
     <div className={`scalable-container ${fontClass} ${lineHeightClass}`}>
       <div
         ref={resumeContentRef}
-        className="shadow-[0px_4px_12px_0px_rgba(0,0,0,0.1)]  rounded-[6px] mt-[50px] max-[1200px]:mt-0"
+        className="shadow-[0px_4px_12px_0px_rgba(0,0,0,0.1)]  rounded-[6px] mt-[50px] max-[1300px]:mt-0"
       >
         {children}
       </div>
@@ -85,9 +87,9 @@ const ScalableTemplateContainer = ({ children }) => {
         }
         @media (min-width: 1000px) {
           .scalable-container {
-            height:92%;
+              height: ${scaledHeight.xlg}px;
           }
-        @media (min-width: 1200px) {
+        @media (min-width: 1300px) {
           .scalable-container {
             height: 100%;
           }
