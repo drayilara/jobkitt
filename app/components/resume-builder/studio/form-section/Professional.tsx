@@ -91,7 +91,11 @@ const ProfessionalSummary = () => {
       };
 
       const summary = await professionalSummarySuggestionRequest(payload);
-      console.log({summary})
+      console.log({ summary })
+      if(!summary.data) {
+          toast("Please input sufficient information, or consider adding adding more experience and a professional summary");
+          return;
+      }
       setOpenModal(true);
       setAiSuggestions(summary.data);
     } catch (error) {
