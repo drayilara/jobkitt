@@ -68,6 +68,10 @@ const AiGeneratedSkills = () => {
       };
 
       const skills = await skillsSuggestionRequest(payload);
+      if(!skills.data) {
+          toast("Insufficient information, please consider adding more work experience");
+          return;
+      }
       setAiSuggestions(skills.data)
       console.log({ skills });
     } catch (error) {
