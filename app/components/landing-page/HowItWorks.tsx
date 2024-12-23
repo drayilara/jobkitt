@@ -1,6 +1,8 @@
 import Button from "@/app/components/shared/Button";
+import usePushToAuth from "@/app/lib/push-to-auth";
 
 function HowItWorks() {
+  const pushToSignUp = usePushToAuth("sign-up");
   return (
     <section className="px-[20px] py-[120px] text-jkitt-dark-500 bg-jkitt-50">
       <div className="w-full flex justify-center items-center flex-col gap-[8px]">
@@ -31,7 +33,7 @@ function HowItWorks() {
           </div>
 
           <div className="mt-[40px]">
-            <Button type="button" colorScheme="primary">
+            <Button type="button" colorScheme="primary" onClick={pushToSignUp}>
               Get started
             </Button>
           </div>
@@ -62,7 +64,7 @@ function HowItWorks() {
           </div>
 
           <div className="mt-[40px]">
-            <Button type="button" colorScheme="primary">
+            <Button type="button" colorScheme="primary" onClick={pushToSignUp}>
               Get started
             </Button>
           </div>
@@ -86,7 +88,7 @@ function HowItWorks() {
           </div>
 
           <div className="mt-[40px]">
-            <Button type="button" colorScheme="primary">
+            <Button type="button" colorScheme="primary" onClick={pushToSignUp}>
               Get started
             </Button>
           </div>

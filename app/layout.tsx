@@ -24,13 +24,14 @@ const figtree = Figtree({
 
 const pagesThatDoNotShareGlobalLayout = [
   "/",
-  "/auth",
+  "/auth/sign-in",
+  "auth/sign-up",
   "/verify-authentication",
   "/onboarding",
   "/resume-builder/studio",
 ];
 
-const protectedPages = ["/settings", "/boards"];
+const protectedPages = ["/resume-builder/dashboard", "/resume-builder/studio"];
 
 export default function RootLayout({
   children,
@@ -42,6 +43,9 @@ export default function RootLayout({
   const path = usePathname();
 
   const isProtected = protectedPages.includes(path);
+
+  console.log("isProtected: ", isProtected);
+  console.log("user: ", user)
 
   if (!loading && !user && isProtected) {
     navigateTo("/sign-in");

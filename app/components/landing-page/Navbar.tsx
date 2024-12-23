@@ -12,6 +12,7 @@ import {
 import { Bars3Icon, BellIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import Button from "@/app/components/shared/Button"
 import Link from 'next/link'
+import usePushToAuth from "@/app/lib/push-to-auth";
 
 const navigation = [
   { name: "Home", href: "#"},
@@ -26,6 +27,9 @@ function classNames(...classes) {
 }
 
 export default function Navbar({handleNavChange, current}) {
+  const pushToSignUp = usePushToAuth("sign-up");
+  const pushToSignIn = usePushToAuth("sign-in");
+
   return (
     <Disclosure as="nav" className="bg-jkitt-neutral-50">
       <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-[120px] md:max-w-full"> {/* this would wrap all other container to align with the navbar */}
@@ -77,10 +81,10 @@ export default function Navbar({handleNavChange, current}) {
 
           {/* Buttons area - web */}
           <div className="absolute inset-y-0 right-0 flex items-center gap-[12px] pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-            <Button type="button" colorScheme="light">
+            <Button type="button" colorScheme="light" onClick={pushToSignIn}>
               Login
             </Button>
-            <Button type="button" colorScheme="primary">
+            <Button type="button" colorScheme="primary" onClick={pushToSignUp}>
               Create my resume
             </Button>
           </div>
