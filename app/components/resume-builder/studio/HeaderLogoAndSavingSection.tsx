@@ -2,10 +2,37 @@
 
 import useIsMobile from "@/app/hooks/useIsMobile";
 import useIsXs from "@/app/hooks/useIsXs";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import { useState, useRef } from "react";
 
 const HeaderLogoAndSavingSection = () => {
   const isMobile = useIsMobile();
   const isXs = useIsXs();
+  const { setResumeName, resumeName } = useResumeBuilder();
+
+  const [isEditing, setIsEditing] = useState(false);
+  const inputRef = useRef(null);
+
+  const handleEditClick = () => {
+    setIsEditing(true);
+    // Optional: Focus the input when editing begins
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  };
+
+  const handleInputChange = (e) => {
+    setResumeName(e.target.value);
+    setIsEditing(false);
+  };
+
+  const handleKeyDown = (e) => {
+    // If in editing mode and user presses backspace on empty input
+    if (isEditing && e.key === "Backspace") {
+      // Reset the resume name (empty)
+      setResumeName("");
+    }
+  };
 
   return (
     <div
@@ -38,13 +65,19 @@ const HeaderLogoAndSavingSection = () => {
         <span>/</span>
         <div className="flex items-center">
           <input
+            ref={inputRef}
             type="text"
+            value={resumeName}
+            onChange={handleInputChange}
+            onKeyDown={handleKeyDown}
             placeholder="Untitled"
             className={`placeholder:font-[500] placeholder:text-[14px] max-xsm:px-0 max-xsm:w-[75px] placeholder:text-jkitt-dark-200 focus:outline-none focus:ring-0 focus:border-none border-none w-[100px] ${
               isMobile ? "bg-jkitt-neutral-200" : "bg-jkitt-neutral-50"
-            }`}
+            } ${isEditing ? "bg-purple-200" : ""}`}
           />
-          <EditIcon />
+          <div onClick={handleEditClick} className="cursor-pointer">
+            <EditIcon />
+          </div>
         </div>
       </div>
 

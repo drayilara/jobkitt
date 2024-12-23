@@ -39,7 +39,6 @@ const FormSectionWrapper = ({ setShowPreview = null }) => {
 
   const values = watch();
 
-  console.log("allValues: ", values);
   return (
     <section
       className={`flex flex-col gap-[27px] w-full ${isMobile ? "mb-10" : ""}`}

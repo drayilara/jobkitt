@@ -73,31 +73,29 @@ export const AiPopulatedState = ({
   setContent,
   setEditorContent,
   AiSuggestions,
-  selectMultiple,
+  selectableSuggestions,
 }) => {
-  // State to track selected items
-  const [selectedItems, setSelectedItems] = useState<string[]>([]);
+  // For multi-selections, store array of { text: string }
+  const [selectedItems, setSelectedItems] = useState([{text: ""}]);
 
-  const handleSelectOne = (text: string) => {
-    setContent(text);
-    setEditorContent(text);
-  };
+  // Single function to handle both single & multiple selections
+  const handleSelect = (suggestion) => {
+  const alreadySelected = selectedItems.some((item) => item.text === suggestion);
 
-  const handleSelectMultiple = (text: string) => {
-    // Avoid duplicate selections
-    if (!selectedItems.includes(text)) {
-      const updatedItems = [...selectedItems, text];
-      setSelectedItems(updatedItems);
+  if (!alreadySelected) {
+    const updatedItems =
+      selectableSuggestions === "single"
+        ? [{ text: suggestion }] // Replace with a single selection
+        : [...selectedItems, { text: suggestion }]; // Add to multiple selections
 
-      // Update the text area content dynamically
-      const combinedText = updatedItems.join("\n\n"); // Add line breaks between achievements
-      setContent(combinedText);
-      setEditorContent(combinedText);
-    }
-  };
+    setSelectedItems(updatedItems);
+    setEditorContent(updatedItems);
+  }
+};
+
 
   return (
-    <div className="px-6 max-xsm:px-4 py-4 max-w-[445px] max-[1000px]:max-w-full w-full bg-jkitt-neutral-200 rounded-xl border-jkitt-neutral-700 border h-[343px]">
+    <div className="px-6 max-xsm:px-4 py-4 min-w-[500px] max-w-[500px] max-[1000px]:max-w-full w-full bg-jkitt-neutral-200 rounded-xl border-jkitt-neutral-700 border h-[343px]">
       <div className="flex justify-between">
         <div className="flex flex-col leading-[150%] text-[10px] gap-1">
           <span className="text-jkitt-dark-500">AI Suggestions</span>
@@ -113,30 +111,26 @@ export const AiPopulatedState = ({
           <GreyCancelIcon />
         </span>
       </div>
+
       <div className="mt-4 flex flex-col gap-4 overflow-y-scroll sidebar_scrollbar max-h-[258px] pr-[9.5px]">
-        {AiSuggestions.map((suggestions, idx: number) => (
+        {AiSuggestions.map((suggestion, idx) => (
           <div
             className="bg-white py-4 px-2 rounded-lg text-left w-full"
             key={idx}
           >
             <p className="text-xs leading-[18px] text-jkitt-dark-200 mb-4">
-              {suggestions.text}
+              {suggestion.experience || suggestion.summary}
             </p>
             <div className="flex justify-between text-xs">
               <div className="text-white flex justify-center items-center font-medium bg-[#0dc27b] px-1.5 py-0.5 gap-1 rounded-md">
-                <span className="font-semibold">{suggestions.match}</span>
-                Match
+                <span className="font-semibold">{suggestion.score}% match</span>
               </div>
               <button
                 className="px-1.5 py-0.5 rounded-md border border-[#6b41f6] text-[#6b41f6] font-semibold"
                 type="button"
-                onClick={() => {
-                  selectMultiple
-                    ? handleSelectMultiple(suggestions.text)
-                    : handleSelectOne(suggestions.text);
-                }}
+                onClick={() => handleSelect(suggestion.experience || suggestion.summary)}
               >
-                I prefer this
+                Select
               </button>
             </div>
           </div>

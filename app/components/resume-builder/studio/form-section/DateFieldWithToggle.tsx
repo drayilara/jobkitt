@@ -21,7 +21,7 @@ const DateFieldWithToggle = ({
         endDate
           ? `${fieldNameAndIndex}.endDate`
           : `${fieldNameAndIndex}.graduationDate`,
-        newActive ? "present" : "dd/mm/yyyy"
+        newActive ? "present" : ""
       );
       return newActive;
     });
@@ -70,7 +70,7 @@ const DateFieldWithToggle = ({
               type="text"
               className={`py-[8px] px-[12px] border-none bg-jkitt-neutral-200 w-full text-xs font-[500] leading-[19.6px] text-jkitt-dark-100 rounded-[12px] cursor-pointer outline-none focus:outline-none focus:ring-0 focus:border-none `}
               readOnly
-              value={"dd/mm/yyyy"}
+              value={""}
             />
           </div>
         )}

@@ -27,7 +27,6 @@ const ResumeStudio = () => {
   };
 
   return (
-    <ResumeBuilderProvider>
       <StudioWrapper>
         <Header />
         {isMobile && <MobileFormPreviewAndTemplateWrapper />}
@@ -52,7 +51,6 @@ const ResumeStudio = () => {
           </FormPreviewAndTemplateWrapper>
         )}
       </StudioWrapper>
-    </ResumeBuilderProvider>
   );
 };
 

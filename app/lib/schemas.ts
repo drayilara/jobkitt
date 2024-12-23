@@ -44,10 +44,10 @@ const skillsSchema = z.array(z.string()).nullable()
 const projectSchema = z.object({
   projectTitle: z.string().nullable(),
   toolsUsed: z.string().nullable(),
-  projectStartDate: z.string().nullable(),
-  projectEndDate: z.string().nullable(),
+  startDate: z.string().nullable(),
+  endDate: z.string().nullable(),
   url: z.string().nullable(),
-  projectDescription: z.string().nullable(), // Return a single string
+  projectDescription: z.string().nullable(), 
 });
 
 const courseSchema = z.object({
@@ -58,8 +58,9 @@ const courseSchema = z.object({
 });
 
 const referenceSchema = z.object({
-  refName: z.string().nullable(),
+  name: z.string().nullable(),
   relationship: z.string().nullable(),
+  title: z.string().nullable(),
   company: z.string().nullable(),
   email: z.string().nullable(),
   phone: z.string().nullable(),

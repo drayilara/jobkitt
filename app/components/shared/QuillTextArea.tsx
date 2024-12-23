@@ -12,13 +12,14 @@ const QuillTextArea = ({
   label,
   aiButton = true,
   setOpenModal = null,
-  experienceArrCheck = false,
+  generatedSuggestions = [],
   openModal = null,
   description = null,
   AiSuggestions = [],
   userText = null,
-  editContent = "",
-  selectMultiple = true,
+  editContent = [],
+  selectableSuggestions,
+  section
 }) => {
   const isClient = useIsClient(); // Use the isClient context
   const editorRef = useRef(null); // Reference to the DOM container for the editor
@@ -65,17 +66,19 @@ const QuillTextArea = ({
   }, [isClient, onContentChange, placeholder]); // Dependencies ensure this runs only once
 
   // Function to set the content of the editor
-  const setContent = (text) => {
+  // Function to set the content of the editor
+  const setContent = (achievements) => {
     if (isClient && quillInstance.current) {
-      quillInstance.current.setContents([{ insert: text }]); // Replace the editor content with the given text
+      const content = achievements.map((ach) => ach.text).join("\n\n"); // Join achievements with line breaks
+      quillInstance.current.setContents([{ insert: content }]); // Replace the editor content
     }
   };
 
   useEffect(() => {
     // Update Quill content when editContent changes
-    if (isClient && quillInstance.current && editContent.length > 4) {
-      const plainText = stripHTMLTags(editContent); // Remove HTML tags
-      quillInstance.current.setContents([{ insert: plainText }]); // Set plain text
+    if (isClient && quillInstance.current && Array.isArray(editContent)) {
+      const content = editContent.map((ach) => stripHTMLTags(ach.text)).join("\n\n"); // Remove HTML tags and join with line breaks
+      quillInstance.current.setContents([{ insert: content }]); // Set content in the editor
     }
   }, [editContent, isClient]);
 
@@ -98,11 +101,10 @@ const QuillTextArea = ({
             setOpenModal={setOpenModal}
             openModal={openModal}
             AiSuggestions={AiSuggestions}
-            experienceArrCheck={experienceArrCheck}
             userText={userText}
-            setContent={onContentChange}
             setEditorContent={setContent}
-            selectMultiple={selectMultiple}
+            selectableSuggestions={selectableSuggestions}
+            section={section}
           />
         )}
       </div>
