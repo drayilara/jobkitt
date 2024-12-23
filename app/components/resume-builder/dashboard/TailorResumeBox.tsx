@@ -4,7 +4,7 @@ import Button from "../../shared/Button";
 import {useState} from "react";
 import {useResumeBuilder} from "@/app/context/ResumeBuilderContext";
 
-const TailorResumeBox = ({activeMode, creatingResume, handleCreateResume}) => {
+const TailorResumeBox = ({loading, action, buttonText="Go to studio"}) => {
   const {jobDescription, setJobDescription} = useResumeBuilder();
   return (
     <section className="w-full mt-[66px] px-[52px] max-sm:px-5 max-xsm:px-3 lg:min-w-[962px]">
@@ -17,7 +17,7 @@ const TailorResumeBox = ({activeMode, creatingResume, handleCreateResume}) => {
         most relevant skills and <br className="max-sm:hidden" />
         experiences.
       </p>
-      <form onSubmit={handleCreateResume} className="mt-[42px]">
+      <form onSubmit={action} className="mt-[42px]">
         <section className="flex justify-between w-full">
           <div className="flex  flex-col w-full">
             <label className="font-semibold text-xs leading-[18px] text-jkitt-dark-500">
@@ -44,10 +44,10 @@ const TailorResumeBox = ({activeMode, creatingResume, handleCreateResume}) => {
           <Button
             type="submit"
             colorScheme={"primary"}
-            disabled={creatingResume}
-            loading={creatingResume}
+            disabled={loading}
+            loading={loading}
           >
-            Go to studio
+            {buttonText}
           </Button>
         </div>
       </form>

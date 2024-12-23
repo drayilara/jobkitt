@@ -2,9 +2,6 @@ import SectionBadge from "@/app/components/resume-builder/studio/SectionBadge";
 const FormPaneWrapper = ({ children }) => {
   return (
     <div className="flex flex-col px-[32px] py-[24px] bg-jkitt-neutral-50 rounded-2xl max-h-full overflow-scroll shadow-md sidebar_scrollbar">
-      <div className="mb-[24px] p-0 mt-0">
-        <SectionBadge label="Editing" icon={EditIcon} />
-      </div>
       {children}
     </div>
   );

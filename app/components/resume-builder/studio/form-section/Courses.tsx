@@ -24,7 +24,7 @@ const Courses = () => {
       courseName: "",
       instituition: "",
       certificateURL: "",
-      completionDate: "dd/mm/yyyy",
+      completionDate: "",
     };
 
     const updatedCourse = [...courseArr, newCourse];
@@ -40,7 +40,7 @@ const Courses = () => {
     // Pre-fill form fields with safe fallbacks
     setValue(`courses.${index}.courseName`, selectedCourse.courseName || "");
     setValue(`courses.${index}.instituition`, selectedCourse.instituition || "");
-    setValue(`courses.${index}.completionDate`, selectedCourse.completionDate || "dd/mm/yyyy");
+    setValue(`courses.${index}.completionDate`, selectedCourse.completionDate);
     setValue(`courses.${index}.certificateURL`, selectedCourse.certificateURL || "");
 
     // Remove the old card and open form in edit mode
@@ -73,6 +73,8 @@ const Courses = () => {
     const hasTruthyField = defaultCourses.some((course) =>
       Object.values(course).some((value) => !!value)
     );
+
+    console.log("Course has truthy field: ", hasTruthyField)
 
     if (hasTruthyField) {
       setCourseCards(defaultCourses);

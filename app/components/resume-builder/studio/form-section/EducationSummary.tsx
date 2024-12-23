@@ -95,8 +95,8 @@ const EducationSummary = () => {
     const newSummary = {
       institution: "",
       fieldOfStudy: "",
-      startDate: "dd/mm/yyyy",
-      graduationDate: "dd/mm/yyyy",
+      startDate: "",
+      graduationDate: "",
       degree: "",
       grade: "",
       achievements: [{ text: "", html: "" }],
@@ -131,7 +131,7 @@ const EducationSummary = () => {
     setValue(`education.${index}.grade`, selectedSummary.grade);
 
     setEditContent(editContent);
-    setSummaryCards((prev) => prev.filter((_, idx) => idx !== index));
+    setSummaryCards([]);
     setShowForm(true);
     setSubmitBtn(true);
   };
@@ -183,6 +183,8 @@ const EducationSummary = () => {
     }
   }, []); // Runs only on initial mount
 
+  console.log("Summary", educationArr)
+
   return (
     <section className="w-full flex flex-col gap-3">
       {educationArr.length === 0 && (
@@ -195,13 +197,13 @@ const EducationSummary = () => {
           key={index}
           handleRemoveCard={() => handleRemoveCard(index)}
           mainText={summaryCards[index].fieldOfStudy}
-          subText={`${summaryCards[index].institution} ・ ${summaryCards[index].grade} CGPA ・ ${summaryCards[index].degree}`}
+          subText={`${summaryCards[index].institutionName} ・ ${summaryCards[index].grade} CGPA ・ ${summaryCards[index].degree}`}
           range={`${
-            summaryCards[index].startDate !== "dd/mm/yyyy"
+            summaryCards[index].startDate
               ? summaryCards[index].startDate
               : ""
           } — ${
-            summaryCards[index].graduationDate !== "dd/mm/yyyy"
+            summaryCards[index].graduationDate
               ? summaryCards[index].graduationDate
               : ""
           }`}
@@ -217,12 +219,12 @@ const EducationSummary = () => {
           <div>
             <InputField
               label={"Institution Name"}
-              name={"institution"}
+              name={"institutionName"}
               type={"text"}
               labelWeight="font-semibold"
               place_holder={"e.g. Caltech.."}
               smallPlaceHolder
-              register={register(`education.${currentIndex}.institution`, {
+              register={register(`education.${currentIndex}.institutionName`, {
                 required: true,
               })}
             />
@@ -309,16 +311,9 @@ const EducationSummary = () => {
               AiSuggestions={AiSuggestions}
               userText={userText}
               editContent={editContent}
+              section="education"
             />
           </div>
-          {(isMobile || openModal) && (
-            <TipsAndGenerate
-              setUserText={setUserText}
-              content={content}
-              textCta="Here are some examples of excellent educational summaries"
-              setOpenModal={setOpenModal}
-            />
-          )}
           <AddSectionBtn
             onClick={onSubmit}
             submitBtn={submitBtn}

@@ -11,7 +11,7 @@ const EducationalSummary = () => {
   return (
     <div className="border-r border-jkitt-dark-50 space-y-[12px]">
       {renderIfNotEmpty(
-        educationData[0]?.institution,
+        educationData[0]?.institutionName,
         <h2
           className=" font-[600] text-jkitt-dark-500"
           style={{
@@ -32,15 +32,15 @@ const EducationalSummary = () => {
         >
           <div className="space-y-[4px]">
             {renderIfNotEmpty(
-              educationData[index]?.startDate,
+              edu.startDate || edu.graduationDate,
               <p>
                 {edu.startDate} - {edu.graduationDate}
               </p>
             )}
             <p>
-              {edu.degree} {edu.fieldOfStudy}
+              {edu.degree} | {edu.fieldOfStudy}
             </p>
-            <p>{edu.institution}</p>
+            <p>{edu.institutionName}</p>
             <p>{edu.grade}</p>
           </div>
           {renderIfNotEmpty(
