@@ -46,10 +46,10 @@ const Project = () => {
 
   const handleAddProject = () => {
     const newProject = {
-      title: "",
-      tools: "",
-      startDate: "dd-mm-yyyy",
-      endDate: "dd-mm-yyyy",
+      projectTitle: "",
+      toolsUsed: "",
+      startDate: "",
+      endDate: "",
       url: "",
       description: {
         text: "",
@@ -70,10 +70,10 @@ const Project = () => {
     setCurrentIndex(index);
 
     // Pre-fill form fields safely, handling undefined values
-    setValue(`projects.${index}.title`, selectedProject.title || "");
-    setValue(`projects.${index}.tools`, selectedProject.tools || "");
-    setValue(`projects.${index}.startDate`, selectedProject.startDate || "dd-mm-yyyy");
-    setValue(`projects.${index}.endDate`, selectedProject.endDate || "dd-mm-yyyy");
+    setValue(`projects.${index}.projectTitle`, selectedProject.projectTitle || "");
+    setValue(`projects.${index}.toolsUsed`, selectedProject.toolsUsed || "");
+    setValue(`projects.${index}.startDate`, selectedProject.startDate);
+    setValue(`projects.${index}.endDate`, selectedProject.endDate);
     setValue(`projects.${index}.url`, selectedProject.url || "");
 
     // Safely handle description field
@@ -82,7 +82,7 @@ const Project = () => {
     setContent(descHtml);
 
     // Remove the old card and re-open form in edit mode
-    setProjectCards((prev) => prev.filter((_, idx) => idx !== index));
+    setProjectCards([]);
     setShowForm(true);
     setSubmitBtn(true);
   };
@@ -139,8 +139,8 @@ const Project = () => {
         <FieldPreview
           key={index}
           handleRemoveCard={() => handleRemoveCard(index)}
-          mainText={project.title || ""}
-          subText={`${project.tools || ""} ・ ${project.url || ""} `}
+          mainText={project.projectTitle || ""}
+          subText={`${project.toolsUsed || ""} ・ ${project.url || ""} `}
           range={`${
             project.startDate && project.startDate !== "dd-mm-yyyy"
               ? project.startDate
@@ -163,12 +163,12 @@ const Project = () => {
           <div>
             <InputField
               label={"Project Title"}
-              name={"title"}
+              name={"projectTitle"}
               type={"text"}
               labelWeight="font-semibold"
               place_holder={"Project..."}
               smallPlaceHolder
-              register={register(`projects.${currentIndex}.title`)}
+              register={register(`projects.${currentIndex}.projectTitle`)}
             />
           </div>
           <div className="relative">
@@ -183,12 +183,12 @@ const Project = () => {
           <div className="flex gap-3">
             <InputField
               label={"Tools Used"}
-              name={"tools"}
+              name={"toolsUsed"}
               type={"text"}
               labelWeight="font-semibold"
               place_holder={"e.g. Figma"}
               smallPlaceHolder
-              register={register(`projects.${currentIndex}.tools`)}
+              register={register(`projects.${currentIndex}.toolsUsed`)}
             />
             <InputField
               label={"URL"}

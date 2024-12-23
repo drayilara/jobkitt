@@ -1,10 +1,7 @@
-import { useState } from "react";
-import { DayPicker } from "react-day-picker";
-import "react-day-picker/dist/style.css";
-import { format } from "date-fns";
-import { UseFormRegisterReturn } from "react-hook-form";
+"use client"
+import {useState} from "react";
 
-const CustomDatePicker = ({
+const CustomMonthYearPicker = ({
   register,
   label,
   left,
@@ -21,7 +18,8 @@ const CustomDatePicker = ({
 }) => {
   const [selected, setSelected] = useState<Date | undefined>();
   const [isPickerOpen, setIsPickerOpen] = useState(false);
-  const [month, setMonth] = useState(new Date()); // Track the current month
+  const [month, setMonth] = useState<string | number>("Month"); // Default Month
+  const [year, setYear] = useState<string | number>("Year"); // Default Year
   const [isYearDropdownOpen, setIsYearDropdownOpen] = useState(false);
   const [isMonthDropdownOpen, setIsMonthDropdownOpen] = useState(false);
 
@@ -43,8 +41,12 @@ const CustomDatePicker = ({
         type="text"
         className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-xs font-[500] leading-[19.6px] text-[#928E9E] placeholder:text-[#928E9E] rounded-[12px] cursor-pointer `}
         readOnly
-        placeholder="dd/mm/yyyy"
-        value={selected ? format(selected, "dd/MM/yyyy") : "dd/mm/yyyy"}
+        placeholder="MM/YYYY"
+        value={
+          selected
+            ? `${month}, ${year}`
+            : "MM/YYYY"
+        }
         onClick={() => {
           setIsPickerOpen(!isPickerOpen);
         }}
@@ -56,31 +58,35 @@ const CustomDatePicker = ({
         <div
           className={`absolute ${
             left ? "left-0" : "right-0"
-          } mt-2 bg-white shadow-[0_3px_10px_rgb(0,0,0,0.2)] rounded-lg z-10 p-1`}
+          } mt-2 bg-white shadow-[0_3px_10px_rgb(0,0,0,0.2)] rounded-lg z-10`}
+          style={{
+            width: "100%", // Matches the input field's width
+            minHeight: "50px", // Ensures sufficient height
+          }}
         >
           {/* Year and Month Custom Dropdowns */}
-          <div className="flex justify-between items-center p-2">
+          <div className="flex justify-between items-center px-4 py-2">
             {/* Year Dropdown */}
-            <div className="relative">
+            <div className="relative w-1/2">
               <button
                 type="button"
-                className="border border-gray-300 rounded-md px-2 py-1 text-xs"
+                className="border border-gray-300 rounded-md px-2 py-1 text-xs w-full text-center"
                 onClick={() => setIsYearDropdownOpen((prevState) => !prevState)}
               >
-                {month.getFullYear()}
+                {year}
               </button>
               {isYearDropdownOpen && (
-                <div className="absolute bg-white shadow-lg rounded-md max-h-[150px] mt-2 overflow-y-auto z-20 sidebar_scrollbar">
-                  {years.map((year) => (
+                <div className="absolute bg-white shadow-lg rounded-md max-h-[150px] mt-2 overflow-y-auto z-20 w-full">
+                  {years.map((yearOption) => (
                     <div
-                      key={year}
+                      key={yearOption}
                       className="text-xs text-gray-400 hover:text-gray-600 hover:bg-jkitt-neutral-300 rounded-[8px] p-[12px] cursor-pointer"
                       onClick={() => {
-                        setMonth(new Date(year, month.getMonth()));
+                        setYear(yearOption);
                         setIsYearDropdownOpen(false);
                       }}
                     >
-                      {year}
+                      {yearOption}
                     </div>
                   ))}
                 </div>
@@ -88,31 +94,33 @@ const CustomDatePicker = ({
             </div>
 
             {/* Month Dropdown */}
-            <div className="relative">
+            <div className="relative w-1/2">
               <button
-                className="border border-gray-300 rounded-md px-2 py-1 text-xs"
+                className="border border-gray-300 rounded-md px-2 py-1 text-xs w-full text-center"
                 type="button"
                 onClick={() =>
                   setIsMonthDropdownOpen((prevState) => !prevState)
                 }
               >
-                {new Date(0, month.getMonth()).toLocaleString("default", {
-                  month: "long",
-                })}
+                {month}
               </button>
               {isMonthDropdownOpen && (
-                <div className="absolute bg-white shadow-lg rounded-md max-h-[150px] mt-2 overflow-y-auto z-20 sidebar_scrollbar">
+                <div className="absolute bg-white shadow-lg rounded-md max-h-[150px] mt-2 overflow-y-auto z-20 w-full">
                   {Array.from({ length: 12 }, (_, i) => i).map((monthIndex) => (
                     <div
                       key={monthIndex}
                       className="text-xs text-gray-400 hover:text-gray-600 hover:bg-jkitt-neutral-300 rounded-[8px] p-[12px] cursor-pointer"
                       onClick={() => {
-                        setMonth(new Date(month.getFullYear(), monthIndex));
+                        setMonth(
+                          new Date(0, monthIndex).toLocaleString("default", {
+                            month: "short",
+                          })
+                        );
                         setIsMonthDropdownOpen(false);
                       }}
                     >
                       {new Date(0, monthIndex).toLocaleString("default", {
-                        month: "long",
+                        month: "short",
                       })}
                     </div>
                   ))}
@@ -121,31 +129,28 @@ const CustomDatePicker = ({
             </div>
           </div>
 
-          {/* DayPicker */}
-          <DayPicker
-            mode="single"
-            selected={selected}
-            onSelect={(date) => {
-              if (date) {
-                setSelected(date); // Update the selected state
-                setValue(name, format(date, "dd/MM/yyyy")); // Use the `date` directly
+          {/* Confirm Selection */}
+          <div className="p-2 flex justify-center">
+            <button
+              className="bg-purple-600 text-white px-3 py-1 rounded-md text-xs w-full bg-jkitt-purple-600"
+              type="button"
+              onClick={() => {
+                if (month === "Month" || year === "Year") {
+                  return; // Prevent confirmation if defaults are not changed
+                }
+                const selectedDate = `${month} / ${year}`;
+                setSelected(new Date(year as number, new Date().getMonth())); // For internal state
+                setValue(name, selectedDate); // Set the value in the form
                 setIsPickerOpen(false); // Close the picker
-              }
-            }}
-            month={month} // Controlled month
-            onMonthChange={(newMonth) => setMonth(newMonth)}
-            modifiersClassNames={{
-              today: " text-jkitt-purple-500 font-bold", // Customize today’s date
-            }}
-            styles={{
-              caption: { textAlign: "center", fontWeight: "bold" },
-              day: { margin: "0 " },
-            }}
-          />
+              }}
+            >
+              Confirm
+            </button>
+          </div>
         </div>
       )}
     </div>
   );
 };
 
-export default CustomDatePicker;
+export default CustomMonthYearPicker;

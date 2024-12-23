@@ -23,6 +23,8 @@ export const ResumeBuilderProvider = ({ children }) => {
     fontSize: 14,
     variant: "Classic Original",
   });
+  const [resumeName, setResumeName] = useState("");
+  const [syncing, setSyncing] = useState(false);
   const form = useForm({
     defaultValues: {
       personalInfo: {
@@ -44,7 +46,7 @@ export const ResumeBuilderProvider = ({ children }) => {
             },
           ],
         },
-      ], 
+      ],
       education: [
         {
           institutionName: "",
@@ -60,7 +62,7 @@ export const ResumeBuilderProvider = ({ children }) => {
             },
           ],
         },
-      ], 
+      ],
       professional: {
         text: "",
         html: "",
@@ -101,7 +103,7 @@ export const ResumeBuilderProvider = ({ children }) => {
           certificateURL: "",
           completionDate: "",
         },
-      ], 
+      ],
       references: [
         {
           name: "",
@@ -112,7 +114,7 @@ export const ResumeBuilderProvider = ({ children }) => {
         },
       ],
     },
-    mode: "onChange", // Track changes in real-time
+    mode: "onChange",
   });
 
   const debouncedHandleInputChange = useCallback(
@@ -145,6 +147,10 @@ export const ResumeBuilderProvider = ({ children }) => {
     setJobDescription,
     inTailorMode,
     setInTailorMode,
+    resumeName,
+    setResumeName,
+    setSyncing,
+    syncing,
   };
 
   return (
