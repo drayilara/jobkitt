@@ -95,7 +95,7 @@ export const AiPopulatedState = ({
 
 
   return (
-    <div className="px-6 max-xsm:px-4 py-4 min-w-[500px] max-w-[500px] max-[1000px]:max-w-full w-full bg-jkitt-neutral-200 rounded-xl border-jkitt-neutral-700 border h-[343px]">
+    <div className="px-6 max-xsm:px-4 py-4 min-w-[500px] max-[1300px]:min-w-full max-w-[500px] max-[1300px]:max-w-full w-full bg-jkitt-neutral-200 rounded-xl border-jkitt-neutral-700 border h-[343px]">
       <div className="flex justify-between">
         <div className="flex flex-col leading-[150%] text-[10px] gap-1">
           <span className="text-jkitt-dark-500">AI Suggestions</span>

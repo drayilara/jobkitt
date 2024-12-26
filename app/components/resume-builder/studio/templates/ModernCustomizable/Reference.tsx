@@ -1,5 +1,10 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import {
+  calculateFontSize,
+  renderHeading,
+  renderIfNotEmpty,
+  renderText,
+} from "../ModularFunc";
 
 const References = ({ config }) => {
   const {
@@ -9,8 +14,8 @@ const References = ({ config }) => {
   const references = getValues("references");
   return (
     <div className="section  ">
-      {renderIfNotEmpty(
-        references[0]?.name,
+      {renderHeading(
+        references[0],
         <h2
           className={` font-bold  ${config.heading} mb-2 tracking-wider `}
           style={{
@@ -29,11 +34,11 @@ const References = ({ config }) => {
               fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
             }}
           >
-            <p>{ref.name}</p>
-            <p>{ref.title}</p>
-            <p>{ref.company}</p>
-            <p>{ref.email}</p>
-            <p>{ref.phone}</p>
+            <p>{renderText(ref.name, "")}</p>
+            <p>{renderText(ref.title, "")}</p>
+            <p>{renderText(ref.company, "")}</p>
+            <p>{renderText(ref.email, "")}</p>
+            <p>{renderText(ref.phone, "")}</p>
           </div>
         ))}
       </div>

@@ -31,10 +31,10 @@ const HeroSection = () => {
     >
       {/* Left Content */}
       <div className="max-w-[621px]">
-        <h1 className="text-[36px] font-[600] text-jkitt-dark-500">
+        <h1 className="text-[28px] md:text-[36px] font-[600] text-jkitt-dark-500">
           Create Professional Resumes That Land Interviews in Minutes.
         </h1>
-        <p className="mt-[16px] text-[18px] font-[400] text-jkitt-dark-400">
+        <p className="mt-[16px] text-[16px] md:text-[18px] font-[400] text-jkitt-dark-400">
           Stand out from the crowd with a resume that highlights your skills,
           experience, and achievements. Fast, easy, and free!
         </p>
@@ -49,9 +49,9 @@ const HeroSection = () => {
         {/* Features */}
         <div className="mt-[80px] grid grid-cols-2 gap-[30px]">
           {features.map((feature, index) => (
-            <div key={index} className="flex items-start gap-[8px]">
+            <div key={index} className="flex items-start max-sm:items-center gap-[8px]">
               <span>{feature.icon}</span>
-              <p className="text-jkitt-dark-400 text-[18px] font-[500]">
+              <p className="text-jkitt-dark-400 text-[14px] md:text-[18px] font-[500]">
                 {feature.text}
               </p>
             </div>

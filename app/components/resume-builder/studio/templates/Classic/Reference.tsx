@@ -1,5 +1,5 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import { calculateFontSize, renderHeading, renderText } from "../ModularFunc";
 
 const ReferenceSection = () => {
   const {
@@ -9,8 +9,8 @@ const ReferenceSection = () => {
   const references = getValues("references");
   return (
     <div className="border-r border-jkitt-dark-50">
-      {renderIfNotEmpty(
-        references[0]?.name,
+      {renderHeading(
+        references[0],
         <h2
           className=" font-[600] text-jkitt-dark-500 mb-[16px]"
           style={{
@@ -28,11 +28,11 @@ const ReferenceSection = () => {
             fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
           }}
         >
-          <p>{ref.name}</p>
-          <p>{ref.title}</p>
-          <p>{ref.company}</p>
-          <p>{ref.email}</p>
-          <p>{ref.phone}</p>
+          <p>{renderText(ref.name, "")}</p>
+          <p>{renderText(ref.title, "")}</p>
+          <p>{renderText(ref.company, "")}</p>
+          <p>{renderText(ref.email, "")}</p>
+          <p>{renderText(ref.phone, "")}</p>
         </div>
       ))}
     </div>

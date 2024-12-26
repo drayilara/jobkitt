@@ -8,13 +8,13 @@ const HeroSection = () => {
         backgroundImage: "url('/assets/icons/new-cta-bg.png')"
       }}
     >
-      <div className="pt-[46px]">
-        <h1 className="font-[600] text-[48px] text-white">
+      <div className="md:pt-[46px]">
+        <h1 className="font-[600]  text-[32px] md:text-[48px]] text-white">
           Your Dream Job Starts with the{" "}
           <br />
           Perfect Resume
         </h1>
-        <p className="text-[24px] font-[600] mt-[16px] text-white">
+        <p className="text-[18px] md:text-[24px] font-[600] mt-[16px] text-white">
           Build a resume that showcases your strengths and catches recruiters'
           attention. <br />
           Create, customize, and land your next opportunity in minutes!

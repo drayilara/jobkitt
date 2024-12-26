@@ -18,7 +18,7 @@ const ProfessionalSummary = ({
 
   const professional = getValues("professional");
   return renderIfNotEmpty(
-    professional?.html,
+    professional?.html || professional.text,
     <div className="section  ">
       <h2
         className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
@@ -34,7 +34,9 @@ const ProfessionalSummary = ({
       </h2>
       <p
         className={`${config.paragraphText} font-normal  ql-editor `}
-        dangerouslySetInnerHTML={{ __html: professional.html }}
+        dangerouslySetInnerHTML={{
+          __html: professional.html || professional.text,
+        }}
         style={{
           padding: "0px",
           fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),

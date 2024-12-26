@@ -169,7 +169,9 @@ canvas.react-pdf__Page__canvas {
   gap: 8px;
   margin: 0 !important;
 }
-
+.ql-editor ol {
+  padding-left: 8px !important;
+}
 /* Custom scrollbar for AI Suggestions */
 .sidebar_scrollbar::-webkit-scrollbar {
   width: 4px;

@@ -1,5 +1,10 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import {
+  calculateFontSize,
+  combineAchievements,
+  renderHeading,
+  renderIfNotEmpty,
+} from "../ModularFunc";
 
 const EducationalSummary = () => {
   const {
@@ -7,13 +12,14 @@ const EducationalSummary = () => {
     toolbarProps,
   } = useResumeBuilder();
   const educationData = getValues("education");
+ 
 
   return (
     <div className="border-r border-jkitt-dark-50 space-y-[12px]">
-      {renderIfNotEmpty(
-        educationData[0]?.institutionName,
+      {renderHeading(
+        educationData[0],
         <h2
-          className=" font-[600] text-jkitt-dark-500"
+          className=" font-[600] text-jkitt-dark-500 mb-[16px]"
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
           }}
@@ -37,28 +43,37 @@ const EducationalSummary = () => {
                 {edu.startDate} - {edu.graduationDate}
               </p>
             )}
-            <p>
-              {edu.degree} | {edu.fieldOfStudy}
-            </p>
+            {renderIfNotEmpty(
+              edu.degree || edu.fieldOfStudy,
+              <p>
+                {edu.degree} | {edu.fieldOfStudy}
+              </p>
+            )}
+
             <p>{edu.institutionName}</p>
             <p>{edu.grade}</p>
           </div>
+
+
           {renderIfNotEmpty(
-            educationData[index]?.achievements?.[0]?.html,
+            educationData[index]?.achievements?.[0]?.html || educationData[index]?.achievements?.[0]?.text,
             <p className=" font-[500] mt-[16px]">Achievements</p>
           )}
           {renderIfNotEmpty(
-            educationData[index]?.achievements?.[0]?.html,
-            <ul className="pl-2">
-              {edu?.achievements?.map((ach, idx) => (
-                <li
-                  key={idx}
-                  className="list-disc list-inside text-[#8A8A8A]  font-[400] mt-[12px] ql-editor"
-                  dangerouslySetInnerHTML={{ __html: ach.html }}
-                  style={{ padding: "0px" }}
-                />
-              ))}
-            </ul>
+                         educationData[index]?.achievements?.[0]?.html ||
+                         educationData[index]?.achievements?.[0]?.text,
+
+            <div
+              className=" text-[#8A8A8A]  font-[400] mt-[12px] ql-editor"
+              dangerouslySetInnerHTML={{ __html: combineAchievements(edu?.achievements).html  || combineAchievements(edu?.achievements).text }}
+              style={{
+                fontSize: calculateFontSize(
+                  toolbarProps.fontSize,
+                  "bulletPoints"
+                ),
+                padding: "0",
+              }}
+            />
           )}
         </div>
       ))}

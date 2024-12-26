@@ -1,5 +1,5 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import { calculateFontSize, renderHeading, renderText } from "../ModularFunc";
 
 const Courses = ({ config }) => {
   const {
@@ -9,8 +9,8 @@ const Courses = ({ config }) => {
   const courses = getValues("courses");
   return (
     <div className="section">
-      {renderIfNotEmpty(
-        courses[0]?.courseName,
+      {renderHeading(
+        courses[0],
         <h2
           className={` font-bold  ${config.heading} mb-2 tracking-wider `}
           style={{
@@ -31,17 +31,17 @@ const Courses = ({ config }) => {
             }}
           >
             <div className="flex justify-between">
-              <p>{course.instituition}</p>
-              <p>{course.completionDate}</p>
+              <p>{renderText(course.instituition, "")}</p>
+              <p>{renderText(course.completionDate, "")}</p>
             </div>
-            <p>{course.courseName}</p>
+            <p>{renderText(course.courseName, "")}</p>
             <a
-              href={course.certificateURL}
+              href={course.certificateURL || "#"}
               className={`${config.paragraphText}`}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {course.certificateURL}
+              {renderText(course.certificateURL, "")}
             </a>
           </div>
         ))}

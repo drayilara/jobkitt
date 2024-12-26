@@ -57,18 +57,25 @@ const WorkingExperience = () => {
   const handleContentChange = (newContent) => {
     setError(false);
     setContent(newContent);
+  
     const cleanedContent = newContent.replace(/<\/?ol[^>]*>/g, ""); // Remove <ol> and </ol> tags
+  
+    // Modify the splitting regex to split at "" before <li> or at <br> and <p> tags
     const segments = cleanedContent
-      .split(/<\/?li[^>]*>|<br\s*\/?>|<\/?p[^>]*>/i) // Split content into segments based on <li>, <br>, and <p> tags
+      .split(/(?=<li[^>]*>)|<br\s*\/?>|<\/?p[^>]*>/i) // Retain <li> while splitting
       .map((segment) => segment.trim())
       .filter((segment) => segment !== "");
+  
     const achievements = segments.map((segment) => ({
       // Map to achievements array
       text: stripHTMLTags(segment),
-      html: segment,
+      html: segment, // Retain the HTML including <li> tags
     }));
+  
+    // Update the achievements array in the form
     setValue(`experience.${currentIndex}.achievements`, achievements);
   };
+  
 
   const debouncedHandleContentChange = debounce(handleContentChange, 300);
 
