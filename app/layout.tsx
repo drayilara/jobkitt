@@ -1,6 +1,7 @@
 "use client";
 
 import { Figtree } from "next/font/google";
+import {useEffect} from "react"
 import "./globals.css";
 import "react-tooltip/dist/react-tooltip.css";
 import { SpinnerProvider } from "@/app/context/SpinnerContext";
@@ -25,7 +26,8 @@ const figtree = Figtree({
 const pagesThatDoNotShareGlobalLayout = [
   "/",
   "/auth/sign-in",
-  "auth/sign-up",
+  "/auth/sign-up",
+  "/auth/linkedin-callback",
   "/verify-authentication",
   "/onboarding",
   "/resume-builder/studio",
@@ -54,6 +56,12 @@ export default function RootLayout({
 
   const shouldWrapWithoutLayout =
     pagesThatDoNotShareGlobalLayout.includes(path);
+
+  useEffect(() => {
+    window.onLinkedInLoad = () => {
+      console.log("LinkedIn SDK loaded successfully!");
+    };
+  }, []);
 
   return (
     <html lang="en">
