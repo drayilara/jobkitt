@@ -35,6 +35,7 @@ const AuthCallback = () => {
     // Step 3: Check if user exists in Firestore
     const userDocRef = doc(firestore, "users", user.id);
     const userDoc = await getDoc(userDocRef);
+   
 
     if (!userDoc.exists()) {
       // Create a new user document
@@ -56,13 +57,13 @@ const AuthCallback = () => {
         docs: [],
       });
     } else {
-      // Update the accessToken field of the existing user
       await updateDoc(userDocRef, {
-        "linkedIn.accessToken": user.accessToken, // Update only the accessToken field
+        "linkedIn.accessToken": user.accessToken, 
       });
     }
-
-    router.push("/dashboard");
+    
+    localStorage.setItem("linkedInUserId", user.id);
+    router.push("/resume-builder/dashboard");
     } catch (error) {
       console.log("Error with LinkedIn sign-in: ", error);
       router.push("/auth/sign-up");
