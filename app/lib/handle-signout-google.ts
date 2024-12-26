@@ -2,7 +2,7 @@ import { useSignOut } from 'react-firebase-hooks/auth';
 import { auth } from '@/firebase';
 import toast from 'react-hot-toast';
 
- const handleSignOut = async () => {
+ const handleSignOutGoogle = async () => {
     const [signOut, loading, error] = useSignOut(auth);
      
     try {
@@ -15,4 +15,4 @@ import toast from 'react-hot-toast';
   };
 
 
-export default handleSignOut;
+export default handleSignOutGoogle;

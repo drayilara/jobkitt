@@ -47,7 +47,7 @@ const PricingCard = ({
       </ul>
 
       {/* Button */}
-      <Button colorScheme="primary" py="12px">Get Started</Button>
+      <Button colorScheme="primary" py="12px" onClick={onButtonClick}>Get Started</Button>
     </div>
   );
 };

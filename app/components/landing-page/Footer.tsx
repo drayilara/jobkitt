@@ -1,9 +1,11 @@
 import { useState } from "react";
 import Button from "./LandingPageButton";
+import usePushToAuth from "@/app/lib/push-to-auth";
 
 const Footer = ({ handleNavChange }) => {
   const [isCompanyOpen, setCompanyOpen] = useState(false);
   const [isLinksOpen, setLinksOpen] = useState(false);
+  const pushToSignUp = usePushToAuth("sign-up");
 
   return (
     <footer className="lg:p-[120px] px-[20px] py-[120px] bg-jkitt-neutral-50">
@@ -19,7 +21,7 @@ const Footer = ({ handleNavChange }) => {
           <p className="text-[16px] font-[500] mb-[16px] text-[#9098A0]">
             Ready for success?
           </p>
-          <Button colorScheme="primary">Start for free</Button>
+          <Button colorScheme="primary" onClick={pushToSignUp}>Start for free</Button>
         </div>
 
         {/* Company Section - Desktop */}
@@ -45,9 +47,7 @@ const Footer = ({ handleNavChange }) => {
             Links
           </h3>
           <ul className="space-y-[16px] text-[14px] font-[400] text-[#000000] cursor-poiner">
-            <li>About Us</li>
             <li>FAQ</li>
-            <li>Contact Us</li>
           </ul>
         </div>
 
