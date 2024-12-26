@@ -1,6 +1,10 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import React from "react";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import {
+  calculateFontSize,
+  renderHeading,
+  renderIfNotEmpty,
+} from "../ModularFunc";
 
 const ProjectsSection = () => {
   const {
@@ -11,10 +15,10 @@ const ProjectsSection = () => {
 
   return (
     <div className="">
-      {renderIfNotEmpty(
-        projects[0]?.projectTitle,
+      {renderHeading(
+        projects[0],
         <h2
-          className="font-[600] text-jkitt-dark-500 mb-[16px]"
+          className=" font-[600] text-jkitt-dark-500 mb-[16px]"
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
           }}
@@ -35,8 +39,16 @@ const ProjectsSection = () => {
               {project.projectTitle}
             </h3>
             {renderIfNotEmpty(
-              projects[index]?.startDate,
-              <p className="text-[#8A8A8A]  font-[500]">
+              project.startDate || project.endDate,
+              <p
+                className="text-[#8A8A8A]  font-[500]"
+                style={{
+                  fontSize: calculateFontSize(
+                    toolbarProps.fontSize,
+                    "smallText"
+                  ),
+                }}
+              >
                 {`${project.startDate} - ${project.endDate}`}
               </p>
             )}
@@ -76,7 +88,7 @@ const ProjectsSection = () => {
           {renderIfNotEmpty(
             projects[index]?.description?.html,
             <p
-              className=" font-[500] mt-[12px] text-[#8A8A8A]"
+              className=" font-[500] mt-[12px] mb-2 text-[#8A8A8A]"
               style={{
                 fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
               }}

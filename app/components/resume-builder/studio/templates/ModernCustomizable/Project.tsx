@@ -1,5 +1,9 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import {
+  calculateFontSize,
+  renderHeading,
+  renderIfNotEmpty,
+} from "../ModularFunc";
 
 const Project = ({ config }) => {
   const {
@@ -9,8 +13,8 @@ const Project = ({ config }) => {
   const projects = getValues("projects");
   return (
     <div className="section  ">
-      {renderIfNotEmpty(
-        projects[0]?.title,
+      {renderHeading(
+        projects[0],
         <h2
           className={` font-bold  ${config.heading} mb-2 tracking-wider `}
           style={{
@@ -24,7 +28,7 @@ const Project = ({ config }) => {
       <div className="flex flex-col gap-4">
         {projects.map((project, index) => (
           <div
-            key={`${project.title}-${index}`}
+            key={`${project.projectTitle}-${index}`}
             className="flex flex-col gap-1"
             style={{
               fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
@@ -40,10 +44,10 @@ const Project = ({ config }) => {
                   ),
                 }}
               >
-                {project.title}
+                {project.projectTitle}
               </h3>
               {renderIfNotEmpty(
-                projects[index]?.startDate,
+                project.startDate || project.endDate,
                 <p className={`${config.lightText}   `}>
                   {`${project.startDate} - ${project.endDate}`}
                 </p>
@@ -68,10 +72,12 @@ const Project = ({ config }) => {
             )}
 
             {renderIfNotEmpty(
-              projects[index]?.tools,
+              projects[index]?.toolsUsed,
               <div className="flex items-start gap-[12px] font-[500]  ">
                 <span className={`${config.paragraphText}`}>Tools Used:</span>{" "}
-                <span className={`${config.boldText}`}>{project.tools}</span>
+                <span className={`${config.boldText}`}>
+                  {project.toolsUsed}
+                </span>
               </div>
             )}
             {renderIfNotEmpty(

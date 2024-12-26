@@ -50,12 +50,12 @@ function PricingSection() {
  ];
 
   return (
-    <section id="Pricing" className="py-[120px] sm:px-[10px] p-[20px] text-jkitt-dark-500 bg-jkitt-neutral-50 relative">
-      <div className="py-[80px] w-full flex justify-center items-center flex-col gap-[8px]">
-        <h2 className="text-jkitt-dark-500 text-[60px] font-[600]">
+    <section id="Pricing" className="py-[60px] md:py-[120px] sm:px-[10px] p-[20px] text-jkitt-dark-500 bg-jkitt-neutral-50 relative">
+      <div className="mb:py-[80px] py-10 w-full flex justify-center items-center flex-col gap-[8px]">
+        <h2 className="text-jkitt-dark-500 text-[40px] md:text-[60px] font-[600]">
           Pricing
         </h2>
-        <p className="text-[25px] font-[500] px-[25px] text-center">
+        <p className="text-[18px] md:text-[25px] font-[500] px-[25px] text-center">
           Choose the plan that fits your needs and start building a standout resume today.
         </p>
       </div>

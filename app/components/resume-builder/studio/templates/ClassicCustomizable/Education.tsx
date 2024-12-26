@@ -1,5 +1,11 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import {
+  calculateFontSize,
+  combineAchievements,
+  renderHeading,
+  renderIfNotEmpty,
+  renderText,
+} from "../ModularFunc";
 
 const Education = ({
   config = {
@@ -19,8 +25,8 @@ const Education = ({
 
   return (
     <div className="section  ">
-      {renderIfNotEmpty(
-        educationData[0]?.institution,
+      {renderHeading(
+        educationData[0],
         <h2
           className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
             config.wavy
@@ -35,7 +41,7 @@ const Education = ({
         </h2>
       )}
 
-      <div className="grid grid-cols-2 justify-between gap-y-4">
+      <div className="grid grid-cols-2 justify-between gap-4">
         {educationData.map((edu, index) => (
           <div
             key={`edu-${index}`}
@@ -46,17 +52,17 @@ const Education = ({
           >
             <div className="space-y-[4px]">
               {renderIfNotEmpty(
-                educationData[index]?.startDate,
+                edu.startDate || edu.graduationDate,
                 <p>
                   {edu.startDate} - {edu.graduationDate}
                 </p>
               )}
 
               <p>
-                {edu.degree} {edu.fieldOfStudy}
+                {renderText(edu.degree, "")} {renderText(edu.fieldOfStudy, "")}
               </p>
-              <p>{edu.institution}</p>
-              <p>{edu.grade}</p>
+              <p>{renderText(edu.institutionName, "")}</p>
+              <p>{renderText(edu.grade, "")}</p>
             </div>
             {renderIfNotEmpty(
               educationData[index]?.achievements?.[0]?.html,
@@ -74,23 +80,24 @@ const Education = ({
               </p>
             )}
             {renderIfNotEmpty(
-              educationData[index]?.achievements?.[0]?.html,
-              <ul className="pl-2">
-                {edu?.achievements?.map((ach, idx) => (
-                  <li
-                    key={idx}
-                    className={`list-disc list-inside ${config.paragraphText} font-[400] mt-[12px]`}
-                    style={{
-                      padding: "0px",
-                      fontSize: calculateFontSize(
-                        toolbarProps.fontSize,
-                        "bulletPoints"
-                      ),
-                    }}
-                    dangerouslySetInnerHTML={{ __html: ach.html }}
-                  />
-                ))}
-              </ul>
+              educationData[index]?.achievements?.[0]?.html ||
+                educationData[index]?.achievements?.[0]?.text,
+
+              <div
+                className={`${config.paragraphText} font-[400] mt-[12px] ql-editor`}
+                dangerouslySetInnerHTML={{
+                  __html:
+                    combineAchievements(edu?.achievements).html ||
+                    combineAchievements(edu?.achievements).text,
+                }}
+                style={{
+                  fontSize: calculateFontSize(
+                    toolbarProps.fontSize,
+                    "bulletPoints"
+                  ),
+                  padding: "0",
+                }}
+              />
             )}
           </div>
         ))}
