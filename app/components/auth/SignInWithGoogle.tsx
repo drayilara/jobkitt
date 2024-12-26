@@ -48,9 +48,9 @@ const SignInWithGoogle = () => {
           docs: [],
         });
 
-        navigateTo("/resume-builder");
+        navigateTo("/resume-builder/dashboard");
       } else {
-        navigateTo("/dashboard");
+        navigateTo("/resume-builder/dashboard");
       }
     } catch (error) {
       console.log("Error with Google sign in: ", error);

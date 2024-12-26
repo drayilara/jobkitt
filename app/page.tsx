@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/app/components/landing-page/Navbar";
 import Hero from "@/app/components/landing-page/Hero";
 import HowItWorks from "@/app/components/landing-page/HowItWorks";
@@ -13,16 +13,19 @@ import { useRouter } from "next/navigation";
 import Legal from "@/app/components/landing-page/Legal";
 import { termsData, privacyPolicy } from "@/app/components/landing-page/data";
 import PricingModal from "@/app/components/shared/PricingConversion";
+import useUser from "@/app/hooks/useUser";
 
 function LandingPage() {
   const [current, setCurrent] = useState("Home");
   const [openPricingModal, setOpenPricingModal] = useState(false);
   const router = useRouter();
+  const {user, loading} = useUser();
 
   const scrollToSection = (id) => {
     router.push(`#${id}`, undefined);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
+
 
   const handleNavChange = (nav) => {
     setCurrent(nav);
@@ -40,6 +43,12 @@ function LandingPage() {
   const handleClosePricingModal = () => {
     setOpenPricingModal(false);
   };
+
+  useEffect(() => {
+      if(user) {
+        router.push("/resume-builder/dashboard");
+      }
+  }, [user])
 
   return (
     <main>

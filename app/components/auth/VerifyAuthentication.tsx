@@ -80,7 +80,7 @@ const VerifyAuthentication = () => {
           }
 
           localStorage.removeItem("magicLinkEmailAddress");
-          router.replace("/dashboard");
+          router.replace("/resume-builder/dashboard");
         }
       } catch (error) {
         console.log({ error });

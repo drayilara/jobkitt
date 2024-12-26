@@ -1,6 +1,7 @@
 "use client"
 import { useRouter } from "next/navigation";
 import {auth} from "@/firebase";
+import linkedInSignOut from "@/app/lib/linkedinSignout";
 
 
 const useGlobalSignOut = () => {
@@ -12,7 +13,6 @@ const useGlobalSignOut = () => {
     if (!provider) {
       console.log("No provider found for the current session.");
       router.push("/auth/sign-in");
-      return;
     }
 
     if (provider === "firebase") {
@@ -20,10 +20,8 @@ const useGlobalSignOut = () => {
         await auth.signOut();
         console.log("User logged out from Firebase.");
         router.push("/auth/sign-in");
-        return;
       } catch (error) {
         console.error("Error logging out from Firebase: ", error);
-        return;
       }
     }
 
@@ -37,10 +35,8 @@ const useGlobalSignOut = () => {
         await linkedInSignOut(accessToken);
         console.log("Logged out of LinkedIn.");
         router.push("/auth/sign-in");
-        return;
       } catch (error) {
         console.error("Error logging out from LinkedIn: ", error);
-        return;
       }
     }
 
