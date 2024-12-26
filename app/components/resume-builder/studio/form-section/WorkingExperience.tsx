@@ -201,6 +201,10 @@ const WorkingExperience = () => {
     };
 
     const response = await generateExperience(payload);
+    if(!response.data) {
+      toast("Insuffient information, please consider adding more relevant information");
+      return;
+    }
     setAiSuggestions(response.data)
     console.log("generatedExperiences: ", response);
   } catch (error) {

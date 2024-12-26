@@ -1,6 +1,9 @@
 import Card from "@/app/components/landing-page/PricingCard";
+import usePushToAuth from "@/app/lib/push-to-auth";
 
 function PricingSection() {
+  const pushToSignUp = usePushToAuth("sign-up");
+
  const plans = [
    {
      title: "7-day Trial",
@@ -15,7 +18,7 @@ function PricingSection() {
      ],
      buttonText: "Get Started",
      isHighlighted: true,
-     onButtonClick: () => alert("7-day Trial Selected"),
+     onButtonClick: pushToSignUp,
    },
    {
      title: "3 Months Access",
@@ -30,7 +33,7 @@ function PricingSection() {
      ],
      buttonText: "Get Started",
      isHighlighted: false,
-     onButtonClick: () => alert("3 Months Access Selected"),
+     onButtonClick: pushToSignUp,
    },
    {
      title: "6 Months Access",
@@ -45,7 +48,7 @@ function PricingSection() {
      ],
      buttonText: "Get Started",
      isHighlighted: false,
-     onButtonClick: () => alert("6 Months Access Selected"),
+     onButtonClick: pushToSignUp,
    },
  ];
 
