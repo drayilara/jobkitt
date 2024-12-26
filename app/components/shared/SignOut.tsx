@@ -1,18 +1,13 @@
 import { useState } from "react";
 import { FaSignOutAlt } from "react-icons/fa"; // Sign-out icon
 
-const UserProfile = ({ user }) => {
+const UserProfile = ({ user, signOut }) => {
   const [isFlyoutVisible, setIsFlyoutVisible] = useState(false);
 
   const toggleFlyout = () => {
     setIsFlyoutVisible((prevState) => !prevState);
   };
-
-  const signOut = () => {
-    // Handle the sign-out logic here (e.g., clear user session, redirect to login)
-    console.log("User signed out");
-  };
-
+  
   // Determine if user is from LinkedIn or Google
   const profileData = user?.linkedIn || user?.google;
 
@@ -75,8 +70,8 @@ const UserProfile = ({ user }) => {
       {/* Flyout Menu */}
       {isFlyoutVisible && (
         <div
-          className="absolute -top-[60px] left-0 w-full bg-white shadow-lg rounded-md p-[10px] flex items-center justify-between cursor-pointer transition-opacity duration-300 ease-in-out opacity-100"
           onClick={signOut}
+          className="absolute -top-[60px] left-0 w-full bg-white shadow-lg rounded-md p-[10px] flex items-center justify-between cursor-pointer transition-opacity duration-300 ease-in-out opacity-100"
           style={{
             opacity: isFlyoutVisible ? 1 : 0, // Handle opacity transition
             transform: isFlyoutVisible ? "translateY(0)" : "translateY(-10px)", // Add flyout movement

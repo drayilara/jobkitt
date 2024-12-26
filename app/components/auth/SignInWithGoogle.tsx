@@ -20,6 +20,8 @@ const SignInWithGoogle = () => {
       const result = await signInWithPopup(auth, provider);
       const isNewUser = result._tokenResponse.isNewUser;
 
+      localStorage.setItem("authProvider", "firebase");
+
       if (isNewUser) {
         const user = result.user;
         const userDocRef = doc(firestore, "users", user.uid);
@@ -44,16 +46,6 @@ const SignInWithGoogle = () => {
           jobs: [],
           contacts: [],
           docs: [],
-          // Payment-related fields
-          stripeCustomerId: null, // Will be updated when a Stripe customer is created
-          accessStarted: null, // Will be updated when access is granted
-          accessExpires: null, // Will be updated based on the plan purchased
-          activeAccess: false, // Initial value is false; updated upon payment
-          subscriptionIdForAnnualSubscribers: null, // For annual subscriptions only
-          planType: null, // "3-month", "6-month", "4-weeks", "annual", or "resource-only"
-          paymentHistory: [], // Will be populated with payment IDs over time
-          resources: [], // Will store purchased resources with details
-          lastPaymentDate: null,
         });
 
         navigateTo("/resume-builder");

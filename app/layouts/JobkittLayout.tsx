@@ -44,7 +44,7 @@ import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
 import Pencil from "@/app/components/icons/Pencil";
 import DeleteBasket from "@/app/components/icons/DeleteBasket";
 import SignOutUI from "@/app/components/shared/SignOut";
-import handleSignOutGoogle from '../lib/handle-signout-google';
+import useSignOut from "@/app/hooks/useSignOut";
 
 const boardNameSchema = z.object({
   boardName: z.string().nonempty({ message: "Board name can't be empty" }),
@@ -112,6 +112,9 @@ export default function JobKittLayout({ children }) {
   });
 
   const { user } = useUser();
+  /* const signOut = useSignOut(user && user); */
+
+  const signOut = () => {};
 
   const router = useRouter();
   const {
@@ -651,7 +654,7 @@ export default function JobKittLayout({ children }) {
                         </li> */}
 
                         <li className="mt-auto">
-                          <SignOutUI user={user} />
+                          <SignOutUI user={user} signOut={signOut}/>
                           <VersionAndCopyright />
                         </li>
                       </ul>
@@ -849,7 +852,7 @@ export default function JobKittLayout({ children }) {
                 {!widenSidebar ? (
                   <div>
                     <div className="top flex gap-[8px] w-full">
-                      <SignOutUI user={user} />
+                      <SignOutUI user={user} signOut={signOut}/>
                       <motion.div
                         variants={button}
                         initial="rest"
