@@ -12,13 +12,10 @@ import FormSectionWrapper from "@/app/components/resume-builder/studio/form-sect
 import useIsMobile from "@/app/hooks/useIsMobile";
 import TabDownloadTailorToolbar from "@/app/components/resume-builder/studio/mobile/TabDownloadTailorToolbar";
 import TemplateSelectionSection from "@/app/components/resume-builder/studio/TemplateSelectionSection";
-import ClassicResume from "@/app/components/resume-builder/studio/templates/Classic/ClassicResume";
 import {
   ResumeBuilderProvider,
   useResumeBuilder,
 } from "@/app/context/ResumeBuilderContext";
-import ClassicCustomizableResume from "@/app/components/resume-builder/studio/templates/ClassicCustomizable/ClassicCustomizableResume";
-import templates from "@/app/lib/templates";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
 
@@ -45,22 +42,26 @@ const ResumeStudio = () => {
       <Header />
       {isMobile && <MobileFormPreviewAndTemplateWrapper />}
 
-      {!isMobile && (
-        <FormPreviewAndTemplateWrapper showTemplates={showTemplates}>
-          <FormPaneWrapper>
-            <FormSectionWrapper />
-          </FormPaneWrapper>
+        {!isMobile && (
+          <FormPreviewAndTemplateWrapper>
+            {showTemplates === false && (
+              <FormPaneWrapper showTemplates={showTemplates}>
+                <FormSectionWrapper />
+              </FormPaneWrapper>
+            )}
 
-          <PreviewWrapper handleToggleTemplatePane={handleToggleTemplatePane} />
-
-          {showTemplates && (
-            <TemplatePaneWrapper>
-              <TemplateSelectionSection />
-            </TemplatePaneWrapper>
-          )}
-        </FormPreviewAndTemplateWrapper>
-      )}
-    </StudioWrapper>
+            {showTemplates === true && (
+              <TemplatePaneWrapper showTemplates={showTemplates}>
+                <TemplateSelectionSection />
+              </TemplatePaneWrapper>
+            )}
+            <PreviewWrapper
+              handleToggleTemplatePane={handleToggleTemplatePane}
+              showTemplates={showTemplates}
+            />
+          </FormPreviewAndTemplateWrapper>
+        )}
+      </StudioWrapper>
   );
 };
 

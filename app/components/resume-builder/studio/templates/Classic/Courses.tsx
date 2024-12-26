@@ -1,5 +1,5 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import { calculateFontSize, renderHeading, renderText } from "../ModularFunc";
 
 const CourseSection = () => {
   const {
@@ -9,8 +9,8 @@ const CourseSection = () => {
   const courses = getValues("courses");
   return (
     <div className="">
-      {renderIfNotEmpty(
-        courses[0]?.courseName,
+      {renderHeading(
+        courses[0],
         <h2
           className=" font-[600] text-jkitt-dark-500 mb-[16px]"
           style={{
@@ -29,16 +29,16 @@ const CourseSection = () => {
             fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
           }}
         >
-          <p>{course.instituition}</p>
-          <p>{course.courseName}</p>
-          <p>{course.completionDate}</p>
+          <p>{renderText(course.instituition, "")}</p>
+          <p>{renderText(course.courseName, "")}</p>
+          <p>{renderText(course.completionDate, "")}</p>
           <a
-            href={course.certificateURL}
+            href={course.certificateURL || "#"}
             className="text-blue-600 hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >
-            {course.certificateURL}
+            {renderText(course.certificateURL, "")}
           </a>
         </div>
       ))}

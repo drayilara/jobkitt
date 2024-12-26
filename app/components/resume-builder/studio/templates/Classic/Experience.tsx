@@ -1,5 +1,10 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import {
+  calculateFontSize,
+  combineAchievements,
+  renderHeading,
+  renderIfNotEmpty,
+} from "../ModularFunc";
 
 const WorkExperience = () => {
   const {
@@ -10,8 +15,8 @@ const WorkExperience = () => {
   const experiences = getValues("experience");
   return (
     <div className="">
-      {renderIfNotEmpty(
-        experiences[0]?.jobTitle,
+      {renderHeading(
+        experiences[0],
         <h2
           className=" font-[600] text-jkitt-dark-500 mb-[16px]"
           style={{
@@ -60,7 +65,7 @@ const WorkExperience = () => {
               </p>
             </div>
             {renderIfNotEmpty(
-              experiences[index]?.startDate,
+              experiences[index]?.startDate || experiences[index]?.endDate,
               <p
                 className="text-[#8A8A8A]  font-[500]"
                 style={{
@@ -75,22 +80,24 @@ const WorkExperience = () => {
             )}
           </div>
           {renderIfNotEmpty(
-            experiences[index]?.achievements?.[0]?.html || experiences[index]?.achievements?.[0]?.text,
-            <ul>
-              {exp?.achievements?.map((ach, idx) => (
-                <li
-                  key={idx}
-                  className="list-disc list-inside text-[#8A8A8A]  font-[400] mt-[12px]"
-                  dangerouslySetInnerHTML={{ __html: ach.html || ach.text }}
-                  style={{
-                    fontSize: calculateFontSize(
-                      toolbarProps.fontSize,
-                      "bulletPoints"
-                    ),
-                  }}
-                />
-              ))}
-            </ul>
+            experiences[index]?.achievements?.[0]?.html ||
+              experiences[index]?.achievements?.[0]?.text,
+
+            <div
+              className=" text-[#8A8A8A]  font-[400] mt-[12px] ql-editor"
+              dangerouslySetInnerHTML={{
+                __html:
+                  combineAchievements(exp?.achievements).html ||
+                  combineAchievements(exp?.achievements).text,
+              }}
+              style={{
+                fontSize: calculateFontSize(
+                  toolbarProps.fontSize,
+                  "bulletPoints"
+                ),
+                padding: "0",
+              }}
+            />
           )}
         </div>
       ))}

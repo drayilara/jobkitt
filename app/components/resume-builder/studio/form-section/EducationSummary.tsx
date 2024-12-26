@@ -77,15 +77,14 @@ const EducationSummary = () => {
 
   const handleContentChange = (newContent) => {
     setContent(newContent);
-    const cleanedContent = newContent.replace(/<\/?ol[^>]*>/g, "");
+    const cleanedContent = newContent.replace(/<\/?ol[^>]*>/g, ""); // Remove <ol> and </ol> tags
     const segments = cleanedContent
-      .split(/<\/?li[^>]*>|<br\s*\/?>|<\/?p[^>]*>/i)
+      .split(/(?=<li[^>]*>)|<br\s*\/?>|<\/?p[^>]*>/i) // Retain <li> while splitting
       .map((segment) => segment.trim())
       .filter((segment) => segment !== "");
-
     const achievements = segments.map((segment) => ({
       text: stripHTMLTags(segment),
-      html: segment,
+      html: segment, 
     }));
     setValue(`education.${currentIndex}.achievements`, achievements);
   };
@@ -311,8 +310,9 @@ const EducationSummary = () => {
               AiSuggestions={AiSuggestions}
               userText={userText}
               editContent={editContent}
-              section="education"
-            />
+              section="education" 
+              selectableSuggestions={""}            
+              />
           </div>
           <AddSectionBtn
             onClick={onSubmit}

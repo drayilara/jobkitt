@@ -2,6 +2,38 @@ export const renderIfNotEmpty = (data: string | any[], Component: any) => {
   return data && data.length > 0 ? Component : null;
 };
 
+export const renderHeading = (
+  data: Record<string, any>,
+  Component: JSX.Element
+) => {
+  if (!data || typeof data !== "object") {
+    return null;
+  }
+
+  const hasNonEmptyField = (obj: Record<string, any>) =>
+    Object.values(obj).some((value) => {
+      if (Array.isArray(value)) {
+        // Check if any item in the array has non-empty fields
+        return value.some((item) =>
+          typeof item === "object" && item !== null
+            ? hasNonEmptyField(item) // Recursively check nested objects in arrays
+            : Boolean(item) // Check primitive values
+        );
+      } else if (typeof value === "object" && value !== null) {
+        // Recursively check nested objects
+        return hasNonEmptyField(value);
+      }
+      // For primitive values, check if they are truthy or have length
+      return value?.length > 0 || Boolean(value);
+    });
+
+  return hasNonEmptyField(data) ? Component : null;
+};
+
+
+
+export const renderText = (text, placeholder) => text || placeholder;
+
 export const scalingFactors = {
   heading: 2.3,
   subheading: 1,
@@ -21,4 +53,31 @@ export const scalingFactors = {
 
 export const calculateFontSize = (baseFontSize, type) => {
   return `${baseFontSize * scalingFactors[type]}px`;
+};
+
+
+export const combineAchievements = (achievements) => {
+  if (!achievements || !Array.isArray(achievements)) {
+    throw new Error("Invalid achievements array");
+  }
+
+  // Combine text fields
+  const combinedText = achievements.map((item) => item.text).join(" ");
+
+  // Combine html fields and conditionally wrap in <p> if not already an <li>
+  const combinedHtml = achievements
+    .map((item) =>
+      /<li[^>]*>/i.test(item.html) ? item.html : `<p>${item.html}</p>`
+    )
+    .join("");
+
+  // Wrap in <ol> if <li> tags exist in the final combinedHtml
+  const wrappedHtml = /<li[^>]*>/i.test(combinedHtml)
+    ? `<ol>${combinedHtml}</ol>`
+    : combinedHtml;
+
+  return {
+    text: combinedText,
+    html: wrappedHtml,
+  };
 };
