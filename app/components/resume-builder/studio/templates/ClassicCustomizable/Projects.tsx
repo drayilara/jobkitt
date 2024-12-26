@@ -1,5 +1,9 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import {
+  calculateFontSize,
+  renderHeading,
+  renderIfNotEmpty,
+} from "../ModularFunc";
 
 const Projects = ({
   config = {
@@ -18,8 +22,8 @@ const Projects = ({
   const projects = getValues("projects");
   return (
     <div className="section  ">
-      {renderIfNotEmpty(
-        projects[0]?.title,
+      {renderHeading(
+        projects[0],
         <h2
           className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
             config.wavy
@@ -37,7 +41,7 @@ const Projects = ({
       <div className="grid grid-cols-2 justify-between gap-4">
         {projects.map((project, index) => (
           <div
-            key={`${project.title}-${index}`}
+            key={`${project.projectTitle}-${index}`}
             className="flex flex-col gap-1"
             style={{
               fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
@@ -49,19 +53,19 @@ const Projects = ({
                 fontSize: calculateFontSize(toolbarProps.fontSize, "bodyText"),
               }}
             >
-              {project.title}
+              {project.projectTitle}
             </h3>
             {renderIfNotEmpty(
-              projects[index]?.startDate,
+              project.startDate || project.endDate,
               <p className={`${config.paragraphText}  font-[500] `}>
                 {`${project.startDate} - ${project.endDate}`}
               </p>
             )}
             {renderIfNotEmpty(
-              projects[index]?.tools,
+              projects[index]?.toolsUsed,
               <div className="flex items-start gap-[12px] font-[500]  ">
                 <span className={`${config.paragraphText}`}>Tools Used:</span>{" "}
-                <span className="text-jkitt-dark-400">{project.tools}</span>
+                <span className="text-jkitt-dark-400">{project.toolsUsed}</span>
               </div>
             )}
             {renderIfNotEmpty(

@@ -47,12 +47,12 @@ function WhyJobkitt() {
   ];
 
   return (
-    <section className="p-[120px] text-jkitt-dark-500 bg-jkitt-purple-50">
-      <div className="pb-[80px] w-full flex justify-center items-center flex-col gap-[8px]">
+    <section className="py-[60px] md:py-[120px] text-jkitt-dark-500 bg-jkitt-purple-50">
+      <div className="md:pb-[80px] pb-10 w-full flex justify-center items-center flex-col gap-[8px]">
         <h2 className="text-jkitt-dark-500 text-[36px] font-[600] text-center">
           Why JobKitt
         </h2>
-        <p className="text-[18px] font-[400] text-center">
+        <p className="text-[16px] md:text-[18px] font-[400] text-center">
           Unlock the features that make resume building effortless and
           impactful.
         </p>

@@ -37,8 +37,8 @@ const FAQ = () => {
   };
 
   return (
-    <div id="FAQ" className="lg:p-[120px] px-[20px] py-[120px] bg-jkitt-neutral-50">
-      <h2 className="text-[64px] font-[600] text-jkitt-dark-500 text-center mb-[40px]">
+    <div id="FAQ" className="lg:p-[120px] px-[20px] py-[60px] md:py-[120px] bg-jkitt-neutral-50">
+      <h2 className="text-[40px] md:text-[64px] font-[600] text-jkitt-dark-500 text-center mb-[40px]">
         Frequently asked questions
       </h2>
       <div className="space-y-[40px]">
@@ -53,7 +53,7 @@ const FAQ = () => {
               onClick={() => toggleFAQ(index)}
               className="w-full flex justify-between items-center py-4 px-6 text-left focus:outline-none"
             >
-              <span className="text-[32px] font-[600] text-[#242424]">
+              <span className="text-[20px] md:text-[32px] font-[600] text-[#242424]">
                 {faq.question}
               </span>
               <span>

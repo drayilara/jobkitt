@@ -1,4 +1,3 @@
-import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import Courses from "./Courses";
 import Education from "./Education";
 import Experience from "./Experience";
@@ -7,37 +6,24 @@ import Projects from "./Projects";
 import References from "./References";
 import Skills from "./Skills";
 import ProfessionalSummary from "./Summary";
+import ScalableTemplateContainer from "../ScalableTemplateContainer";
 
 const ClassicContainer = ({ background = "bg-jkitt-neutral-50", config }) => {
-  const { toolbarProps } = useResumeBuilder();
-  const fontClass =
-    {
-      Roboto: "font-Roboto",
-      Montserrat: "font-Montserrat",
-      Playfair: "font-Playfair",
-      Lora: "font-Lora",
-      Parisienne: "font-Parisienne",
-    }[toolbarProps.font] || "font-Roboto";
-  const lineHeightClass =
-    {
-      "1.4": "leading-[1.4]",
-      "1.5": "leading-[1.5]",
-      "1.6": "leading-[1.6]",
-    }[toolbarProps.lineHeight] || "leading-[1.5]";
-
   return (
-    <div
-      className={`gap-y-[24px] flex flex-col w-[736px] min-h-screen p-12 ${background}  rounded-[6px] mt-[50px] overlow-scroll ${fontClass} ${lineHeightClass}`}
-    >
-      <Hero config={config} />
-      <ProfessionalSummary config={config} />
-      <Education config={config} />
-      <Experience config={config} />
-      <Skills config={config} />
-      <Courses config={config} />
-      <Projects config={config} />
-      <References config={config} />
-    </div>
+    <ScalableTemplateContainer>
+      <div
+        className={`gap-y-[24px] flex flex-col w-[736px] md:min-h-screen  min-h-[350px]  p-12 ${background}  rounded-[6px]  overlow-scroll`}
+      >
+        <Hero config={config} />
+        <ProfessionalSummary config={config} />
+        <Education config={config} />
+        <Experience config={config} />
+        <Skills config={config} />
+        <Courses config={config} />
+        <Projects config={config} />
+        <References config={config} />
+      </div>
+    </ScalableTemplateContainer>
   );
 };
 

@@ -1,5 +1,6 @@
-"use client"
-import {useState} from "react";
+"use client";
+import { useState } from "react";
+import { UseFormRegisterReturn } from "react-hook-form";
 
 const CustomMonthYearPicker = ({
   register,
@@ -42,11 +43,7 @@ const CustomMonthYearPicker = ({
         className={`py-[8px] px-[12px] border-none bg-[#F9FAFB] w-full text-xs font-[500] leading-[19.6px] text-[#928E9E] placeholder:text-[#928E9E] rounded-[12px] cursor-pointer `}
         readOnly
         placeholder="MM/YYYY"
-        value={
-          selected
-            ? `${month}, ${year}`
-            : "MM/YYYY"
-        }
+        value={selected ? `${month}, ${year}` : "MM/YYYY"}
         onClick={() => {
           setIsPickerOpen(!isPickerOpen);
         }}
@@ -132,7 +129,7 @@ const CustomMonthYearPicker = ({
           {/* Confirm Selection */}
           <div className="p-2 flex justify-center">
             <button
-              className="bg-purple-600 text-white px-3 py-1 rounded-md text-xs w-full bg-jkitt-purple-600"
+              className=" text-white px-3 py-1 rounded-md text-xs w-full bg-jkitt-purple-600"
               type="button"
               onClick={() => {
                 if (month === "Month" || year === "Year") {

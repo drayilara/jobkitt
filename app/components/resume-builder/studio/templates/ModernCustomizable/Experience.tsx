@@ -1,5 +1,10 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import {
+  calculateFontSize,
+  combineAchievements,
+  renderHeading,
+  renderIfNotEmpty,
+} from "../ModularFunc";
 
 const Experience = ({ config }) => {
   const {
@@ -9,8 +14,8 @@ const Experience = ({ config }) => {
   const experiences = getValues("experience");
   return (
     <div className="section  ">
-      {renderIfNotEmpty(
-        experiences[0]?.jobTitle,
+      {renderHeading(
+        experiences[0],
         <h2
           className={` font-bold  ${config.heading} mb-2 tracking-wider `}
           style={{
@@ -20,6 +25,7 @@ const Experience = ({ config }) => {
           WORK EXPERIENCE
         </h2>
       )}
+
       <div className="mt-4 flex flex-col gap-4">
         {experiences.map((exp, index) => (
           <div key={`${exp.company}-${index}`} className="flex flex-col gap-3">
@@ -55,7 +61,7 @@ const Experience = ({ config }) => {
                 )}
               </div>
               {renderIfNotEmpty(
-                experiences[index]?.startDate,
+                experiences[index]?.startDate || experiences[index]?.endDate,
                 <p
                   className={config.lightText}
                   style={{
@@ -69,23 +75,26 @@ const Experience = ({ config }) => {
                 </p>
               )}
             </div>
+
             {renderIfNotEmpty(
-              experiences[index]?.achievements?.[0]?.html,
-              <ul className="pl-2">
-                {exp.achievements?.map((ach, idx) => (
-                  <li
-                    key={idx}
-                    className={`list-disc list-inside ${config.paragraphText}  font-[400] mt-[12px] text-wrap`}
-                    dangerouslySetInnerHTML={{ __html: ach.html }}
-                    style={{
-                      fontSize: calculateFontSize(
-                        toolbarProps.fontSize,
-                        "bulletPoints"
-                      ),
-                    }}
-                  />
-                ))}
-              </ul>
+              experiences[index]?.achievements?.[0]?.html ||
+                experiences[index]?.achievements?.[0]?.text,
+
+              <div
+                className={`${config.paragraphText}  font-[400] text-wrap mt-[12px] ql-editor`}
+                dangerouslySetInnerHTML={{
+                  __html:
+                    combineAchievements(exp?.achievements).html ||
+                    combineAchievements(exp?.achievements).text,
+                }}
+                style={{
+                  fontSize: calculateFontSize(
+                    toolbarProps.fontSize,
+                    "bulletPoints"
+                  ),
+                  padding: "0",
+                }}
+              />
             )}
           </div>
         ))}

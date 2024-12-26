@@ -56,7 +56,7 @@ const AISuggestionFlow = ({
             <PopoverPanel
               static
               anchor="right start"
-              className="ml-[40px] max-[1000px]:hidden flex items-center justify-center transition duration-200 ease-in-out data-[closed]:-translate-y-1 data-[closed]:opacity-0"
+              className="ml-[40px] max-[1300px]:hidden flex items-center justify-center transition duration-200 ease-in-out data-[closed]:-translate-y-1 data-[closed]:opacity-0"
             >
               <AiPopulatedState
                 setOpenModal={setOpenModal}
@@ -73,7 +73,7 @@ const AISuggestionFlow = ({
             <AnimatePresence>
               {openModal && (
                 <Dialog
-                  className="hidden max-[1000px]:flex z-100 fixed inset-0"
+                  className="hidden max-[1300px]:flex z-100 fixed inset-0"
                   open={openModal}
                   onClose={() => setOpenModal(false)}
                 >
@@ -90,7 +90,7 @@ const AISuggestionFlow = ({
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        className="relative transform overflow-hidden rounded-[16px] bg-jkitt-neutral-50 p-4 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg sm:p-6"
+                        className="relative transform overflow-hidden rounded-[16px] text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg "
                       >
                         <AiPopulatedState
                           setOpenModal={setOpenModal}

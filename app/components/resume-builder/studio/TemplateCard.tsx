@@ -19,7 +19,7 @@ const TemplateCard = ({ template }) => {
         }));
       }}
     >
-      <div className="mb-[16px] flex justify-ce nter">
+      <div className="mb-[16px] flex justify-center">
         <SvgComponent className="w-full h-auto" />
       </div>
       <div className="flex items-center justify-between mb-[8px]">
