@@ -54,6 +54,7 @@ export async function POST(request: NextRequest) {
       lastName: profileResponse.data.family_name,
       profilePicture: profileResponse.data.picture,
       email: profileResponse.data.email,
+      accessToken
     };
 
 

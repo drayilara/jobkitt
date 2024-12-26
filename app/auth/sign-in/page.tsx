@@ -26,7 +26,7 @@ const SignIn = () => {
         </article>
 
         <SignInWithGoogle />
-        <SignInWithLinkedIn />
+        {/* <SignInWithLinkedIn /> */}
 
         <Divider text="Or" />
 
