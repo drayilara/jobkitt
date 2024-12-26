@@ -7,6 +7,7 @@ import { useSendSignInLinkToEmail } from "react-firebase-hooks/auth";
 import { actionCodeSettings, auth, firestore as db } from "@/firebase";
 import { isSignInWithEmailLink, signInWithEmailLink } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
+import toast from "react-hot-toast"
 
 const VerifyAuthentication = () => {
   const router = useRouter();
@@ -52,6 +53,7 @@ const VerifyAuthentication = () => {
           const user = result.user;
           const userDocRef = doc(db, "users", user.uid);
           const userDoc = await getDoc(userDocRef);
+          localStorage.setItem("authProvider", "firebase");
 
           // Check if the user is new by looking for the user document
           if (!userDoc.exists()) {
@@ -69,16 +71,6 @@ const VerifyAuthentication = () => {
               jobs: [],
               contacts: [],
               docs: [],
-              // Payment-related fields
-              stripeCustomerId: null, // Will be updated when a Stripe customer is created
-              accessStarted: null, // Will be updated when access is granted
-              accessExpires: null, // Will be updated based on the plan purchased
-              activeAccess: false, // Initial value is false; updated upon payment
-              subscriptionIdForAnnualSubscribers: null, // For annual subscriptions only
-              planType: null, // "3-month", "6-month", "4-weeks", "annual", or "resource-only"
-              paymentHistory: [], // Will be populated with payment IDs over time
-              resources: [], // Will store purchased resources with details
-              lastPaymentDate: null,
             };
 
             await setDoc(userDocRef, newUserPayload);
@@ -88,11 +80,11 @@ const VerifyAuthentication = () => {
           }
 
           localStorage.removeItem("magicLinkEmailAddress");
-          router.replace("/dashboard");
+          router.replace("/resume-builder/dashboard");
         }
       } catch (error) {
         console.log({ error });
-        // Optionally, add a toast component to display the error
+        toast("Something went wrong, please try again.")
       }
     } else {
       console.log("Invalid sign-in link");
