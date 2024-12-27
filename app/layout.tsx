@@ -1,6 +1,7 @@
 "use client";
 
 import { Figtree } from "next/font/google";
+import {useEffect} from "react"
 import "./globals.css";
 import "react-tooltip/dist/react-tooltip.css";
 import { SpinnerProvider } from "@/app/context/SpinnerContext";
@@ -10,11 +11,12 @@ import Spinner from "@/app/components/shared/Spinner";
 import { IsClientCtxProvider } from "./context/IsClientContext";
 import { KanbanProvider } from "@/app/context/KanbanContext";
 import useUser from "@/app/hooks/useUser";
-import useNavigation from "@/app/hooks/useNavigation";
 import Script from "next/script";
 import SupportWidget from "@/app/components/shared/GlobalSupportWidget";
 import { usePathname } from "next/navigation";
 import {ResumeBuilderProvider} from "@/app/context/ResumeBuilderContext"
+import {useRouter} from "next/navigation"
+
 
 const figtree = Figtree({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
@@ -25,7 +27,8 @@ const figtree = Figtree({
 const pagesThatDoNotShareGlobalLayout = [
   "/",
   "/auth/sign-in",
-  "auth/sign-up",
+  "/auth/sign-up",
+  "/auth/linkedin-callback",
   "/verify-authentication",
   "/onboarding",
   "/resume-builder/studio",
@@ -39,8 +42,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const { loading, user } = useUser();
-  const navigateTo = useNavigation();
   const path = usePathname();
+  const router = useRouter();
 
   const isProtected = protectedPages.includes(path);
 
@@ -48,12 +51,12 @@ export default function RootLayout({
   console.log("user: ", user)
 
   if (!loading && !user && isProtected) {
-    navigateTo("/sign-in");
-    return;
-  }
+      router.replace("/auth/sign-in");
+    }
 
   const shouldWrapWithoutLayout =
     pagesThatDoNotShareGlobalLayout.includes(path);
+
 
   return (
     <html lang="en">
@@ -87,10 +90,6 @@ export default function RootLayout({
             })();
           `,
           }}
-        />
-        <Script
-          src="https://cdn.paddle.com/paddle/v2/paddle.js"
-          strategy="afterInteractive"
         />
         {/* <SupportWidget /> */}
       </body>

@@ -1,37 +1,52 @@
-import { useState, useEffect } from 'react';
-import { firestore } from '@/firebase'; 
+import { useState, useEffect } from "react";
+import { firestore } from "@/firebase";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
-import { doc, getDoc } from 'firebase/firestore';
+import { doc, getDoc } from "firebase/firestore";
 
 const useUser = () => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const fetchUserData = async (userId) => {
+    try {
+      const userDocRef = doc(firestore, "users", userId);
+      const userDoc = await getDoc(userDocRef);
+
+      if (userDoc.exists()) {
+        setUser({ uid: userId, ...userDoc.data() });
+        setError(null);
+      } else {
+        setError("No user data found");
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     const auth = getAuth();
+    const linkedinUserId = localStorage.getItem("linkedInUserId");
+    const provider = localStorage.getItem("authProvider");
 
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      if (currentUser) {
-        try {
-          const userDocRef = doc(firestore, 'users', currentUser.uid);
-          const userDoc = await getDoc(userDocRef);
-          if (userDoc.exists()) {
-            setUser({ uid: currentUser.uid, ...userDoc.data() });
-            setError(null);
-          } else {
-            setError('No user data found');
-          }
-        } catch (err) {
-          setError(err.message);
+    if (provider === "firebase") {
+      const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+        if (currentUser) {
+          fetchUserData(currentUser.uid);
+        } else {
+          setError("No user signed in");
+          setLoading(false);
         }
-      } else {
-        setError('No user signed in');
-      }
-      setLoading(false);
-    });
+      });
 
-    return () => unsubscribe();
+      return () => unsubscribe();
+    }
+
+    if (provider === "linkedin" && linkedinUserId) {
+      fetchUserData(linkedinUserId);
+    } 
   }, []);
 
   return { user, loading, error };

@@ -77,7 +77,7 @@ const WorkingExperience = () => {
   };
   
 
-  const debouncedHandleContentChange = debounce(handleContentChange, 300);
+  const bouncedHandleContentChange = debounce(handleContentChange, 300);
 
   const handleAddExperience = () => {
     console.log("called add..")

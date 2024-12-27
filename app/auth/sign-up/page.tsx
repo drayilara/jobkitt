@@ -26,7 +26,7 @@ const SignOut = () => {
         </article>
 
         <SignInWithGoogle />
-        <SignInWithLinkedIn />
+        {/* <SignInWithLinkedIn /> */}
 
 
 
