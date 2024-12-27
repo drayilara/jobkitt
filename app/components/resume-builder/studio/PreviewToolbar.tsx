@@ -32,7 +32,7 @@ const PreviewToolbar = ({ handleToggleTemplatePane, showTemplates }) => {
         }`}
         onClick={handleToggleTemplatePane}
       >
-        {showTemplates ? "Templates" : "Editing"}
+        {showTemplates ? "Edit" : "Templates"}
       </span>
     </div>
   );
