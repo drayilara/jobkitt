@@ -44,7 +44,6 @@ import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
 import Pencil from "@/app/components/icons/Pencil";
 import DeleteBasket from "@/app/components/icons/DeleteBasket";
 import SignOutUI from "@/app/components/shared/SignOut";
-import handleSignOutGoogle from '../lib/handle-signout-google';
 
 const boardNameSchema = z.object({
   boardName: z.string().nonempty({ message: "Board name can't be empty" }),
@@ -110,10 +109,9 @@ export default function JobKittLayout({ children }) {
   } = useForm({
     resolver: zodResolver(boardNameSchema),
   });
-
-  const { user } = useUser();
-
+  
   const router = useRouter();
+
   const {
     setSelectedSidebar,
     selectedSidebar,
@@ -125,6 +123,52 @@ export default function JobKittLayout({ children }) {
     handleCloseConfirmModal,
   } = useKanban();
 
+
+  const main = [
+    {
+      name: "Resume builder",
+      href: "#",
+      current: true,
+      icon: ResumeBuilderIcon,
+      onClick: () => {
+        setSelectedSidebar("Resume builder");
+        router.push("/resume-builder/dashboard");
+      },
+    },
+    {
+      name: "Cover letter builder",
+      href: "#",
+      current: false,
+      icon: CoverLetterGeneratorIcon,
+      onClick: () => {
+        setSelectedSidebar("Cover letter builder");
+        router.push("/cover-letter");
+      },
+    },
+    {
+      name: "Settings",
+      href: "#",
+      current: false,
+      icon: SettingsIcon,
+      onClick: () => {
+        setSelectedSidebar("Settings");
+        router.push("/settings");
+      },
+    },
+  ];
+
+  const button = {
+    rest: { scale: 1 },
+    hover: { scale: 1.1 },
+    pressed: { scale: 0.95 },
+  };
+
+  const onAnimationComplete = () => {
+    !widenSidebar ? setDisplay("block") : setDisplay("hidden");
+  };
+
+
+  /* 
   const [loadingRename, setLoadingRename] = useState(false);
   const [deletingBoard, setDeletingBoard] = useState(false);
 
@@ -192,13 +236,7 @@ export default function JobKittLayout({ children }) {
         compareDesc(parseISO(a.lastActive), parseISO(b.lastActive))
       )[0];
 
-      console.log("Last active: ", lastActiveBoard);
-
-      /* 
-    TO DO: Handle relationshipt deletions from other collections
-    ?? Delete associated assets.
-    
-    */
+      console.log("Last active: ", lastActiveBoard)
 
       const userDocRef = doc(firestore, "users", user?.uid);
 
@@ -271,51 +309,9 @@ export default function JobKittLayout({ children }) {
     }));
   }, [deletingBoard]);
 
-  const main = [
-    {
-      name: "Resume builder",
-      href: "#",
-      current: true,
-      icon: ResumeBuilderIcon,
-      onClick: () => {
-        setSelectedSidebar("Resume builder");
-        router.push("/resume-builder");
-      },
-    },
-    {
-      name: "Cover letter builder",
-      href: "#",
-      current: false,
-      icon: CoverLetterGeneratorIcon,
-      onClick: () => {
-        setSelectedSidebar("Cover letter builder");
-        router.push("/cover-letter");
-      },
-    },
-    /* 
-    {
-    name: "Profile builder",
-    href: "#",
-    current: false,
-    icon: ProfileBuilderIcon,
-    onClick: () => {
-      setSelectedSidebar("Profile builder")
-      router.push("/profile-builder");
-    }
-  }, */
-    {
-      name: "Settings",
-      href: "#",
-      current: false,
-      icon: SettingsIcon,
-      onClick: () => {
-        setSelectedSidebar("Settings");
-        router.push("/settings");
-      },
-    },
-  ];
+   */
 
-  const handleOpenCreateBoardModal = () => {
+  /* const handleOpenCreateBoardModal = () => {
     setSidebarOpen(false);
     setOpenCreateBoardModal(true);
   };
@@ -329,9 +325,9 @@ export default function JobKittLayout({ children }) {
     } catch (error) {
       console.error("Error updating last active board: ", error);
     }
-  };
+  }; */
 
-  const fetchBoards = async (initialLoad = true) => {
+ /*  const fetchBoards = async (initialLoad = true) => {
     try {
       const boardsCollection = collection(firestore, "boards");
       const boardsSnapshot = await getDocs(boardsCollection);
@@ -381,16 +377,14 @@ export default function JobKittLayout({ children }) {
       return [];
     }
   };
-
-  const handleCreateNewBoard = async (data) => {
+ */
+  /*  const handleCreateNewBoard = async (data) => {
     try {
       setCreatingBoard(true);
       const { boardName } = data;
 
-      // Reference to the boards collection
       const boardsCollection = collection(firestore, "boards");
 
-      // Data to be written to the new board document
       const newBoardData = {
         name: boardName,
         userId: user?.uid,
@@ -400,7 +394,6 @@ export default function JobKittLayout({ children }) {
         boardMappings: initialBoardMappings,
       };
 
-      // Add the new board document to Firestore
       const docRef = await addDoc(boardsCollection, newBoardData);
 
       const userDocRef = doc(firestore, "users", user?.uid);
@@ -409,7 +402,6 @@ export default function JobKittLayout({ children }) {
         boards: arrayUnion(docRef.id),
       });
 
-      // Log and return the ID of the newly created board
       console.log("new id: ", docRef.id);
       toast.success("Created a new board!");
       setOpenCreateBoardModal(false);
@@ -421,12 +413,11 @@ export default function JobKittLayout({ children }) {
       console.error("Error adding new board: ", error);
       toast.error("Could not create the board");
     } finally {
-      // Ensure the loading state is set to false
       setCreatingBoard(false);
     }
-  };
+  };  */
 
-  const createBoardModalConfig = {
+  /* const createBoardModalConfig = {
     title: "Create a board",
     cancelText: "Cancel",
     okText: "Create",
@@ -450,16 +441,7 @@ export default function JobKittLayout({ children }) {
     loading: creatingBoard,
   };
 
-  const onAnimationComplete = () => {
-    !widenSidebar ? setDisplay("block") : setDisplay("hidden");
-  };
-
-  const button = {
-    rest: { scale: 1 },
-    hover: { scale: 1.1 },
-    pressed: { scale: 0.95 },
-  };
-
+ */
   /* useEffect(() => {
     const fetchBoardData = async () => {
       const boards = await fetchBoards(true);
@@ -469,7 +451,7 @@ export default function JobKittLayout({ children }) {
     fetchBoardData();
   }, []); */
 
-  const boardManagementOptions = [
+ /*  const boardManagementOptions = [
     {
       label: "Rename",
       icon: Pencil,
@@ -492,14 +474,14 @@ export default function JobKittLayout({ children }) {
 
   const handleManageBoard = (data) => {
     setBoardToManage(data);
-  };
+  }; */
 
   return (
     <>
-      <CreateBoardModal
+     {/*  <CreateBoardModal
         open={openCreateBoardModal}
         config={createBoardModalConfig}
-      />
+      /> */}
       <div>
         {/* mobile view */}
         <Transition show={sidebarOpen}>
@@ -651,7 +633,7 @@ export default function JobKittLayout({ children }) {
                         </li> */}
 
                         <li className="mt-auto">
-                          <SignOutUI user={user} />
+                          <SignOutUI /> 
                           <VersionAndCopyright />
                         </li>
                       </ul>
@@ -830,26 +812,10 @@ export default function JobKittLayout({ children }) {
 
               {/* put lower content here */}
               <div>
-                {/* Extension logic */}
-
-                {/* {!widenSidebar && (
-                  <motion.div
-                    initial={{ opacity: 1, y: 0 }}
-                    animate={{
-                      opacity: widenSidebar ? 0 : 1,
-                      y: widenSidebar ? 20 : 0,
-                    }}
-                    transition={{ duration: 0.1 }}
-                    className="mb-[24px]"
-                  >
-                    <GetExtension />
-                  </motion.div>
-                )} */}
-
                 {!widenSidebar ? (
                   <div>
                     <div className="top flex gap-[8px] w-full">
-                      <SignOutUI user={user} />
+                      <SignOutUI /> 
                       <motion.div
                         variants={button}
                         initial="rest"
