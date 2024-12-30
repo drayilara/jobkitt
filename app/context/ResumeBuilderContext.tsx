@@ -25,6 +25,7 @@ export const ResumeBuilderProvider = ({ children }) => {
   });
   const [resumeName, setResumeName] = useState("");
   const [syncing, setSyncing] = useState(false);
+  const [resume, setResume] = useState(null);
   const form = useForm({
     defaultValues: {
       personalInfo: {
@@ -151,6 +152,8 @@ export const ResumeBuilderProvider = ({ children }) => {
     setResumeName,
     setSyncing,
     syncing,
+    resume,
+    setResume
   };
 
   return (

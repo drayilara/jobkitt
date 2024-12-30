@@ -1,15 +1,21 @@
 import { useState } from 'react';
 import ReactDOMServer from 'react-dom/server';
+import Button from "@/app/components/shared/Button"
+import toast from 'react-hot-toast';
 
-const DownloadPDFResumeButton = ({ resume }) => {
+const DownloadPDFResumeButton = ({ resume = "" }) => {
   const [loading, setLoading] = useState(false);
 
   const handleDownload = async () => {
     setLoading(true);
     try {
-      // Generate HTML content from the Resume component
-      const htmlContent = ReactDOMServer.renderToString(resume);
 
+      const resumeElement = document.getElementById("resume-container");
+      if (!resumeElement) {
+        throw new Error("Resume container not found");
+      }
+
+      const htmlContent = resumeElement.innerHTML;
       // Inject the Tailwind CSS
       const fullHtmlContent = `
         <!DOCTYPE html>
@@ -55,9 +61,9 @@ const DownloadPDFResumeButton = ({ resume }) => {
   };
 
   return (
-    <button onClick={handleDownload} disabled={loading}>
+    <Button colorScheme="primary" onClick={handleDownload} disabled={loading} loading={loading}>
       {loading ? 'Generating PDF...' : 'Download PDF'}
-    </button>
+    </Button>
   );
 };
 
