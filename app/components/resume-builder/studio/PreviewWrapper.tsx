@@ -4,7 +4,7 @@ import useIsMobile from "@/app/hooks/useIsMobile";
 import templates from "@/app/lib/templates";
 
 const PreviewWrapper = ({ handleToggleTemplatePane, showTemplates }) => {
-  const { template } = useResumeBuilder();
+  const { template, setResume, form } = useResumeBuilder();
   const isMobile = useIsMobile();
 
   return (
@@ -21,6 +21,7 @@ const PreviewWrapper = ({ handleToggleTemplatePane, showTemplates }) => {
           handleToggleTemplatePane={handleToggleTemplatePane}
           showTemplates={showTemplates}
         />
+        <div>
         {templates.map((t) =>
           t.id === template && t.MainComponent ? (
             <t.MainComponent key={t.id} />
@@ -29,6 +30,7 @@ const PreviewWrapper = ({ handleToggleTemplatePane, showTemplates }) => {
       </div>
 
       {/* pagination section here */}
+      </div>
     </main>
   );
 };
