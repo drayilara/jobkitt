@@ -54,7 +54,8 @@ const ScalableTemplateContainer = ({ children }) => {
     <div className={`scalable-container ${fontClass} ${lineHeightClass}`}>
       <div
         ref={resumeContentRef}
-        className="shadow-[0px_4px_12px_0px_rgba(0,0,0,0.1)]  rounded-[6px] mt-[50px] max-[1300px]:mt-0"
+        id="resume-container"
+        className="rounded-[6px] mt-[50px] max-[1300px]:mt-0"
       >
         {children}
       </div>

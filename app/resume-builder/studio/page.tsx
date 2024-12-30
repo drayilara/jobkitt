@@ -1,6 +1,5 @@
 "use client";
-/* @ts-nocheck */
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import StudioWrapper from "@/app/components/resume-builder/studio/Wrapper";
 import Header from "@/app/components/resume-builder/studio/Header";
 import FormPreviewAndTemplateWrapper from "@/app/components/resume-builder/studio/FormPreviewAndTemplateWrapper";
@@ -37,10 +36,13 @@ const ResumeStudio = () => {
     }
   }, [router]);
 
+
+
   return (
-    <StudioWrapper>
-      <Header />
-      {isMobile && <MobileFormPreviewAndTemplateWrapper />}
+    <Suspense>
+      <StudioWrapper>
+        <Header />
+        {isMobile && <MobileFormPreviewAndTemplateWrapper />}
 
         {!isMobile && (
           <FormPreviewAndTemplateWrapper>
@@ -62,6 +64,7 @@ const ResumeStudio = () => {
           </FormPreviewAndTemplateWrapper>
         )}
       </StudioWrapper>
+    </Suspense>
   );
 };
 
