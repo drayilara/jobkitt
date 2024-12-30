@@ -61,14 +61,29 @@ export const combineAchievements = (achievements) => {
     throw new Error("Invalid achievements array");
   }
 
-  // Combine text fields
-  const combinedText = achievements.map((item) => item.text).join(" ");
+  // Combine text fields with a newline separator, ignoring empty strings
+  const combinedText = achievements
+    .map((item) => item.text.trim())
+    .filter((text) => text !== "") // Ignore empty text
+    .join("\n"); // Join with newline instead of space
 
-  // Combine html fields and conditionally wrap in <p> if not already an <li>
+  // Combine HTML fields and conditionally wrap in <p> if not an empty string or <li>
   const combinedHtml = achievements
-    .map((item) =>
-      /<li[^>]*>/i.test(item.html) ? item.html : `<p>${item.html}</p>`
-    )
+    .map((item) => {
+      const html = item.html.trim();
+      if (!html) {
+        return ""; // Skip empty strings
+      }
+
+      // Check for <li><span> with no text content, re-add <br> in this case
+      if (/^<li[^>]*><span[^>]*><\/span>$/i.test(html)) {
+        return html.replace("</span>", "</span><br>"); // Add back the <br> before closing the <li>
+      }
+
+      // Wrap <li> items without modification, or wrap others in <p>
+      return /<li[^>]*>|<\/li>/i.test(html) ? html : `<p>${html}</p>`;
+    })
+    .filter((html) => html !== "") // Filter out empty results
     .join("");
 
   // Wrap in <ol> if <li> tags exist in the final combinedHtml

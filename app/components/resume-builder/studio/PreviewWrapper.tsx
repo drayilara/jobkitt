@@ -8,13 +8,13 @@ const PreviewWrapper = ({ handleToggleTemplatePane, showTemplates }) => {
   const isMobile = useIsMobile();
 
   return (
-    <>
+    <main         className={`flex flex-col items-center  max-sm:px-0 bg-jkitt-neutral-200 overflow-y-scroll overflow-x-hidden   ${
+      isMobile
+        ? "max-w-full    h-[80%] max-sm:h-[68%] "
+        : "px-[64px] min-w-[630px] pb-5 h-full"
+    }`}>
       <div
-        className={`flex flex-col items-center  max-sm:px-0 bg-jkitt-neutral-200   ${
-          isMobile
-            ? "max-w-full  overflow-y-scroll md:min-h-[290px] min-h-[230px]"
-            : "px-[64px] min-w-[630px]"
-        }`}
+        className={`flex flex-col relative`}           
       >
         {/* this is the preview itself */}
         <PreviewToolbar
@@ -29,7 +29,7 @@ const PreviewWrapper = ({ handleToggleTemplatePane, showTemplates }) => {
       </div>
 
       {/* pagination section here */}
-    </>
+    </main>
   );
 };
 

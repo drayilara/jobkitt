@@ -39,70 +39,73 @@ const Experience = ({
         </h2>
       )}
       <div className="mt-4 flex flex-col gap-6">
-        {experiences.map((exp, index) => (
-          <div key={`${exp.company}-${index}`} className="flex flex-col gap-3">
-            <div
-              className={`flex justify-between items-center h-[18px] ${config.paragraphText}`}
-            >
+        {experiences.map((exp, index) => {
+          const combined = combineAchievements(exp?.achievements);
+          return (
+            <div key={`${exp.companyName}-${index}`} className="flex flex-col gap-3">
               <div
-                className="flex gap-2 h-[18px]"
-                style={{
-                  fontSize: calculateFontSize(
-                    toolbarProps.fontSize,
-                    "bodyText"
-                  ),
-                }}
+                className={`flex justify-between items-center h-[18px] ${config.paragraphText}`}
               >
-                {renderIfNotEmpty(
-                  experiences[index]?.jobTitle,
-                  <span className="h-[18px] border-r border-[#928e9e] pr-[7px]">
-                    {exp.jobTitle}
-                  </span>
-                )}
-                {renderIfNotEmpty(
-                  experiences[index]?.company,
-                  <span className="h-[18px]">
-                    {exp.company}, {exp.location}
-                  </span>
-                )}
-              </div>
-              {renderIfNotEmpty(
-                experiences[index]?.startDate || experiences[index]?.endDate,
-                <p
+                <div
+                  className="flex gap-2 h-[18px]"
                   style={{
                     fontSize: calculateFontSize(
                       toolbarProps.fontSize,
-                      "smallText"
+                      "bodyText"
                     ),
                   }}
                 >
-                  {exp.startDate} - {exp.endDate}
-                </p>
+                  {renderIfNotEmpty(
+                    experiences[index]?.jobTitle,
+                    <span className="h-[18px] border-r border-[#928e9e] pr-[7px]">
+                      {exp.jobTitle}
+                    </span>
+                  )}
+                  {renderIfNotEmpty(
+                    experiences[index]?.companyName,
+                    <span className="h-[18px]">
+                      {exp.companyName}, {exp.location}
+                    </span>
+                  )}
+                </div>
+                {renderIfNotEmpty(
+                  experiences[index]?.startDate || experiences[index]?.endDate,
+                  <p
+                    style={{
+                      fontSize: calculateFontSize(
+                        toolbarProps.fontSize,
+                        "smallText"
+                      ),
+                    }}
+                  >
+                    {exp.startDate} - {exp.endDate}
+                  </p>
+                )}
+              </div>
+  
+              {renderIfNotEmpty(
+                experiences[index]?.achievements?.[0]?.html ||
+                  experiences[index]?.achievements?.[0]?.text,
+  
+                <div
+                  className={`${config.paragraphText}  font-[400] text-wrap mt-[12px] ql-editor`}
+                  dangerouslySetInnerHTML={{
+                    __html:
+                      combined.html ||
+                      combined.text,
+                  }}
+                  style={{
+                    fontSize: calculateFontSize(
+                      toolbarProps.fontSize,
+                      "bulletPoints"
+                    ),
+                    padding: "0",
+                  }}
+                />
               )}
             </div>
-
-            {renderIfNotEmpty(
-              experiences[index]?.achievements?.[0]?.html ||
-                experiences[index]?.achievements?.[0]?.text,
-
-              <div
-                className={`${config.paragraphText}  font-[400] text-wrap mt-[12px] ql-editor`}
-                dangerouslySetInnerHTML={{
-                  __html:
-                    combineAchievements(exp?.achievements).html ||
-                    combineAchievements(exp?.achievements).text,
-                }}
-                style={{
-                  fontSize: calculateFontSize(
-                    toolbarProps.fontSize,
-                    "bulletPoints"
-                  ),
-                  padding: "0",
-                }}
-              />
-            )}
-          </div>
-        ))}
+          )
+        })}
       </div>
     </div>
   );
