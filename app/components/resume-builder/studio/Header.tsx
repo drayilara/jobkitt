@@ -20,7 +20,7 @@ const Header = () => {
       className={`flex items-center justify-between w-full min-h-[75px] px-[32px] max-sm:px-4 ${containerStyles}`}
     >
       <HeaderLogoAndSavingSection />
-      {!isMobile && <DownloadSection />}
+      {!isMobile && <DownloadSection resume={""}/>}
     </header>
   );
 };

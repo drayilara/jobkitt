@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import StudioWrapper from "@/app/components/resume-builder/studio/Wrapper";
 import Header from "@/app/components/resume-builder/studio/Header";
 import FormPreviewAndTemplateWrapper from "@/app/components/resume-builder/studio/FormPreviewAndTemplateWrapper";
@@ -17,7 +17,6 @@ import {
 } from "@/app/context/ResumeBuilderContext";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
-import { Suspense } from "react";
 
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
@@ -36,6 +35,8 @@ const ResumeStudio = () => {
       router.push("/resume-builder/dashboard");
     }
   }, [router]);
+
+
 
   return (
     <Suspense>
