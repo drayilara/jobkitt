@@ -77,7 +77,7 @@ const WorkingExperience = () => {
   };
   
 
-  const bouncedHandleContentChange = debounce(handleContentChange, 300);
+  const debouncedHandleContentChange = debounce(handleContentChange, 300);
 
   const handleAddExperience = () => {
     console.log("called add..")
@@ -131,7 +131,7 @@ const WorkingExperience = () => {
     setCurrentIndex(index);
     // Pre-fill form fields
     setValue(`experience.${index}.jobTitle`, selectedExperience.jobTitle);
-    setValue(`experience.${index}.company`, selectedExperience.company);
+    setValue(`experience.${index}.companyName`, selectedExperience.companyName);
     setValue(`experience.${index}.location`, selectedExperience.location);
     setValue(`experience.${index}.startDate`, selectedExperience.startDate);
     setValue(`experience.${index}.endDate`, selectedExperience.endDate);
@@ -227,7 +227,7 @@ const WorkingExperience = () => {
           key={index}
           handleRemoveCard={() => handleRemoveCard(index)}
           mainText={experienceCards[index].jobTitle}
-          subText={`${experienceCards[index].location} ・ ${experienceCards[index].company}`}
+          subText={`${experienceCards[index].location} ・ ${experienceCards[index].companyName}`}
           range={`${
             experienceCards[index].startDate !== "dd/mm/yyyy"
               ? experienceCards[index].startDate
@@ -279,10 +279,10 @@ const WorkingExperience = () => {
               type={"text"}
               place_holder={"Ontario, CA"}
               smallPlaceHolder
-              register={register(`experience.${currentIndex}.company`, {
+              register={register(`experience.${currentIndex}.companyName`, {
                 onChange: (e) => {
                   debouncedHandleInputChange(
-                    `experience.${currentIndex}.company`,
+                    `experience.${currentIndex}.companyName`,
                     e.target.value
                   );
                 },

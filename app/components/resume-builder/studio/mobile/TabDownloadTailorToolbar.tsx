@@ -4,7 +4,7 @@ import React from "react";
 import Button from "./Button";
 import TailorResumeToggle from "./TailorResumeToggle";
 import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
-import { FaEllipsisV, FaPen, FaFileDownload } from "react-icons/fa"; // Example icons: Please change the icons to the one that we actually have in the design
+import { FaEllipsisV, FaPen, FaFileDownload } from "react-icons/fa"; 
 import DocxIcon from "@/app/components/icons/DocxIcon";
 
 const dropdownOptions = [
@@ -22,8 +22,8 @@ const TabDownloadTailorToolbar = ({
   setShowPreview,
 }) => {
   return (
-    <div className="space-y-[16px]" style={{ marginBottom: "auto" }}>
-      <div className="flex items-center justify-center gap-[8px] bg-jkitt-neutral-50 w-full flex-wrap">
+    <div className="space-y-[16px] fixed bottom-0 bg-jkitt-neutral-50  w-full p-5" style={{ marginBottom: "auto" }}>
+      <div className="flex items-center justify-center gap-[8px]  flex-wrap">
         {/* Edit Button */}
         <Button
           colorScheme={studioDisplay === "formSection" ? "primary" : "light"}
@@ -52,17 +52,7 @@ const TabDownloadTailorToolbar = ({
           Download PDF
         </Button>
 
-        <OptionsDropdown
-          trigger={
-            <Button
-              colorScheme="light"
-              iconPath={<EllipseIcon />}
-              children={""}
-            />
-          }
-          options={dropdownOptions}
-          highlightTrigger={false}
-        />
+
       </div>
 
       <TailorResumeToggle />

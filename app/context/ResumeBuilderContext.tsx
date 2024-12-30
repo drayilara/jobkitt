@@ -35,7 +35,7 @@ export const ResumeBuilderProvider = ({ children }) => {
       experience: [
         {
           jobTitle: "",
-          company: "",
+          companyName: "",
           location: "",
           startDate: "",
           endDate: "",

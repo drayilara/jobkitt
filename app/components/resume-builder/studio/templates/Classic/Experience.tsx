@@ -26,8 +26,9 @@ const WorkExperience = () => {
           WORK EXPERIENCE
         </h2>
       )}
-      {experiences.map((exp, index) => (
-        <div key={index} className="mb-[24px] last:mb-0">
+      {experiences.map((exp, index) => {
+        const combined = combineAchievements(exp?.achievements);
+        return ( <div key={index} className="mb-[24px] last:mb-0">
           <div className="flex justify-between items-start mb-[12px]">
             <div>
               <p
@@ -39,7 +40,7 @@ const WorkExperience = () => {
                   ),
                 }}
               >
-                {exp.company}
+                {exp.companyName}
               </p>
               <p
                 className="text-jkitt-dark-300  font-[500]"
@@ -87,8 +88,8 @@ const WorkExperience = () => {
               className=" text-[#8A8A8A]  font-[400] mt-[12px] ql-editor"
               dangerouslySetInnerHTML={{
                 __html:
-                  combineAchievements(exp?.achievements).html ||
-                  combineAchievements(exp?.achievements).text,
+                  combined.html ||
+                  combined.text,
               }}
               style={{
                 fontSize: calculateFontSize(
@@ -99,8 +100,10 @@ const WorkExperience = () => {
               }}
             />
           )}
-        </div>
-      ))}
+        </div>)
+      }
+
+)}
     </div>
   );
 };
