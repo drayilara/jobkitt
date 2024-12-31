@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import PreStudioModalLayout from "@/app/components/resume-builder/dashboard/PreStudioModalLayout";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import toast from "react-hot-toast";
@@ -11,6 +11,8 @@ import mapParsedResumeToForm from "@/app/lib/map-parsed-resume";
 import { createResume } from "@/app/lib/db";
 import { useRouter } from "next/navigation";
 import useUser from "@/app/hooks/useUser";
+import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf"
+import useHandleStripeRedirect from "@/app/hooks/useHandleStripeRedirect"
 
 const resumes = [
   { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },
@@ -31,6 +33,8 @@ const ResumeDashboard = () => {
 
   const { form, jobDescription, setJobDescription, setInTailorMode } =
     useResumeBuilder();
+
+  useHandleStripeRedirect();
 
   console.log({ user, error });
 

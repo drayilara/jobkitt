@@ -17,6 +17,8 @@ import {
 } from "@/app/context/ResumeBuilderContext";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
+import {useGlobalContext} from "@/app/context/GlobalContext"
+import PricingModal from "@/app/components/shared/PricingConversion";
 
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
@@ -27,6 +29,12 @@ const ResumeStudio = () => {
   const handleToggleTemplatePane = () => {
     setShowTemplates(!showTemplates);
   };
+
+  const {openPricingModal, setOpenPricingModal} = useGlobalContext();
+
+  const handleClosePricingModal = () => {
+      setOpenPricingModal(false)
+  }
 
   useEffect(() => {
     const resumeId = searchParams.get("resumeId");
@@ -40,6 +48,10 @@ const ResumeStudio = () => {
 
   return (
     <Suspense>
+      <PricingModal
+        open={openPricingModal}
+        handleClose={handleClosePricingModal}
+        />
       <StudioWrapper>
         <Header />
         {isMobile && <MobileFormPreviewAndTemplateWrapper />}
