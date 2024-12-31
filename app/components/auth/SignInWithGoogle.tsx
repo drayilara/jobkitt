@@ -8,9 +8,10 @@ import { doc, setDoc } from "firebase/firestore";
 import Button from "@/app/components/shared/Button";
 import useNavigation from "@/app/hooks/useNavigation";
 import toast from "react-hot-toast";
+import {useRouter} from "next/navigation"
 
 const SignInWithGoogle = () => {
-  const navigateTo = useNavigation();
+  const router = useRouter()
 
   /* Ideally fetch the latest board and push here. */
 
@@ -47,11 +48,9 @@ const SignInWithGoogle = () => {
           contacts: [],
           docs: [],
         });
+      } 
 
-        navigateTo("/resume-builder/dashboard");
-      } else {
-        navigateTo("/resume-builder/dashboard");
-      }
+      router.replace("/resume-builder/dashboard");
     } catch (error) {
       console.log("Error with Google sign in: ", error);
       toast.error("There was a problem, please try again.");

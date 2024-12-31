@@ -12,9 +12,15 @@ const useUser = () => {
     try {
       const userDocRef = doc(firestore, "users", userId);
       const userDoc = await getDoc(userDocRef);
+      const userData = userDoc.data();
+      const isPremiumUser = userData.subscription?.core.plan ? true : false;
+      const plan = userData.subscription?.core.plan /* Monthly, Three-Months, Biannual */
+
+      console.log({isPremiumUser})
+      console.log({plan})
 
       if (userDoc.exists()) {
-        setUser({ uid: userId, ...userDoc.data() });
+        setUser({ uid: userId, ...userData, isPremiumUser, plan:plan });
         setError(null);
       } else {
         setError("No user data found");

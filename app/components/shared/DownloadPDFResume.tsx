@@ -2,59 +2,34 @@ import { useState } from 'react';
 import ReactDOMServer from 'react-dom/server';
 import Button from "@/app/components/shared/Button"
 import toast from 'react-hot-toast';
+import useUser from "@/app/hooks/useUser"
+import {useGlobalContext} from "@/app/context/GlobalContext";
+import generateHtml from "@/app/lib/generateHtml"
+import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf"
 
 const DownloadPDFResumeButton = ({ resume = "" }) => {
   const [loading, setLoading] = useState(false);
+  const {user} = useUser()
+  const {setOpenPricingModal} = useGlobalContext();
+
+  console.log("User: ", user)
 
   const handleDownload = async () => {
-    setLoading(true);
+    console.log("clicked download button ")
     try {
-
-      const resumeElement = document.getElementById("resume-container");
-      if (!resumeElement) {
-        throw new Error("Resume container not found");
+      if(!user?.isPremiumUser) {
+        setOpenPricingModal(true)
+        return;
       }
 
-      const htmlContent = resumeElement.innerHTML;
-      // Inject the Tailwind CSS
-      const fullHtmlContent = `
-        <!DOCTYPE html>
-        <html lang="en">
-          <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <script src="https://cdn.tailwindcss.com"></script>
-          </head>
-          <body>
-            ${htmlContent}
-          </body>
-        </html>
-      `;
+      setLoading(true);
 
-      // Send the complete HTML to the Puppeteer backend
-      const response = await fetch('/api/converters/html-to-pdf', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ htmlContent: fullHtmlContent }),
-      });
+      const fullHtmlContent = generateHtml();
 
-      if (!response.ok) {
-        throw new Error('Failed to generate PDF');
-      }
-
-      // Handle the PDF download
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', 'resume-format-test.pdf');
-      document.body.appendChild(link);
-      link.click();
-      link.parentNode.removeChild(link);
+      await generateAndDownloadPdf(fullHtmlContent, "resume.pdf");
     } catch (error) {
       console.error('Error downloading PDF:', error);
+      toast("An error occured downloading your resume.")
     } finally {
       setLoading(false);
     }
@@ -62,7 +37,7 @@ const DownloadPDFResumeButton = ({ resume = "" }) => {
 
   return (
     <Button colorScheme="primary" onClick={handleDownload} disabled={loading} loading={loading}>
-      {loading ? 'Generating PDF...' : 'Download PDF'}
+      {loading ? 'Generating PDF' : 'Download PDF'}
     </Button>
   );
 };
