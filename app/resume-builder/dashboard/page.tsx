@@ -18,6 +18,8 @@ const resumes = [
   { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },
 ];
 
+/* go */
+
 const ResumeDashboard = () => {
   const router = useRouter();
   const { user, error } = useUser();
