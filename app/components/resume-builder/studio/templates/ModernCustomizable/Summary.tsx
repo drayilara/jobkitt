@@ -20,7 +20,7 @@ const ProfessionalSummary = ({ config }) => {
         PROFESSIONAL SUMMARY
       </h2>
       <p
-        className={`${config.paragraphText} font-normal  ql-editor `}
+        className={`${config.paragraphText}   ql-editor `}
         dangerouslySetInnerHTML={{
           __html: professional?.html || professional?.text,
         }}

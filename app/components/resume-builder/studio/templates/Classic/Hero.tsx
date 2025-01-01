@@ -11,13 +11,13 @@ const HeroSection = () => {
   return (
     <div
       className={`section flex justify-between  ${
-        personalInfo?.firstName ? "border-jkitt-dark-50 border-b" : ""
+        personalInfo?.firstName ? "border-[#e7e6ea] border-b" : ""
       } mb-[16px] pb-4`}
     >
       {/* Left Section: Name and Title */}
       <div>
         <h1
-          className=" font-[700] text-jkitt-dark-500 mb-[8px] uppercase"
+          className=" font-[700] text-[#11092d] mb-[8px] uppercase"
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "heading"),
           }}
@@ -36,7 +36,7 @@ const HeroSection = () => {
 
       {/* Right Section: Contact Details */}
       <div
-        className="flex flex-col text-jkitt-dark-200 gap-[12px]"
+        className="flex flex-col text-[#928e9e] gap-[12px]"
         style={{
           fontSize: calculateFontSize(toolbarProps.fontSize, "contactValue"),
         }}
@@ -45,14 +45,14 @@ const HeroSection = () => {
           contactInformation?.address?.city,
           <div className="flex items-center gap-[8px]">
             <HomeIcon />
-            <p className=" text-jkitt-dark-200 font-[400]">{`${contactInformation.address.city}, ${contactInformation.address.state}, ${contactInformation.address.country}`}</p>
+            <p className=" text-[#928e9e] font-[400]">{`${contactInformation.address.city}, ${contactInformation.address.state}, ${contactInformation.address.country}`}</p>
           </div>
         )}
         {renderIfNotEmpty(
           contactInformation?.phone,
           <div className="flex items-center gap-[8px]">
             <PhoneIcon />
-            <p className=" text-jkitt-dark-200 font-[400]">
+            <p className=" text-[#928e9e] font-[400]">
               {contactInformation.phone}
             </p>
           </div>
@@ -61,7 +61,7 @@ const HeroSection = () => {
           contactInformation?.email,
           <div className="flex items-center gap-[8px]">
             <MailIcon />
-            <p className=" text-jkitt-dark-200 font-[400]">
+            <p className=" text-[#928e9e] font-[400]">
               {contactInformation.email}
             </p>
           </div>
@@ -70,7 +70,7 @@ const HeroSection = () => {
           contactInformation?.linkedIn,
           <div className="flex items-center gap-[8px]">
             <LinkedinIcon />
-            <p className=" text-jkitt-dark-200 font-[400]">
+            <p className=" text-[#928e9e] font-[400]">
               {contactInformation.linkedIn}
             </p>
           </div>
@@ -79,7 +79,7 @@ const HeroSection = () => {
           contactInformation?.website,
           <div className="flex items-center gap-[8px]">
             <WebIcon />
-            <p className=" text-jkitt-dark-200 font-[400]">
+            <p className=" text-[#928e9e] font-[400]">
               {contactInformation.website}
             </p>
           </div>
@@ -87,7 +87,7 @@ const HeroSection = () => {
         {contactInformation.otherLinks.length > 0 && (
           <div className="flex items-center gap-[8px]">
             <WebIcon />
-            <p className=" text-jkitt-dark-200 font-[400]">
+            <p className=" text-[#928e9e] font-[400]">
               {contactInformation.otherLinks}
             </p>
           </div>

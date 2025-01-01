@@ -12,9 +12,9 @@ const SkillsSection = () => {
   const skills = [...aiSkills, ...manualSkills];
   return renderIfNotEmpty(
     skills,
-    <div className="border-r border-jkitt-dark-50">
+    <div className="border-r border-[#e7e6ea]">
       <h2
-        className="font-[600] text-jkitt-dark-500 mb-[16px]"
+        className="font-[600] text-[#11092d] mb-[16px]"
         style={{
           fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
         }}

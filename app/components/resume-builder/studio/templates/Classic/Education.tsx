@@ -15,11 +15,11 @@ const EducationalSummary = () => {
  
 
   return (
-    <div className="border-r border-jkitt-dark-50 space-y-[12px]">
+    <div className="border-r border-[#e7e6ea] space-y-[12px]">
       {renderHeading(
         educationData[0],
         <h2
-          className=" font-[600] text-jkitt-dark-500 mb-[16px]"
+          className=" font-[600] text-[#11092d] mb-[16px]"
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
           }}
@@ -64,14 +64,13 @@ const EducationalSummary = () => {
                          educationData[index]?.achievements?.[0]?.text,
 
             <div
-              className=" text-[#8A8A8A]  font-[400] mt-[12px] ql-editor"
+              className=" text-[#8A8A8A]  font-[400] mt-[12px] ql-editor template-quill"
               dangerouslySetInnerHTML={{ __html: combineAchievements(edu?.achievements).html  || combineAchievements(edu?.achievements).text }}
               style={{
                 fontSize: calculateFontSize(
                   toolbarProps.fontSize,
                   "bulletPoints"
                 ),
-                padding: "0",
               }}
             />
           )}

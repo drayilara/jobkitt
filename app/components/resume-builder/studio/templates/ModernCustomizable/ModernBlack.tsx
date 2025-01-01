@@ -3,7 +3,7 @@ import ModernContainer from "./ModernContainer";
 const ModernBlack = () => {
   const config = {
     heading: "text-white",
-    headlineText: "text-jkitt-dark-400",
+    headlineText: "text-[#413a57]",
     darkHeading: "",
     headlineBg: "bg-white",
     outerFill: "white",

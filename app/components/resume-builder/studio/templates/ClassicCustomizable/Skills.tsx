@@ -4,9 +4,9 @@ import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 const Skills = ({
   config = {
     headlineText: "text-[#8A8A8A]",
-    paragraphText: "text-jkitt-dark-200",
+    paragraphText: "text-[#928e9e]",
     border: "border-[#928e9e]",
-    headlineBorderBottom: "border-jkitt-dark-500",
+    headlineBorderBottom: "border-[#11092d]",
     wavy: false,
     squareBg: "bg-[#ebeef2]",
   },
@@ -23,7 +23,7 @@ const Skills = ({
     skills,
     <div className="section  ">
       <h2
-        className={` font-bold leading-normal text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
+        className={` font-bold leading-normal text-[#11092d] mb-2 tracking-wider inline-block ${
           config.wavy
             ? "relative border-wavy"
             : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`

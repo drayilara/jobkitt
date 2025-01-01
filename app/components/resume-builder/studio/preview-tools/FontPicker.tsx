@@ -7,60 +7,32 @@ import { DownIcon } from "../PreviewToolbar";
 const FontPicker = () => {
   const { toolbarProps, setToolbarProps } = useResumeBuilder();
   const isMobile = useIsMobile();
-  const optionsFont = [
-    {
-      label: "Roboto",
-      icon: toolbarProps.font === "Roboto" ? FaCheck : "",
-      onClick: () => setToolbarProps((prev) => ({ ...prev, font: "Roboto" })),
-      styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.font === "Roboto"
-          ? "flex-row-reverse gap-x-0 justify-between"
-          : ""
-      }`,
-    },
-    {
-      label: "Montserrat",
-      icon: toolbarProps.font === "Montserrat" ? FaCheck : "",
-      onClick: () =>
-        setToolbarProps((prev) => ({ ...prev, font: "Montserrat" })),
-      styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.font === "Montserrat"
-          ? "flex-row-reverse gap-x-0 justify-between"
-          : ""
-      }`,
-    },
-    {
-      label: "Playfair",
-      icon: toolbarProps.font === "Playfair" ? FaCheck : "",
-      onClick: () => setToolbarProps((prev) => ({ ...prev, font: "Playfair" })),
-      styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.font === "Playfair"
-          ? "flex-row-reverse gap-x-0 justify-between"
-          : ""
-      }`,
-    },
-    {
-      label: "Lora",
-      icon: toolbarProps.font === "Lora" ? FaCheck : "",
-      onClick: () => setToolbarProps((prev) => ({ ...prev, font: "Lora" })),
-      styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.font === "Lora"
-          ? "flex-row-reverse gap-x-0 justify-between"
-          : ""
-      }`,
-    },
-    {
-      label: "Parisienne",
-      icon: toolbarProps.font === "Parisienne" ? FaCheck : "",
-      onClick: () =>
-        setToolbarProps((prev) => ({ ...prev, font: "Parisienne" })),
-      styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.font === "Parisienne"
-          ? "flex-row-reverse gap-x-0 justify-between"
-          : ""
-      }`,
-    },
+  const fonts = [
+    "Roboto",
+    "Montserrat",
+    "Playfair",
+    "Lora",
+    "Merriweather",
+    "Open Sans",
+    "Pacifico",
+    "Dancing Script",
+    "Allura",
+    "Lato",
+    "Quicksand",
+    "Raleway",
   ];
+  
+  const optionsFont = fonts.map((font) => ({
+    label: font,
+    icon: toolbarProps.font === font ? FaCheck : "",
+    onClick: () => setToolbarProps((prev) => ({ ...prev, font })),
+    styles: `text-gray-600 hover:text-gray-800 ${
+      toolbarProps.font === font ? "flex-row-reverse gap-x-0 justify-between" : ""
+    }`,
+  }));
+  
+
+  
 
   return (
     <div className="flex items-center justify-center space-x-[4px]">

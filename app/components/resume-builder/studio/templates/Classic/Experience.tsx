@@ -18,7 +18,7 @@ const WorkExperience = () => {
       {renderHeading(
         experiences[0],
         <h2
-          className=" font-[600] text-jkitt-dark-500 mb-[16px]"
+          className=" font-[600] text-[#11092d] mb-[16px]"
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
           }}
@@ -32,7 +32,7 @@ const WorkExperience = () => {
           <div className="flex justify-between items-start mb-[12px]">
             <div>
               <p
-                className="text-jkitt-dark-500 text-[14px] font-[600]"
+                className="text-[#11092d] text-[14px] font-[600]"
                 style={{
                   fontSize: calculateFontSize(
                     toolbarProps.fontSize,
@@ -43,7 +43,7 @@ const WorkExperience = () => {
                 {exp.companyName}
               </p>
               <p
-                className="text-jkitt-dark-300  font-[500]"
+                className="text-[#605a72]  font-[500]"
                 style={{
                   fontSize: calculateFontSize(
                     toolbarProps.fontSize,
@@ -85,7 +85,7 @@ const WorkExperience = () => {
               experiences[index]?.achievements?.[0]?.text,
 
             <div
-              className=" text-[#8A8A8A]  font-[400] mt-[12px] ql-editor"
+              className=" text-[#8A8A8A]  font-[400] mt-[12px] ql-editor template-quill"
               dangerouslySetInnerHTML={{
                 __html:
                   combined.html ||
@@ -96,7 +96,6 @@ const WorkExperience = () => {
                   toolbarProps.fontSize,
                   "bulletPoints"
                 ),
-                padding: "0",
               }}
             />
           )}
