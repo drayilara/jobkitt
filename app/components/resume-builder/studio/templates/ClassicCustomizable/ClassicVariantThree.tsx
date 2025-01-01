@@ -2,12 +2,12 @@ import ClassicContainer from "./ClassicContainer";
 
 const ClassicVariantThree = () => {
   const config = {
-    headlineText: "text-jkitt-dark-400",
-    paragraphText: "text-jkitt-dark-300",
+    headlineText: "text-[#413a57]",
+    paragraphText: "text-[#605a72]",
     border: "border-[#605a72]",
-    headlineBorderBottom: "border-jkitt-dark-100",
+    headlineBorderBottom: "border-[#b5b3be]",
     wavy: false,
-    squareBg: "bg-jkitt-dark-100",
+    squareBg: "bg-[#b5b3be]",
   };
   return <ClassicContainer background="bg-[#f6f8f9]" config={config} />;
 };

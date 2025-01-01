@@ -12,7 +12,7 @@ const ClassicResume = () => {
   return (
     <ScalableTemplateContainer>
       <div
-        className={`gap-y-[10px] justify-center w-[736px] md:min-h-screen  min-h-[350px] p-[50px]  bg-jkitt-neutral-50 rounded-[6px]  overlow-scroll `}
+        className={`gap-y-[10px] justify-center w-[736px] md:min-h-screen  min-h-[350px] p-[50px]  bg-white rounded-[6px]  overlow-scroll `}
       >
         <HeroSection />
         <ProfessionalSummary />

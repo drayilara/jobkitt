@@ -1,7 +1,8 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import { addAttributeToSummary, calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
 const ProfessionalSummary = () => {
+  
   const {
     form: { getValues },
     toolbarProps,
@@ -9,23 +10,26 @@ const ProfessionalSummary = () => {
   const professional = getValues("professional");
   return renderIfNotEmpty(
     professional?.html || professional.text,
-    <div className="section  border-jkitt-dark-50 border-b mb-[16px]">
+    <div className="section  border-[#e7e6ea] border-b mb-[16px]">
       <h2
-        className=" font-[600] text-jkitt-dark-500 mb-[16px]"
+        className=" font-[600] text-[#11092d] mb-[16px]"
         style={{
           fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
         }}
       >
         PROFESSIONAL SUMMARY
       </h2>
-      <p
-        className="text-[#8A8A8A] text-[12px] font-[400] ql-editor"
+      <div
+        className="text-[#8A8A8A] font-[400]  ql-editor template-quill "
         dangerouslySetInnerHTML={{
-          __html: professional.html || professional.text,
+          __html: addAttributeToSummary(professional.html, `style={{
+          fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
+            color: "#8A8A8A",
+        }}  `) || professional.text,
         }}
         style={{
-          padding: "0px",
           fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
+        
         }}
       />
     </div>

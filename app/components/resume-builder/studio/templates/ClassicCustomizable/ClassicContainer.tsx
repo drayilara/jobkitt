@@ -8,7 +8,7 @@ import Skills from "./Skills";
 import ProfessionalSummary from "./Summary";
 import ScalableTemplateContainer from "../ScalableTemplateContainer";
 
-const ClassicContainer = ({ background = "bg-jkitt-neutral-50", config }) => {
+const ClassicContainer = ({ background = "bg-[#ffffff]", config }) => {
   return (
     <ScalableTemplateContainer>
       <div

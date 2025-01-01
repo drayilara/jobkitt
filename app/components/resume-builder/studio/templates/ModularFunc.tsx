@@ -96,3 +96,16 @@ export const combineAchievements = (achievements) => {
     html: wrappedHtml,
   };
 };
+
+
+export const addAttributeToSummary = (summaryHtml, attributes) => {
+  if (!summaryHtml || typeof summaryHtml !== "string") {
+    return ""; 
+  }
+  const regex = /<p([^>]*)>/gi;
+  return summaryHtml.replace(regex, `<p$1 ${attributes}>`);
+};
+
+
+
+  

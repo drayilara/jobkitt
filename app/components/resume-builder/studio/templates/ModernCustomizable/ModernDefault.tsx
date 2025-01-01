@@ -2,16 +2,16 @@ import ModernContainer from "./ModernContainer";
 
 const ModernDefault = () => {
   const config = {
-    heading: "text-jkitt-dark-500",
+    heading: "text-[#11092d]",
     darkHeading: "",
     headlineText: "text-white",
     headlineBg: "bg-[#232020]",
     outerFill: "#242121",
     innerFill: "white",
-    paragraphText: "text-jkitt-dark-300",
+    paragraphText: "text-[#605a72]",
     lightText: "text-[#928e9e]",
     circleBg: "bg-black",
-    boldText: "text-jkitt-dark-400",
+    boldText: "text-[#413a57]",
   };
   return <ModernContainer config={config} />;
 };
