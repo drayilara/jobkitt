@@ -14,17 +14,13 @@ export const ResumeBuilderProvider = ({ children }) => {
   const [summaryCards, setSummaryCards] = useState([]);
   const [referenceCards, setReferenceCards] = useState([]);
   const [projectCards, setProjectCards] = useState([]);
-  const [jobDescription, setJobDescription] = useState("");
+  const [jobDescription, setJobDescription] = useState(null);
   const [inTailorMode, setInTailorMode] = useState(false);
-  const [template, setTemplate] = useState(1);
-  const [toolbarProps, setToolbarProps] = useState({
-    font: "Roboto",
-    lineHeight: "1.5",
-    fontSize: 14,
-    variant: "Classic Original",
-  });
+  const [template, setTemplate] = useState(undefined);
+  const [toolbarProps, setToolbarProps] = useState(null);
+
   const [resumeName, setResumeName] = useState("");
-  const [syncing, setSyncing] = useState(false);
+  const [resumeSaveState, setResumeSaveState] = useState("saved");
   const [resume, setResume] = useState(null);
   const form = useForm({
     defaultValues: {
@@ -150,10 +146,10 @@ export const ResumeBuilderProvider = ({ children }) => {
     setInTailorMode,
     resumeName,
     setResumeName,
-    setSyncing,
-    syncing,
+    resumeSaveState,
+    setResumeSaveState,
     resume,
-    setResume
+    setResume,
   };
 
   return (

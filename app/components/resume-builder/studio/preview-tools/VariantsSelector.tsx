@@ -12,18 +12,20 @@ const VariantsSelector = () => {
   const optionsVariant =
     selectedTemplate?.variants.map((variant) => ({
       label: variant.name,
-      icon: toolbarProps.variant === variant.name ? FaCheck : "",
+      icon: toolbarProps?.variant === variant.name ? FaCheck : "",
       onClick: () =>
         setToolbarProps((prev) => ({
           ...prev,
           variant: variant.name,
         })),
       styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.variant === variant.name
+        toolbarProps?.variant === variant.name
           ? "flex-row-reverse gap-x-0 justify-between"
           : ""
       }`,
     })) || [];
+
+    console.log("options variants: ", optionsVariant);
 
   return (
     <div className="flex items-center space-x-[4px]">
