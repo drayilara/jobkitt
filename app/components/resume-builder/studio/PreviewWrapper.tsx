@@ -7,6 +7,8 @@ const PreviewWrapper = ({ handleToggleTemplatePane, showTemplates }) => {
   const { template, setResume, form } = useResumeBuilder();
   const isMobile = useIsMobile();
 
+  console.log("template: ", template);
+
   return (
     <>
       <div

@@ -1,21 +1,90 @@
-import { getFirestore, collection, doc, addDoc, getDocs, updateDoc, deleteDoc, query, where, serverTimestamp } from "firebase/firestore";
-import {firestore as db} from "@/firebase";
+import {
+  getFirestore,
+  collection,
+  doc,
+  addDoc,
+  getDocs,
+  getDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  serverTimestamp,
+  setDoc,
+} from "firebase/firestore";
+import { firestore as db } from "@/firebase";
+import _ from "lodash";
 
 export const createResume = async (resumeData) => {
-  const docRef = await addDoc(collection(db, 'resumes'), {
-    ...resumeData,
+  const docRef = await addDoc(collection(db, "resumes"), {
+    jobDescription: resumeData.jobDescription,
+    tailorMode: resumeData.tailorMode,
+    method: resumeData.method,
+    title: resumeData.title,
+    userId: resumeData.userId,
     createdAt: serverTimestamp(),
+    resumeData: resumeData.resumeData,
   });
   return docRef.id;
 };
 
-
-export const updateResumeHtml = async (resumeId, htmlContent, pendingDownload = false) => {
+export const updateResumeHtml = async (
+  resumeId,
+  htmlContent,
+  pendingDownload = false
+) => {
   try {
-    await updateDoc(doc(db, "resumes", resumeId), { html: htmlContent, pendingDownload });
+    await updateDoc(doc(db, "resumes", resumeId), {
+      html: htmlContent,
+      pendingDownload,
+    });
     console.log(`Resume ${resumeId} updated.`);
   } catch (error) {
     console.error("Failed to update resume:", error);
     throw new Error("Update failed.");
+  }
+};
+
+export const handleAutoSaveForm = _.debounce(
+  async (formValues, resumeId, setResumeSaveState) => {
+    console.log("Auto-saving form...", formValues);
+    setResumeSaveState("saving");
+    const resumeRef = doc(db, "resumes", resumeId);
+    await setDoc(resumeRef, { resumeData: formValues }, { merge: true });
+    setResumeSaveState("saved");
+  },
+  1000
+);
+
+export const fetchResumeData = async (resumeId, field) => {
+  try {
+    const resumeRef = doc(db, "resumes", resumeId);
+    const resumeSnapshot = await getDoc(resumeRef);
+
+    if (resumeSnapshot.exists()) {
+      const data = resumeSnapshot.data();
+      console.log("Document data:", data);
+      return data[field] ?? null;
+    } else {
+      console.warn("No resume found with the given ID.");
+      return null;
+    }
+  } catch (error) {
+    console.error("Error fetching resume data:", error);
+    throw error;
+  }
+};
+
+
+export const updateResume = async (resumeId, field, value) => {
+  try {
+    console.log("Updating template at the top level...");
+    const resumeRef = doc(db, "resumes", resumeId);
+      await updateDoc(resumeRef, {
+        [field]: value,
+      });
+  } catch (error) {
+    console.error("Error updating template:", error);
+    throw error;
   }
 };

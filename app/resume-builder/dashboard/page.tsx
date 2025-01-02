@@ -18,8 +18,6 @@ const resumes = [
   { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },
 ];
 
-/* go */
-
 const ResumeDashboard = () => {
   const router = useRouter();
   const { user, error } = useUser();
@@ -33,7 +31,7 @@ const ResumeDashboard = () => {
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [autoImproveResume, setAutoImproveResume] = useState(true);
 
-  const { form, jobDescription, setJobDescription, setInTailorMode } =
+  const { form, jobDescription, setJobDescription } =
     useResumeBuilder();
 
   useHandleStripeRedirect();
@@ -138,6 +136,7 @@ const ResumeDashboard = () => {
         method: activeMode === "build" ? "build" : "upload",
         title: "",
         userId: user?.uid,
+        resumeData: form.getValues(),
       };
 
       const resumeId = await createResume(resumeData);
