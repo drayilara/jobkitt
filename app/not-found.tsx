@@ -6,7 +6,7 @@ export default function Custom404() {
   const router = useRouter();
 
   useEffect(() => {
-    router.replace('/dashboard');
+    router.replace('/resume-builder/dashboard');
   }, [router]);
 
   return null; 

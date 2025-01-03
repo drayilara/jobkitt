@@ -1,14 +1,21 @@
 "use client";
-
+import { useEffect } from "react";
 import useIsMobile from "@/app/hooks/useIsMobile";
 import useIsXs from "@/app/hooks/useIsXs";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { useState, useRef } from "react";
+import { AiOutlineLoading } from "react-icons/ai";
+import _ from "lodash";
+import { updateResume, fetchResumeData } from "@/app/lib/db";
+import { useSearchParams } from "next/navigation";
 
 const HeaderLogoAndSavingSection = () => {
   const isMobile = useIsMobile();
   const isXs = useIsXs();
-  const { setResumeName, resumeName } = useResumeBuilder();
+  const { setResumeName, resumeName, resumeSaveState, setResumeSaveState } =
+    useResumeBuilder();
+  const searchParams = useSearchParams();
+  const resumeId = searchParams.get("resumeId");
 
   const [isEditing, setIsEditing] = useState(false);
   const inputRef = useRef(null);
@@ -33,6 +40,41 @@ const HeaderLogoAndSavingSection = () => {
       setResumeName("");
     }
   };
+
+  useEffect(() => {
+    const debouncedUpdate = _.debounce(async (name) => {
+      try {
+        await updateResume(resumeId, "title", name);
+        console.log("Resume name updated:", name);
+      } catch (error) {
+        console.error("Error updating resume name:", error);
+      }
+    }, 1000);
+
+    debouncedUpdate(resumeName);
+
+    return () => {
+      debouncedUpdate.cancel();
+    };
+  }, [resumeName, resumeId]);
+
+  useEffect(() => {
+    const fetchAndSetResumeTitle = async () => {
+      try {
+        setResumeSaveState("saving");
+        const title = await fetchResumeData(resumeId, "title");
+          setResumeName(title); // Only update if different
+        setResumeSaveState("saved");
+      } catch (error) {
+        console.error("Error fetching resume:", error);
+        setResumeSaveState("error");
+      }
+    };
+
+    if (resumeId) {
+      fetchAndSetResumeTitle();
+    }
+  }, [resumeId]);
 
   return (
     <div
@@ -87,8 +129,12 @@ const HeaderLogoAndSavingSection = () => {
           isMobile ? "8px" : "12px"
         }] text-jkitt-purple-500 font-[500]`}
       >
-        <CloudIcon />
-        {!isXs && <span>Saved</span>}
+        {resumeSaveState === "saving" ? (
+          <AiOutlineLoading className="animate-spin text-indigo-600" />
+        ) : (
+          <CloudIcon />
+        )}
+        {!isXs && <span>{resumeSaveState}</span>}
       </div>
     </div>
   );

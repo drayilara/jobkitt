@@ -1,4 +1,5 @@
 "use client";
+
 import { useState, useEffect, Suspense } from "react";
 import StudioWrapper from "@/app/components/resume-builder/studio/Wrapper";
 import Header from "@/app/components/resume-builder/studio/Header";
@@ -11,35 +12,155 @@ import FormSectionWrapper from "@/app/components/resume-builder/studio/form-sect
 import useIsMobile from "@/app/hooks/useIsMobile";
 import TabDownloadTailorToolbar from "@/app/components/resume-builder/studio/mobile/TabDownloadTailorToolbar";
 import TemplateSelectionSection from "@/app/components/resume-builder/studio/TemplateSelectionSection";
-import {
-  ResumeBuilderProvider,
-  useResumeBuilder,
-} from "@/app/context/ResumeBuilderContext";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
+import { useGlobalContext } from "@/app/context/GlobalContext";
+import PricingModal from "@/app/components/shared/PricingConversion";
+import {
+  handleAutoSaveForm,
+  fetchResumeData,
+  updateResume,
+} from "@/app/lib/db";
+import toast from "react-hot-toast";
+import templates from "@/app/lib/templates";
+import useSaveResumePreview from "@/app/hooks/useSaveResumePreview";
 
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
   const [showTemplates, setShowTemplates] = useState(false);
   const searchParams = useSearchParams();
   const router = useRouter();
+  const {
+    form,
+    setResumeSaveState,
+    template,
+    setTemplate,
+    setToolbarProps,
+    toolbarProps,
+    jobDescription, 
+    setJobDescription,
+    setInTailorMode
+  } = useResumeBuilder();
+  const { openPricingModal, setOpenPricingModal } = useGlobalContext();
+
+  const resumeId = searchParams.get("resumeId");
+  const { reset, getValues, watch, control } = form;
+  useSaveResumePreview(resumeId, toolbarProps, control, template);
+
+  const handleClosePricingModal = () => {
+    setOpenPricingModal(false);
+  };
 
   const handleToggleTemplatePane = () => {
     setShowTemplates(!showTemplates);
   };
 
   useEffect(() => {
-    const resumeId = searchParams.get("resumeId");
 
     if (!resumeId) {
       router.push("/resume-builder/dashboard");
     }
   }, [router]);
 
+  const onFormChange = () => {
+    const allValues = getValues();
+    handleAutoSaveForm(allValues, resumeId, setResumeSaveState);
+  };
 
+  useEffect(() => {
+    const subscription = watch(onFormChange);
+    return () => subscription.unsubscribe();
+  }, [watch, getValues, resumeId]);
+
+  useEffect(() => {
+    const fetchAndResetForm = async () => {
+      try {
+        const resumeData = await fetchResumeData(resumeId, "resumeData");
+        const storedJobDescription = await fetchResumeData(resumeId, "jobDescription");
+        const storedTailorMode = await fetchResumeData(resumeId, "tailorMode")
+        console.log("stored descr: ", storedJobDescription);
+        if (resumeData) {
+          form.reset(resumeData);
+        } 
+
+        setJobDescription(storedJobDescription)
+        setInTailorMode(storedTailorMode)
+      } catch (error) {
+        console.error("Error fetching or resetting form:", error);
+        toast.error("There was an error loading your resume");
+      }
+    };
+
+    fetchAndResetForm();
+  }, [resumeId]);
+
+  useEffect(() => {
+    if (!resumeId || !template || !toolbarProps) return;
+
+    console.log("Selected template: ", template);
+
+    const updateTemplate = async () => {
+      try {
+        if (template && toolbarProps) {
+          await updateResume(resumeId, "template", template);
+          await updateResume(resumeId, "toolbarProps", toolbarProps);
+        }
+      } catch (error) {
+        console.error("Error updating template:", error);
+      }
+    };
+
+    updateTemplate();
+  }, [resumeId, template, toolbarProps]);
+
+
+  const findTemplateById = (templates, id) => {
+    return templates.find((template) => template.id === id);
+  };
+
+  useEffect(() => {
+    const fetchTemplate = async () => {
+      try {
+        console.log("fetching resume....");
+        const defaultTemplateId = 1;
+        const storedTemplate = await fetchResumeData(resumeId, "template");
+        const storedToolbarProps = await fetchResumeData(
+          resumeId,
+          "toolbarProps"
+        );
+        console.log("stored template: ", storedTemplate);
+        console.log("stored toolbar props: ", storedToolbarProps);
+        const currentTemplateId = storedTemplate || defaultTemplateId;
+        const templateObject = findTemplateById(templates, currentTemplateId);
+        const { variants } = templateObject;
+
+        const currentToolbarProps = storedToolbarProps || {
+          font: "Roboto",
+          lineHeight: "1.5",
+          fontSize: 14,
+          variant: variants[0].name,
+        };
+        setToolbarProps(currentToolbarProps);
+        setTemplate(currentTemplateId);
+      } catch (error) {
+        console.error("Error fetching template:", error);
+      }
+    };
+
+    fetchTemplate();
+  }, [resumeId]);
+
+  console.log({ template });
+
+  console.log("templates: ", templates);
 
   return (
     <Suspense>
+      <PricingModal
+        open={openPricingModal}
+        handleClose={handleClosePricingModal}
+      />
       <StudioWrapper>
         <Header />
         {isMobile && <MobileFormPreviewAndTemplateWrapper />}
