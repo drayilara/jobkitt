@@ -7,9 +7,6 @@ import EmptyResumeBox from "./EmptyResumeBox";
 import PopulatedResumeBox from "./PopulatedResumeBox";
 import Button from "../../shared/Button";
 
-const resumes = [
-  { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },
-];
 
 const ResumeBuilderWrapper = ({config}) => {
   const {
@@ -30,9 +27,12 @@ const ResumeBuilderWrapper = ({config}) => {
     setAutoImproveResume,
     resumeFile,
     parsingResume,
-    tailorResumeModalAction
+    tailorResumeModalAction,
+    resumes, 
+    loadingResumes
   } = config;
 
+  console.log("loading resumes: ", loadingResumes)
   return (
     <main className="w-full">
       <FolderDirectoryCont
@@ -55,14 +55,14 @@ const ResumeBuilderWrapper = ({config}) => {
         </Button>
       </div>
       <section className="sm:h-[699px] h-full">
-        {resumes.length === 0 ? (
+        {loadingResumes ? (
+          <p>Loading...</p>
+        ) : resumes.length === 0 ? (
           <EmptyResumeBox onClick={() => setIsOpen(true)} />
         ) : (
-          <PopulatedResumeBox
-            onClick={() => setIsOpen(true)}
-            resumeArr={resumes}
-          />
+          <PopulatedResumeBox onClick={() => setIsOpen(true)} resumeArr={resumes} />
         )}
+
         <div className="flex justify-center items-center ">
           <PreStudioModalContainer
             open={isOpen}

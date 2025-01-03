@@ -88,3 +88,37 @@ export const updateResume = async (resumeId, field, value) => {
     throw error;
   }
 };
+
+export const fetchUserResumes = async (userId) => {
+  const resumesCollection = collection(db, "resumes");
+  const userResumesQuery = query(resumesCollection, where("userId", "==", userId));
+
+  try {
+    const querySnapshot = await getDocs(userResumesQuery);
+    const resumes = querySnapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+
+    return resumes;
+  } catch (error) {
+    console.error("Error fetching resumes:", error);
+    throw new Error("Failed to fetch resumes");
+  }
+};
+
+export const deleteResumeById = async (id) => {
+  if (!id) {
+    throw new Error("No resume id provided");
+  }
+
+  try {
+    const resumeDocRef = doc(db, "resumes", id);
+    await deleteDoc(resumeDocRef);
+    return true; // Return true to indicate success
+  } catch (error) {
+    console.error("Error deleting resume:", error);
+    throw new Error("Failed to delete the resume");
+  }
+};
+
