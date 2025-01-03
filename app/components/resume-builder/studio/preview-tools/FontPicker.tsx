@@ -10,52 +10,52 @@ const FontPicker = () => {
   const optionsFont = [
     {
       label: "Roboto",
-      icon: toolbarProps.font === "Roboto" ? FaCheck : "",
+      icon: toolbarProps?.font === "Roboto" ? FaCheck : "",
       onClick: () => setToolbarProps((prev) => ({ ...prev, font: "Roboto" })),
       styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.font === "Roboto"
+        toolbarProps?.font === "Roboto"
           ? "flex-row-reverse gap-x-0 justify-between"
           : ""
       }`,
     },
     {
       label: "Montserrat",
-      icon: toolbarProps.font === "Montserrat" ? FaCheck : "",
+      icon: toolbarProps?.font === "Montserrat" ? FaCheck : "",
       onClick: () =>
         setToolbarProps((prev) => ({ ...prev, font: "Montserrat" })),
       styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.font === "Montserrat"
+        toolbarProps?.font === "Montserrat"
           ? "flex-row-reverse gap-x-0 justify-between"
           : ""
       }`,
     },
     {
       label: "Playfair",
-      icon: toolbarProps.font === "Playfair" ? FaCheck : "",
+      icon: toolbarProps?.font === "Playfair" ? FaCheck : "",
       onClick: () => setToolbarProps((prev) => ({ ...prev, font: "Playfair" })),
       styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.font === "Playfair"
+        toolbarProps?.font === "Playfair"
           ? "flex-row-reverse gap-x-0 justify-between"
           : ""
       }`,
     },
     {
       label: "Lora",
-      icon: toolbarProps.font === "Lora" ? FaCheck : "",
+      icon: toolbarProps?.font === "Lora" ? FaCheck : "",
       onClick: () => setToolbarProps((prev) => ({ ...prev, font: "Lora" })),
       styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.font === "Lora"
+        toolbarProps?.font === "Lora"
           ? "flex-row-reverse gap-x-0 justify-between"
           : ""
       }`,
     },
     {
       label: "Parisienne",
-      icon: toolbarProps.font === "Parisienne" ? FaCheck : "",
+      icon: toolbarProps?.font === "Parisienne" ? FaCheck : "",
       onClick: () =>
         setToolbarProps((prev) => ({ ...prev, font: "Parisienne" })),
       styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.font === "Parisienne"
+        toolbarProps?.font === "Parisienne"
           ? "flex-row-reverse gap-x-0 justify-between"
           : ""
       }`,
@@ -64,7 +64,7 @@ const FontPicker = () => {
 
   return (
     <div className="flex items-center justify-center space-x-[4px]">
-      <p>{toolbarProps.font}</p>
+      <p>{toolbarProps?.font}</p>
       <div className="mt-1">
         <OptionsDropdown
           trigger={<DownIcon />}

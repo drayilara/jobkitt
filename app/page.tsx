@@ -17,7 +17,6 @@ import useUser from "@/app/hooks/useUser";
 
 function LandingPage() {
   const [current, setCurrent] = useState("Home");
-  const [openPricingModal, setOpenPricingModal] = useState(false);
   const router = useRouter();
   const {user, loading} = useUser();
 
@@ -40,10 +39,6 @@ function LandingPage() {
     }
   };
 
-  const handleClosePricingModal = () => {
-    setOpenPricingModal(false);
-  };
-
   useEffect(() => {
       if(user) {
         router.push("/resume-builder/dashboard");
@@ -52,10 +47,6 @@ function LandingPage() {
 
   return (
     <main>
-      <PricingModal
-        open={openPricingModal}
-        handleClose={handleClosePricingModal}
-      />
       <Navbar handleNavChange={handleNavChange} current={current} />
       {(current === "Home" || current === "FAQ" || current === "Pricing") && (
         <>

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import PreStudioModalLayout from "@/app/components/resume-builder/dashboard/PreStudioModalLayout";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import toast from "react-hot-toast";
@@ -11,16 +11,16 @@ import mapParsedResumeToForm from "@/app/lib/map-parsed-resume";
 import { createResume } from "@/app/lib/db";
 import { useRouter } from "next/navigation";
 import useUser from "@/app/hooks/useUser";
+import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf"
+import useHandleStripeRedirect from "@/app/hooks/useHandleStripeRedirect"
+import useFetchResumes from "@/app/hooks/useFetchResumes";
 
-const resumes = [
-  { resumePreview: "/assets/icons/ResumeSample.svg", resumeTitle: "Untitled" },
-];
 
 const ResumeDashboard = () => {
   const router = useRouter();
   const { user, error } = useUser();
-  /* this states relate to the resume creation flow */
-  const [isOpen, setIsOpen] = useState(resumes.length === 0);
+  const {resumes,  loading: loadingResumes} = useFetchResumes();
+  const [isOpen, setIsOpen] = useState(false);
   const [activeModal, setActiveModal] = useState("resumeOption");
   const [activeMode, setActiveMode] = useState(null);
   const [creatingResume, setCreatingResume] = useState(false);
@@ -29,8 +29,17 @@ const ResumeDashboard = () => {
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [autoImproveResume, setAutoImproveResume] = useState(true);
 
-  const { form, jobDescription, setJobDescription, setInTailorMode } =
+  const { form, jobDescription, setJobDescription, setAllResumes, allResumes } =
     useResumeBuilder();
+
+  useHandleStripeRedirect();
+
+   useEffect(() => {
+    if(!loadingResumes) {
+      setIsOpen(resumes.length === 0);
+      setAllResumes(resumes)
+    }
+  }, [resumes]);
 
   console.log({ user, error });
 
@@ -132,6 +141,7 @@ const ResumeDashboard = () => {
         method: activeMode === "build" ? "build" : "upload",
         title: "",
         userId: user?.uid,
+        resumeData: form.getValues(),
       };
 
       const resumeId = await createResume(resumeData);
@@ -147,7 +157,7 @@ const ResumeDashboard = () => {
     }
   };
 
-  const resumeCreationConfig = {
+  const config = {
     isOpen,
     setIsOpen,
     activeModal,
@@ -166,9 +176,11 @@ const ResumeDashboard = () => {
     resumeFile,
     parsingResume,
     tailorResumeModalAction: handleCreateResume,
+    resumes: allResumes,
+    loadingResumes
   };
 
-  return <PreStudioModalLayout config={resumeCreationConfig} />;
+  return <PreStudioModalLayout config={config} />;
 };
 
 export default ResumeDashboard;
