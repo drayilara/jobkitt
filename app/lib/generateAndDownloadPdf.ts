@@ -1,4 +1,4 @@
-async function generateAndDownloadPdf(htmlContent, fileName = 'document.pdf') {
+async function generateAndDownloadPdf(htmlContent, fileName = 'resume.pdf') {
   try {
     const response = await fetch('/api/converters/html-to-pdf', {
       method: 'POST',

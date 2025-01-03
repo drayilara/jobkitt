@@ -24,6 +24,7 @@ import {
 } from "@/app/lib/db";
 import toast from "react-hot-toast";
 import templates from "@/app/lib/templates";
+import useSaveResumePreview from "@/app/hooks/useSaveResumePreview";
 
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
@@ -44,7 +45,8 @@ const ResumeStudio = () => {
   const { openPricingModal, setOpenPricingModal } = useGlobalContext();
 
   const resumeId = searchParams.get("resumeId");
-  const { reset, getValues, watch } = form;
+  const { reset, getValues, watch, control } = form;
+  useSaveResumePreview(resumeId, toolbarProps, control, template);
 
   const handleClosePricingModal = () => {
     setOpenPricingModal(false);

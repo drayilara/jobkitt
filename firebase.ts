@@ -3,6 +3,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { getStorage } from 'firebase/storage';
 
 // Your web app's Firebase configuration using environment variables
 
@@ -22,6 +23,7 @@ const app = initializeApp(firebaseConfig);
 // Initialize Firebase Authentication and Firestore
 const auth = getAuth(app);
 const firestore = getFirestore(app);
+const storage = getStorage(app);
 
 // Config for Magic Link Sign in
 // TODO: Change to live url
@@ -31,4 +33,4 @@ export const actionCodeSettings = {
 };
 
 
-export { app, auth, firestore };
+export { app, auth, firestore, storage };

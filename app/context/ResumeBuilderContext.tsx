@@ -18,7 +18,7 @@ export const ResumeBuilderProvider = ({ children }) => {
   const [inTailorMode, setInTailorMode] = useState(false);
   const [template, setTemplate] = useState(undefined);
   const [toolbarProps, setToolbarProps] = useState(null);
-
+  const [allResumes, setAllResumes] = useState([]);
   const [resumeName, setResumeName] = useState("");
   const [resumeSaveState, setResumeSaveState] = useState("saved");
   const [resume, setResume] = useState(null);
@@ -150,6 +150,8 @@ export const ResumeBuilderProvider = ({ children }) => {
     setResumeSaveState,
     resume,
     setResume,
+    allResumes,
+    setAllResumes
   };
 
   return (
