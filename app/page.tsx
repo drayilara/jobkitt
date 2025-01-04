@@ -12,9 +12,7 @@ import CoverLetter from "@/app/components/landing-page/CoverLetter";
 import { useRouter } from "next/navigation";
 import Legal from "@/app/components/landing-page/Legal";
 import { termsData, privacyPolicy } from "@/app/components/landing-page/data";
-import PricingModal from "@/app/components/shared/PricingConversion";
 import useUser from "@/app/hooks/useUser";
-import { useGlobalContext } from "@/app/context/GlobalContext";
 
 function LandingPage() {
   const [current, setCurrent] = useState("Home");
@@ -24,12 +22,6 @@ function LandingPage() {
   const scrollToSection = (id) => {
     router.push(`#${id}`, undefined);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const { openPricingModal, setOpenPricingModal } = useGlobalContext();
-
-  const handleClosePricingModal = () => {
-    setOpenPricingModal(false);
   };
 
   const handleNavChange = (nav) => {
@@ -53,10 +45,6 @@ function LandingPage() {
 
   return (
     <main>
-      <PricingModal
-        open={openPricingModal}
-        handleClose={handleClosePricingModal}
-      />
       <Navbar handleNavChange={handleNavChange} current={current} />
       {(current === "Home" || current === "FAQ" || current === "Pricing") && (
         <>
