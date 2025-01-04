@@ -12,19 +12,17 @@ import CoverLetter from "@/app/components/landing-page/CoverLetter";
 import { useRouter } from "next/navigation";
 import Legal from "@/app/components/landing-page/Legal";
 import { termsData, privacyPolicy } from "@/app/components/landing-page/data";
-import PricingModal from "@/app/components/shared/PricingConversion";
 import useUser from "@/app/hooks/useUser";
 
 function LandingPage() {
   const [current, setCurrent] = useState("Home");
   const router = useRouter();
-  const {user, loading} = useUser();
+  const { user, loading } = useUser();
 
   const scrollToSection = (id) => {
     router.push(`#${id}`, undefined);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
-
 
   const handleNavChange = (nav) => {
     setCurrent(nav);
@@ -40,10 +38,10 @@ function LandingPage() {
   };
 
   useEffect(() => {
-      if(user) {
-        router.push("/resume-builder/dashboard");
-      }
-  }, [user])
+    if (user) {
+      router.push("/resume-builder/dashboard");
+    }
+  }, [user]);
 
   return (
     <main>
@@ -57,11 +55,8 @@ function LandingPage() {
           <FAQ />
         </>
       )}
-
       {current === "Cover Letter" && <CoverLetter />}
-
       {current === "Terms" && <Legal data={termsData} />}
-
       {current === "Privacy" && <Legal data={privacyPolicy} />}
       <SpecialCTA />
       <Footer handleNavChange={handleNavChange} />

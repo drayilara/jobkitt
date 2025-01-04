@@ -6,6 +6,10 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import debounce from "lodash/debounce";
 import toast from 'react-hot-toast';
 import professionalSummarySuggestionRequest from "@/app/lib/professionalSummarySuggestionRequest";
+import useAI from "@/app/hooks/useAI"
+import { useGlobalContext } from "@/app/context/GlobalContext";
+import {updateUser} from "@/app/lib/db";
+import useUser from "@/app/hooks/useUser"
 
 
 const DynamicQuillTextArea = dynamic(
@@ -35,6 +39,9 @@ const ProfessionalSummary = () => {
   const [userText, setUserText] = useState(content);
   const isMobile = useIsMobile();
   const [AiSuggestions, setAiSuggestions] = useState([]);
+  const {canUseAI, remainingCredits} = useAI();
+  const { setOpenPricingModal } = useGlobalContext();
+  const {user} = useUser()
 
   function hasValidAchievements(jobs) {
   // We return true as soon as we find one achievement with non-empty text or html
@@ -68,6 +75,14 @@ const ProfessionalSummary = () => {
 
     const handleGenerate = async () => {
     try {
+      if(!canUseAI) {
+        toast.error("You have used up your free AI credits, please upgrade.")
+        setTimeout(() => {
+            toast.dismiss();
+            setOpenPricingModal(true)
+        }, 3000)
+        return;
+      }
       setGenerating(true);
 
       const isValid = hasValidAchievements(experienceArr);
@@ -95,6 +110,11 @@ const ProfessionalSummary = () => {
       if(!summary.data) {
           toast("Please input sufficient information, or consider adding adding more experience and a professional summary");
           return;
+      }
+      if(remainingCredits !== Infinity) {
+        const remaining = remainingCredits - 1
+        toast(`You have free AI credits ${remaining} credits remaining`);
+        await updateUser(user?.uid, "aiCredits", remaining)
       }
       setOpenModal(true);
       setAiSuggestions(summary.data);
