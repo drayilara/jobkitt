@@ -12,7 +12,8 @@ import {
   serverTimestamp,
   setDoc,
 } from "firebase/firestore";
-import { firestore as db } from "@/firebase";
+import { firestore as db, storage } from "@/firebase";
+import { ref, deleteObject } from "firebase/storage";
 import _ from "lodash";
 
 export const createResume = async (resumeData) => {
@@ -114,8 +115,19 @@ export const deleteResumeById = async (id) => {
 
   try {
     const resumeDocRef = doc(db, "resumes", id);
+    const previewImageRef = ref(storage, `resume-previews/${id}/preview.png`);
+    try {
+      await deleteObject(previewImageRef);
+      console.log("Preview image deleted successfully.");
+    } catch (error) {
+      console.error("Error deleting preview image:", error);
+      throw new Error("Failed to delete the preview image");
+    }
+
     await deleteDoc(resumeDocRef);
-    return true; // Return true to indicate success
+    console.log("Resume document deleted successfully.");
+
+    return true;
   } catch (error) {
     console.error("Error deleting resume:", error);
     throw new Error("Failed to delete the resume");

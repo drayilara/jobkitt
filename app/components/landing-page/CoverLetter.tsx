@@ -1,6 +1,6 @@
-function ComingSoon() {
+function ComingSoon({height ="screen", bg="#FAFAF9"}) {
   return (
-    <div className="flex flex-col items-center justify-center h-screen bg-[#FAFAF9] lg:p-[120px] px-[20px] py-[120px]">
+    <div className={`flex flex-col items-center justify-center h-[${height}] bg-[${bg}] lg:p-[120px] px-[20px] py-[120px]`}>
       {/* Heading */}
       <div className="max-w-[900px] text-center  space-y-[12px]">
         <h1 className="text-3xl md:text-[40px] font-[600] text-[#413A57]">
