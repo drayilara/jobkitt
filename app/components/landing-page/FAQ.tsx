@@ -7,12 +7,19 @@ const FAQ = () => {
 
   const faqs = [
     {
+      question: "Is there a free trial?",
+      answer:
+        "Yes, everyone gets a 7-day free trial to try out all the features.",
+    },
+    {
       question: "Are there AI features?",
-      answer: "Yes, Jobkitt is built from the ground up with AI, you will get custom suggestions with AI. Even more exciting AI features coming soon",
+      answer:
+        "Yes, Jobkitt is built from the ground up with AI, you will get custom suggestions with AI. Even more exciting AI features coming soon",
     },
     {
       question: "Can I match my resume to a specific Job description?",
-      answer: "Yes, Paste the job description into jobkitt, and our AI will tailor its suggestions to that job description.",
+      answer:
+        "Yes, Paste the job description into jobkitt, and our AI will tailor its suggestions to that job description.",
     },
     {
       question: "Can I edit my resume after downloading it?",
