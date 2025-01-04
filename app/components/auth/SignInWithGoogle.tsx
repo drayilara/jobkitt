@@ -8,10 +8,10 @@ import { doc, setDoc } from "firebase/firestore";
 import Button from "@/app/components/shared/Button";
 import useNavigation from "@/app/hooks/useNavigation";
 import toast from "react-hot-toast";
-import {useRouter} from "next/navigation"
+import { useRouter } from "next/navigation";
 
 const SignInWithGoogle = () => {
-  const router = useRouter()
+  const router = useRouter();
 
   /* Ideally fetch the latest board and push here. */
 
@@ -24,7 +24,9 @@ const SignInWithGoogle = () => {
       localStorage.setItem("authProvider", "firebase");
 
       if (isNewUser) {
-        const user = result.user;
+
+        try {
+         const user = result.user;
         const userDocRef = doc(firestore, "users", user.uid);
         await setDoc(userDocRef, {
           google: {
@@ -41,16 +43,22 @@ const SignInWithGoogle = () => {
             refreshToken: result._tokenResponse.refreshToken,
           },
           createdAt: new Date(),
+          aiCredits: 10,
           uid: user.uid,
           boards: [],
           todos: [],
           jobs: [],
           contacts: [],
           docs: [],
-        });
-      } 
+         });
+        } catch (docError) {
+          console.error("Failed to set user document: ", docError);
+          toast.error("Failed to set up your account. Please try again.");
+          return;
+        }
+      }
 
-      router.replace("/resume-builder/dashboard");
+      router.push("/resume-builder/dashboard");
     } catch (error) {
       console.log("Error with Google sign in: ", error);
       toast.error("There was a problem, please try again.");

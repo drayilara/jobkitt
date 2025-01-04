@@ -90,6 +90,19 @@ export const updateResume = async (resumeId, field, value) => {
   }
 };
 
+export const updateUser = async (userId, field, value) => {
+  try {
+    console.log("Updating user at the top level...");
+    const userRef = doc(db, "users", userId);
+      await updateDoc(userRef, {
+        [field]: value,
+      });
+  } catch (error) {
+    console.error("Error updating user:", error);
+    throw error;
+  }
+};
+
 export const fetchUserResumes = async (userId) => {
   const resumesCollection = collection(db, "resumes");
   const userResumesQuery = query(resumesCollection, where("userId", "==", userId));
