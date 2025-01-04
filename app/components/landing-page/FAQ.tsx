@@ -7,9 +7,12 @@ const FAQ = () => {
 
   const faqs = [
     {
-      question: "Is the resume builder free to use?",
-      answer:
-        "Yes, you can create and download a basic resume for free. Premium templates and advanced features are available with paid plans.",
+      question: "Are there AI features?",
+      answer: "Yes, Jobkitt is built from the ground up with AI, you will get custom suggestions with AI. Even more exciting AI features coming soon",
+    },
+    {
+      question: "Can I match my resume to a specific Job description?",
+      answer: "Yes, Paste the job description into jobkitt, and our AI will tailor its suggestions to that job description.",
     },
     {
       question: "Can I edit my resume after downloading it?",
@@ -28,7 +31,7 @@ const FAQ = () => {
     },
     {
       question: "What formats can I download my resume in?",
-      answer: "You can download your resume in PDF, DOCX, and TXT formats.",
+      answer: "You can download your resume in PDF",
     },
   ];
 

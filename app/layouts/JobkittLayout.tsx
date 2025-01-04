@@ -142,10 +142,10 @@ export default function JobKittLayout({ children }) {
       icon: CoverLetterGeneratorIcon,
       onClick: () => {
         setSelectedSidebar("Cover letter builder");
-        router.push("/cover-letter");
+        router.push("/cover-letter/dashboard");
       },
     },
-    {
+    /* {
       name: "Settings",
       href: "#",
       current: false,
@@ -154,7 +154,7 @@ export default function JobKittLayout({ children }) {
         setSelectedSidebar("Settings");
         router.push("/settings");
       },
-    },
+    }, */
   ];
 
   const button = {

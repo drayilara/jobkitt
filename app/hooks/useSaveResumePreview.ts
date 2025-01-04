@@ -1,18 +1,17 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect } from "react";
 import html2canvas from "html2canvas";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { doc, updateDoc } from "firebase/firestore";
 import { firestore, storage } from "@/firebase";
 import generateHtml from "@/app/lib/generateHtml";
-import _ from "lodash";
 import { useWatch } from "react-hook-form";
+import _ from "lodash";
 
 const useSaveResumePreview = (resumeId, toolbarProps, control, template) => {
-  const [cachedPreview, setCachedPreview] = useState(null);
-  const [cachedHtml, setCachedHtml] = useState(null);
   const watchedFields = useWatch({ control }); // Watches the entire form
 
-  const generateAndCachePreview = useCallback(async () => {
+  // Generate preview as blob and HTML
+  const generatePreview = async () => {
     const resumeElement = document.getElementById("resume-container");
     if (resumeElement) {
       const canvas = await html2canvas(resumeElement);
@@ -20,40 +19,38 @@ const useSaveResumePreview = (resumeId, toolbarProps, control, template) => {
         canvas.toBlob(resolve, "image/png")
       );
       const html = generateHtml();
-
-      setCachedPreview(blob);
-      setCachedHtml(html);
+      return { blob, html };
     }
-  }, []);
+    return { blob: null, html: null };
+  };
 
-  const saveToFirebase = useCallback(
-    async (preview, html) => {
-      if (preview && html) {
-        const storageRef = ref(storage, `resume-previews/${resumeId}/preview.png`);
-        const snapshot = await uploadBytes(storageRef, preview);
-        const downloadURL = await getDownloadURL(snapshot.ref);
+  // Save the preview and HTML to Firebase
+  const saveToFirebase = async (blob, html) => {
+    if (blob && html) {
+      const storageRef = ref(storage, `resume-previews/${resumeId}/preview.png`);
+      const snapshot = await uploadBytes(storageRef, blob);
+      const downloadURL = await getDownloadURL(snapshot.ref);
 
-        const resumeDocRef = doc(firestore, "resumes", resumeId);
-        await updateDoc(resumeDocRef, { previewUrl: downloadURL, html });
-      }
-    },
-    [resumeId]
-  );
+      const resumeDocRef = doc(firestore, "resumes", resumeId);
+      await updateDoc(resumeDocRef, { previewUrl: downloadURL, html });
+    }
+  };
 
-  const debouncedGenerateAndSave = useCallback(
-    _.debounce(async () => {
-      console.log("saving...")
-      await generateAndCachePreview();
-      await saveToFirebase(cachedPreview, cachedHtml);
-      console.log("saved...")
-    }, 5000), // Debounce by 5 seconds
-    [cachedPreview, cachedHtml]
-  );
+  // Debounced save logic
+  const debouncedSave = _.debounce(async () => {
+    console.log("Saving to Firebase...");
+    const { blob, html } = await generatePreview();
+    if (blob && html) {
+      await saveToFirebase(blob, html);
+      console.log("Saved successfully.");
+    }
+  }, 500); // Add a slight debounce delay if needed
 
+  // Trigger save when dependencies change
   useEffect(() => {
-    debouncedGenerateAndSave();
+    debouncedSave();
     return () => {
-      debouncedGenerateAndSave.cancel();
+      debouncedSave.cancel();
     };
   }, [toolbarProps, watchedFields, template]);
 
