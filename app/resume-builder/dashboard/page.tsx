@@ -180,7 +180,12 @@ const ResumeDashboard = () => {
     loadingResumes
   };
 
-  return <PreStudioModalLayout config={config} />;
+  return (
+  <>
+    <PreStudioModalLayout config={config} />
+  </>
+);
+
 };
 
 export default ResumeDashboard;

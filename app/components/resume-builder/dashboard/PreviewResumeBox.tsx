@@ -16,6 +16,8 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import {fetchResumeData, deleteResumeById} from "@/app/lib/db";
 import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf";
 import ConfirmationModal from "@/app/components/shared/ConfirmationModal";
+import useAccess from "@/app/hooks/useAccess";
+import { useGlobalContext } from "@/app/context/GlobalContext";
 
 const PreviewResumeBox = ({ previewUrl, title, id }) => {
   const router = useRouter();
@@ -25,14 +27,20 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
   const [loadingDownload, setLoadingDownload] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
+  const {canAccess} = useAccess();
+   const { openPricingModal, setOpenPricingModal } = useGlobalContext();
 
   const handleDownloadResume = async () => {
+    if(!canAccess) {
+      setOpenPricingModal(true);
+      return;
+    }
   setLoadingDownload(true);
 
   try {
     const html = await fetchResumeData(id, "html");
     if (html) {
-      await generateAndDownloadPdf(html, `${title}.pdf`);
+      await generateAndDownloadPdf(html, `${title || "resume"}.pdf`);
       toast.success("Resume downloaded successfully!");
     } else {
       throw new Error("Failed to fetch resume data");
@@ -112,21 +120,6 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
   };
 
 
-  const downloadOptions = [
-    {
-      label: "Download as Pdf",
-      icon: PdfIcon,
-      onClick: () => alert("Downloading as PDF"),
-      styles: "text-gray-600 hover:text-gray-800",
-    },
-    {
-      label: "Download as Docx",
-      icon: DocxIcon,
-      onClick: () => alert("Downloading as Doc"),
-      styles: "text-gray-600 hover:text-gray-800 text-sm",
-    },
-  ];
-
   const editOptions = [
     {
       label: "Edit",
@@ -200,8 +193,8 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
           triggerHandler={() => console.log("Trigger clicked")}
         />
 
-        <div className=" h-[230px] flex-col justify-start items-start gap-3 flex">
-          <div className=" h-[150px] rounded flex-col justify-start items-start flex">
+        <div className=" h-[230px] flex-col justify-center items-center gap-3 flex">
+          <div className=" h-[150px] rounded flex-col justify-center items-center flex">
             <img
               src={previewUrl}
               alt={"resumePreview"}
@@ -214,26 +207,11 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
             </span>
           </div>
 
-            {/* We may offer more oprions in the future */}
-          {/* <OptionsDropdown
-            trigger={
-              <div className="w-[165px] h-8 px-[8.5px] py-2 bg-white rounded-lg border border-[#f0f3f6] justify-between items-center flex cursor-pointer">
-                <span className="text-[#928e9e] text-sm font-semibold leading-[21px]">
-                  Download pdf
-                </span>
-                <DropDownIcon />
-              </div>
-            }
-            options={downloadOptions}
-            highlightTrigger={false}
-            orientation=""
-            triggerHandler={() => console.log("Trigger clicked")}
-          /> */}
-
+          
            <button
               onClick={handleDownloadResume}
               disabled={loadingDownload}
-              className={`relative flex items-center justify-center w-[200px] h-[50px] rounded-[8px] 
+              className={`relative flex items-center justify-center w-[90%] h-[50px] rounded-[8px] 
                 bg-jkitt-purple-600 text-white text-[16px] font-medium transition duration-300
               `}
             >

@@ -6,6 +6,7 @@ import PreStudioModalContainer from "./PreStudioModalContainer";
 import EmptyResumeBox from "./EmptyResumeBox";
 import PopulatedResumeBox from "./PopulatedResumeBox";
 import Button from "../../shared/Button";
+import useIsXs from "@/app/hooks/useIsXs"
 
 
 const ResumeBuilderWrapper = ({config}) => {
@@ -33,6 +34,8 @@ const ResumeBuilderWrapper = ({config}) => {
   } = config;
 
   console.log("loading resumes: ", loadingResumes)
+  const isXs = useIsXs();
+
   return (
     <main className="w-full">
       <FolderDirectoryCont
@@ -40,21 +43,22 @@ const ResumeBuilderWrapper = ({config}) => {
         icon={<GreyResumeBuilderIcon />}
         subDirectory={"Resumes"}
       />
-      <div className="h-10 flex justify-between items-center mt-[150px] sm:mb-[72px] max-sm:mt-10 ">
-        <div className="text-jkitt-dark-500 text-[32px] font-bold  leading-[38.40px] max-sm:text-base">
+      <div className="h-10 flex justify-between items-center mt-[50px] sm:mb-[72px] max-sm:mt-10 ">
+        <div className="text-jkitt-dark-500 text-[32px] font-bold  leading-[38.40px]">
           📥 Resumes
         </div>
-        <Button
+        {!isXs && <Button
           type="button"
           colorScheme="primary"
           onClick={() => setIsOpen(true)}
           iconPath="/assets/icons/white_plus_icon.svg"
           iconPosition="left"
-        >
-          Add Resume
-        </Button>
+          >
+            Add Resume
+          </Button>
+        }
       </div>
-      <section className="sm:h-[699px] h-full">
+      <section>
         {loadingResumes ? (
           <p>Loading...</p>
         ) : resumes.length === 0 ? (

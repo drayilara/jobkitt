@@ -64,7 +64,8 @@ const VerifyAuthentication = () => {
                 photoURL: user.photoURL,
                 providerId: user.providerData[0]?.providerId || "email",
               },
-              createdAt: new Date().toISOString(),
+              createdAt: new Date(),
+              aiCredits: 10,
               uid: user.uid,
               boards: [],
               todos: [],
@@ -80,7 +81,7 @@ const VerifyAuthentication = () => {
           }
 
           localStorage.removeItem("magicLinkEmailAddress");
-          router.replace("/resume-builder/dashboard");
+          router.push("/resume-builder/dashboard");
         }
       } catch (error) {
         console.log({ error });
