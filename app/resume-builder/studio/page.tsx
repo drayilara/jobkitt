@@ -26,6 +26,7 @@ import toast from "react-hot-toast";
 import templates from "@/app/lib/templates";
 import useSaveResumePreview from "@/app/hooks/useSaveResumePreview";
 
+
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
   const [showTemplates, setShowTemplates] = useState(false);
@@ -42,7 +43,7 @@ const ResumeStudio = () => {
     setJobDescription,
     setInTailorMode
   } = useResumeBuilder();
-  const { openPricingModal, setOpenPricingModal } = useGlobalContext();
+   const { openPricingModal, setOpenPricingModal } = useGlobalContext();
 
   const resumeId = searchParams.get("resumeId");
   const { reset, getValues, watch, control } = form;
@@ -157,11 +158,11 @@ const ResumeStudio = () => {
 
   return (
     <Suspense>
-      <PricingModal
+      <StudioWrapper>
+        <PricingModal
         open={openPricingModal}
         handleClose={handleClosePricingModal}
       />
-      <StudioWrapper>
         <Header />
         {isMobile && <MobileFormPreviewAndTemplateWrapper />}
 

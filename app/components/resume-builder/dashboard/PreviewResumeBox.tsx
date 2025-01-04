@@ -16,6 +16,8 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import {fetchResumeData, deleteResumeById} from "@/app/lib/db";
 import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf";
 import ConfirmationModal from "@/app/components/shared/ConfirmationModal";
+import useAccess from "@/app/hooks/useAccess";
+import { useGlobalContext } from "@/app/context/GlobalContext";
 
 const PreviewResumeBox = ({ previewUrl, title, id }) => {
   const router = useRouter();
@@ -25,14 +27,20 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
   const [loadingDownload, setLoadingDownload] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
+  const {canAccess} = useAccess();
+   const { openPricingModal, setOpenPricingModal } = useGlobalContext();
 
   const handleDownloadResume = async () => {
+    if(!canAccess) {
+      setOpenPricingModal(true);
+      return;
+    }
   setLoadingDownload(true);
 
   try {
     const html = await fetchResumeData(id, "html");
     if (html) {
-      await generateAndDownloadPdf(html, `${title}.pdf`);
+      await generateAndDownloadPdf(html, `${title || "resume"}.pdf`);
       toast.success("Resume downloaded successfully!");
     } else {
       throw new Error("Failed to fetch resume data");

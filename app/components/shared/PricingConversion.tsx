@@ -17,6 +17,7 @@ const BIANNUAL_PRICE_ID = "price_1QbekcAxG4VW3UYw3CQCAiRH";
 console.log({BIANNUAL_PRICE_ID, THREE_MONTHS_PRICE_ID, MONTHLY_PRICE_ID })
 
 export default function PricingModal({ open, handleClose }) {
+  console.log("modal reacted...")
   const [selectedPlan, setSelectedPlan] = useState(BIANNUAL_PRICE_ID);
   const [loading, setLoading] = useState(false);
   const {user} = useUser();

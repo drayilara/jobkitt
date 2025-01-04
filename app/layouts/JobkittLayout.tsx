@@ -44,6 +44,8 @@ import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
 import Pencil from "@/app/components/icons/Pencil";
 import DeleteBasket from "@/app/components/icons/DeleteBasket";
 import SignOutUI from "@/app/components/shared/SignOut";
+import PricingModal from "@/app/components/shared/PricingConversion";
+import { useGlobalContext } from "@/app/context/GlobalContext";
 
 const boardNameSchema = z.object({
   boardName: z.string().nonempty({ message: "Board name can't be empty" }),
@@ -111,6 +113,8 @@ export default function JobKittLayout({ children }) {
   });
   
   const router = useRouter();
+   const { openPricingModal, setOpenPricingModal } = useGlobalContext();
+
 
   const {
     setSelectedSidebar,
@@ -122,6 +126,10 @@ export default function JobKittLayout({ children }) {
     handleOpenConfirmModal,
     handleCloseConfirmModal,
   } = useKanban();
+
+   const handleClosePricingModal = () => {
+    setOpenPricingModal(false);
+  };
 
 
   const main = [
@@ -482,6 +490,10 @@ export default function JobKittLayout({ children }) {
         open={openCreateBoardModal}
         config={createBoardModalConfig}
       /> */}
+      <PricingModal
+        open={openPricingModal}
+        handleClose={handleClosePricingModal}
+      />
       <div>
         {/* mobile view */}
         <Transition show={sidebarOpen}>

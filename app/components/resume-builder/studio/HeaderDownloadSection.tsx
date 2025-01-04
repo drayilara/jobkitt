@@ -1,4 +1,4 @@
-import DownloadPDFResume from "@/app/components/shared/DownloadPDFResume";
+import DownloadPDFResume from "@/app/components/resume-builder/studio/DownloadPDFResume";
 
 
 const DownloadSection = ({resume}) => {
