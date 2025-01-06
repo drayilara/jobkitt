@@ -23,10 +23,13 @@ const FontPicker = () => {
   
   const optionsFont = fonts.map((font) => ({
     label: font,
-    icon: toolbarProps.font === font ? FaCheck : "",
-    onClick: () => setToolbarProps((prev) => ({ ...prev, font })),
+    icon: (toolbarProps?.font || "Roboto") === font ? FaCheck : "",
+    onClick: () =>
+      setToolbarProps((prev) => ({ ...prev, font: font || "Roboto" })),
     styles: `text-gray-600 hover:text-gray-800 ${
-      toolbarProps.font === font ? "flex-row-reverse gap-x-0 justify-between" : ""
+      (toolbarProps?.font || "Roboto") === font
+        ? "flex-row-reverse gap-x-0 justify-between"
+        : ""
     }`,
   }));
   

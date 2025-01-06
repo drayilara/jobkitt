@@ -113,7 +113,7 @@ export default function PricingModal({ open, handleClose }) {
     <AnimatePresence>
       {open && (
         <Dialog
-          className="z-100 fixed inset-0"
+          className="z-[100] fixed inset-0"
           open={open}
           onClose={handleClose}
         >
