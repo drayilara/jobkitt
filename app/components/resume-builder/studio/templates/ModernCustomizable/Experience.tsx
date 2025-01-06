@@ -12,27 +12,27 @@ const Experience = ({ config }) => {
     toolbarProps,
   } = useResumeBuilder();
   const experiences = getValues("experience");
-  return (
+  return renderHeading(
+    experiences[0],
     <div className="section  ">
-      {renderHeading(
-        experiences[0],
-        <h2
-          className={` font-bold  ${config.heading} mb-2 tracking-wider `}
-          style={{
-            fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-          }}
-        >
-          WORK EXPERIENCE
-        </h2>
-      )}
-
+      <h2
+        className={` font-bold  ${config.heading} mb-2 tracking-wider `}
+        style={{
+          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
+        }}
+      >
+        WORK EXPERIENCE
+      </h2>
       <div className="mt-4 flex flex-col gap-4">
         {experiences.map((exp, index) => {
           const combined = combineAchievements(exp?.achievements);
           return (
-            <div key={`${exp.companyName}-${index}`} className="flex flex-col gap-3">
+            <div
+              key={`${exp.companyName}-${index}`}
+              className="flex flex-col gap-3"
+            >
               <div
-                className={`flex justify-between items-center h-[18px] ${config.paragraphText}`}
+                className={`flex justify-between items-center  ${config.paragraphText}`}
               >
                 <div
                   className="flex flex-col gap-1"
@@ -45,10 +45,11 @@ const Experience = ({ config }) => {
                 >
                   {renderIfNotEmpty(
                     experiences[index]?.jobTitle,
-                    <span className="font-bold h-[18px]">{exp.jobTitle}</span>
+                    <span className="font-bold ">{exp.jobTitle}</span>
                   )}
                   {renderIfNotEmpty(
-                    experiences[index]?.companyName,
+                    experiences[index]?.companyName ||
+                      experiences[index]?.location,
                     <span
                       className={`${config.lightText} h-[18px]`}
                       style={{
@@ -77,29 +78,26 @@ const Experience = ({ config }) => {
                   </p>
                 )}
               </div>
-  
+
               {renderIfNotEmpty(
                 experiences[index]?.achievements?.[0]?.html ||
                   experiences[index]?.achievements?.[0]?.text,
-  
+
                 <div
-                  className={`${config.paragraphText}  font-[400] text-wrap mt-[12px] ql-editor`}
+                  className={`${config.paragraphText}  font-[400] text-wrap  ql-editor template-quill`}
                   dangerouslySetInnerHTML={{
-                    __html:
-                      combined.html ||
-                      combined.text,
+                    __html: combined.html || combined.text || "",
                   }}
                   style={{
                     fontSize: calculateFontSize(
                       toolbarProps.fontSize,
                       "bulletPoints"
                     ),
-                    padding: "0",
                   }}
                 />
               )}
             </div>
-          )
+          );
         })}
       </div>
     </div>

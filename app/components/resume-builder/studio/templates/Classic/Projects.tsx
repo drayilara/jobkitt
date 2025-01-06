@@ -98,9 +98,9 @@ const ProjectsSection = () => {
           )}
           {renderIfNotEmpty(
             projects[index]?.description?.html,
-            <p
+            <div
               className=" font-[400]  text-[#8A8A8A] ql-editor template-quill"
-              dangerouslySetInnerHTML={{ __html: project?.description?.html }}
+              dangerouslySetInnerHTML={{ __html: project.description?.html || project?.description?.text || '' }}
               style={{
                 fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
               }}

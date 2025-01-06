@@ -12,7 +12,7 @@ const SkillsSection = () => {
   const skills = [...aiSkills, ...manualSkills];
   return renderIfNotEmpty(
     skills,
-    <div className="border-r border-[#e7e6ea]">
+    <div className="">
       <h2
         className="font-[600] text-[#11092d] mb-[16px]"
         style={{

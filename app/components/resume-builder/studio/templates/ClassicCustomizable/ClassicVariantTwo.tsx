@@ -4,6 +4,7 @@ const ClassicVariantTwo = () => {
   const config = {
     headlineText: "text-[#413a57]",
     paragraphText: "text-[#605a72]",
+    textHex: "#605a72",
     border: "border-[#605a72]",
     headlineBorderBottom: "border-[#9c80f9]",
     wavy: false,

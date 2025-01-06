@@ -13,12 +13,15 @@ interface ButtonProps {
   | "gray"
   | "disabled"
   | "transparent"
-  | "white";
+  | "white"
+  | "mobile-light";
   iconPath?: string | ReactNode;
   iconPosition?: "left" | "right";
   children: ReactNode;
   disabled?: boolean;
   loading?: boolean
+  paddingY?: string
+  font?: string
 }
 
 const Button = ({
@@ -29,7 +32,9 @@ const Button = ({
   colorScheme,
   iconPosition = "left", // default value
   disabled = false,
-  loading = false
+  loading = false,
+  paddingY='py-[8px]',
+  font='text-[14px]'
 }: PropsWithChildren<ButtonProps>) => {
   const getColorSchemeStyles = (scheme: string) => {
     switch (scheme) {
@@ -85,6 +90,13 @@ const Button = ({
           border: "border-[1.5px] border-jkitt-purple-500 ",
           hover: "",
         };
+      case "mobile-light":
+        return {
+          text: "text-jkitt-dark-300",
+          bg: "bg-jkitt-neutral-300",
+          border: "",
+          hover: "",
+        };
       default:
         return {
           text: "text-jkitt-neutral-50",
@@ -117,7 +129,7 @@ const Button = ({
       transition={{ type: "spring", stiffness: 300 }}
       className={`rounded-[12px] min-w-max flex items-center justify-center ${
         iconPath ? "gap-[8px]" : ""
-      } py-[8px] px-[12px] font-[500] ${styles.text} ${styles.bg} ${styles.border} ${
+      } ${paddingY} px-[12px] font-[500] ${styles.text} ${styles.bg} ${styles.border} ${
         styles.hover
       } transition-colors duration-300`}
 
@@ -126,7 +138,7 @@ const Button = ({
       disabled={disabled}
     >
       {iconPosition === "left" && <span>{getIcon()}</span>}
-       <span className="text-[14px] flex items-center gap-[6px]">
+       <span className={`${font} flex items-center gap-[6px]`}>
         {loading && <LoadingIcon />}
         {children}
       </span>

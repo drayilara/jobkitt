@@ -4,6 +4,7 @@ import PreStudioModalContainer from "../dashboard/PreStudioModalContainer";
 import { useResumeBuilder } from '@/app/context/ResumeBuilderContext';
 import toast from 'react-hot-toast';
 import { Tooltip } from 'react-tooltip'
+import useIsMobile from "@/app/hooks/useIsMobile";
 
 const ResumeTailorIndicator = () => {
   const { jobDescription, setJobDescription, inTailorMode, setInTailorMode } = useResumeBuilder();
@@ -40,11 +41,11 @@ const ResumeTailorIndicator = () => {
       }
   }, [inTailorMode])
 
-
+const mobile = useIsMobile();
   return (
     <div>
       <Tooltip id="tailorModetip" />
-    <div data-tooltip-id="tailorModetip" data-tooltip-content="This allow you tailor our AI suggestions to a specific job description" className="flex h-8 items-center justify-center gap-2 bg-jkitt-neutral-300 px-3 py-1 rounded-lg max-w-max mx-auto">
+    <div data-tooltip-id="tailorModetip" data-tooltip-content={mobile?"":"This allow you tailor our AI suggestions to a specific job description"} className="flex h-8 items-center justify-center gap-2 bg-jkitt-neutral-300 px-3 py-1 rounded-lg max-w-max mx-auto">
       <FormSwitch
         enabled={inTailorMode}
         setEnabled={setInTailorMode}
@@ -65,6 +66,7 @@ const ResumeTailorIndicator = () => {
             tailorResumeLoadingState: loading
           }}
           activeModal={"tailorResume"}
+          setActiveModal={() => {}}
         />
       </div>
     </div>

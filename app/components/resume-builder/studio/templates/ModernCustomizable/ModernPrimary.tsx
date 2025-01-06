@@ -9,6 +9,7 @@ const ModernPrimary = () => {
     outerFill: "#6B41F6",
     innerFill: "#F0ECFE",
     paragraphText: "text-[#413a57]",
+    textHex: "#413a57",
     lightText: "text-[#413a57]",
     circleBg: "bg-[#6B41F6]",
     boldText: "text-[#413a57]",
