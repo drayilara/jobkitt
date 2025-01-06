@@ -2,14 +2,15 @@ import ClassicContainer from "./ClassicContainer";
 
 const ClassicVariantTwo = () => {
   const config = {
-    headlineText: "text-jkitt-dark-400",
-    paragraphText: "text-jkitt-dark-300",
+    headlineText: "text-[#413a57]",
+    paragraphText: "text-[#605a72]",
+    textHex: "#605a72",
     border: "border-[#605a72]",
     headlineBorderBottom: "border-[#9c80f9]",
     wavy: false,
-    squareBg: "bg-jkitt-purple-100",
+    squareBg: "bg-[#d1c4fc]",
   };
-  return <ClassicContainer background="bg-jkitt-purple-50" config={config} />;
+  return <ClassicContainer background="bg-[#f0ecfe]" config={config} />;
 };
 
 export default ClassicVariantTwo;

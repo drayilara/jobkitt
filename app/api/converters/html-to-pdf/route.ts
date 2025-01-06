@@ -34,7 +34,7 @@ export async function POST(request) {
     }); */
 
     const pdfBuffer = await page.pdf({
-      format: "A4", /* opportunity for paper size customisation in the ui */
+      format: "A4",
       printBackground: true,
       preferCSSPageSize: true,
     });

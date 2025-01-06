@@ -108,7 +108,7 @@ const AiGeneratedSkills = () => {
     <div className="flex flex-col gap-4">
       <div className="flex gap-[6px]" onClick={handleGenerate}>
         <AIicon />
-        <span className="text-xs font-medium text-jkitt-dark-200 text-jkitt-purple-500 underline cursor-pointer">
+        <span className="text-xs font-medium  text-jkitt-purple-500 underline cursor-pointer">
           Generate skills with AI
         </span>
       </div>

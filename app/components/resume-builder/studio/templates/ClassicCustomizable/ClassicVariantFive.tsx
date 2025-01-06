@@ -2,8 +2,9 @@ import ClassicContainer from "./ClassicContainer";
 
 const ClassicVariantFive = () => {
   const config = {
-    headlineText: "text-jkitt-dark-400",
-    paragraphText: "text-jkitt-dark-400",
+    headlineText: "text-[#413a57]",
+    paragraphText: "text-[#413a57]",
+    textHex: "#605a72",
     border: "border-[#605a72]",
     headlineBorderBottom: "border-[#DFDF82]",
     wavy: true,

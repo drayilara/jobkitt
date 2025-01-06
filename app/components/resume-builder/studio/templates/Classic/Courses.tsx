@@ -8,11 +8,11 @@ const CourseSection = () => {
   } = useResumeBuilder();
   const courses = getValues("courses");
   return (
-    <div className="">
+    <div className="space-y-[12px]">
       {renderHeading(
         courses[0],
         <h2
-          className=" font-[600] text-jkitt-dark-500 mb-[16px]"
+          className=" font-[600] text-[#11092d] mb-[16px]"
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
           }}

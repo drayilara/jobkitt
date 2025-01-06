@@ -172,6 +172,11 @@ canvas.react-pdf__Page__canvas {
 .ql-editor ol {
   padding-left: 8px !important;
 }
+
+.template-quill.ql-editor {
+  padding: 0 !important;
+  overflow-y: visible;
+}
 /* Custom scrollbar for AI Suggestions */
 .sidebar_scrollbar::-webkit-scrollbar {
   width: 4px;
@@ -187,6 +192,10 @@ canvas.react-pdf__Page__canvas {
 .sidebar_scrollbar::-webkit-scrollbar-track {
   background: #e7e6ea;
   border-radius: 2px;
+}
+
+#resume-container {
+  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.1);
 }
 
 .scalable-container {

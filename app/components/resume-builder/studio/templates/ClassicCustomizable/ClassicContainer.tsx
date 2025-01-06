@@ -8,11 +8,11 @@ import Skills from "./Skills";
 import ProfessionalSummary from "./Summary";
 import ScalableTemplateContainer from "../ScalableTemplateContainer";
 
-const ClassicContainer = ({ background = "bg-jkitt-neutral-50", config }) => {
+const ClassicContainer = ({ background = "bg-[#ffffff]", config }) => {
   return (
     <ScalableTemplateContainer>
       <div
-        className={`gap-y-[24px] flex flex-col w-[736px] md:min-h-screen  min-h-[350px]  p-12 ${background}  rounded-[6px]  overlow-scroll`}
+        className={`gap-y-[24px] flex flex-col min-w-[736px] w-full h-full min-h-screen  p-12 ${background}  rounded-[6px]  overlow-scroll`}
       >
         <Hero config={config} />
         <ProfessionalSummary config={config} />
