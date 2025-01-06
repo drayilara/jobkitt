@@ -9,6 +9,7 @@ const ModernDefault = () => {
     outerFill: "#242121",
     innerFill: "white",
     paragraphText: "text-[#605a72]",
+    textHex: "#605a72",
     lightText: "text-[#928e9e]",
     circleBg: "bg-black",
     boldText: "text-[#413a57]",

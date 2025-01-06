@@ -14,10 +14,11 @@ export const renderHeading = (
     Object.values(obj).some((value) => {
       if (Array.isArray(value)) {
         // Check if any item in the array has non-empty fields
-        return value.some((item) =>
-          typeof item === "object" && item !== null
-            ? hasNonEmptyField(item) // Recursively check nested objects in arrays
-            : Boolean(item) // Check primitive values
+        return value.some(
+          (item) =>
+            typeof item === "object" && item !== null
+              ? hasNonEmptyField(item) // Recursively check nested objects in arrays
+              : Boolean(item) // Check primitive values
         );
       } else if (typeof value === "object" && value !== null) {
         // Recursively check nested objects
@@ -29,8 +30,6 @@ export const renderHeading = (
 
   return hasNonEmptyField(data) ? Component : null;
 };
-
-
 
 export const renderText = (text, placeholder) => text || placeholder;
 
@@ -55,10 +54,12 @@ export const calculateFontSize = (baseFontSize, type) => {
   return `${baseFontSize * scalingFactors[type]}px`;
 };
 
-
 export const combineAchievements = (achievements) => {
   if (!achievements || !Array.isArray(achievements)) {
-    throw new Error("Invalid achievements array");
+    return {
+      text: "",
+      html: "",
+    };
   }
 
   // Combine text fields with a newline separator, ignoring empty strings
@@ -97,15 +98,10 @@ export const combineAchievements = (achievements) => {
   };
 };
 
-
 export const addAttributeToSummary = (summaryHtml, attributes) => {
   if (!summaryHtml || typeof summaryHtml !== "string") {
-    return ""; 
+    return "";
   }
-  const regex = /<p([^>]*)>/gi;
-  return summaryHtml.replace(regex, `<p$1 ${attributes}>`);
+  const regex = /<(p|ol)([^>]*)>/gi; // Match both <p> and <ol> tags
+  return summaryHtml.replace(regex, `<$1$2 ${attributes}>`);
 };
-
-
-
-  

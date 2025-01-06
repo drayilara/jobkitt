@@ -1,26 +1,24 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import '@/app/fonts.css'
+import "@/app/fonts.css";
 import { useEffect, useRef, useState } from "react";
 import { debounce } from "lodash";
 
 const ScalableTemplateContainer = ({ children }) => {
   const { toolbarProps } = useResumeBuilder();
   const fontClass =
-  {
-    Roboto: "'Roboto', sans-serif",
-    Montserrat: "'Montserrat', sans-serif",
-    Playfair: "'Playfair Display', serif",
-    Lora: "'Lora', serif",
-    Merriweather: "'Merriweather', serif",
-    OpenSans: "'Open Sans', sans-serif",
-    Pacifico: "'Pacifico', cursive",
-    DancingScript: "'Dancing Script', cursive",
-    Allura: "'Allura', cursive",
-    Lato: "'Lato', sans-serif",
-    Quicksand: "'Quicksand', sans-serif",
-    Raleway: "'Raleway', sans-serif"
-  }[toolbarProps.font] || "'Roboto', sans-serif";
-  
+    {
+      Roboto: "'Roboto', sans-serif",
+      Montserrat: "'Montserrat', sans-serif",
+      Playfair: "'Playfair Display', serif",
+      Lora: "'Lora', serif",
+      Merriweather: "'Merriweather', serif",
+      OpenSans: "'Open Sans', sans-serif",
+      Pacifico: "'Pacifico', cursive",
+      Allura: "'Allura', cursive",
+      Lato: "'Lato', sans-serif",
+      Quicksand: "'Quicksand', sans-serif",
+      Raleway: "'Raleway', sans-serif",
+    }[toolbarProps.font] || "'Roboto', sans-serif";
 
   const lineHeightClass =
     {
@@ -60,11 +58,11 @@ const ScalableTemplateContainer = ({ children }) => {
   }, [toolbarProps.lineHeight, toolbarProps.fontSize]);
 
   return (
-    <div className={`scalable-container `}>
+    <div className={`scalable-container rounded-[6px]`}>
       <div
         ref={resumeContentRef}
         id="resume-container"
-        className={`rounded-[6px] mt-[50px] max-[1300px]:mt-0  ${lineHeightClass} transition-[font-family]`}
+        className={` mt-[50px] max-[1300px]:mt-0  ${lineHeightClass} transition-[font-family]`}
         style={{ fontFamily: fontClass }}
       >
         {children}

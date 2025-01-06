@@ -8,28 +8,28 @@ const PreviewWrapper = ({ handleToggleTemplatePane, showTemplates }) => {
   const isMobile = useIsMobile();
 
   return (
-    <main         className={`flex flex-col items-center  max-sm:px-0 bg-jkitt-neutral-200 overflow-y-scroll overflow-x-hidden   ${
-      isMobile
-        ? "max-w-full    h-[80%] max-sm:h-[68%] "
-        : "px-[64px] min-w-[630px] pb-5 h-full"
-    }`}>
-      <div
-        className={`flex flex-col relative`}           
-      >
+    <main
+      className={`flex flex-col items-center  max-sm:px-0 bg-jkitt-neutral-200 overflow-y-scroll overflow-x-hidden   ${
+        isMobile
+          ? "max-w-full    h-[80%]  "
+          : "px-[64px] min-w-[630px] pb-5 h-full"
+      }`}
+    >
+      <div className={`flex flex-col relative`}>
         {/* this is the preview itself */}
         <PreviewToolbar
           handleToggleTemplatePane={handleToggleTemplatePane}
           showTemplates={showTemplates}
         />
         <div>
-        {templates.map((t) =>
-          t.id === template && t.MainComponent ? (
-            <t.MainComponent key={t.id} />
-          ) : null
-        )}
-      </div>
+          {templates.map((t) =>
+            t.id === template && t.MainComponent ? (
+              <t.MainComponent key={t.id} />
+            ) : null
+          )}
+        </div>
 
-      {/* pagination section here */}
+        {/* pagination section here */}
       </div>
     </main>
   );

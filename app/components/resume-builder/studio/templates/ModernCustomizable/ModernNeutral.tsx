@@ -9,6 +9,7 @@ const ModernNeutral = () => {
     outerFill: "#413A57",
     innerFill: "#F0ECFE",
     paragraphText: "text-[#413a57]",
+    textHex: "#413a57",
     lightText: "text-[#413a57]",
     circleBg: "bg-[#413a57]",
     boldText: "text-[#413a57]",

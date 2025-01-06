@@ -15,7 +15,6 @@ const FontPicker = () => {
     "Merriweather",
     "Open Sans",
     "Pacifico",
-    "Dancing Script",
     "Allura",
     "Lato",
     "Quicksand",

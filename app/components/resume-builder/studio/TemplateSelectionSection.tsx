@@ -7,7 +7,7 @@ const TemplateSelectionSection = () => {
       <h3 className="text-jkitt-dark-500 text-[14px] font-[500] mb-[16px]">
         All Templates
       </h3>
-      <div className="templates-list flex flex-col items-center gap-[40px] overflow-y-scroll ma-[1300px]:h-[70%] max-sm:h-[50%]">
+      <div className="templates-list flex flex-col items-center gap-[40px] overflow-y-scroll">
         {templates.map((template, index) => (
           <TemplateCard key={index} template={template} />
         ))}

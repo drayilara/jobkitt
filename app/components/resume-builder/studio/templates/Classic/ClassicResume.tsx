@@ -12,12 +12,12 @@ const ClassicResume = () => {
   return (
     <ScalableTemplateContainer>
       <div
-        className={`gap-y-[10px] justify-center w-[736px] md:min-h-screen  min-h-[350px] p-[50px]  bg-white rounded-[6px]  overlow-scroll `}
+        className={`gap-y-[10px] justify-center min-w-[736px] w-full h-full  min-h-screen p-[50px]  bg-white rounded-[6px]  overlow-scroll `}
       >
         <HeroSection />
         <ProfessionalSummary />
         <div className="grid grid-cols-3 gap-[32px]">
-          <div className="col-span-1 space-y-[24px]">
+          <div className="col-span-1 space-y-[24px] pr-3 border-r border-[#e7e6ea] ">
             <Education />
             <Reference />
             <Skills />

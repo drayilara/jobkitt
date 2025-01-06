@@ -89,7 +89,7 @@ const WorkExperience = () => {
               dangerouslySetInnerHTML={{
                 __html:
                   combined.html ||
-                  combined.text,
+                  combined.text||'',
               }}
               style={{
                 fontSize: calculateFontSize(

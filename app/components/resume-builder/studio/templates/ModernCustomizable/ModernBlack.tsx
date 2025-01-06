@@ -9,6 +9,7 @@ const ModernBlack = () => {
     outerFill: "white",
     innerFill: "#413A57",
     paragraphText: "text-white",
+    textHex: "#ffffff",
     lightText: "text-white",
     circleBg: "bg-white",
     boldText: "text-white",

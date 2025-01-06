@@ -8,7 +8,7 @@ const ReferenceSection = () => {
   } = useResumeBuilder();
   const references = getValues("references");
   return (
-    <div className="border-r border-[#e7e6ea]">
+    <div className=" space-y-[12px]">
       {renderHeading(
         references[0],
         <h2

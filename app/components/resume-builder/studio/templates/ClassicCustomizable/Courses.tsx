@@ -21,25 +21,23 @@ const Courses = ({
     toolbarProps,
   } = useResumeBuilder();
   const courses = getValues("courses");
-  return (
+  return renderHeading(
+    courses[0],
     <div className="section">
-      {renderHeading(
-        courses[0],
-        <h2
-          className={` font-bold  text-[#11092d] mb-2 tracking-wider inline-block ${
-            config.wavy
-              ? "relative border-wavy"
-              : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
-          }`}
-          style={{
-            fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-          }}
-        >
-          COURSE
-        </h2>
-      )}
+      <h2
+        className={` font-bold  text-[#11092d] mb-2 tracking-wider inline-block ${
+          config.wavy
+            ? "relative border-wavy"
+            : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
+        }`}
+        style={{
+          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
+        }}
+      >
+        COURSE
+      </h2>
 
-      <div className="grid grid-cols-2 justify-between gap-y-4">
+      <div className="grid grid-cols-2 justify-between gap-4">
         {courses.map((course, index) => (
           <div
             key={`${course.courseName}-${index}`}

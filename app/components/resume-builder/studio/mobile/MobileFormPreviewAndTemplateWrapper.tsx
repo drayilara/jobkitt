@@ -9,7 +9,7 @@ const MobileFormPreviewAndTemplateWrapper = () => {
   const [showPreview, setShowPreview] = useState(false);
   return (
 <div
-  className="flex flex-col items-center gap-[20px] bg-jkitt-neutral-50 p-[16px] h-[calc(100%-75px)] overscroll-x-contain overflow-y-auto"
+  className="flex flex-col items-center gap-3 bg-jkitt-neutral-50 p-[16px] h-[calc(100%-75px)] overscroll-x-contain overflow-y-auto"
 >
   {studioDisplay === "formSection" &&
     (showPreview ? (

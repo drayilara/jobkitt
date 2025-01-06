@@ -21,28 +21,29 @@ const Experience = ({
     toolbarProps,
   } = useResumeBuilder();
   const experiences = getValues("experience");
-  return (
+  return renderHeading(
+    experiences[0],
     <div className="section  ">
-      {renderHeading(
-        experiences[0],
-        <h2
-          className={` font-bold  text-[#11092d] mb-2 tracking-wider inline-block ${
-            config.wavy
-              ? "relative border-wavy"
-              : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
-          }`}
-          style={{
-            fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-          }}
-        >
-          WORK EXPERIENCE
-        </h2>
-      )}
+      <h2
+        className={` font-bold  text-[#11092d] mb-2 tracking-wider inline-block ${
+          config.wavy
+            ? "relative border-wavy"
+            : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
+        }`}
+        style={{
+          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
+        }}
+      >
+        WORK EXPERIENCE
+      </h2>
       <div className="mt-4 flex flex-col gap-6">
         {experiences.map((exp, index) => {
           const combined = combineAchievements(exp?.achievements);
           return (
-            <div key={`${exp.companyName}-${index}`} className="flex flex-col gap-3">
+            <div
+              key={`${exp.companyName}-${index}`}
+              className="flex flex-col gap-3"
+            >
               <div
                 className={`flex justify-between items-center h-[18px] ${config.paragraphText}`}
               >
@@ -62,7 +63,8 @@ const Experience = ({
                     </span>
                   )}
                   {renderIfNotEmpty(
-                    experiences[index]?.companyName,
+                    experiences[index]?.companyName ||
+                      experiences[index]?.location,
                     <span className="h-[18px]">
                       {exp.companyName}, {exp.location}
                     </span>
@@ -82,29 +84,26 @@ const Experience = ({
                   </p>
                 )}
               </div>
-  
+
               {renderIfNotEmpty(
                 experiences[index]?.achievements?.[0]?.html ||
                   experiences[index]?.achievements?.[0]?.text,
-  
+
                 <div
-                  className={`${config.paragraphText}  font-[400] text-wrap mt-[12px] ql-editor`}
+                  className={`${config.paragraphText}  font-[400] text-wrap ql-editor template-quill`}
                   dangerouslySetInnerHTML={{
-                    __html:
-                      combined.html ||
-                      combined.text,
+                    __html: combined.html || combined.text || "",
                   }}
                   style={{
                     fontSize: calculateFontSize(
                       toolbarProps.fontSize,
                       "bulletPoints"
                     ),
-                    padding: "0",
                   }}
                 />
               )}
             </div>
-          )
+          );
         })}
       </div>
     </div>

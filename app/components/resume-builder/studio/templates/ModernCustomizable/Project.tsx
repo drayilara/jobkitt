@@ -11,20 +11,17 @@ const Project = ({ config }) => {
     toolbarProps,
   } = useResumeBuilder();
   const projects = getValues("projects");
-  return (
+  return renderHeading(
+    projects[0],
     <div className="section  ">
-      {renderHeading(
-        projects[0],
-        <h2
-          className={` font-bold  ${config.heading} mb-2 tracking-wider `}
-          style={{
-            fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-          }}
-        >
-          PROJECTS
-        </h2>
-      )}
-
+      <h2
+        className={` font-bold  ${config.heading} mb-2 tracking-wider `}
+        style={{
+          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
+        }}
+      >
+        PROJECTS
+      </h2>
       <div className="flex flex-col gap-4">
         {projects.map((project, index) => (
           <div
@@ -62,12 +59,14 @@ const Project = ({ config }) => {
             )}
             {renderIfNotEmpty(
               projects[index]?.description?.html,
-              <p
-                className={` font-[400]  ${config.paragraphText} ql-editor`}
+              <div
+                className={` font-[400]  ${config.paragraphText} ql-editor template-quill`}
                 dangerouslySetInnerHTML={{
-                  __html: project.description?.html,
+                  __html:
+                    project.description?.html ||
+                    project.description?.text ||
+                    "",
                 }}
-                style={{ padding: 0 }}
               />
             )}
 

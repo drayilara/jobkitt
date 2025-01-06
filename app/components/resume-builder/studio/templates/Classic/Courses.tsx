@@ -8,7 +8,7 @@ const CourseSection = () => {
   } = useResumeBuilder();
   const courses = getValues("courses");
   return (
-    <div className="">
+    <div className="space-y-[12px]">
       {renderHeading(
         courses[0],
         <h2

@@ -15,7 +15,7 @@ const EducationalSummary = () => {
  
 
   return (
-    <div className="border-r border-[#e7e6ea] space-y-[12px]">
+    <div className=" space-y-[12px]">
       {renderHeading(
         educationData[0],
         <h2
@@ -28,54 +28,59 @@ const EducationalSummary = () => {
         </h2>
       )}
 
-      {educationData.map((edu, index) => (
-        <div
-          key={index}
-          className="text-[#8A8A8A]  font-[400]"
-          style={{
-            fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
-          }}
-        >
-          <div className="space-y-[4px]">
+      {educationData.map((edu, index) => {
+        const combined = combineAchievements(edu?.achievements);
+        return (
+          <div
+            key={index}
+            className="text-[#8A8A8A]  font-[400]"
+            style={{
+              fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
+            }}
+          >
+            <div className="space-y-[4px]">
+              {renderIfNotEmpty(
+                edu.startDate || edu.graduationDate,
+                <p>
+                  {edu.startDate} - {edu.graduationDate}
+                </p>
+              )}
+              {renderIfNotEmpty(
+                edu.degree || edu.fieldOfStudy,
+                <p>
+                  {edu.degree} | {edu.fieldOfStudy}
+                </p>
+              )}
+  
+              <p>{edu.institutionName}</p>
+              <p>{edu.grade}</p>
+            </div>
+  
+  
             {renderIfNotEmpty(
-              edu.startDate || edu.graduationDate,
-              <p>
-                {edu.startDate} - {edu.graduationDate}
-              </p>
+              educationData[index]?.achievements?.[0]?.html || educationData[index]?.achievements?.[0]?.text,
+              <p className=" font-[600] mt-[12px]">Achievements:</p>
             )}
             {renderIfNotEmpty(
-              edu.degree || edu.fieldOfStudy,
-              <p>
-                {edu.degree} | {edu.fieldOfStudy}
-              </p>
+                           educationData[index]?.achievements?.[0]?.html ||
+                           educationData[index]?.achievements?.[0]?.text,
+  
+              <div
+                className=" text-[#8A8A8A]  font-[400] mt-[4px] ql-editor template-quill"
+                dangerouslySetInnerHTML={{ __html:
+                  combined.html ||
+                  combined.text||''}}
+                style={{
+                  fontSize: calculateFontSize(
+                    toolbarProps.fontSize,
+                    "bulletPoints"
+                  ),
+                }}
+              />
             )}
-
-            <p>{edu.institutionName}</p>
-            <p>{edu.grade}</p>
           </div>
-
-
-          {renderIfNotEmpty(
-            educationData[index]?.achievements?.[0]?.html || educationData[index]?.achievements?.[0]?.text,
-            <p className=" font-[500] mt-[16px]">Achievements</p>
-          )}
-          {renderIfNotEmpty(
-                         educationData[index]?.achievements?.[0]?.html ||
-                         educationData[index]?.achievements?.[0]?.text,
-
-            <div
-              className=" text-[#8A8A8A]  font-[400] mt-[12px] ql-editor template-quill"
-              dangerouslySetInnerHTML={{ __html: combineAchievements(edu?.achievements).html  || combineAchievements(edu?.achievements).text }}
-              style={{
-                fontSize: calculateFontSize(
-                  toolbarProps.fontSize,
-                  "bulletPoints"
-                ),
-              }}
-            />
-          )}
-        </div>
-      ))}
+        )
+      })}
     </div>
   );
 };

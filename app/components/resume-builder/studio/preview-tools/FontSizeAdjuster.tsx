@@ -20,18 +20,6 @@ const FontSizeAdjuster = () => {
   return (
     <div className="flex items-center space-x-[8px]">
       <button
-        onClick={increaseFontSize}
-        className={`flex items-center justify-center ${
-          currentFontSize === Math.max(...fontSizes)
-            ? "opacity-50 cursor-not-allowed"
-            : ""
-        }`}
-        disabled={currentFontSize === Math.max(...fontSizes)}
-      >
-        <PlusIcon />
-      </button>
-      <span className="font-semibold">{currentFontSize}</span>
-      <button
         onClick={decreaseFontSize}
         className={`flex items-center justify-center ${
           currentFontSize === Math.min(...fontSizes)
@@ -41,6 +29,18 @@ const FontSizeAdjuster = () => {
         disabled={currentFontSize === Math.min(...fontSizes)}
       >
         <MinusIcon />
+      </button>
+      <span className="font-semibold">{currentFontSize}</span>
+      <button
+        onClick={increaseFontSize}
+        className={`flex items-center justify-center ${
+          currentFontSize === Math.max(...fontSizes)
+            ? "opacity-50 cursor-not-allowed"
+            : ""
+        }`}
+        disabled={currentFontSize === Math.max(...fontSizes)}
+      >
+        <PlusIcon />
       </button>
     </div>
   );

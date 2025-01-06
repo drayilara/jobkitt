@@ -16,14 +16,12 @@ const ModernContainer = ({
   return (
     <ScalableTemplateContainer>
       <div
-        className={`resume-content gap-y-[32px] flex flex-col w-[736px] md:min-h-screen min-h-[350px] min-w-[736px] p-12 rounded-[6px]  relative  ${background}`}
+        className={`resume-content gap-y-[32px]  flex flex-col min-w-[736px] w-full h-full min-h-screen   p-12   relative  ${background}`}
       >
         <div
-          className={`w-[120px] h-4 ${rectBg} absolute top-0 left-0 rounded-tl-[6px]`}
+          className={`w-[120px] h-4 ${rectBg} absolute top-0 left-0  space-top-[50px]`}
         />
-        <div
-          className={`w-[120px] h-4 ${rectBg} absolute bottom-0 right-0 rounded-br-[6px]`}
-        />
+        <div className={`w-[120px] h-4 ${rectBg} absolute bottom-0 right-0`} />
         <Hero config={config} />
         <ProfessionalSummary config={config} />
         <Education config={config} />
