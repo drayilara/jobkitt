@@ -11,7 +11,7 @@ export const templates = [
   {
     name: "Classic",
     id: 1,
-    supported_formats: ["pdf", "docx"],
+    supported_formats: ["pdf"],
     use_case:
       "Ideal for showcasing key skills and experience in a clear, concise format, perfect for entry-level roles.",
     SvgComponent: OriginalClassicTemplate,
@@ -27,7 +27,7 @@ export const templates = [
   {
     name: "Classic Customizable",
     id: 2,
-    supported_formats: ["pdf", "docx"],
+    supported_formats: ["pdf"],
     use_case:
       "Ideal for showcasing key skills and experience in a clear, concise format, perfect for entry-level roles.",
     SvgComponent: ClassicCustomizableTemplate,
