@@ -25,6 +25,7 @@ const MobileFormPreviewAndTemplateWrapper = () => {
     setStudioDisplay={setStudioDisplay}
     studioDisplay={studioDisplay}
     setShowPreview={setShowPreview}
+    showPreview={showPreview}
   />
 </div>
 

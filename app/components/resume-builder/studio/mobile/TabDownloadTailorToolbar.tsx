@@ -5,11 +5,13 @@ import Button from "./Button";
 import { FaPen} from "react-icons/fa";
 import ResumeTailorIndicator from "../ResumeTailorIndicator";
 import DownloadPDFResumeButton from "@/app/components/shared/DownloadPDFResume";
+// import DownloadPDFResumeButton from "@/app/components/shared/DownloadPDFResume";
 
 const TabDownloadTailorToolbar = ({
   setStudioDisplay,
   studioDisplay,
   setShowPreview,
+  showPreview
 }) => {
   return (
     <div
@@ -41,7 +43,9 @@ const TabDownloadTailorToolbar = ({
         </Button>
 
         {/* Download Button */}
-         <DownloadPDFResumeButton/>
+       {
+        showPreview && studioDisplay === "formSection" && (<DownloadPDFResumeButton />)
+       }
       </div>
       <ResumeTailorIndicator />
     </div>

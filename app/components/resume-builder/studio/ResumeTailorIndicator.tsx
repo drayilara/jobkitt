@@ -4,13 +4,13 @@ import PreStudioModalContainer from "../dashboard/PreStudioModalContainer";
 import { useResumeBuilder } from '@/app/context/ResumeBuilderContext';
 import toast from 'react-hot-toast';
 import { Tooltip } from 'react-tooltip'
+import useIsMobile from "@/app/hooks/useIsMobile";
 import {
   updateResume,
   fetchResumeData
 } from "@/app/lib/db";
 import { useSearchParams } from "next/navigation";
 
-import useIsMobile from "@/app/hooks/useIsMobile";
 
 const ResumeTailorIndicator = () => {
   const { jobDescription, setJobDescription, inTailorMode, setInTailorMode } = useResumeBuilder();
@@ -80,7 +80,6 @@ const mobile = useIsMobile();
           }}
             activeModal={"tailorResume"}
             setActiveModal={() => {}}
-          setActiveModal={() => {}}
         />
       </div>
     </div>
