@@ -2,28 +2,23 @@
 
 import React from "react";
 import Button from "./Button";
-import TailorResumeToggle from "./TailorResumeToggle";
-import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
-import { FaEllipsisV, FaPen, FaFileDownload } from "react-icons/fa"; // Example icons: Please change the icons to the one that we actually have in the design
-import DocxIcon from "@/app/components/icons/DocxIcon";
-
-const dropdownOptions = [
-  {
-    label: "Download as Docx",
-    icon: DocxIcon,
-    onClick: () => alert("Downloading as Doc"),
-    styles: "text-gray-600 hover:text-gray-800 text-sm",
-  },
-];
+import { FaPen} from "react-icons/fa";
+import ResumeTailorIndicator from "../ResumeTailorIndicator";
+import DownloadPDFResumeButton from "@/app/components/shared/DownloadPDFResume";
+// import DownloadPDFResumeButton from "@/app/components/shared/DownloadPDFResume";
 
 const TabDownloadTailorToolbar = ({
   setStudioDisplay,
   studioDisplay,
   setShowPreview,
+  showPreview
 }) => {
   return (
-    <div className="space-y-[16px]" style={{ marginBottom: "auto" }}>
-      <div className="flex items-center justify-center gap-[8px] bg-jkitt-neutral-50 w-full flex-wrap">
+    <div
+      className="space-y-[16px]  bg-jkitt-neutral-50  max-xsm:w-full p-3"
+      style={{ marginBottom: "auto" }}
+    >
+      <div className="flex items-center justify-center gap-[8px]  flex-wrap">
         {/* Edit Button */}
         <Button
           colorScheme={studioDisplay === "formSection" ? "primary" : "light"}
@@ -48,24 +43,11 @@ const TabDownloadTailorToolbar = ({
         </Button>
 
         {/* Download Button */}
-        <Button colorScheme="light" iconPath={<FaFileDownload />}>
-          Download PDF
-        </Button>
-
-        <OptionsDropdown
-          trigger={
-            <Button
-              colorScheme="light"
-              iconPath={<EllipseIcon />}
-              children={""}
-            />
-          }
-          options={dropdownOptions}
-          highlightTrigger={false}
-        />
+       {
+        showPreview && studioDisplay === "formSection" && (<DownloadPDFResumeButton />)
+       }
       </div>
-
-      <TailorResumeToggle />
+      <ResumeTailorIndicator />
     </div>
   );
 };

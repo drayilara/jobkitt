@@ -1,5 +1,5 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import {  calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 
 const ProfessionalSummary = ({ config }) => {
   const {
@@ -9,7 +9,7 @@ const ProfessionalSummary = ({ config }) => {
   const professional = getValues("professional");
 
   return renderIfNotEmpty(
-    professional?.html || professional.text,
+    professional.text,
     <div className="section">
       <h2
         className={` font-bold  ${config.heading} mb-2 tracking-wider `}
@@ -19,13 +19,13 @@ const ProfessionalSummary = ({ config }) => {
       >
         PROFESSIONAL SUMMARY
       </h2>
-      <p
-        className={`${config.paragraphText} font-normal  ql-editor `}
+      <div
+        className={`${config.paragraphText}   ql-editor template-quill `}
         dangerouslySetInnerHTML={{
-          __html: professional?.html || professional?.text,
+         __html: professional?.html || professional?.text||'',
+              
         }}
         style={{
-          padding: "0px",
           fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
         }}
       />

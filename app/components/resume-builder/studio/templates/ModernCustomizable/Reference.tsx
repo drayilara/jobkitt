@@ -12,7 +12,8 @@ const References = ({ config }) => {
     toolbarProps,
   } = useResumeBuilder();
   const references = getValues("references");
-  return (
+  return renderHeading(
+    references[0],
     <div className="section  ">
       {renderHeading(
         references[0],

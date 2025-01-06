@@ -14,10 +14,11 @@ export const renderHeading = (
     Object.values(obj).some((value) => {
       if (Array.isArray(value)) {
         // Check if any item in the array has non-empty fields
-        return value.some((item) =>
-          typeof item === "object" && item !== null
-            ? hasNonEmptyField(item) // Recursively check nested objects in arrays
-            : Boolean(item) // Check primitive values
+        return value.some(
+          (item) =>
+            typeof item === "object" && item !== null
+              ? hasNonEmptyField(item) // Recursively check nested objects in arrays
+              : Boolean(item) // Check primitive values
         );
       } else if (typeof value === "object" && value !== null) {
         // Recursively check nested objects
@@ -29,8 +30,6 @@ export const renderHeading = (
 
   return hasNonEmptyField(data) ? Component : null;
 };
-
-
 
 export const renderText = (text, placeholder) => text || placeholder;
 
@@ -55,20 +54,37 @@ export const calculateFontSize = (baseFontSize, type) => {
   return `${baseFontSize * scalingFactors[type]}px`;
 };
 
-
 export const combineAchievements = (achievements) => {
   if (!achievements || !Array.isArray(achievements)) {
-    throw new Error("Invalid achievements array");
+    return {
+      text: "",
+      html: "",
+    };
   }
 
-  // Combine text fields
-  const combinedText = achievements.map((item) => item.text).join(" ");
+  // Combine text fields with a newline separator, ignoring empty strings
+  const combinedText = achievements
+    .map((item) => item.text.trim())
+    .filter((text) => text !== "") // Ignore empty text
+    .join("\n"); // Join with newline instead of space
 
-  // Combine html fields and conditionally wrap in <p> if not already an <li>
+  // Combine HTML fields and conditionally wrap in <p> if not an empty string or <li>
   const combinedHtml = achievements
-    .map((item) =>
-      /<li[^>]*>/i.test(item.html) ? item.html : `<p>${item.html}</p>`
-    )
+    .map((item) => {
+      const html = item.html.trim();
+      if (!html) {
+        return ""; // Skip empty strings
+      }
+
+      // Check for <li><span> with no text content, re-add <br> in this case
+      if (/^<li[^>]*><span[^>]*><\/span>$/i.test(html)) {
+        return html.replace("</span>", "</span><br>"); // Add back the <br> before closing the <li>
+      }
+
+      // Wrap <li> items without modification, or wrap others in <p>
+      return /<li[^>]*>|<\/li>/i.test(html) ? html : `<p>${html}</p>`;
+    })
+    .filter((html) => html !== "") // Filter out empty results
     .join("");
 
   // Wrap in <ol> if <li> tags exist in the final combinedHtml
@@ -80,4 +96,12 @@ export const combineAchievements = (achievements) => {
     text: combinedText,
     html: wrappedHtml,
   };
+};
+
+export const addAttributeToSummary = (summaryHtml, attributes) => {
+  if (!summaryHtml || typeof summaryHtml !== "string") {
+    return "";
+  }
+  const regex = /<(p|ol)([^>]*)>/gi; // Match both <p> and <ol> tags
+  return summaryHtml.replace(regex, `<$1$2 ${attributes}>`);
 };

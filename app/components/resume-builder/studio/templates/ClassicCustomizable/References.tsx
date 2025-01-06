@@ -4,9 +4,9 @@ import { calculateFontSize, renderHeading, renderText } from "../ModularFunc";
 const References = ({
   config = {
     headlineText: "text-[#8A8A8A]",
-    paragraphText: "text-jkitt-dark-200",
+    paragraphText: "text-[#928e9e]",
     border: "border-[#928e9e]",
-    headlineBorderBottom: "border-jkitt-dark-500",
+    headlineBorderBottom: "border-[#11092d]",
     wavy: false,
     squareBg: "bg-[#ebeef2]",
   },
@@ -16,24 +16,22 @@ const References = ({
     toolbarProps,
   } = useResumeBuilder();
   const references = getValues("references");
-  return (
+  return renderHeading(
+    references[0],
     <div className="section  ">
-      {renderHeading(
-        references[0],
-        <h2
-          className={` font-bold  text-jkitt-dark-500 mb-2 tracking-wider inline-block ${
-            config.wavy
-              ? "relative border-wavy"
-              : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
-          }`}
-          style={{
-            fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-          }}
-        >
-          REFERENCE
-        </h2>
-      )}
-      <div className="grid grid-cols-2 justify-between gap-y-4">
+      <h2
+        className={` font-bold  text-[#11092d] mb-2 tracking-wider inline-block ${
+          config.wavy
+            ? "relative border-wavy"
+            : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
+        }`}
+        style={{
+          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
+        }}
+      >
+        REFERENCE
+      </h2>
+      <div className="grid grid-cols-2 justify-between gap-4">
         {references.map((ref, index) => (
           <div
             key={index}

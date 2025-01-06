@@ -18,7 +18,7 @@ const ProjectsSection = () => {
       {renderHeading(
         projects[0],
         <h2
-          className=" font-[600] text-jkitt-dark-500 mb-[16px]"
+          className=" font-[600] text-[#11092d] mb-[16px]"
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
           }}
@@ -31,7 +31,7 @@ const ProjectsSection = () => {
         <div key={index} className="mb-8 last:mb-0">
           <div className="flex justify-between items-start mb-[12px]">
             <h3
-              className="font-[600]  text-jkitt-dark-500"
+              className="font-[600]  text-[#11092d]"
               style={{
                 fontSize: calculateFontSize(toolbarProps.fontSize, "bodyText"),
               }}
@@ -62,7 +62,7 @@ const ProjectsSection = () => {
               }}
             >
               <span className=" text-[#8A8A8A]">Tools Used:</span>{" "}
-              <span className="text-jkitt-dark-400">{project.toolsUsed}</span>
+              <span className="text-[#413a57]">{project.toolsUsed}</span>
             </div>
           )}
           {renderIfNotEmpty(
@@ -76,7 +76,7 @@ const ProjectsSection = () => {
               <span className=" text-[#8A8A8A]">URL:</span>{" "}
               <a
                 href={project.url}
-                className="text-jkitt-dark-400"
+                className="text-[#413a57]"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -98,11 +98,10 @@ const ProjectsSection = () => {
           )}
           {renderIfNotEmpty(
             projects[index]?.description?.html,
-            <p
-              className=" font-[400]  text-[#8A8A8A] ql-editor"
-              dangerouslySetInnerHTML={{ __html: project?.description?.html }}
+            <div
+              className=" font-[400]  text-[#8A8A8A] ql-editor template-quill"
+              dangerouslySetInnerHTML={{ __html: project.description?.html || project?.description?.text || '' }}
               style={{
-                padding: 0,
                 fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
               }}
             />

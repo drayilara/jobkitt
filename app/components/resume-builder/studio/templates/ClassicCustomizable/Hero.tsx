@@ -4,9 +4,9 @@ import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
 const Hero = ({
   config = {
     headlineText: "text-[#8A8A8A]",
-    paragraphText: "text-jkitt-dark-200",
+    paragraphText: "text-[#928e9e]",
     border: "border-[#928e9e]",
-    headlineBorderBottom: "border-jkitt-dark-500",
+    headlineBorderBottom: "border-[#11092d]",
     wavy: false,
     squareBg: "bg-[#ebeef2]",
   },
@@ -23,7 +23,7 @@ const Hero = ({
       {/* Top Section: Name and Title */}
       <div>
         <h1
-          className="font-bold text-jkitt-dark-500 mb-[8px]  tracking-[2.56px]  uppercase"
+          className="font-bold text-[#11092d] mb-[8px]  tracking-[2.56px]  uppercase"
           style={{
             fontSize: calculateFontSize(toolbarProps.fontSize, "heading"),
           }}

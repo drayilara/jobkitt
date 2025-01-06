@@ -9,6 +9,7 @@ const ModernPurple = () => {
     outerFill: "white",
     innerFill: "#754bff",
     paragraphText: "text-white",
+    textHex:"#ffffff",
     lightText: "text-white",
     circleBg: "bg-white",
     boldText: "text-white",
