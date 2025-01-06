@@ -3,7 +3,7 @@
 import React, { createContext, useCallback, useContext, useState } from "react";
 import debounce from "lodash/debounce";
 import { useForm } from "react-hook-form";
-
+import {defaultFormValues} from "@/app/lib/defaultFormValues"
 // Create the ResumeBuilderContext
 const ResumeBuilderContext = createContext(null);
 
@@ -23,94 +23,7 @@ export const ResumeBuilderProvider = ({ children }) => {
   const [resumeSaveState, setResumeSaveState] = useState("saved");
   const [resume, setResume] = useState(null);
   const form = useForm({
-    defaultValues: {
-      personalInfo: {
-        firstName: "",
-        lastName: "",
-        jobTitle: "",
-      },
-      experience: [
-        {
-          jobTitle: "",
-          companyName: "",
-          location: "",
-          startDate: "",
-          endDate: "",
-          achievements: [
-            {
-              text: "",
-              html: "",
-            },
-          ],
-        },
-      ],
-      education: [
-        {
-          institutionName: "",
-          fieldOfStudy: "",
-          startDate: "",
-          graduationDate: "",
-          degree: "",
-          grade: "",
-          achievements: [
-            {
-              text: "",
-              html: "",
-            },
-          ],
-        },
-      ],
-      professional: {
-        text: "",
-        html: "",
-      },
-      skills: {
-        ai: [],
-        manual: [],
-      },
-      projects: [
-        {
-          projectTitle: "",
-          toolsUsed: "",
-          startDate: "",
-          endDate: "",
-          url: "",
-          description: {
-            text: "",
-            html: "",
-          },
-        },
-      ],
-      contactInformation: {
-        email: "",
-        phone: "",
-        linkedIn: "",
-        website: "",
-        otherLinks: [],
-        address: {
-          country: "",
-          city: "",
-          state: "",
-        },
-      },
-      courses: [
-        {
-          courseName: "",
-          instituition: "",
-          certificateURL: "",
-          completionDate: "",
-        },
-      ],
-      references: [
-        {
-          name: "",
-          title: "",
-          company: "",
-          email: "",
-          phone: "",
-        },
-      ],
-    },
+    defaultValues: defaultFormValues,
     mode: "onChange",
   });
 
