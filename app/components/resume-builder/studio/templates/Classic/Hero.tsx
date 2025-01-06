@@ -10,8 +10,8 @@ const HeroSection = () => {
   const personalInfo = getValues("personalInfo");
   return (
     <div
-      className={`section flex justify-between  ${
-        personalInfo?.firstName ? "border-[#e7e6ea] border-b" : ""
+      className={`section flex justify-between items-center gap-3  ${
+        personalInfo?.firstName ? "border-[#e7e6ea] border-b" : "" 
       } mb-[16px] pb-4`}
     >
       {/* Left Section: Name and Title */}

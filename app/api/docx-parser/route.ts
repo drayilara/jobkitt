@@ -9,8 +9,9 @@ export async function POST(request) {
   try {
     const formData = await request.formData();
     const file = formData.get('file');
-
+console.log(file)
     if (!file) {
+      console.log("no file")
       return NextResponse.json({ error: 'No file uploaded' }, { status: 400 });
     }
 
@@ -18,7 +19,9 @@ export async function POST(request) {
     const buffer = Buffer.from(arrayBuffer);
 
     const fileType = await fileTypeFromBuffer(buffer);
+    console.log(fileType)
     if (fileType?.ext !== 'docx') {
+      console.log("invalid file type")
       return NextResponse.json({ error: 'Invalid file type' }, { status: 400 });
     }
 
