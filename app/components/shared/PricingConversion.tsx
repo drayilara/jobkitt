@@ -2,30 +2,36 @@ import React, { useState } from "react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { AnimatePresence, motion } from "framer-motion";
 import CancelIcon from "@/app/components/icons/Cancel";
-import Button from "@/app/components/shared/Button"
+import Button from "@/app/components/shared/Button";
 import useUser from "@/app/hooks/useUser";
 import toast from "react-hot-toast";
-import {useGlobalContext} from "@/app/context/GlobalContext";
+import { useGlobalContext } from "@/app/context/GlobalContext";
 import generateHtml from "@/app/lib/generateHtml";
-import {updateResumeHtml} from "@/app/lib/db"
-import { useSearchParams } from 'next/navigation'
+import { updateResumeHtml } from "@/app/lib/db";
+import { useSearchParams } from "next/navigation";
 
-const MONTHLY_PRICE_ID = "price_1QbeiAAxG4VW3UYwFAZbLqSp";
-const THREE_MONTHS_PRICE_ID = "price_1QbejXAxG4VW3UYwlxtYweO5";
-const BIANNUAL_PRICE_ID = "price_1QbekcAxG4VW3UYw3CQCAiRH";
+/* these are production priceIds */
+const MONTHLY_PRICE_ID = process.env.STRIPE_MONTHLY_SUBSCRIPTION_PRICE_ID;
+const THREE_MONTHS_PRICE_ID =
+  process.env.STRIPE_THREE_MONTHS_SUBSCRIPTION_PRICE_ID;
+const BIANNUAL_PRICE_ID = process.env.STRIPE_BIANNUAL_SUBSCRIPTION_PRICE_ID;
 
-console.log({BIANNUAL_PRICE_ID, THREE_MONTHS_PRICE_ID, MONTHLY_PRICE_ID })
+console.log("Monthly Price ID:", MONTHLY_PRICE_ID);
+console.log("Three Months Price ID:", THREE_MONTHS_PRICE_ID);
+console.log("Biannual Price ID:", BIANNUAL_PRICE_ID);
+
+console.log({ BIANNUAL_PRICE_ID, THREE_MONTHS_PRICE_ID, MONTHLY_PRICE_ID });
 
 export default function PricingModal({ open, handleClose }) {
-  console.log("modal reacted...")
+  console.log("modal reacted...");
   const [selectedPlan, setSelectedPlan] = useState(BIANNUAL_PRICE_ID);
   const [loading, setLoading] = useState(false);
-  const {user} = useUser();
-  const {setOpenPricingModal} = useGlobalContext();
-  const searchParams = useSearchParams()
-  const resumeId = searchParams.get("resumeId")
+  const { user } = useUser();
+  const { setOpenPricingModal } = useGlobalContext();
+  const searchParams = useSearchParams();
+  const resumeId = searchParams.get("resumeId");
 
-  console.log({resumeId})
+  console.log({ resumeId });
 
   const features = [
     { icon: "💡", name: "Improve resumes during import" },
@@ -55,18 +61,18 @@ export default function PricingModal({ open, handleClose }) {
       title: "Every 3 months",
       price: "$56.13",
       discount: "Save 25%",
-    }
+    },
   ];
 
-  console.log("user: ", user)
+  console.log("user: ", user);
 
   const handleCheckout = async () => {
-    if(!selectedPlan) {
+    if (!selectedPlan) {
       toast("Please select a plan");
       return;
     }
 
-    setLoading(true); 
+    setLoading(true);
     try {
       const response = await fetch(
         "/api/payments/stripe/create-checkout-session",
@@ -90,10 +96,10 @@ export default function PricingModal({ open, handleClose }) {
       if (url) {
         setOpenPricingModal(false);
         /* if user is in the studio, store the html for download */
-        if(resumeId) {
-            const fullHtmlContent = generateHtml();
-            await updateResumeHtml(resumeId, fullHtmlContent, true);
-            localStorage.setItem("downloadThisResume", resumeId)
+        if (resumeId) {
+          const fullHtmlContent = generateHtml();
+          await updateResumeHtml(resumeId, fullHtmlContent, true);
+          localStorage.setItem("downloadThisResume", resumeId);
         }
         window.open(url, "_blank");
       } else {
@@ -134,17 +140,17 @@ export default function PricingModal({ open, handleClose }) {
               >
                 {/* Modal Header */}
                 <div className="flex justify-between items-start">
-                    <div></div>
-                    <div className="flex flex-col items-center justify-center">
+                  <div></div>
+                  <div className="flex flex-col items-center justify-center">
                     <DialogTitle className="text-[32px] font-[600] text-gray-800 flex items-center gap-[25px] mb-[5px]">
-                    Get more power 
-                    <span>🎉</span>
+                      Get more power
+                      <span>🎉</span>
                     </DialogTitle>
-                      <p className="text-jkitt-dark-400 text-center mb-6">
+                    <p className="text-jkitt-dark-400 text-center mb-6">
                       Unlock access to powerful tools
-                      </p>
-                    </div>
-                                  
+                    </p>
+                  </div>
+
                   <div
                     onClick={handleClose}
                     className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center cursor-pointer"
@@ -169,13 +175,13 @@ export default function PricingModal({ open, handleClose }) {
                       <div
                         key={plan.id}
                         onClick={() => {
-                          console.log('Selected Plan ID:', plan.id);
+                          console.log("Selected Plan ID:", plan.id);
                           setSelectedPlan(plan.id);
                         }}
                         className={`relative border-2 rounded-[12px] p-6 text-center cursor-pointer transition-all duration-300 min-h-[150px] ${
                           selectedPlan == plan.id
-                            ? 'border-purple-500 shadow-lg'
-                            : 'border-gray-300'
+                            ? "border-purple-500 shadow-lg"
+                            : "border-gray-300"
                         }`}
                       >
                         {plan.badge && (
@@ -186,7 +192,9 @@ export default function PricingModal({ open, handleClose }) {
                         <h4 className="text-lg font-semibold text-gray-800 mb-2">
                           {plan.title}
                         </h4>
-                        <p className="text-3xl font-bold text-gray-900 mb-2">{plan.price}</p>
+                        <p className="text-3xl font-bold text-gray-900 mb-2">
+                          {plan.price}
+                        </p>
                         {plan.discount && (
                           <div className="text-sm bg-jkitt-purple-50 rounded-[4px] px-1 py-1 text-jkitt-purple-500 font-medium">
                             {plan.discount}
@@ -198,7 +206,15 @@ export default function PricingModal({ open, handleClose }) {
                 </div>
                 {/* CTA Button */}
                 <div className="mt-8 flex items-center justify-end">
-                  <Button onClick={handleCheckout} type="button" colorScheme="primary" disabled={loading} loading={loading}>Continue</Button>
+                  <Button
+                    onClick={handleCheckout}
+                    type="button"
+                    colorScheme="primary"
+                    disabled={loading}
+                    loading={loading}
+                  >
+                    Continue
+                  </Button>
                 </div>
               </DialogPanel>
             </div>
