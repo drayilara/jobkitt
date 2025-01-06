@@ -3,7 +3,7 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 const FontSizeAdjuster = () => {
   const { toolbarProps, setToolbarProps } = useResumeBuilder();
   const fontSizes = [12, 13, 14, 15, 16, 17, 18];
-  const currentFontSize = toolbarProps.fontSize || 14;
+  const currentFontSize = toolbarProps?.fontSize || 14;
 
   const increaseFontSize = () => {
     if (currentFontSize < Math.max(...fontSizes)) {

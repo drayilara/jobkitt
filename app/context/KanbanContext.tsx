@@ -5,9 +5,9 @@ const KanbanContext = createContext(null);
 
 // Provider component
 export const KanbanProvider = ({ children }) => {
-  const [activeItem, setActiveItem] = useState("Board");
+  const [activeItem, setActiveItem] = useState("Resume builder");
 
-  const [selectedSidebar, setSelectedSidebar] = useState("Board")
+  const [selectedSidebar, setSelectedSidebar] = useState("Resume builder")
 
   const [openConfirmModal, setOpenConfirmModal] = useState(false);
 

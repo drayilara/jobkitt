@@ -35,7 +35,7 @@ const FontPicker = () => {
 
   return (
     <div className="flex items-center justify-center space-x-[4px]">
-      <p>{toolbarProps.font}</p>
+      <p>{toolbarProps?.font}</p>
       <div className="mt-1">
         <OptionsDropdown
           trigger={<DownIcon />}

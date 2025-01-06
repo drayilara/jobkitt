@@ -6,6 +6,10 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import skillsSuggestionRequest from "@/app/lib/skillsSuggestionRequest";
 import Icon from "@/app/components/icons/PurpleLoadingIcon";
 import toast from "react-hot-toast";
+import useAI from "@/app/hooks/useAI"
+import { useGlobalContext } from "@/app/context/GlobalContext";
+import {updateUser} from "@/app/lib/db";
+import useUser from "@/app/hooks/useUser"
 
 
 const AiGeneratedSkills = () => {
@@ -16,6 +20,10 @@ const AiGeneratedSkills = () => {
     jobDescription,
     inTailorMode,
   } = useResumeBuilder();
+  const {canUseAI, remainingCredits} = useAI();
+  const { setOpenPricingModal } = useGlobalContext();
+  const {user} = useUser()
+
 
   const experienceArr = getValues("experience");
   const professionalSummary = getValues("professional");
@@ -51,6 +59,14 @@ const AiGeneratedSkills = () => {
 
   const handleGenerate = async () => {
     try {
+      if(!canUseAI) {
+        toast.error("You have used up your free AI credits, please upgrade.")
+        setTimeout(() => {
+            toast.dismiss();
+            setOpenPricingModal(true)
+        }, 3000)
+        return;
+      }
       setGenerating(true);
 
       const isValid = hasValidAchievements(experienceArr);
@@ -71,6 +87,11 @@ const AiGeneratedSkills = () => {
       if(!skills.data) {
           toast("Insufficient information, please consider adding more work experience");
           return;
+      }
+      if(remainingCredits !== Infinity) {
+        const remaining = remainingCredits - 1
+        toast(`You have free AI credits ${remaining} credits remaining`);
+        await updateUser(user?.uid, "aiCredits", remaining)
       }
       setAiSuggestions(skills.data)
       console.log({ skills });

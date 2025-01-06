@@ -3,9 +3,29 @@ import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { AnimatePresence, motion } from "framer-motion";
 import CancelIcon from "@/app/components/icons/Cancel";
 import Button from "@/app/components/shared/Button"
+import useUser from "@/app/hooks/useUser";
+import toast from "react-hot-toast";
+import {useGlobalContext} from "@/app/context/GlobalContext";
+import generateHtml from "@/app/lib/generateHtml";
+import {updateResumeHtml} from "@/app/lib/db"
+import { useSearchParams } from 'next/navigation'
+
+const MONTHLY_PRICE_ID = "price_1QbeiAAxG4VW3UYwFAZbLqSp";
+const THREE_MONTHS_PRICE_ID = "price_1QbejXAxG4VW3UYwlxtYweO5";
+const BIANNUAL_PRICE_ID = "price_1QbekcAxG4VW3UYw3CQCAiRH";
+
+console.log({BIANNUAL_PRICE_ID, THREE_MONTHS_PRICE_ID, MONTHLY_PRICE_ID })
 
 export default function PricingModal({ open, handleClose }) {
-  const [selectedPlan, setSelectedPlan] = useState(null);
+  console.log("modal reacted...")
+  const [selectedPlan, setSelectedPlan] = useState(BIANNUAL_PRICE_ID);
+  const [loading, setLoading] = useState(false);
+  const {user} = useUser();
+  const {setOpenPricingModal} = useGlobalContext();
+  const searchParams = useSearchParams()
+  const resumeId = searchParams.get("resumeId")
+
+  console.log({resumeId})
 
   const features = [
     { icon: "💡", name: "Improve resumes during import" },
@@ -18,27 +38,76 @@ export default function PricingModal({ open, handleClose }) {
 
   const plans = [
     {
-      id: 1,
-      title: "7-day Trial",
-      price: "$3",
-      description:
-        "(renews at $24.95/mo.)",
+      id: BIANNUAL_PRICE_ID,
+      title: "Twice a year",
       badge: "Recommended",
+      price: "$74.88",
+      discount: "Save 50%",
+    },
+    {
+      id: MONTHLY_PRICE_ID,
+      title: "Monthly",
+      price: "$24.59",
       discount: null,
     },
     {
-      id: 2,
-      title: "3 Months Access",
+      id: THREE_MONTHS_PRICE_ID,
+      title: "Every 3 months",
       price: "$56.13",
       discount: "Save 25%",
-    },
-    {
-      id: 3,
-      title: "6-Months Access",
-      price: "$74.88",
-      discount: "Save 50%",
     }
   ];
+
+  console.log("user: ", user)
+
+  const handleCheckout = async () => {
+    if(!selectedPlan) {
+      toast("Please select a plan");
+      return;
+    }
+
+    setLoading(true); 
+    try {
+      const response = await fetch(
+        "/api/payments/stripe/create-checkout-session",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ priceId: selectedPlan, userId: user?.uid }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          `Failed to create checkout session: ${response.statusText}`
+        );
+      }
+
+      const { url, id } = await response.json();
+
+      if (url) {
+        setOpenPricingModal(false);
+        /* if user is in the studio, store the html for download */
+        if(resumeId) {
+            const fullHtmlContent = generateHtml();
+            await updateResumeHtml(resumeId, fullHtmlContent, true);
+            localStorage.setItem("downloadThisResume", resumeId)
+        }
+        window.open(url, "_blank");
+      } else {
+        throw new Error("Invalid response: URL not provided");
+      }
+
+      console.log(`Checkout session created with ID: ${id}`);
+    } catch (error) {
+      console.error("Error during checkout:", error);
+      toast("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -94,14 +163,17 @@ export default function PricingModal({ open, handleClose }) {
                       </div>
                     ))}
                   </div>
-                 {/* Plans */}
+
                   <div className="flex items-center justify-center gap-6 flex-wrap">
                     {plans.map((plan) => (
                       <div
                         key={plan.id}
-                        onClick={() => setSelectedPlan(plan.id)}
-                        className={`relative border-2 rounded-[12px] p-6 text-center cursor-pointer transition-all duration-300 ${
-                          selectedPlan === plan.id
+                        onClick={() => {
+                          console.log('Selected Plan ID:', plan.id);
+                          setSelectedPlan(plan.id);
+                        }}
+                        className={`relative border-2 rounded-[12px] p-6 text-center cursor-pointer transition-all duration-300 min-h-[150px] ${
+                          selectedPlan == plan.id
                             ? 'border-purple-500 shadow-lg'
                             : 'border-gray-300'
                         }`}
@@ -120,18 +192,13 @@ export default function PricingModal({ open, handleClose }) {
                             {plan.discount}
                           </div>
                         )}
-                        {plan.description && (
-                          <p className="text-sm text-gray-500 mt-2">
-                            {plan.description}
-                          </p>
-                        )}
                       </div>
                     ))}
                   </div>
                 </div>
                 {/* CTA Button */}
                 <div className="mt-8 flex items-center justify-end">
-                  <Button type="button" colorScheme="primary">Continue</Button>
+                  <Button onClick={handleCheckout} type="button" colorScheme="primary" disabled={loading} loading={loading}>Continue</Button>
                 </div>
               </DialogPanel>
             </div>

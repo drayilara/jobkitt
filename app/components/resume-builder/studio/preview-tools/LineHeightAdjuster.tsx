@@ -9,33 +9,33 @@ const LineHeightAdjuster = () => {
   const optionsLineHeight = [
     {
       label: "1.4",
-      icon: toolbarProps.lineHeight === "1.4" ? FaCheck : "",
+      icon: toolbarProps?.lineHeight === "1.4" ? FaCheck : "",
       onClick: () =>
         setToolbarProps((prev) => ({ ...prev, lineHeight: "1.4" })),
       styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.lineHeight === "1.4"
+        toolbarProps?.lineHeight === "1.4"
           ? "flex-row-reverse gap-x-0 justify-between"
           : ""
       }`,
     },
     {
       label: "1.5",
-      icon: toolbarProps.lineHeight === "1.5" ? FaCheck : "",
+      icon: toolbarProps?.lineHeight === "1.5" ? FaCheck : "",
       onClick: () =>
         setToolbarProps((prev) => ({ ...prev, lineHeight: "1.5" })),
       styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.lineHeight === "1.5"
+        toolbarProps?.lineHeight === "1.5"
           ? "flex-row-reverse gap-x-0 justify-between"
           : ""
       }`,
     },
     {
       label: "1.6",
-      icon: toolbarProps.lineHeight === "1.6" ? FaCheck : "",
+      icon: toolbarProps?.lineHeight === "1.6" ? FaCheck : "",
       onClick: () =>
         setToolbarProps((prev) => ({ ...prev, lineHeight: "1.6" })),
       styles: `text-gray-600 hover:text-gray-800 ${
-        toolbarProps.lineHeight === "1.6"
+        toolbarProps?.lineHeight === "1.6"
           ? "flex-row-reverse gap-x-0 justify-between"
           : ""
       }`,
@@ -47,7 +47,7 @@ const LineHeightAdjuster = () => {
       <button className="flex items-center justify-center">
         <LineHeight />
       </button>
-      <span>{toolbarProps.lineHeight || "1.4"}</span>
+      <span>{toolbarProps?.lineHeight || "1.4"}</span>
       <div className="mt-1">
         <OptionsDropdown
           trigger={<DownIcon />}

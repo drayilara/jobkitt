@@ -14,7 +14,24 @@ const useUser = () => {
       const userDoc = await getDoc(userDocRef);
 
       if (userDoc.exists()) {
-        setUser({ uid: userId, ...userDoc.data() });
+        const userData = userDoc.data();
+        const isPremiumUser = userData.subscription?.core.plan ? true : false;
+        const plan = userData.subscription?.core.plan; // Plan type
+        const createdAt = userData.createdAt.toDate(); // Ensure it is a Date object
+        console.log("Saved createdAt", createdAt);
+        const currentDate = new Date();
+        const trialPeriodDays = 7;
+        const isTrialExpired =
+          /* @ts-ignore */
+          (currentDate - createdAt) / (1000 * 60 * 60 * 24) > trialPeriodDays;
+
+        setUser({
+          uid: userId,
+          ...userData,
+          isPremiumUser,
+          plan,
+          isTrialExpired,
+        });
         setError(null);
       } else {
         setError("No user data found");
@@ -46,7 +63,7 @@ const useUser = () => {
 
     if (provider === "linkedin" && linkedinUserId) {
       fetchUserData(linkedinUserId);
-    } 
+    }
   }, []);
 
   return { user, loading, error };

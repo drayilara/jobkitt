@@ -1,12 +1,13 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import stripe from "@/app/lib/payment-utilities/stripe-client";
-
-
-const annualSubPlan = process.env.ANNUAL_PRICE_ID
 
 export async function POST(request) {
   try {
     const { priceId, userId } = await request.json();
+
+    console.log({priceId, userId})
+
+    console.log({ priceId, userId })
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
@@ -16,10 +17,12 @@ export async function POST(request) {
           quantity: 1,
         },
       ],
-      mode: priceId === annualSubPlan ? "subscription" : "payment",
-      success_url: `${process.env.BASE_URL}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.BASE_URL}/payment-cancelled`,
-      metadata: { userId }, // This is how I will track the resource the user want to download and redirect back to it on the success page.
+      mode: "subscription",
+      success_url: `${process.env.BASE_URL}/resume-builder/dashboard?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${process.env.BASE_URL}/resume-builder/dashboard`,
+      subscription_data: {
+      metadata: { userId },
+      }
     });
 
     // Respond with the session URL for the frontend to redirect
@@ -27,7 +30,6 @@ export async function POST(request) {
   } catch (error) {
     console.error("Error creating Stripe Checkout session:", error);
 
-    // Handle Stripe-specific errors
     if (error.raw && error.raw.message) {
       return NextResponse.json(
         { error: `Stripe API error: ${error.raw.message}` },
