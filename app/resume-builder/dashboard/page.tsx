@@ -14,6 +14,7 @@ import useUser from "@/app/hooks/useUser";
 import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf"
 import useHandleStripeRedirect from "@/app/hooks/useHandleStripeRedirect"
 import useFetchResumes from "@/app/hooks/useFetchResumes";
+import {defaultFormValues} from "@/app/lib/defaultFormValues"
 
 
 const ResumeDashboard = () => {
@@ -45,10 +46,12 @@ const ResumeDashboard = () => {
 
   /* this utilities relate to modal state mgt flow */
   const handleCancel = () => {
+    alert("cancel called...")
     setIsOpen(false);
     setActiveModal("resumeOption");
     setJobDescription("");
     setActiveMode(null);
+    form.reset(defaultFormValues)
   };
 
   const changeModal = () => {
@@ -148,11 +151,11 @@ const ResumeDashboard = () => {
 
       console.log("resumeId: ", resumeId);
 
+      setCreatingResume(false);
       router.push(`/resume-builder/studio?resumeId=${resumeId}`);
     } catch (error) {
       console.log("Error creating resume: ", error);
       toast.error("There was an issue, please try again.");
-    } finally {
       setCreatingResume(false);
     }
   };
