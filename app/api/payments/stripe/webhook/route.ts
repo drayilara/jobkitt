@@ -1,10 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import stripe from "@/app/lib/payment-utilities/stripe-client";
 import { db } from "@/app/api/admin-services";
 
-const localTestHook =
-  "whsec_d5cb38ae63ac9e0793de09db66bf6983f126ba9b2a93f8f252df274908529883";
-const webhookSecret = localTestHook || process.env.STRIPE_WEBHOOK_SECRET;
+const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
 
 const STRIPE_MONTHLY_SUBSCRIPTION_PRICE_ID =
