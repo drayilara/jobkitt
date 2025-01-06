@@ -11,6 +11,10 @@ import debounce from "lodash/debounce";
 import { stripHTMLTags } from "./FormIcons";
 import generateExperience from "@/app/lib/experienceSuggestionRequest";
 import toast from 'react-hot-toast';
+import useAI from "@/app/hooks/useAI"
+import { useGlobalContext } from "@/app/context/GlobalContext";
+import {updateUser} from "@/app/lib/db";
+import useUser from "@/app/hooks/useUser"
 
 const DynamicQuillTextArea = dynamic(
   () => import("@/app/components/shared/QuillTextArea"),
@@ -37,6 +41,9 @@ const WorkingExperience = () => {
   } = useResumeBuilder();
 
   const experienceArr = getValues("experience");
+   const {canUseAI, remainingCredits} = useAI();
+  const { setOpenPricingModal } = useGlobalContext();
+  const {user} = useUser()
 
   const [experienceDialog, setexperienceDialog] = useState(
     experienceCards.length === 0
@@ -53,6 +60,8 @@ const WorkingExperience = () => {
   const isMobile = useIsMobile();
   const [generating, setGenerating] = useState(false);
   const [AiSuggestions, setAiSuggestions] = useState([]);
+
+
 
   const handleContentChange = (newContent) => {
     setError(false);
@@ -180,6 +189,14 @@ const WorkingExperience = () => {
 
   const handleAiSuggestions = async () => {
   try {
+    if(!canUseAI) {
+        toast.error("You have used up your free AI credits, please upgrade.")
+        setTimeout(() => {
+            toast.dismiss();
+            setOpenPricingModal(true)
+        }, 3000)
+        return;
+      }
     setGenerating(true);
 
     // Combine all 'text' fields into a single string with line breaks
@@ -205,6 +222,11 @@ const WorkingExperience = () => {
       toast("Insuffient information, please consider adding more relevant information");
       return;
     }
+    if(remainingCredits !== Infinity) {
+        const remaining = remainingCredits - 1
+        toast(`You have free AI credits ${remaining} credits remaining`);
+        await updateUser(user?.uid, "aiCredits", remaining)
+      }
     setAiSuggestions(response.data)
     console.log("generatedExperiences: ", response);
   } catch (error) {

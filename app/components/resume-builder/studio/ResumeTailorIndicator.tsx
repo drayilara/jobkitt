@@ -4,51 +4,64 @@ import PreStudioModalContainer from "../dashboard/PreStudioModalContainer";
 import { useResumeBuilder } from '@/app/context/ResumeBuilderContext';
 import toast from 'react-hot-toast';
 import { Tooltip } from 'react-tooltip'
+import {
+  updateResume,
+  fetchResumeData
+} from "@/app/lib/db";
+import { useSearchParams } from "next/navigation";
+
 import useIsMobile from "@/app/hooks/useIsMobile";
 
 const ResumeTailorIndicator = () => {
   const { jobDescription, setJobDescription, inTailorMode, setInTailorMode } = useResumeBuilder();
   const [openJobDescriptionModal, setOpenJobDescriptionModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const searchParams = useSearchParams();
+  const resumeId = searchParams.get("resumeId");
 
   const handleCancel = () => {
     setOpenJobDescriptionModal(false);
   };
 
-  const handleUpdateJobDescription = () => {
-    // Update job description in context/state (if needed)
+  const handleUpdateJobDescription = async (e) => {
+    e.preventDefault();
+    setLoading(true)
+    const newTailorMode = jobDescription ? true : false;
+    await updateResume(resumeId, "jobDescription", jobDescription);
+    await updateResume(resumeId, "tailorMode", newTailorMode)
     setJobDescription(jobDescription);
-
-    // Set tailor mode based on whether we have a job description
-    setInTailorMode(jobDescription ? true : false);
-
-    // Close modal after updating
+    setInTailorMode(newTailorMode);
+    setLoading(false)
     handleCancel();
-
-    // TODO: Add your db update logic here
   };
 
-  useEffect(() => {
-      if(jobDescription) {
-        setInTailorMode(true)
-      }
-  }, [])
 
-  useEffect(() => {
-      if(!jobDescription && inTailorMode) {
-        setInTailorMode(false);
-        setOpenJobDescriptionModal(true)
-      }
-  }, [inTailorMode])
+  const handleTailorModeToggle = async (newTailorMode) => {
+  try {
+    console.log("new tailor mode: ", newTailorMode);
+    await updateResume(resumeId, "tailorMode", newTailorMode);
+
+    if (!jobDescription && newTailorMode) {
+      setInTailorMode(false);
+      setOpenJobDescriptionModal(true);
+    } else {
+      setInTailorMode(newTailorMode);
+    }
+  } catch (error) {
+    console.error("Error updating tailorMode:", error);
+  }
+};
+
+
 
 const mobile = useIsMobile();
   return (
     <div>
       <Tooltip id="tailorModetip" />
-    <div data-tooltip-id="tailorModetip" data-tooltip-content={mobile?"":"This allow you tailor our AI suggestions to a specific job description"} className="flex h-8 items-center justify-center gap-2 bg-jkitt-neutral-300 px-3 py-1 rounded-lg max-w-max mx-auto">
+    <div data-tooltip-id="tailorModetip" data-tooltip-content={mobile?"":"Create suggestions that match a specific job description"} className="flex h-8 items-center justify-center gap-2 bg-jkitt-neutral-300 px-3 py-1 rounded-lg max-w-max mx-auto">
       <FormSwitch
         enabled={inTailorMode}
-        setEnabled={setInTailorMode}
+        setEnabled={handleTailorModeToggle}
         label={"Tailor Resume"}
         gap={"gap-2"}
         size="w-[24px] h-[12px]"
@@ -65,7 +78,8 @@ const mobile = useIsMobile();
             tailorResumeModalAction: handleUpdateJobDescription,
             tailorResumeLoadingState: loading
           }}
-          activeModal={"tailorResume"}
+            activeModal={"tailorResume"}
+            setActiveModal={() => {}}
           setActiveModal={() => {}}
         />
       </div>

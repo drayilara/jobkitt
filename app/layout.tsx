@@ -16,6 +16,8 @@ import SupportWidget from "@/app/components/shared/GlobalSupportWidget";
 import { usePathname } from "next/navigation";
 import {ResumeBuilderProvider} from "@/app/context/ResumeBuilderContext"
 import {useRouter} from "next/navigation"
+import {GlobalProvider} from "@/app/context/GlobalContext"
+
 
 
 const figtree = Figtree({
@@ -29,7 +31,7 @@ const pagesThatDoNotShareGlobalLayout = [
   "/auth/sign-in",
   "/auth/sign-up",
   "/auth/linkedin-callback",
-  "/verify-authentication",
+  "/auth/verify-authentication",
   "/onboarding",
   "/resume-builder/studio",
 ];
@@ -44,6 +46,7 @@ export default function RootLayout({
   const { loading, user } = useUser();
   const path = usePathname();
   const router = useRouter();
+  
 
   const isProtected = protectedPages.includes(path);
 
@@ -61,17 +64,19 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={figtree.className}>
-        <IsClientCtxProvider>
-          <KanbanProvider>
-            <ResumeBuilderProvider>
-            {shouldWrapWithoutLayout ? (
-              children
-            ) : (
-              <JobKittLayout>{children}</JobKittLayout>
-            )}
-            </ResumeBuilderProvider>
-          </KanbanProvider>
-        </IsClientCtxProvider>
+        <GlobalProvider>
+          <IsClientCtxProvider>
+            <KanbanProvider>
+              <ResumeBuilderProvider>
+              {shouldWrapWithoutLayout ? (
+                children
+              ) : (
+                <JobKittLayout>{children}</JobKittLayout>
+              )}
+              </ResumeBuilderProvider>
+            </KanbanProvider>
+          </IsClientCtxProvider>
+        </GlobalProvider>
         <Toaster position="top-center" />
 
         <Script

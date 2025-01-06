@@ -7,6 +7,8 @@ const PreviewWrapper = ({ handleToggleTemplatePane, showTemplates }) => {
   const { template, setResume, form } = useResumeBuilder();
   const isMobile = useIsMobile();
 
+  console.log("template: ", template);
+
   return (
     <main
       className={`flex flex-col items-center  max-sm:px-0 bg-jkitt-neutral-200 overflow-y-scroll overflow-x-hidden   ${
