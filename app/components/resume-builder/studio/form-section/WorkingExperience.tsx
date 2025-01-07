@@ -224,7 +224,7 @@ const WorkingExperience = () => {
     }
     if(remainingCredits !== Infinity) {
         const remaining = remainingCredits - 1
-        toast(`You have free AI credits ${remaining} credits remaining`);
+        toast(`You have free ${remaining} AI  credits remaining`);
         await updateUser(user?.uid, "aiCredits", remaining)
       }
     setAiSuggestions(response.data)
