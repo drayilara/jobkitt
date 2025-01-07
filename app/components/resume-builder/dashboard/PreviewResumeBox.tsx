@@ -213,7 +213,7 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
            <button
               onClick={handleDownloadResume}
               disabled={loadingDownload}
-              className={`relative flex items-center justify-center w-[90%] h-[50px] rounded-[8px] 
+              className={`relative flex items-center justify-center w-[90%] min-h-[30px] max-h-[40px] rounded-[8px] 
                 bg-jkitt-purple-600 text-white text-[16px] font-medium transition duration-300
               `}
             >
