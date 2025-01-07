@@ -39,6 +39,7 @@ const ResumeDashboard = () => {
     if(!loadingResumes) {
       setIsOpen(resumes.length === 0);
       setAllResumes(resumes)
+      form.reset(defaultFormValues)
     }
   }, [resumes]);
 
@@ -46,7 +47,6 @@ const ResumeDashboard = () => {
 
   /* this utilities relate to modal state mgt flow */
   const handleCancel = () => {
-    alert("cancel called...")
     setIsOpen(false);
     setActiveModal("resumeOption");
     setJobDescription("");

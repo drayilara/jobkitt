@@ -17,6 +17,7 @@ import { usePathname } from "next/navigation";
 import {ResumeBuilderProvider} from "@/app/context/ResumeBuilderContext"
 import {useRouter} from "next/navigation"
 import {GlobalProvider} from "@/app/context/GlobalContext"
+import Head from 'next/head';
 
 
 
@@ -63,6 +64,34 @@ export default function RootLayout({
 
   return (
     <html lang="en">
+       <Head>
+        {/* Open Graph Metadata */}
+        <meta property="og:title" content="Build Your Resume in Minutes with AI" />
+        <meta
+          property="og:description"
+          content="Create a professional, ATS-friendly resume with the help of AI. Stand out in your job search today!"
+        />
+        <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/jobkitt-f2af4.appspot.com/o/jobkit-hd-logo.png?alt=media&token=279f97a7-ba42-46cf-aed5-2606d7cc1b39" />
+        <meta property="og:url" content="https://jobkitt.com" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Jobkitt - AI resume builder" />
+
+        {/* Twitter Metadata */}
+        <meta name="twitter:card" content="https://firebasestorage.googleapis.com/v0/b/jobkitt-f2af4.appspot.com/o/jobkit-hd-logo.png?alt=media&token=279f97a7-ba42-46cf-aed5-2606d7cc1b39" />
+        <meta name="twitter:title" content="Build Your Resume in Minutes with AI" />
+        <meta
+          name="twitter:description"
+          content="Create a professional, ATS-friendly resume with the help of AI. Stand out in your job search today!"
+        />
+        <meta name="twitter:image" content="https://firebasestorage.googleapis.com/v0/b/jobkitt-f2af4.appspot.com/o/jobkit-hd-logo.png?alt=media&token=279f97a7-ba42-46cf-aed5-2606d7cc1b39" />
+
+        {/* Optional SEO Tags */}
+        <title>AI Resume Builder - Create Professional Resumes in Minutes</title>
+        <meta
+          name="description"
+          content="Your AI-powered resume builder to craft professional resumes tailored for job success. Try it now!"
+        />
+      </Head>
       <body className={figtree.className}>
         <GlobalProvider>
           <IsClientCtxProvider>

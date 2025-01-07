@@ -39,6 +39,7 @@ function LandingPage() {
 
   useEffect(() => {
     if (user) {
+      console.log("user exists: ", user)
       router.push("/resume-builder/dashboard");
     }
   }, [user]);
