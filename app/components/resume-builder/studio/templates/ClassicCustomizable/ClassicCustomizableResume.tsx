@@ -20,7 +20,7 @@ const ClassicCustomizableResume = () => {
     case "Classic Variant 5":
       return <ClassicVariantFive />;
     default:
-      return <div>No Variant Selected</div>;
+      return <ClassicVariantOne />;
   }
 };
 

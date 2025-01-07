@@ -8,8 +8,9 @@ const ManualSkills = () => {
     form: { setValue, getValues },
     selectedTags,
     setSelectedTags,
+    resumePageId
   } = useResumeBuilder();
-
+  const skillsArr = getValues("skills");
    useEffect(() => {
   const defaultSkills = getValues("skills");
 
@@ -18,7 +19,7 @@ const ManualSkills = () => {
   if (hasAtleastOneUploadedSkill) {
         setManualSkills(defaultSkills.manual)
   }
-}, []);
+}, [skillsArr , resumePageId,getValues]);
 
   // Handle adding a tag when pressing Enter
   const handleKeyDown = (e) => {

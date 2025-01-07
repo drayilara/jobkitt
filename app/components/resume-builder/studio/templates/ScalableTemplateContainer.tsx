@@ -13,8 +13,6 @@ const ScalableTemplateContainer = ({ children }) => {
       Lora: "'Lora', serif",
       Merriweather: "'Merriweather', serif",
       OpenSans: "'Open Sans', sans-serif",
-      Pacifico: "'Pacifico', cursive",
-      Allura: "'Allura', cursive",
       Lato: "'Lato', sans-serif",
       Quicksand: "'Quicksand', sans-serif",
       Raleway: "'Raleway', sans-serif",

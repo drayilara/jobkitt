@@ -1,10 +1,12 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import useIsMobile from "@/app/hooks/useIsMobile";
 import React from "react";
 
-const TemplateCard = ({ template }) => {
+const TemplateCard = ({ template,setStudioDisplay = null, setShowPreview=null }) => {
   const { id, name, supported_formats, use_case, SvgComponent, variants } =
     template;
   const { setTemplate, setToolbarProps } = useResumeBuilder();
+  const isMobile = useIsMobile();
 
   return (
     <div
@@ -17,6 +19,11 @@ const TemplateCard = ({ template }) => {
           fontSize: 14,
           variant: variants[0].name,
         }));
+
+        if(isMobile){
+          setShowPreview(true);
+          setStudioDisplay("formSection")
+        }
       }}
     >
       <div className="mb-[16px] flex justify-center">

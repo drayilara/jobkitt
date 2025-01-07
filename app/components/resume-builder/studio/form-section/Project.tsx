@@ -21,6 +21,7 @@ const Project = () => {
     form: { register, setValue, getValues, reset },
     projectCards,
     setProjectCards,
+    resumePageId
   } = useResumeBuilder();
 
   const projectArr = getValues("projects");
@@ -105,27 +106,36 @@ const Project = () => {
 
   // On initial mount, check if there are truthy fields and set state accordingly
   useEffect(() => {
-    const defaultProjects = getValues("projects");
+    const timeout = setTimeout(() => {
+      const defaultProjects = getValues("projects");
+      console.log(defaultProjects, 'default projects')
+          const hasTruthyField = defaultProjects.some((project) =>
+            Object.values(project).some((value) => {
+              if (value && typeof value === "object" && "html" in value) {
+                // Check if description object has truthy fields
+                return !!value.text || !!value.html;
+              } else if (Array.isArray(value)) {
+                // If the project structure changes and arrays are added, handle similarly here
+                return value.some((item) => Object.values(item).some((val) => !!val));
+              }
+              return !!value;
+            })
+          );
+      
+          if (hasTruthyField) {
+            setProjectCards(defaultProjects);
+            setShowForm(false);
+            setSubmitBtn(false);
+          } else if (defaultProjects.length > 0) {
+            // If array is not empty but all fields are empty
+            setProjectCards([]);
+            setShowForm(true);
+            setSubmitBtn(true);
+          }
+    }, 1000);
+    return () => clearTimeout(timeout);
 
-    const hasTruthyField = defaultProjects.some((project) =>
-      Object.values(project).some((value) => {
-        if (value && typeof value === "object" && "html" in value) {
-          // Check if description object has truthy fields
-          return !!value.text || !!value.html;
-        } else if (Array.isArray(value)) {
-          // If the project structure changes and arrays are added, handle similarly here
-          return value.some((item) => Object.values(item).some((val) => !!val));
-        }
-        return !!value;
-      })
-    );
-
-    if (hasTruthyField) {
-      setProjectCards(defaultProjects);
-      setShowForm(false);
-      setSubmitBtn(false);
-    }
-  }, [getValues, setProjectCards]);
+  }, [getValues, setProjectCards,projectArr, resumePageId]);
 
   return (
     <section className="w-full flex flex-col gap-3">

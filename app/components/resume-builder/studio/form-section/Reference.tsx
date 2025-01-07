@@ -9,6 +9,7 @@ const Reference = () => {
     form: { register, setValue, getValues, reset },
     referenceCards,
     setReferenceCards,
+    resumePageId
   } = useResumeBuilder();
 
   const referenceArr = getValues("references");
@@ -79,9 +80,14 @@ const Reference = () => {
       setReferenceCards(defaultReferences);
       setShowForm(false);
       setSubmitBtn(false);
+    } else if (defaultReferences.length > 0) {
+      // If array is not empty but all fields are empty
+      setReferenceCards([]);
+      setShowForm(true);
+      setSubmitBtn(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [resumePageId, referenceArr, getValues]);
 
   return (
     <section className="w-full flex flex-col gap-3">

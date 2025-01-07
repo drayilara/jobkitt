@@ -10,6 +10,7 @@ const Courses = () => {
     form: { register, setValue, getValues, reset },
     courseCards,
     setCourseCards,
+    resumePageId,
   } = useResumeBuilder();
 
   const courseArr = getValues("courses");
@@ -80,9 +81,14 @@ const Courses = () => {
       setCourseCards(defaultCourses);
       setShowForm(false);
       setSubmitBtn(false);
+    } else if (defaultCourses.length > 0) {
+      // If array is not empty but all fields are empty
+      setCourseCards([]);
+      setShowForm(true);
+      setSubmitBtn(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [resumePageId, courseArr, getValues]);
 
   return (
     <section className="w-full flex flex-col gap-3">

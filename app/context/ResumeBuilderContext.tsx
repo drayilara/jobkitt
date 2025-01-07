@@ -20,6 +20,7 @@ export const ResumeBuilderProvider = ({ children }) => {
   const [toolbarProps, setToolbarProps] = useState(null);
   const [allResumes, setAllResumes] = useState([]);
   const [resumeName, setResumeName] = useState("");
+  const [resumePageId,setResumePageid] = useState("");
   const [resumeSaveState, setResumeSaveState] = useState("saved");
   const [resume, setResume] = useState(null);
   const form = useForm({
@@ -64,7 +65,8 @@ export const ResumeBuilderProvider = ({ children }) => {
     resume,
     setResume,
     allResumes,
-    setAllResumes
+    setAllResumes,
+    resumePageId,setResumePageid
   };
 
   return (

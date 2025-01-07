@@ -4,8 +4,8 @@ import React from "react";
 import Button from "./Button";
 import { FaPen} from "react-icons/fa";
 import ResumeTailorIndicator from "../ResumeTailorIndicator";
-import DownloadPDFResumeButton from "@/app/components/shared/DownloadPDFResume";
-// import DownloadPDFResumeButton from "@/app/components/shared/DownloadPDFResume";
+import DownloadPDFResumeButton from "@/app/components/resume-builder/studio/DownloadPDFResume";
+
 
 const TabDownloadTailorToolbar = ({
   setStudioDisplay,

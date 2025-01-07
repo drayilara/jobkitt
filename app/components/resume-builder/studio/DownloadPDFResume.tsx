@@ -7,6 +7,7 @@ import { useGlobalContext } from "@/app/context/GlobalContext";
 import generateHtml from "@/app/lib/generateHtml";
 import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf";
 import useAccess from "@/app/hooks/useAccess";
+import useIsMobile from "@/app/hooks/useIsMobile";
 
 const DownloadPDFResumeButton = ({ resume = "" }) => {
   const [loading, setLoading] = useState(false);
@@ -15,6 +16,7 @@ const DownloadPDFResumeButton = ({ resume = "" }) => {
   const { canAccess } = useAccess();
 
   console.log("User: ", user);
+  const mobile=useIsMobile()
 
   const handleDownload = async () => {
     console.log("clicked download button ");
@@ -39,13 +41,8 @@ const DownloadPDFResumeButton = ({ resume = "" }) => {
   };
 
   return (
-    <Button
-      colorScheme="primary"
-      onClick={handleDownload}
-      disabled={loading}
-      loading={loading}
-    >
-      {loading ? "Generating PDF" : "Download PDF"}
+    <Button colorScheme={mobile ?'mobile-light' : 'primary'}  onClick={handleDownload} disabled={loading} loading={loading}  paddingY={mobile ? 'py-[4px] rounded-[8px] text-[12px]':'py-[8px]'} font={mobile ? 'text-[12px]':'text-[14px]'} loadingColor={mobile ? 'text-jkitt-purple-500' : 'text-white'}>
+      {loading ? 'Generating PDF' : 'Download PDF'}
     </Button>
   );
 };

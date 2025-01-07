@@ -45,10 +45,10 @@ const Experience = ({
               className="flex flex-col gap-3"
             >
               <div
-                className={`flex justify-between items-center h-[18px] ${config.paragraphText}`}
+                className={`flex justify-between items-center  ${config.paragraphText}`}
               >
                 <div
-                  className="flex gap-2 h-[18px]"
+                  className="flex gap-2 "
                   style={{
                     fontSize: calculateFontSize(
                       toolbarProps.fontSize,
@@ -58,14 +58,14 @@ const Experience = ({
                 >
                   {renderIfNotEmpty(
                     experiences[index]?.jobTitle,
-                    <span className="h-[18px] border-r border-[#928e9e] pr-[7px]">
+                    <span className=" border-r border-[#928e9e] pr-[7px]">
                       {exp.jobTitle}
                     </span>
                   )}
                   {renderIfNotEmpty(
                     experiences[index]?.companyName ||
                       experiences[index]?.location,
-                    <span className="h-[18px]">
+                    <span className="">
                       {exp.companyName}, {exp.location}
                     </span>
                   )}
