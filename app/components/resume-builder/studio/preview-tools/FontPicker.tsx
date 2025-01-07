@@ -14,8 +14,6 @@ const FontPicker = () => {
     "Lora",
     "Merriweather",
     "Open Sans",
-    "Pacifico",
-    "Allura",
     "Lato",
     "Quicksand",
     "Raleway",

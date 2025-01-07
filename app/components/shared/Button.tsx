@@ -22,6 +22,7 @@ interface ButtonProps {
   loading?: boolean
   paddingY?: string
   font?: string
+  loadingColor?: string
 }
 
 const Button = ({
@@ -34,7 +35,8 @@ const Button = ({
   disabled = false,
   loading = false,
   paddingY='py-[8px]',
-  font='text-[14px]'
+  font='text-[14px]',
+  loadingColor='text-white'
 }: PropsWithChildren<ButtonProps>) => {
   const getColorSchemeStyles = (scheme: string) => {
     switch (scheme) {
@@ -139,7 +141,7 @@ const Button = ({
     >
       {iconPosition === "left" && <span>{getIcon()}</span>}
        <span className={`${font} flex items-center gap-[6px]`}>
-        {loading && <LoadingIcon />}
+        {loading && <LoadingIcon textColor={loadingColor}/>}
         {children}
       </span>
       {iconPosition === "right" && <span>{getIcon()}</span>}

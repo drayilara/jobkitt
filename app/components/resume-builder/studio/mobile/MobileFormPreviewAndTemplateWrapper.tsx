@@ -20,7 +20,7 @@ const MobileFormPreviewAndTemplateWrapper = () => {
     ) : (
       <FormSectionWrapper setShowPreview={setShowPreview} />
     ))}
-  {studioDisplay === "templateSection" && <TemplateSelectionSection />}
+  {studioDisplay === "templateSection" && <TemplateSelectionSection setStudioDisplay = {setStudioDisplay} setShowPreview={setShowPreview}/>}
   <TabDownloadTailorToolbar
     setStudioDisplay={setStudioDisplay}
     studioDisplay={studioDisplay}

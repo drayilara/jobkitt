@@ -133,7 +133,12 @@ const WorkingExperience = () => {
            setExperienceCards(defaultExperience);
            setexperienceDialog(false);
            setSubmitBtn(false);
-         }
+         } else if (defaultExperience.length > 0) {
+
+          setExperienceCards([]);
+          setexperienceDialog(true);
+          setSubmitBtn(true);
+        }
         }, 1000);
         return () => clearTimeout(timeout);
      }       , [experienceArr, resumePageId, getValues]);

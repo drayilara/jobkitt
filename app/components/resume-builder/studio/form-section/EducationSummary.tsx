@@ -182,6 +182,11 @@ const timeout = setTimeout(() => {
     setSummaryCards(defaultEducation);
     setShowForm(false);
     setSubmitBtn(false);
+  } else if (defaultEducation.length > 0) {
+
+    setSummaryCards([]);
+    setShowForm(true);
+    setSubmitBtn(true);
   }
 }, 1000);
 return () => clearTimeout(timeout);

@@ -65,7 +65,7 @@ const Experience = ({
                   {renderIfNotEmpty(
                     experiences[index]?.companyName ||
                       experiences[index]?.location,
-                    <span className="h-[18px]">
+                    <span className="">
                       {exp.companyName}, {exp.location}
                     </span>
                   )}

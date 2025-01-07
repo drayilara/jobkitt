@@ -81,6 +81,11 @@ const Courses = () => {
       setCourseCards(defaultCourses);
       setShowForm(false);
       setSubmitBtn(false);
+    } else if (defaultCourses.length > 0) {
+      // If array is not empty but all fields are empty
+      setCourseCards([]);
+      setShowForm(true);
+      setSubmitBtn(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resumePageId, courseArr, getValues]);

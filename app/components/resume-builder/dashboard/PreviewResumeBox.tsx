@@ -181,7 +181,7 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
         }}
       />
     <div className="w-[189px] h-[298px] p-3 bg-gray-50 rounded-xl flex-col justify-start items-center gap-3 flex">
-      <div className=" h-[274px] flex-col justify-start items-end gap-3 flex">
+      <div className="w-full h-[274px] flex-col justify-start items-end gap-3 flex">
         <OptionsDropdown
           trigger={
             <EllipsisButton
@@ -195,7 +195,7 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
           triggerHandler={() => console.log("Trigger clicked")}
         />
 
-        <div className=" h-[230px] flex-col justify-center items-center gap-3 flex">
+        <div className="w-full h-[230px] flex-col justify-center items-center gap-3 flex">
           <div className=" h-[150px] rounded flex-col justify-center items-center flex">
             <img
               src={previewUrl}
