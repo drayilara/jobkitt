@@ -29,6 +29,7 @@ const ProfessionalSummary = () => {
     },
     jobDescription,
     inTailorMode,
+    resumePageId
   } = useResumeBuilder();
   const experienceArr = getValues("experience");
   const skills = getValues("skills")
@@ -64,14 +65,18 @@ const ProfessionalSummary = () => {
   const debouncedHandleContentChange = debounce(handleContentChange, 300);
 
     useEffect(() => {
-      const defaultProfessionalSummary = getValues("professional");
+      const timeOut = setTimeout(() => {
+        const defaultProfessionalSummary = getValues("professional");
+        console.log({defaultProfessionalSummary},'from default')
+        const hasSomeSummary = defaultProfessionalSummary.text.length > 0
+  
+        if (hasSomeSummary) {
+              setContent([{text:defaultProfessionalSummary.text, html: defaultProfessionalSummary.text}])
+        }
+      }, 1000);
+      return () => clearTimeout(timeOut);
 
-      const hasSomeSummary = defaultProfessionalSummary.text.length > 0
-
-      if (hasSomeSummary) {
-            setContent([{text:defaultProfessionalSummary.text, html: defaultProfessionalSummary.text}])
-      }
-    }, []);
+    }, [resumePageId, getValues,professionalSummary]);
 
     const handleGenerate = async () => {
     try {
@@ -129,7 +134,7 @@ const ProfessionalSummary = () => {
 
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-3" key={`professional-summary-${resumePageId}`}>
       <div className="relative ">
         <DynamicQuillTextArea
           onContentChange={debouncedHandleContentChange}

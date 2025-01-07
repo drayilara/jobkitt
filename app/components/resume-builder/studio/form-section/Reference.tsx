@@ -9,6 +9,7 @@ const Reference = () => {
     form: { register, setValue, getValues, reset },
     referenceCards,
     setReferenceCards,
+    resumePageId
   } = useResumeBuilder();
 
   const referenceArr = getValues("references");
@@ -81,7 +82,7 @@ const Reference = () => {
       setSubmitBtn(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [resumePageId, referenceArr, getValues]);
 
   return (
     <section className="w-full flex flex-col gap-3">

@@ -20,7 +20,7 @@ const ModernCustomizableResume = () => {
     case "Modern Primary":
       return <ModernPrimary />;
     default:
-      return <div>No Variant Selected</div>;
+      return <ModernDefault />;
   }
 };
 

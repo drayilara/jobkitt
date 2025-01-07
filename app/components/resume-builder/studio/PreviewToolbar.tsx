@@ -9,7 +9,7 @@ const PreviewToolbar = ({ handleToggleTemplatePane, showTemplates }) => {
   const isMobile = useIsMobile();
   return (
 <div
-      className="flex items-center fixed justify-center w-[736px]  z-50  max-sm:scale-[0.85]"
+      className={`flex items-center fixed justify-center w-[736px]  z-50  max-sm:scale-[0.85] ${isMobile?'top-[-10px]':''}`}
 >
 <div
       style={{ boxShadow: "0px 4px 14px 0px rgba(0, 0, 0, 0.10)" }}

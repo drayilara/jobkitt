@@ -23,12 +23,13 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
   const router = useRouter();
   const [editOpen, setEditOpen] = useState(false);
   const [editLoading, setEditLoading] = useState(false);
-  const {allResumes, setAllResumes} = useResumeBuilder();
+  const {allResumes, setAllResumes,rresumePageId,setResumePageid} = useResumeBuilder();
   const [loadingDownload, setLoadingDownload] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
   const {canAccess} = useAccess();
    const { openPricingModal, setOpenPricingModal } = useGlobalContext();
+
 
   const handleDownloadResume = async () => {
     if(!canAccess) {
@@ -119,12 +120,13 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
     }
   };
 
+  const timestamp = new Date().toISOString();
 
   const editOptions = [
     {
       label: "Edit",
       icon: Pencil,
-      onClick: () => router.push(`/resume-builder/studio?resumeId=${id}`),
+      onClick: () => {router.push(`/resume-builder/studio?resumeId=${id}`); setResumePageid(`${id}-${timestamp}`) },
       styles: "text-jkitt-dark-300 hover:text-gray-800",
     },
     {

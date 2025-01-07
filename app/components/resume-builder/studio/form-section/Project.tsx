@@ -125,7 +125,7 @@ const Project = () => {
       setShowForm(false);
       setSubmitBtn(false);
     }
-  }, [getValues, setProjectCards]);
+  }, [getValues, setProjectCards,projectArr]);
 
   return (
     <section className="w-full flex flex-col gap-3">

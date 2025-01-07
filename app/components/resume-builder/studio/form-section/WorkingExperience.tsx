@@ -34,9 +34,11 @@ const WorkingExperience = () => {
       reset
     },
     experienceCards,
+    resumePageId,
     setExperienceCards,
     debouncedHandleInputChange,
     jobDescription,
+    template,
     inTailorMode
   } = useResumeBuilder();
 
@@ -111,27 +113,30 @@ const WorkingExperience = () => {
 
   useEffect(() => { 
 
-    const defaultExperience = getValues("experience");
-
-    console.log("defaultExperience: ", defaultExperience)
-
-    const hasTruthyField = defaultExperience.some((experience) =>
-      Object.values(experience).some((value) => {
-        if (Array.isArray(value)) {
-          return value.some((achievement) =>
-            Object.values(achievement).some((achievementValue) => !!achievementValue)
-          );
-        }
-        return !!value;
-      })
-    );
-
-    if (hasTruthyField) {
-      setExperienceCards(defaultExperience);
-      setexperienceDialog(false);
-      setSubmitBtn(false);
-    }
-}, []);
+        const timeout = setTimeout(() => {
+         const defaultExperience = getValues("experience");
+       
+         console.log("defaultExperience: ", defaultExperience)
+       
+         const hasTruthyField = defaultExperience.some((experience) =>
+           Object.values(experience).some((value) => {
+             if (Array.isArray(value)) {
+               return value.some((achievement) =>
+                 Object.values(achievement).some((achievementValue) => !!achievementValue)
+               );
+             }
+             return !!value;
+           })
+         );
+       
+         if (hasTruthyField) {
+           setExperienceCards(defaultExperience);
+           setexperienceDialog(false);
+           setSubmitBtn(false);
+         }
+        }, 1000);
+        return () => clearTimeout(timeout);
+     }       , [experienceArr, resumePageId, getValues]);
 
 
   const handleEditExperience = (index) => {
@@ -238,7 +243,7 @@ const WorkingExperience = () => {
 };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" key={`experience-${resumePageId}`}>
       {experienceArr.length === 0 && (
         <span className="text-xs leading-[150%] text-jkitt-dark-100 font-medium">
           Please enter an experience

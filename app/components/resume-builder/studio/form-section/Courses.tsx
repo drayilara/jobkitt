@@ -10,6 +10,7 @@ const Courses = () => {
     form: { register, setValue, getValues, reset },
     courseCards,
     setCourseCards,
+    resumePageId,
   } = useResumeBuilder();
 
   const courseArr = getValues("courses");
@@ -82,7 +83,7 @@ const Courses = () => {
       setSubmitBtn(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [resumePageId, courseArr, getValues]);
 
   return (
     <section className="w-full flex flex-col gap-3">

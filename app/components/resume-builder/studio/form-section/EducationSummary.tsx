@@ -42,6 +42,8 @@ const EducationSummary = () => {
     debouncedHandleInputChange,
     summaryCards,
     setSummaryCards,
+    resumePageId,
+    template,
   } = useResumeBuilder();
 
   const educationArr = getValues("education");
@@ -159,33 +161,36 @@ const EducationSummary = () => {
   };
 
   useEffect(() => {
-    const defaultEducation = getValues("education");
-    console.log("DefaultEducation: ", defaultEducation);
+const timeout = setTimeout(() => {
+  const defaultEducation = getValues("education");
+  console.log("DefaultEducation: ", defaultEducation);
 
-    const hasTruthyField = defaultEducation.some((education) =>
-      Object.values(education).some((value) => {
-        if (Array.isArray(value)) {
-          return value.some((achievement) =>
-            Object.values(achievement).some(
-              (achievementValue) => !!achievementValue
-            )
-          );
-        }
-        return !!value;
-      })
-    );
+  const hasTruthyField = defaultEducation.some((education) =>
+    Object.values(education).some((value) => {
+      if (Array.isArray(value)) {
+        return value.some((achievement) =>
+          Object.values(achievement).some(
+            (achievementValue) => !!achievementValue
+          )
+        );
+      }
+      return !!value;
+    })
+  );
 
-    if (hasTruthyField) {
-      setSummaryCards(defaultEducation);
-      setShowForm(false);
-      setSubmitBtn(false);
-    }
-  }, []); // Runs only on initial mount
+  if (hasTruthyField) {
+    setSummaryCards(defaultEducation);
+    setShowForm(false);
+    setSubmitBtn(false);
+  }
+}, 1000);
+return () => clearTimeout(timeout);
+  }, [educationArr, resumePageId, getValues]); // Runs only on initial mount
 
   console.log("Summary", educationArr)
 
   return (
-    <section className="w-full flex flex-col gap-3">
+    <section className="w-full flex flex-col gap-3" key={`education-summary-${resumePageId}`}>
       {educationArr.length === 0 && (
         <span className="text-xs leading-[150%] text-jkitt-dark-100 font-medium">
           Please enter your education
