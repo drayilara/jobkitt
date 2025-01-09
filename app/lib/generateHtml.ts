@@ -1,7 +1,8 @@
 function generateHtml(containerId = "resume-container") {
   const resumeElement = document.getElementById(containerId);
   if (!resumeElement) {
-    throw new Error(`Element with ID "${containerId}" not found`);
+    console.log(`Element with ID "${containerId}" not found`);
+    return null;
   }
 
   const htmlContent = resumeElement.outerHTML;

@@ -30,6 +30,7 @@ import useSaveResumePreview from "@/app/hooks/useSaveResumePreview";
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
   const [showTemplates, setShowTemplates] = useState(false);
+  const [isInitialFetchComplete, setIsInitialFetchComplete] = useState(false);
   const searchParams = useSearchParams();
   const router = useRouter();
   const {
@@ -96,25 +97,6 @@ const ResumeStudio = () => {
     fetchAndResetForm();
   }, [resumeId]);
 
-  useEffect(() => {
-    if (!resumeId || !template || !toolbarProps) return;
-
-    console.log("Selected template: ", template);
-
-    const updateTemplate = async () => {
-      try {
-        if (template && toolbarProps) {
-          await updateResume(resumeId, "template", template);
-          await updateResume(resumeId, "toolbarProps", toolbarProps);
-        }
-      } catch (error) {
-        console.error("Error updating template:", error);
-      }
-    };
-
-    updateTemplate();
-  }, [resumeId, template, toolbarProps]);
-
 
   const findTemplateById = (templates, id) => {
     return templates.find((template) => template.id === id);
@@ -135,26 +117,43 @@ const ResumeStudio = () => {
         const currentTemplateId = storedTemplate || defaultTemplateId;
         const templateObject = findTemplateById(templates, currentTemplateId);
         const { variants } = templateObject;
-
+  
         const currentToolbarProps = storedToolbarProps || {
           font: "Roboto",
           lineHeight: "1.5",
           fontSize: 14,
           variant: variants[0].name,
         };
+  
         setToolbarProps(currentToolbarProps);
         setTemplate(currentTemplateId);
+        setIsInitialFetchComplete(true); // Mark fetch as complete
       } catch (error) {
         console.error("Error fetching template:", error);
       }
     };
-
+  
     fetchTemplate();
   }, [resumeId]);
-
-  console.log({ template });
-
-  console.log("templates: ", templates);
+  
+  useEffect(() => {
+    if (!isInitialFetchComplete || !resumeId || !template || !toolbarProps) return;
+  
+    console.log("Selected template: ", template);
+  
+    const updateTemplate = async () => {
+      try {
+        if (template && toolbarProps) {
+          await updateResume(resumeId, "template", template);
+          await updateResume(resumeId, "toolbarProps", toolbarProps);
+        }
+      } catch (error) {
+        console.error("Error updating template:", error);
+      }
+    };
+  
+    updateTemplate();
+  }, [isInitialFetchComplete, resumeId, template, toolbarProps]);
 
   return (
     <Suspense>

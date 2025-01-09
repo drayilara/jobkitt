@@ -30,16 +30,25 @@ const ResumeDashboard = () => {
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [autoImproveResume, setAutoImproveResume] = useState(true);
 
-  const { form, jobDescription, setJobDescription, setAllResumes, allResumes } =
+  const { form, jobDescription, setJobDescription, setAllResumes, allResumes,setToolbarProps,setTemplate } =
     useResumeBuilder();
 
   useHandleStripeRedirect();
 
    useEffect(() => {
     if(!loadingResumes) {
+      const defaultTemplateId = 1;
+      const defaultToolbarProps =  {
+        font: "Roboto",
+        lineHeight: "1.5",
+        fontSize: 14,
+        variant: "Classic Original",
+      };
       setIsOpen(resumes.length === 0);
       setAllResumes(resumes)
       form.reset(defaultFormValues)
+      setToolbarProps(defaultToolbarProps);
+      setTemplate(defaultTemplateId);
     }
   }, [resumes]);
 

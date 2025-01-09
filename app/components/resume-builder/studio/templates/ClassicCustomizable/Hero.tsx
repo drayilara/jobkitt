@@ -41,14 +41,14 @@ const Hero = ({
       </div>
       {/* Bottom Section: Contact Details */}
       <div
-        className={`h-3 justify-start items-center gap-1.5 flex ${config.paragraphText} font-normal  flex-wrap mt-[6.5px]`}
+        className={` justify-start items-center gap-1.5 flex ${config.paragraphText} font-normal  flex-wrap mt-[6.5px]`}
         style={{
           fontSize: calculateFontSize(toolbarProps.fontSize, "contactValue"),
         }}
       >
         {renderIfNotEmpty(
           contactInformation?.address?.city,
-          <div className={`h-3 border-r ${config.border} pr-[7px]`}>
+          <div className={` border-r ${config.border} pr-[7px]`}>
             <span>
               {(contactInformation.address.city.length > 0 ||
                 contactInformation.address.state.length > 0 ||
@@ -59,25 +59,25 @@ const Hero = ({
         )}
         {renderIfNotEmpty(
           contactInformation?.phone,
-          <div className={`h-3 border-r ${config.border} pr-[7px]`}>
+          <div className={` border-r ${config.border} pr-[7px]`}>
             <span>{contactInformation.phone}</span>
           </div>
         )}
         {renderIfNotEmpty(
           contactInformation?.email,
-          <div className={`h-3 border-r ${config.border} pr-[7px]`}>
+          <div className={` border-r ${config.border} pr-[7px]`}>
             <span>{contactInformation.email}</span>
           </div>
         )}
         {renderIfNotEmpty(
           contactInformation?.linkedIn,
-          <div className={`h-3 border-r ${config.border} pr-[7px]`}>
+          <div className={` border-r ${config.border} pr-[7px]`}>
             <span>{contactInformation.linkedIn}</span>
           </div>
         )}
 
         <div
-          className={`h-3 ${
+          className={` ${
             contactInformation.otherLinks.length > 0
               ? `border-r ${config.border} pr-[7px]`
               : ""
@@ -86,7 +86,7 @@ const Hero = ({
           <span>{contactInformation.website} </span>
         </div>
         {contactInformation.otherLinks.length > 0 && (
-          <div className="h-3 ">
+          <div className=" ">
             <span>{contactInformation.otherLinks}</span>
           </div>
         )}

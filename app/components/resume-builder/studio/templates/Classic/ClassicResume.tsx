@@ -7,8 +7,14 @@ import Projects from "@/app/components/resume-builder/studio/templates/Classic/P
 import Skills from "@/app/components/resume-builder/studio/templates/Classic/Skills";
 import Courses from "@/app/components/resume-builder/studio/templates/Classic/Courses";
 import ScalableTemplateContainer from "../ScalableTemplateContainer";
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import { renderHeading, renderSection } from "../ModularFunc";
 
 const ClassicResume = () => {
+    const {
+      form: { getValues },
+    } = useResumeBuilder();
+    const formData = getValues();
   return (
     <ScalableTemplateContainer>
       <div
@@ -16,18 +22,25 @@ const ClassicResume = () => {
       >
         <HeroSection />
         <ProfessionalSummary />
-        <div className="grid grid-cols-3 gap-[32px]">
-          <div className="col-span-1 space-y-[24px] pr-3 border-r border-[#e7e6ea] ">
-            <Education />
-            <Reference />
-            <Skills />
-          </div>
-          <div className="col-span-2 space-y-[24px]">
-            <Experience />
-            <Courses />
-            <Projects />
-          </div>
-        </div>
+        {
+  renderSection(
+  formData,
+    <div className="grid grid-cols-3 gap-[32px]">
+      <div className="col-span-1 space-y-[24px] pr-3 border-r border-[#e7e6ea]">
+        <Education />
+        <Reference />
+        <Skills />
+      </div>
+      <div className="col-span-2 space-y-[24px]">
+        <Experience />
+        <Courses />
+        <Projects />
+      </div>
+    </div>
+  )
+}
+
+
       </div>
     </ScalableTemplateContainer>
   );
