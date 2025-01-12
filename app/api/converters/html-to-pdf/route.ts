@@ -23,16 +23,6 @@ export async function POST(request) {
 
     await page.setContent(htmlContent, { waitUntil: "networkidle0" });
 
-    /* await page.evaluate(async () => {
-      await new Promise((resolve) => {
-        if (window.Paged) {
-          PagedPolyfill.preview().then(resolve);
-        } else {
-          resolve();
-        }
-      });
-    }); */
-
     const pdfBuffer = await page.pdf({
       format: "A4",
       printBackground: true,
