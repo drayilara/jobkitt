@@ -5,7 +5,7 @@ import { deleteResumeTmp } from "./db";
 async function generateAndDownloadPdf(htmlContent, fileName = "resume.pdf") {
   const here = "/api/converters/html-to-pdf";
   const remote =
-    "https://us-central1-jobkitt-f2af4.cloudfunctions.net/api/generate-pdf";
+    "https://us-central1-jobkitt-f2af4.cloudfunctions.net/generatePdf";
   try {
     const response = await fetch(remote, {
       method: "POST",
