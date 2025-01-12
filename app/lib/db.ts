@@ -147,3 +147,20 @@ export const deleteResumeById = async (id) => {
   }
 };
 
+
+export const deleteResumeTmp = async () => {
+  try {
+    const previewImageRef = ref(storage, `tmp/resume.pdf`);
+
+    await deleteObject(previewImageRef);
+    console.log("Preview image deleted successfully.");
+    console.log("Resume document deleted successfully.");
+
+    return true;
+  } catch (error) {
+    console.error("Error deleting resume:", error);
+    throw new Error("Failed to delete the resume or preview image");
+  }
+};
+
+

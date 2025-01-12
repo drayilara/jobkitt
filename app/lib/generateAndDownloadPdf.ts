@@ -1,8 +1,9 @@
 import { ref, getDownloadURL } from "firebase/storage";
-import {storage} from "@/firebase"
+import { storage } from "@/firebase";
+import { deleteResumeTmp } from "./db";
 
-async function generateAndDownloadPdf(htmlContent, fileName = 'resume.pdf') {
-  const here = "/api/converters/html-to-pdf"
+async function generateAndDownloadPdf(htmlContent, fileName = "resume.pdf") {
+  const here = "/api/converters/html-to-pdf";
   const remote =
     "https://us-central1-jobkitt-f2af4.cloudfunctions.net/api/generate-pdf";
   try {
@@ -10,13 +11,13 @@ async function generateAndDownloadPdf(htmlContent, fileName = 'resume.pdf') {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Accept": "application/json"
+        Accept: "application/json",
       },
       body: JSON.stringify({ htmlContent }),
     });
 
     if (!response.ok) {
-      throw new Error('Failed to generate PDF');
+      throw new Error("Failed to generate PDF");
     }
 
     const { filePath } = await response.json();
@@ -42,8 +43,10 @@ async function generateAndDownloadPdf(htmlContent, fileName = 'resume.pdf') {
     link.click();
     document.body.removeChild(link);
 
+    /* clean up tmp folder */
+    await deleteResumeTmp();
   } catch (error) {
-    console.error('Error converting HTML to PDF:', error);
+    console.error("Error converting HTML to PDF:", error);
     throw error;
   }
 }
