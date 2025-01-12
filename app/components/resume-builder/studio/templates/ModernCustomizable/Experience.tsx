@@ -32,7 +32,7 @@ const Experience = ({ config }) => {
               className="flex flex-col gap-3"
             >
               <div
-                className={`flex justify-between items-center  ${config.paragraphText}`}
+                className={`flex justify-between items-start mr-4  ${config.paragraphText}`}
               >
                 <div
                   className="flex flex-col gap-1"
@@ -51,7 +51,7 @@ const Experience = ({ config }) => {
                     experiences[index]?.companyName ||
                       experiences[index]?.location,
                     <span
-                      className={`${config.lightText} h-[18px]`}
+                      className={`${config.lightText} `}
                       style={{
                         fontSize: calculateFontSize(
                           toolbarProps.fontSize,

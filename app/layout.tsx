@@ -77,14 +77,17 @@ export default function RootLayout({
         <meta property="og:site_name" content="Jobkitt - AI resume builder" />
 
         {/* Twitter Metadata */}
-        <meta name="twitter:card" content="https://firebasestorage.googleapis.com/v0/b/jobkitt-f2af4.appspot.com/o/jobkit-hd-logo.png?alt=media&token=279f97a7-ba42-46cf-aed5-2606d7cc1b39" />
+        {/* Twitter Metadata */}
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Build Your Resume in Minutes with AI" />
         <meta
           name="twitter:description"
           content="Create a professional, ATS-friendly resume with the help of AI. Stand out in your job search today!"
         />
-        <meta name="twitter:image" content="https://firebasestorage.googleapis.com/v0/b/jobkitt-f2af4.appspot.com/o/jobkit-hd-logo.png?alt=media&token=279f97a7-ba42-46cf-aed5-2606d7cc1b39" />
-
+        <meta
+          name="twitter:image"
+          content="https://firebasestorage.googleapis.com/v0/b/jobkitt-f2af4.appspot.com/o/jobkit-hd-logo.png?alt=media&token=279f97a7-ba42-46cf-aed5-2606d7cc1b39"
+        />
         {/* Optional SEO Tags */}
         <title>AI Resume Builder - Create Professional Resumes in Minutes</title>
         <meta

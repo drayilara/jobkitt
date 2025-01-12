@@ -45,10 +45,10 @@ const Experience = ({
               className="flex flex-col gap-3"
             >
               <div
-                className={`flex justify-between items-center  ${config.paragraphText}`}
+                className={`flex justify-between items-start  ${config.paragraphText}`}
               >
                 <div
-                  className="flex gap-2 "
+                  className="flex gap-2 mr-4"
                   style={{
                     fontSize: calculateFontSize(
                       toolbarProps.fontSize,

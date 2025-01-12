@@ -2,6 +2,46 @@ export const renderIfNotEmpty = (data: string | any[], Component: any) => {
   return data && data.length > 0 ? Component : null;
 };
 
+
+export const renderSection = (
+  formData: Record<string, any>,
+  Component: JSX.Element
+) => {
+  // Specific fields you want to check
+  const fieldsToCheck = [
+    formData.experience,
+    formData.education,
+    formData.references,
+    formData.courses,
+    formData.projects,
+    formData.skills,
+  ];
+
+  // Function to check if a value has non-empty fields (including nested)
+  const hasNonEmptyField = (value: any): boolean => {
+    if (Array.isArray(value)) {
+      // If it's an array, check if any item is non-empty
+      return value.some(item => hasNonEmptyField(item));
+    } else if (typeof value === "object" && value !== null) {
+      // If it's an object, recursively check its fields
+      return Object.values(value).some(hasNonEmptyField);
+    }
+    // For primitives, check if it's truthy or has length
+    return Boolean(value) || (typeof value === "string" && value.length > 0);
+  };
+
+  // Check if any field in fieldsToCheck has non-empty values
+  const hasFieldsWithData = fieldsToCheck.some((field) => hasNonEmptyField(field));
+
+  // Return the component if any field has data, otherwise return null
+  return hasFieldsWithData ? Component : null;
+};
+
+
+
+
+
+
 export const renderHeading = (
   data: Record<string, any>,
   Component: JSX.Element

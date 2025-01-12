@@ -196,13 +196,15 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
         />
 
         <div className="w-full h-[230px] flex-col justify-center items-center gap-3 flex">
-          <div className=" h-[150px] rounded flex-col justify-center items-center flex">
-            <img
-              src={previewUrl}
-              alt={"resumePreview"}
-              className="w-full h-full object-cover"
-            />
-          </div>
+        <div className="h-[150px] w-[165px] rounded flex-col justify-center items-center flex overflow-hidden">
+         <img
+           src={previewUrl}
+           alt="resumePreview"
+           className="w-full h-full object-cover object-top"
+         />
+        </div>
+
+
           <div className="h-6 flex-col justify-start items-start gap-1 flex">
             <span className="text-[#11092d] text-base font-semibold  leading-normal">
               {title ? title : "Untitled"}
