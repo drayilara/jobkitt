@@ -3,10 +3,16 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import useIsMobile from "@/app/hooks/useIsMobile";
 import { FaCheck } from "react-icons/fa6";
 import { DownIcon } from "../PreviewToolbar";
+import { trackPreviewToolUse } from "@/app/lib/db";
 
-const FontPicker = () => {
+const FontPicker = ({userId}) => {
   const { toolbarProps, setToolbarProps } = useResumeBuilder();
+
   const isMobile = useIsMobile();
+
+  const handlePreviewTool = async () => {
+    await trackPreviewToolUse(userId);
+  };
   const fonts = [
     "Roboto",
     "Montserrat",
@@ -19,11 +25,11 @@ const FontPicker = () => {
     "Raleway",
   ];
   
+  
   const optionsFont = fonts.map((font) => ({
     label: font,
     icon: (toolbarProps?.font || "Roboto") === font ? FaCheck : "",
-    onClick: () =>
-      setToolbarProps((prev) => ({ ...prev, font: font || "Roboto" })),
+    onClick: () =>{ setToolbarProps((prev) => ({ ...prev, font: font || "Roboto" })); handlePreviewTool()},
     styles: `text-gray-600 hover:text-gray-800 ${
       (toolbarProps?.font || "Roboto") === font
         ? "flex-row-reverse gap-x-0 justify-between"

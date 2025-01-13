@@ -1,20 +1,26 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import { trackPreviewToolUse } from "@/app/lib/db";
 
-const FontSizeAdjuster = () => {
+const FontSizeAdjuster = ({userId}) => {
   const { toolbarProps, setToolbarProps } = useResumeBuilder();
   const fontSizes = [12, 13, 14, 15, 16, 17, 18];
   const currentFontSize = toolbarProps?.fontSize || 14;
 
+    const handlePreviewTool = async () => {
+      await trackPreviewToolUse(userId);
+    };
   const increaseFontSize = () => {
     if (currentFontSize < Math.max(...fontSizes)) {
       setToolbarProps((prev) => ({ ...prev, fontSize: currentFontSize + 1 }));
     }
+   handlePreviewTool()
   };
 
   const decreaseFontSize = () => {
     if (currentFontSize > Math.min(...fontSizes)) {
       setToolbarProps((prev) => ({ ...prev, fontSize: currentFontSize - 1 }));
     }
+    handlePreviewTool()
   };
 
   return (

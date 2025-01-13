@@ -4,8 +4,11 @@ import VariantsSelector from "./preview-tools/VariantsSelector";
 import LineHeightAdjuster from "./preview-tools/LineHeightAdjuster";
 import FontPicker from "./preview-tools/FontPicker";
 import FontSizeAdjuster from "./preview-tools/FontSizeAdjuster";
+import useUser from "@/app/hooks/useUser";
 
 const PreviewToolbar = ({ handleToggleTemplatePane, showTemplates }) => {
+  const { user, error } = useUser();
+  const userId = user?.uid
   const isMobile = useIsMobile();
   return (
 <div
@@ -16,16 +19,16 @@ const PreviewToolbar = ({ handleToggleTemplatePane, showTemplates }) => {
       className="flex items-center justify-center bg-white border rounded-[12px] px-[16px] py-[8px] space-x-[24px] max-sm:space-x-[12px] max-xsm:space-x-[4.5px] text-[12px] font-[500] text-jkitt-dark-400 max-sm:scale-[0.85]"
     >
       {/* Font Selector */}
-      <FontPicker />
+      <FontPicker userId={userId} />
 
       {/* Font Size Adjuster */}
-      <FontSizeAdjuster />
+      <FontSizeAdjuster userId={userId}/>
 
       {/* Line Height Adjuster */}
-      <LineHeightAdjuster />
+      <LineHeightAdjuster userId={userId}/>
 
       {/* Variants Selector */}
-      <VariantsSelector />
+      <VariantsSelector userId={userId} />
 
       <span
         className={`${

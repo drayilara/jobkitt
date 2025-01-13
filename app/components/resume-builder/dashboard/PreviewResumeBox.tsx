@@ -11,13 +11,14 @@ import BasicInputModal from "@/app/components/shared/BasicInputModal"
 import {useState} from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
-import {updateResume} from "@/app/lib/db"
+import {trackResumeDownload, updateResume} from "@/app/lib/db"
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import {fetchResumeData, deleteResumeById} from "@/app/lib/db";
 import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf";
 import ConfirmationModal from "@/app/components/shared/ConfirmationModal";
 import useAccess from "@/app/hooks/useAccess";
 import { useGlobalContext } from "@/app/context/GlobalContext";
+import useUser from "@/app/hooks/useUser";
 
 const PreviewResumeBox = ({ previewUrl, title, id }) => {
   const router = useRouter();
@@ -29,9 +30,10 @@ const PreviewResumeBox = ({ previewUrl, title, id }) => {
   const [deleteLoading, setDeleteLoading] = useState(false);
   const {canAccess} = useAccess();
    const { openPricingModal, setOpenPricingModal } = useGlobalContext();
-
+   const {user} = useUser()
 
   const handleDownloadResume = async () => {
+    await trackResumeDownload(user?.uid)
     if(!canAccess) {
       setOpenPricingModal(true);
       return;

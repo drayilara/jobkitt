@@ -13,7 +13,7 @@ import generateExperience from "@/app/lib/experienceSuggestionRequest";
 import toast from 'react-hot-toast';
 import useAI from "@/app/hooks/useAI"
 import { useGlobalContext } from "@/app/context/GlobalContext";
-import {updateUser} from "@/app/lib/db";
+import {trackAIUse, updateUser} from "@/app/lib/db";
 import useUser from "@/app/hooks/useUser"
 
 const DynamicQuillTextArea = dynamic(
@@ -101,7 +101,6 @@ const WorkingExperience = () => {
     };
 
     const updatedExperience = [...experienceArr, newExperience];
-    console.log("updatedExperience: ", updatedExperience);
     setValue("experience", updatedExperience);
     setCurrentIndex(updatedExperience.length - 1);
     setexperienceDialog(true);
@@ -115,9 +114,6 @@ const WorkingExperience = () => {
 
         const timeout = setTimeout(() => {
          const defaultExperience = getValues("experience");
-       
-         console.log("defaultExperience: ", defaultExperience)
-       
          const hasTruthyField = defaultExperience.some((experience) =>
            Object.values(experience).some((value) => {
              if (Array.isArray(value)) {
@@ -163,9 +159,6 @@ const WorkingExperience = () => {
   };
 
 
-  console.log("openModal: ", openModal)
-  console.log("aiSuggestions: ", AiSuggestions)
-
   const handleRemoveCard = (indexToRemove) => {
   console.log("Remove called....");
   const updatedCards = experienceArr.filter((_, index) => index !== indexToRemove);
@@ -175,8 +168,6 @@ const WorkingExperience = () => {
   reset(updatedValues);
 };
 
-
-   console.log("experienceArr: ", experienceArr);
 
 
   const onSubmit = () => {
@@ -195,10 +186,9 @@ const WorkingExperience = () => {
     }
   };
 
-  console.log("content: ", content)
-
   const handleAiSuggestions = async () => {
   try {
+    await trackAIUse(user?.uid);
     if(!canUseAI) {
         toast.error("You have used up your free AI credits, please upgrade.")
         setTimeout(() => {

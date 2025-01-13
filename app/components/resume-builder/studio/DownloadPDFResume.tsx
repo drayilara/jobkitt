@@ -8,6 +8,7 @@ import generateHtml from "@/app/lib/generateHtml";
 import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf";
 import useAccess from "@/app/hooks/useAccess";
 import useIsMobile from "@/app/hooks/useIsMobile";
+import { trackResumeDownload } from "@/app/lib/db";
 
 const DownloadPDFResumeButton = ({ resume = "" }) => {
   const [loading, setLoading] = useState(false);
@@ -15,12 +16,12 @@ const DownloadPDFResumeButton = ({ resume = "" }) => {
   const { setOpenPricingModal } = useGlobalContext();
   const { canAccess } = useAccess();
 
-  console.log("User: ", user);
   const mobile=useIsMobile()
 
   const handleDownload = async () => {
     console.log("clicked download button ");
     try {
+      await trackResumeDownload(user?.uid)
       if (!canAccess) {
         console.log("called modal....")
         setOpenPricingModal(true);

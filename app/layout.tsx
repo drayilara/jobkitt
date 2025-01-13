@@ -19,6 +19,7 @@ import {useRouter} from "next/navigation"
 import {GlobalProvider} from "@/app/context/GlobalContext"
 import Head from 'next/head';
 import MetadataLayout from "./MetadataLayout";
+import { trackAppReturn } from "./lib/db";
 
 
 
@@ -53,11 +54,16 @@ export default function RootLayout({
   const isProtected = protectedPages.includes(path);
 
   console.log("isProtected: ", isProtected);
-  console.log("user: ", user)
 
   if (!loading && !user && isProtected) {
       router.replace("/auth/sign-in");
     }
+
+    useEffect(() => {
+      if (!loading && user) {
+        trackAppReturn(user?.uid); 
+      }
+    }, [loading, user]);
 
   const shouldWrapWithoutLayout =
     pagesThatDoNotShareGlobalLayout.includes(path);

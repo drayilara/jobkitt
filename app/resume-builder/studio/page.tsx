@@ -21,10 +21,13 @@ import {
   handleAutoSaveForm,
   fetchResumeData,
   updateResume,
+  trackTemplateSwitch,
+  trackPreviewToolUse,
 } from "@/app/lib/db";
 import toast from "react-hot-toast";
 import templates from "@/app/lib/templates";
 import useSaveResumePreview from "@/app/hooks/useSaveResumePreview";
+import useUser from "@/app/hooks/useUser";
 
 
 const ResumeStudio = () => {
@@ -32,6 +35,7 @@ const ResumeStudio = () => {
   const [showTemplates, setShowTemplates] = useState(false);
   const [isInitialFetchComplete, setIsInitialFetchComplete] = useState(false);
   const searchParams = useSearchParams();
+  const { user, error } = useUser();
   const router = useRouter();
   const {
     form,
@@ -154,6 +158,37 @@ const ResumeStudio = () => {
   
     updateTemplate();
   }, [isInitialFetchComplete, resumeId, template, toolbarProps]);
+
+    useEffect(() => {
+    if ( !template ) return;
+    const handleTemplateChange = async () => {
+      try {
+        if (template) {
+          await trackTemplateSwitch(user?.uid);
+        }
+      } catch (error) {
+        console.error("Error track template:", error);
+      }
+    };
+
+    handleTemplateChange()
+  }, [template]);
+
+  // useEffect(() => {
+  //   if (  !toolbarProps ) return;
+  //   const handlePreviewTool= async () => {
+  //     try {
+  //       if (toolbarProps) {
+  //         await trackPreviewToolUse(user?.uid);
+  //       }
+  //     } catch (error) {
+  //       console.error("Error tracking toolbarProps:", error);
+  //     }
+  //   };
+
+  //   handlePreviewTool()
+  // }, [ toolbarProps]);
+
 
   return (
     <Suspense>
