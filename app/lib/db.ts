@@ -203,15 +203,15 @@ export const incrementAnalytics = async (userId: string, field: keyof UserAnalyt
     });
     
     // Fetch and log the updated analytics
-    const updatedDoc = await getDoc(userRef);
-    if (updatedDoc.exists()) {
-      const analytics = updatedDoc.data()?.analytics;
-      console.log('Updated Analytics:', {
-        field,
-        value: analytics[field],
-        allAnalytics: analytics
-      });
-    }
+    // const updatedDoc = await getDoc(userRef);
+    // if (updatedDoc.exists()) {
+    //   const analytics = updatedDoc.data()?.analytics;
+    //   console.log('Updated Analytics:', {
+    //     field,
+    //     value: analytics[field],
+    //     allAnalytics: analytics
+    //   });
+    // }
   } catch (error) {
     console.error(`Error incrementing ${field}:`, error);
   }
