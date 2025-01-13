@@ -1,6 +1,6 @@
 [
   {
-    "origin": ["http://localhost:3000", "https://jobkitt.com"],
+    "origin": ["http://localhost:3000", "https://jobkitt.com", "https://www.jobkitt.com"],
     "method": ["GET", "POST"],
     "maxAgeSeconds": 3600,
     "responseHeader": ["Content-Type", "Access-Control-Allow-Origin"]
