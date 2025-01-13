@@ -2,16 +2,21 @@ import OptionsDropdown from "@/app/components/shared/OptionsDropdown";
 import { DownIcon } from "../PreviewToolbar";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { FaCheck } from "react-icons/fa6";
+import { trackPreviewToolUse } from "@/app/lib/db";
 
-const LineHeightAdjuster = () => {
+const LineHeightAdjuster = ({userId}) => {
   const { toolbarProps, setToolbarProps } = useResumeBuilder();
+      const handlePreviewTool = async () => {
+        await trackPreviewToolUse(userId);
+      };
 
   const optionsLineHeight = [
     {
       label: "1.4",
       icon: toolbarProps?.lineHeight === "1.4" ? FaCheck : "",
-      onClick: () =>
-        setToolbarProps((prev) => ({ ...prev, lineHeight: "1.4" })),
+      onClick: () =>{
+        handlePreviewTool()
+        setToolbarProps((prev) => ({ ...prev, lineHeight: "1.4" }))},
       styles: `text-gray-600 hover:text-gray-800 ${
         toolbarProps?.lineHeight === "1.4"
           ? "flex-row-reverse gap-x-0 justify-between"
@@ -21,8 +26,10 @@ const LineHeightAdjuster = () => {
     {
       label: "1.5",
       icon: toolbarProps?.lineHeight === "1.5" ? FaCheck : "",
-      onClick: () =>
-        setToolbarProps((prev) => ({ ...prev, lineHeight: "1.5" })),
+      onClick: () =>{
+        setToolbarProps((prev) => ({ ...prev, lineHeight: "1.5" }))
+        handlePreviewTool()
+      },
       styles: `text-gray-600 hover:text-gray-800 ${
         toolbarProps?.lineHeight === "1.5"
           ? "flex-row-reverse gap-x-0 justify-between"
@@ -33,7 +40,7 @@ const LineHeightAdjuster = () => {
       label: "1.6",
       icon: toolbarProps?.lineHeight === "1.6" ? FaCheck : "",
       onClick: () =>
-        setToolbarProps((prev) => ({ ...prev, lineHeight: "1.6" })),
+        {setToolbarProps((prev) => ({ ...prev, lineHeight: "1.6" }));  handlePreviewTool()},
       styles: `text-gray-600 hover:text-gray-800 ${
         toolbarProps?.lineHeight === "1.6"
           ? "flex-row-reverse gap-x-0 justify-between"

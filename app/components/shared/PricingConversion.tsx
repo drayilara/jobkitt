@@ -16,11 +16,6 @@ const THREE_MONTHS_PRICE_ID =
   process.env.STRIPE_THREE_MONTHS_SUBSCRIPTION_PRICE_ID;
 const BIANNUAL_PRICE_ID = process.env.STRIPE_BIANNUAL_SUBSCRIPTION_PRICE_ID;
 
-console.log("Monthly Price ID:", MONTHLY_PRICE_ID);
-console.log("Three Months Price ID:", THREE_MONTHS_PRICE_ID);
-console.log("Biannual Price ID:", BIANNUAL_PRICE_ID);
-
-console.log({ BIANNUAL_PRICE_ID, THREE_MONTHS_PRICE_ID, MONTHLY_PRICE_ID });
 
 export default function PricingModal({ open, handleClose }) {
   console.log("modal reacted...");
@@ -64,7 +59,6 @@ export default function PricingModal({ open, handleClose }) {
     },
   ];
 
-  console.log("user: ", user);
 
   const handleCheckout = async () => {
     if (!selectedPlan) {

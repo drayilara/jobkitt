@@ -7,16 +7,17 @@ import useUser from "@/app/hooks/useUser"
 import {useGlobalContext} from "@/app/context/GlobalContext";
 import generateHtml from "@/app/lib/generateHtml"
 import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf"
+import { trackResumeDownload } from '@/app/lib/db';
 
 const DownloadPDFResumeButton = ({ resume = "" }) => {
   const [loading, setLoading] = useState(false);
   const {user} = useUser()
   const {setOpenPricingModal} = useGlobalContext();
 
-  console.log("User: ", user)
 
   const handleDownload = async () => {
     console.log("clicked download button ")
+    await trackResumeDownload(user?.uid)
     try {
       if(!user?.isPremiumUser) {
         setOpenPricingModal(true)
@@ -26,7 +27,7 @@ const DownloadPDFResumeButton = ({ resume = "" }) => {
       setLoading(true);
 
       const fullHtmlContent = generateHtml();
-
+    
       await generateAndDownloadPdf(fullHtmlContent, "resume.pdf");
     } catch (error) {
       console.error('Error downloading PDF:', error);

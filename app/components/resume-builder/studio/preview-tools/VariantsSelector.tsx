@@ -4,20 +4,25 @@ import { DownIcon } from "../PreviewToolbar";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { FaCheck } from "react-icons/fa6";
 import { templates } from "@/app/lib/templates";
+import { trackPreviewToolUse } from "@/app/lib/db";
 
-const VariantsSelector = () => {
+const VariantsSelector = ({userId}) => {
   const { toolbarProps, setToolbarProps, template } = useResumeBuilder();
   const selectedTemplate = templates.find((t) => t.id === template);
-
+    const handlePreviewTool = async () => {
+      await trackPreviewToolUse(userId);
+    };
   const optionsVariant =
     selectedTemplate?.variants.map((variant) => ({
       label: variant.name,
       icon: toolbarProps?.variant === variant.name ? FaCheck : "",
-      onClick: () =>
+      onClick: () =>{
         setToolbarProps((prev) => ({
           ...prev,
           variant: variant.name,
-        })),
+        }))
+        handlePreviewTool()
+      },
       styles: `text-gray-600 hover:text-gray-800 ${
         toolbarProps?.variant === variant.name
           ? "flex-row-reverse gap-x-0 justify-between"
