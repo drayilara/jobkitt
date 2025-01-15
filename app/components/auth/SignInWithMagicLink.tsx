@@ -33,7 +33,6 @@ const SignInWithMagicLink = () => {
   const authenticate = async (email: string) => {
     try {
       const success = await sendSignInLinkToEmail(email, actionCodeSettings);
-      console.log("success: ", success)
       if (success) {
        isClient && localStorage.setItem(
           "magicLinkEmailAddress",

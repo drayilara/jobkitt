@@ -28,9 +28,13 @@ const storage = getStorage(app);
 // Config for Magic Link Sign in
 // TODO: Change to live url
 export const actionCodeSettings = {
-  url: process.env.FIREBASE_VERIFY_AUTH_IN_APP_DOMAIN,
+  url:
+    process.env.FIREBASE_VERIFY_AUTH_IN_APP_DOMAIN ||
+    (process.env.NODE_ENV === "development" && "http://localhost:3000/auth/verify-authentication") ||
+    "https://jobkitt.com/auth/verify-authentication",
   handleCodeInApp: true,
 };
+
 
 
 export { app, auth, firestore, storage };
