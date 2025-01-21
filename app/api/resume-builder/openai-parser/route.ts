@@ -7,11 +7,13 @@ import {
   resumeParserStrictSystemPrompt,
 } from "@/app/lib/prompts";
 
+export const maxDuration = 60;
+
 export async function POST(request) {
   try {
     const { resumeText, autoImproveResume } = await request.json();
 
-    console.log({ resumeText, autoImproveResume })
+    console.log({ resumeText, autoImproveResume });
 
     if (!resumeText) {
       return NextResponse.json(
@@ -39,7 +41,7 @@ export async function POST(request) {
       schema: resumeSchema,
     });
 
-    console.log("Data: ", structuredData)
+    console.log("Data: ", structuredData);
 
     return NextResponse.json({ data: structuredData });
   } catch (error) {

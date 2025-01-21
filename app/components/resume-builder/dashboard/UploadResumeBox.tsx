@@ -5,6 +5,8 @@ import GreenCheckMark from "../../icons/GreenCheckMark";
 import CustomSwitch from "@/app/components/shared/Switch"
 import { Tooltip } from "react-tooltip";
 import Button from "../../shared/Button";
+import { BsInfoCircle } from "react-icons/bs";
+import InfoBanner from "@/app/components/shared/InfoBanner"
 
 const UploadResumeBox = ({ setActiveModal, config }) => {
   
@@ -84,8 +86,9 @@ const UploadResumeBox = ({ setActiveModal, config }) => {
           )}
         </div>
         {resumeFile && (
+          <div className="flex flex-col items-center justify-center">
           <div
-            className="flex gap-[15px]  items-center mt-[13px] sm:w-[377px] w-full"
+            className="flex gap-[15px] justify-center items-center mt-[13px] sm:w-[377px]"
             data-tooltip-id="resume-improvement-ttip"
             data-tooltip-content="We will make every single section the best version it can be."
           >
@@ -97,6 +100,11 @@ const UploadResumeBox = ({ setActiveModal, config }) => {
             <span className="leading-[150%] text-sm font-medium text-jkitt-dark-500">
               Automatically improve your resume.
             </span>
+          </div>
+
+            <div className="mt-4">
+            <InfoBanner />
+            </div>
           </div>
         )}
 
