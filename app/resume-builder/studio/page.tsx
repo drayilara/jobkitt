@@ -29,7 +29,6 @@ import templates from "@/app/lib/templates";
 import useSaveResumePreview from "@/app/hooks/useSaveResumePreview";
 import useUser from "@/app/hooks/useUser";
 
-
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
   const [showTemplates, setShowTemplates] = useState(false);
@@ -44,11 +43,11 @@ const ResumeStudio = () => {
     setTemplate,
     setToolbarProps,
     toolbarProps,
-    jobDescription, 
+    jobDescription,
     setJobDescription,
-    setInTailorMode
+    setInTailorMode,
   } = useResumeBuilder();
-   const { openPricingModal, setOpenPricingModal } = useGlobalContext();
+  const { openPricingModal, setOpenPricingModal } = useGlobalContext();
 
   const resumeId = searchParams.get("resumeId");
   const { reset, getValues, watch, control } = form;
@@ -63,7 +62,6 @@ const ResumeStudio = () => {
   };
 
   useEffect(() => {
-
     if (!resumeId) {
       router.push("/resume-builder/dashboard");
     }
@@ -71,6 +69,7 @@ const ResumeStudio = () => {
 
   const onFormChange = () => {
     const allValues = getValues();
+    console.log(allValues);
     handleAutoSaveForm(allValues, resumeId, setResumeSaveState);
   };
 
@@ -83,15 +82,18 @@ const ResumeStudio = () => {
     const fetchAndResetForm = async () => {
       try {
         const resumeData = await fetchResumeData(resumeId, "resumeData");
-        const storedJobDescription = await fetchResumeData(resumeId, "jobDescription");
-        const storedTailorMode = await fetchResumeData(resumeId, "tailorMode")
+        const storedJobDescription = await fetchResumeData(
+          resumeId,
+          "jobDescription"
+        );
+        const storedTailorMode = await fetchResumeData(resumeId, "tailorMode");
         console.log("stored descr: ", storedJobDescription);
         if (resumeData) {
           form.reset(resumeData);
-        } 
+        }
 
-        setJobDescription(storedJobDescription)
-        setInTailorMode(storedTailorMode)
+        setJobDescription(storedJobDescription);
+        setInTailorMode(storedTailorMode);
       } catch (error) {
         console.error("Error fetching or resetting form:", error);
         toast.error("There was an error loading your resume");
@@ -100,7 +102,6 @@ const ResumeStudio = () => {
 
     fetchAndResetForm();
   }, [resumeId]);
-
 
   const findTemplateById = (templates, id) => {
     return templates.find((template) => template.id === id);
@@ -121,14 +122,14 @@ const ResumeStudio = () => {
         const currentTemplateId = storedTemplate || defaultTemplateId;
         const templateObject = findTemplateById(templates, currentTemplateId);
         const { variants } = templateObject;
-  
+
         const currentToolbarProps = storedToolbarProps || {
           font: "Roboto",
           lineHeight: "1.5",
           fontSize: 14,
           variant: variants[0].name,
         };
-  
+
         setToolbarProps(currentToolbarProps);
         setTemplate(currentTemplateId);
         setIsInitialFetchComplete(true); // Mark fetch as complete
@@ -136,15 +137,16 @@ const ResumeStudio = () => {
         console.error("Error fetching template:", error);
       }
     };
-  
+
     fetchTemplate();
   }, [resumeId]);
-  
+
   useEffect(() => {
-    if (!isInitialFetchComplete || !resumeId || !template || !toolbarProps) return;
-  
+    if (!isInitialFetchComplete || !resumeId || !template || !toolbarProps)
+      return;
+
     console.log("Selected template: ", template);
-  
+
     const updateTemplate = async () => {
       try {
         if (template && toolbarProps) {
@@ -155,12 +157,12 @@ const ResumeStudio = () => {
         console.error("Error updating template:", error);
       }
     };
-  
+
     updateTemplate();
   }, [isInitialFetchComplete, resumeId, template, toolbarProps]);
 
-    useEffect(() => {
-    if ( !template ) return;
+  useEffect(() => {
+    if (!template) return;
     const handleTemplateChange = async () => {
       try {
         if (template) {
@@ -171,7 +173,7 @@ const ResumeStudio = () => {
       }
     };
 
-    handleTemplateChange()
+    handleTemplateChange();
   }, [template]);
 
   // useEffect(() => {
@@ -189,14 +191,13 @@ const ResumeStudio = () => {
   //   handlePreviewTool()
   // }, [ toolbarProps]);
 
-
   return (
     <Suspense>
       <StudioWrapper>
         <PricingModal
-        open={openPricingModal}
-        handleClose={handleClosePricingModal}
-      />
+          open={openPricingModal}
+          handleClose={handleClosePricingModal}
+        />
         <Header />
         {isMobile && <MobileFormPreviewAndTemplateWrapper />}
 

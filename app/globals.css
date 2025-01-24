@@ -177,6 +177,10 @@ canvas.react-pdf__Page__canvas {
   padding: 0 !important;
   overflow-y: visible;
 }
+
+.template-quill.ql-editor span {
+  color: inherit !important;
+}
 /* Custom scrollbar for AI Suggestions */
 .sidebar_scrollbar::-webkit-scrollbar {
   width: 4px;

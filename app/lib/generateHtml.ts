@@ -6,19 +6,19 @@ function generateHtml(containerId = "resume-container") {
   }
 
   const htmlContent = resumeElement.outerHTML;
-    // Get the height of the resume element in pixels
-    const contentHeightPx = resumeElement.offsetHeight;
-    
-    // Convert pixels to millimeters (assuming 96 DPI)
-    const pxToMm = (px) => px * 25.4 / 96;
-    const contentHeightMm = pxToMm(contentHeightPx);
-    
-    // Calculate the required height based on A4 page height (297mm)
-    const A4HeightMm = 297;
-    const totalPages = Math.ceil(contentHeightMm / A4HeightMm);
-    const totalHeightMm = totalPages * A4HeightMm;
-      // Inject the Tailwind CSS
-      const fullHtmlContent = `
+  // Get the height of the resume element in pixels
+  const contentHeightPx = resumeElement.offsetHeight;
+
+  // Convert pixels to millimeters (assuming 96 DPI)
+  const pxToMm = (px) => (px * 25.4) / 96;
+  const contentHeightMm = pxToMm(contentHeightPx);
+
+  // Calculate the required height based on A4 page height (297mm)
+  const A4HeightMm = 297;
+  const totalPages = Math.ceil(contentHeightMm / A4HeightMm);
+  const totalHeightMm = totalPages * A4HeightMm;
+  // Inject the Tailwind CSS
+  const fullHtmlContent = `
         <!DOCTYPE html>
         <html lang="en">
           <head>
@@ -37,7 +37,9 @@ function generateHtml(containerId = "resume-container") {
               padding: 0 !important;
               overflow-y: visible;
             }
-    
+             .template-quill.ql-editor span {
+              color: inherit !important;
+                 }
             .border-wavy {
                 position: relative;
                 border-bottom: none;
@@ -75,4 +77,4 @@ function generateHtml(containerId = "resume-container") {
   return fullHtmlContent;
 }
 
-export default generateHtml
+export default generateHtml;

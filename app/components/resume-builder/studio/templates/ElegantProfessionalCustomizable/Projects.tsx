@@ -1,0 +1,91 @@
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import {
+  calculateFontSize,
+  renderHeading,
+  renderIfNotEmpty,
+  renderText,
+} from "../ModularFunc";
+import SectionHeader from "./SectionHeader";
+
+const Project = ({ config }) => {
+  const {
+    form: { getValues },
+    toolbarProps,
+  } = useResumeBuilder();
+
+  const projects = getValues("projects");
+  return renderHeading(
+    projects[0],
+    <div className={`section border-b ${config.dividerColor} pb-4`}>
+      <SectionHeader title="PROJECTS" config={config} />
+      <div className="space-y-4">
+        {projects.map((project, index) => (
+          <div
+            key={`${project.projectTitle}-${index}`}
+            className={`${config.textColor} space-y-1`}
+            style={{
+              fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
+            }}
+          >
+            <div className="flex justify-between">
+              {renderIfNotEmpty(
+                project.projectTitle,
+                <h3
+                  className={`${config.textColor} font-semibold`}
+                  style={{
+                    fontSize: calculateFontSize(
+                      toolbarProps.fontSize,
+                      "bodyText"
+                    ),
+                  }}
+                >
+                  {project.projectTitle}
+                </h3>
+              )}
+              {renderIfNotEmpty(
+                project.startDate || project.endDate,
+                <p className={`${config.textColor} font-semibold`}>
+                  {`${project.startDate} - ${project.endDate}`}
+                </p>
+              )}
+            </div>
+            {renderIfNotEmpty(
+              projects[index]?.toolsUsed,
+              <div className="flex items-start gap-[12px] font-[500]  ">
+                <span>Tools Used:</span> <span>{project.toolsUsed}</span>
+              </div>
+            )}
+            {renderIfNotEmpty(
+              projects[index]?.url,
+              <div className="flex items-start gap-[12px] font-[500] ">
+                <span>URL:</span>{" "}
+                <a
+                  href={project.url}
+                  className={`underline font-semibold`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {project.url}
+                </a>
+              </div>
+            )}
+            {renderIfNotEmpty(
+              projects[index]?.description?.html,
+              <div
+                className={` ${config.textColor} list-disc list-inside ql-editor template-quill`}
+                dangerouslySetInnerHTML={{
+                  __html:
+                    project.description?.html ||
+                    project.description?.text ||
+                    "",
+                }}
+              />
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Project;
