@@ -153,6 +153,16 @@ export default function JobKittLayout({ children }) {
         router.push("/cover-letter/dashboard");
       },
     },
+    {
+      name: "Research",
+      href: "#",
+      current: false,
+      icon: CoverLetterGeneratorIcon,
+      onClick: () => {
+        setSelectedSidebar("Research");
+        router.push("/research");
+      },
+    },
     /* {
       name: "Settings",
       href: "#",
