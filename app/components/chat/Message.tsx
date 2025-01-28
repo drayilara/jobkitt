@@ -1,4 +1,5 @@
 import React from 'react';
+import { marked } from 'marked';
 
 const Message = ({ content, role }) => {
   const isUser = role === 'user';
@@ -24,15 +25,16 @@ const Message = ({ content, role }) => {
     });
   };
 
+  const htmlContent = marked(content);
+
   return (
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
       <p
-        className={`max-w-xs p-3 rounded-lg ${
-          isUser ? 'bg-jkitt-purple-500 text-white' : 'bg-jkitt-neutral-200 text-jkitt-dark-500'
+        className={`max-w-full break-words p-3 rounded-lg ${
+          isUser ? 'bg-jkitt-purple-500 text-white' : 'bg-jkitt-neutral-300 text-jkitt-dark-500'
         }`}
-      >
-        {renderContentWithLinks(content)}
-      </p>
+        dangerouslySetInnerHTML={{ __html: htmlContent }}
+      />
     </div>
   );
 };
