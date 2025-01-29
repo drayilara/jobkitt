@@ -239,15 +239,16 @@ export const fetchUserChats = async (userId) => {
   }
 };
 
-export const updateChatName = async (chatId, newName) => {
+export const updateChatField = async (chatId, field, value) => {
   try {
     const chatRef = doc(db, "chats", chatId);
     await updateDoc(chatRef, {
-      name: newName,
+      [field]: value,
     });
-    console.log(`Chat name updated for chat ${chatId}.`);
+    console.log(`Chat ${field} updated for chat ${chatId}.`);
   } catch (error) {
     console.error("Error updating chat name:", error);
     throw new Error("Failed to update chat name");
   }
 };
+

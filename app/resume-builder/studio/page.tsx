@@ -25,6 +25,7 @@ import {
 import toast from "react-hot-toast";
 import templates from "@/app/lib/templates";
 import useSaveResumePreview from "@/app/hooks/useSaveResumePreview";
+import { createNewChat, updateChatMessages, fetchChatMessages, fetchUserChats, updateChatField } from "@/app/lib/db";
 
 
 const ResumeStudio = () => {
@@ -42,11 +43,16 @@ const ResumeStudio = () => {
     toolbarProps,
     jobDescription, 
     setJobDescription,
-    setInTailorMode
+    setInTailorMode,
+    storedResearch,
+    setStoredResearch,
+    generatedResearch,
+    setGeneratedResearch
   } = useResumeBuilder();
    const { openPricingModal, setOpenPricingModal } = useGlobalContext();
 
   const resumeId = searchParams.get("resumeId");
+  const chatId = searchParams.get("chatId");
   const { reset, getValues, watch, control } = form;
   useSaveResumePreview(resumeId, toolbarProps, control, template);
 
@@ -79,6 +85,7 @@ const ResumeStudio = () => {
     const fetchAndResetForm = async () => {
       try {
         const resumeData = await fetchResumeData(resumeId, "resumeData");
+        const storedResearchTxt = await fetchResumeData(resumeId, "research");
         const storedJobDescription = await fetchResumeData(resumeId, "jobDescription");
         const storedTailorMode = await fetchResumeData(resumeId, "tailorMode")
         console.log("stored descr: ", storedJobDescription);
@@ -87,7 +94,9 @@ const ResumeStudio = () => {
         } 
 
         setJobDescription(storedJobDescription)
-        setInTailorMode(storedTailorMode)
+        if (storedResearchTxt) {
+          setStoredResearch(storedResearchTxt);
+        }
       } catch (error) {
         console.error("Error fetching or resetting form:", error);
         toast.error("There was an error loading your resume");
@@ -154,6 +163,48 @@ const ResumeStudio = () => {
   
     updateTemplate();
   }, [isInitialFetchComplete, resumeId, template, toolbarProps]);
+
+  const extractRelevantMessageData = (messages) => {
+  return messages.map(({ content, role }) => ({ content, role }));
+};
+
+    useEffect(() => {
+    const fetchMessages = async () => {
+      console.log("chatId: ", chatId)
+        if (chatId) {
+          try {
+            const fetchedMessages = await fetchChatMessages(chatId);
+            const relevantMessages = extractRelevantMessageData(fetchedMessages);
+            console.log("fetched messages: ", fetchedMessages)
+            const sendSummaryRequest = async () => {
+                const response = await fetch('/api/research/summary', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({messages: relevantMessages}),
+                });
+
+                if (!response.ok) {
+                  throw new Error('Failed to send summary request');
+                }
+
+              const {research} = await response.json();
+              await updateResume(resumeId, "research", research)
+              console.log("research: ", research)
+              setGeneratedResearch(research);
+            };
+
+            await sendSummaryRequest();
+          } catch (error) {
+            console.error("Failed to fetch messages:", error);
+          }
+        }
+      
+    };
+
+    fetchMessages();
+  }, [chatId, searchParams]);
 
   return (
     <Suspense>

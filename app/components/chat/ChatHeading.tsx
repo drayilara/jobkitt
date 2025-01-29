@@ -2,7 +2,7 @@ import { EditIcon } from "@/app/components/icons/EditIcon";
 import { HistoryIcon } from "@/app/components/icons/HistoryIcon";
 import {NewChatIcon} from "@/app/components/icons/NewChatIcon";
 
-const ChatHeading = ({ chatName, setChatName, isEditing, setIsEditing, handleNewChat, messages, handleHistory }) => {
+const ChatHeading = ({ chatName, setChatName, isEditing, setIsEditing, handleNewChat, messages, handleHistory, handleWideCardModal }) => {
   return (
     <header className="sticky top-0 z-10 bg-white/95 backdrop-blur dark:bg-slate-950/80">
       <div className="px-4 sm:px-6 flex items-center justify-between">
@@ -70,9 +70,7 @@ const ChatHeading = ({ chatName, setChatName, isEditing, setIsEditing, handleNew
             transition-colors
             shadow-sm
         "
-        onClick={() => {
-            /* Add use chat logic */
-        }}
+        onClick={handleWideCardModal}
         >
         Use Chat
         </button>

@@ -7,9 +7,9 @@ import { generateAIProfessionalSummaryPrompt } from "@/app/lib/prompts";
 export async function POST(request) {
   try {
     // Parse and validate input
-    const { userText, skills, experience, description } = await request.json();
+    const { userText, skills, experience, description, research } = await request.json();
 
-    const availableData = { userText, skills, experience, description }
+    const availableData = { userText, skills, experience, description, research }
 
     console.log({ userText, skills, experience, description })
 

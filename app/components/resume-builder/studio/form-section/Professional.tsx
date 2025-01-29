@@ -29,7 +29,9 @@ const ProfessionalSummary = () => {
     },
     jobDescription,
     inTailorMode,
-    resumePageId
+    resumePageId,
+    generatedResearch,
+    storedResearch,
   } = useResumeBuilder();
   const experienceArr = getValues("experience");
   const skills = getValues("skills")
@@ -103,11 +105,13 @@ const ProfessionalSummary = () => {
         return;
       }
 
+      const research = generatedResearch || storedResearch;
       const payload = {
         userText: professionalSummary,
         description: inTailorMode ? jobDescription : "",
         experience: experienceArr,
         skills: skills,
+        research: inTailorMode ? research : "",
       };
 
       const summary = await professionalSummarySuggestionRequest(payload);

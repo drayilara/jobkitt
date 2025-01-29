@@ -6,9 +6,9 @@ import { generateAIWorkExperiencePrompt } from "@/app/lib/prompts";
 
 export async function POST(request) {
   try {
-    const { userText, jobTitle, description } = await request.json();
+    const { userText, jobTitle, description, research } = await request.json();
 
-    const availableData = { userText, description, jobTitle }
+    const availableData = { userText, description, jobTitle, research }
 
     console.log({ userText, description })
 
@@ -23,7 +23,7 @@ export async function POST(request) {
         },
         {
           role: "user",
-          content: `Please generate a list of possible skills from this data:\n\n${JSON.stringify(
+          content: `Please generate a list of work experience from this data:\n\n${JSON.stringify(
             availableData
           )}`,
         },

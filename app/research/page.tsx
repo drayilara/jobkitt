@@ -6,10 +6,11 @@ import { useChat } from 'ai/react';
 import ChatHeading from "@/app/components/chat/ChatHeading";
 import useUser from "@/app/hooks/useUser";
 import { useRouter, useSearchParams } from "next/navigation";
-import { createNewChat, updateChatMessages, fetchChatMessages, fetchUserChats, updateChatName } from "@/app/lib/db";
+import { createNewChat, updateChatMessages, fetchChatMessages, fetchUserChats, updateChatField } from "@/app/lib/db";
 import _ from "lodash";
 import { useGlobalContext } from "@/app/context/GlobalContext";
 import ListModal from "@/app/components/shared/ListModal";
+import WideCardModal from "@/app/components/shared/WideCardModal"
 
 const ChatWindow = () => {
   const { messages, input, handleInputChange, handleSubmit, setMessages, isLoading } = useChat({ api: "/api/research/chat"});
@@ -22,6 +23,7 @@ const ChatWindow = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const { chats, newChatCreated, setChats, setNewChatCreated } = useGlobalContext();
   const [isNewChat, setIsNewChat] = useState(false);
+  const [isWideCardModalOpen, setIsWideCardModalOpen] = useState(false);
 
   const handleHistory = () => {
     setModalOpen(true);
@@ -141,7 +143,7 @@ const ChatWindow = () => {
           };
 
           await processStream();
-          await updateChatName(searchParams.get('chatId'), result.trim());
+          await updateChatField(searchParams.get('chatId'), "name", result.trim());
           setNewChatCreated((prev) =>!prev);
           setIsNewChat(false);
         } catch (error) {
@@ -152,6 +154,10 @@ const ChatWindow = () => {
 
     fetchChatName();
   }, [isLoading, messages]);
+
+  const handleUseChat = () => {
+      router.push(`/resume-builder/dashboard?chatId=${searchParams.get('chatId')}`)
+  }
 
 
   return (
@@ -169,6 +175,7 @@ const ChatWindow = () => {
             handleNewChat={handleNewChat}
             messages={messages}
             handleHistory={handleHistory}
+            handleWideCardModal={() => setIsWideCardModalOpen(true)}
           />
 
       {/* Scrollable Content Area */}
@@ -203,6 +210,12 @@ const ChatWindow = () => {
         title="Select a Chat"
         items={chats}
         onSelect={handleChatSelect}
+      />
+
+      <WideCardModal
+        open={isWideCardModalOpen}
+        onClose={() => setIsWideCardModalOpen(false)}
+        handleUseChat={handleUseChat}
       />
     </div>
   );
