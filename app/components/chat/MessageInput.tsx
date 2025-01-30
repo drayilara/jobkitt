@@ -1,23 +1,26 @@
 import React from 'react';
 
+
 const MessageInput = ({ handleSubmit, handleInputChange, input }) => {
   const isInputEmpty = input.trim() === '';
 
-  const handleKeyDown = (event) => {
-    if (event.key === 'Enter' && !isInputEmpty) {
-      handleSubmit(event);
+   const handleKeyDown = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      if (!isInputEmpty) handleSubmit(event);
     }
-  }; 
+  };
 
   return (
     <div className="flex items-center rounded-xl border gap-2 p-2 w-full mb-1 shadow-md bg-white">
-      <input
+      <textarea
         type="text"
-        className="flex-1 p-2 outline-none border-0 rounded-lg focus:ring-0 focus:outline-none focus:border-0"
+        className="flex-1 p-2 outline-none border-0 rounded-lg focus:ring-0 focus:outline-none focus:border-0 resize-none"
         placeholder="Ask anything"
         value={input}
         onChange={handleInputChange}
         onKeyDown={handleKeyDown} 
+        rows={1}
       />
       <button
         type="submit"

@@ -32,15 +32,6 @@ const ChatHeading = ({ chatName, setChatName, isEditing, setIsEditing, handleNew
 
         {/* Middle Section - Editable Chat Name */}
         <div className="flex-1 flex items-center justify-center">
-          {isEditing ? (
-            <input
-              value={chatName}
-              onChange={(e) => setChatName(e.target.value)}
-              onBlur={() => setIsEditing(false)}
-              className="w-[100px] text-center text-sm font-medium bg-transparent rounded-md hover:bg-slate-100 px-4 py-1.5 focus:outline-none focus:ring-1 focus:ring-slate-500 dark:focus:ring-slate-400 transition-colors"
-              autoFocus
-            />
-          ) : (
             <button
               onClick={() => setIsEditing(true)}
               className="flex items-center gap-2 px-4 py-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group"
@@ -59,7 +50,6 @@ const ChatHeading = ({ chatName, setChatName, isEditing, setIsEditing, handleNew
                 {chatName}
               </span>
             </button>
-          )}
         </div>
 
         {/* Right Section - Use Chat Button */}

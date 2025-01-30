@@ -11,6 +11,11 @@ import _ from "lodash";
 import { useGlobalContext } from "@/app/context/GlobalContext";
 import ListModal from "@/app/components/shared/ListModal";
 import WideCardModal from "@/app/components/shared/WideCardModal"
+import useAI from "@/app/hooks/useAI";
+import PricingModal from "@/app/components/shared/PricingConversion";
+import toast from "react-hot-toast";
+import { updateUser } from "@/app/lib/db";
+
 
 const ChatWindow = () => {
   const { messages, input, handleInputChange, handleSubmit, setMessages, isLoading } = useChat({ api: "/api/research/chat"});
@@ -21,9 +26,17 @@ const ChatWindow = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [modalOpen, setModalOpen] = useState(false);
-  const { chats, newChatCreated, setChats, setNewChatCreated } = useGlobalContext();
+  const {
+    chats,
+    newChatCreated,
+    setChats,
+    setNewChatCreated,
+    openPricingModal,
+    setOpenPricingModal,
+  } = useGlobalContext();
   const [isNewChat, setIsNewChat] = useState(false);
   const [isWideCardModalOpen, setIsWideCardModalOpen] = useState(false);
+  const { canUseAI, remainingCredits } = useAI();
 
   const handleHistory = () => {
     setModalOpen(true);
@@ -103,6 +116,7 @@ const ChatWindow = () => {
       if (user) {
         try {
           const userChats = await fetchUserChats(user.uid);
+          /* @ts-ignore */
           setChatName(userChats[0].name);
           setChats(userChats);
         } catch (error) {
@@ -160,6 +174,10 @@ const ChatWindow = () => {
       router.push(`/resume-builder/dashboard?chatId=${searchParams.get('chatId')}`)
   }
 
+  const handleClosePricingModal = () => {
+    setOpenPricingModal(false);
+  };
+
 
   return (
     <div className="flex flex-col h-screen w-full">
@@ -168,19 +186,19 @@ const ChatWindow = () => {
           overflow: hidden;
         }
       `}</style>
-          <ChatHeading
-            chatName={chatName}
-            isEditing={isEditing}
-            setIsEditing={setIsEditing}
-            setChatName={setChatName}
-            handleNewChat={handleNewChat}
-            messages={messages}
-            handleHistory={handleHistory}
-            handleWideCardModal={() => setIsWideCardModalOpen(true)}
-          />
+      <ChatHeading
+        chatName={chatName}
+        isEditing={isEditing}
+        setIsEditing={setIsEditing}
+        setChatName={setChatName}
+        handleNewChat={handleNewChat}
+        messages={messages}
+        handleHistory={handleHistory}
+        handleWideCardModal={() => setIsWideCardModalOpen(true)}
+      />
 
       {/* Scrollable Content Area */}
-      <div 
+      <div
         ref={messagesContainerRef}
         className="flex-1 overflow-y-auto px-4 pt-8 pb-[160px]"
       >
@@ -195,7 +213,20 @@ const ChatWindow = () => {
           <div className="relative">
             <MessageInput
               input={input}
-              handleSubmit={handleSubmit}
+              handleSubmit={async () => {
+                if (!canUseAI) {
+                  toast.error(
+                    "You do not have sufficient credits to use AI. Please upgrade your plan."
+                  );
+                  setTimeout(() => {
+                    setOpenPricingModal(true);
+                  }, 2000);
+                  return;
+                }
+                handleSubmit();
+                const credits = remainingCredits - 1;
+                await updateUser(user.uid, "aiCredits", credits);
+              }}
               handleInputChange={handleInputChange}
             />
             <small className="block text-center text-gray-500 text-xs mt-2">
@@ -211,6 +242,11 @@ const ChatWindow = () => {
         title="Select a Chat"
         items={chats}
         onSelect={handleChatSelect}
+      />
+
+      <PricingModal
+        open={openPricingModal}
+        handleClose={handleClosePricingModal}
       />
 
       <WideCardModal
