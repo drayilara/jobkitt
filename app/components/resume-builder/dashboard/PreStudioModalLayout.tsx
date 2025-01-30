@@ -7,6 +7,7 @@ import EmptyResumeBox from "./EmptyResumeBox";
 import PopulatedResumeBox from "./PopulatedResumeBox";
 import Button from "../../shared/Button";
 import useIsXs from "@/app/hooks/useIsXs"
+import Tagger from "@/app/components/shared/Tagger";
 
 
 const ResumeBuilderWrapper = ({config}) => {
@@ -30,7 +31,12 @@ const ResumeBuilderWrapper = ({config}) => {
     parsingResume,
     tailorResumeModalAction,
     resumes, 
-    loadingResumes
+    loadingResumes,
+    handleCancelTagger,
+    handleConfirmCancelResearchContext,
+    handleCancelConfirmation,
+    isTaggerVisible,
+    isConfirmationOpen,
   } = config;
 
   console.log("loading resumes: ", loadingResumes)
@@ -67,7 +73,7 @@ const ResumeBuilderWrapper = ({config}) => {
           <PopulatedResumeBox onClick={() => setIsOpen(true)} resumeArr={resumes} />
         )}
 
-        <div className="flex justify-center items-center ">
+        <div className="flex justify-center items-center relative">
           <PreStudioModalContainer
             open={isOpen}
             config={{
@@ -83,7 +89,12 @@ const ResumeBuilderWrapper = ({config}) => {
               setAutoImproveResume,
               resumeFile,
               parsingResume,
-              tailorResumeModalAction
+              tailorResumeModalAction,
+              handleCancelTagger,
+              handleConfirmCancelResearchContext,
+              handleCancelConfirmation,
+              isTaggerVisible,
+              isConfirmationOpen,
             }}
             activeModal={activeModal}
             setActiveModal={setActiveModal}

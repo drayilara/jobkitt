@@ -36,7 +36,7 @@ import {
 } from "firebase/firestore";
 import useUser from "@/app/hooks/useUser";
 import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useKanban } from "@/app/context/KanbanContext";
 import { parseISO, compareDesc, formatISO } from "date-fns";
 import _ from "lodash";
@@ -46,6 +46,7 @@ import DeleteBasket from "@/app/components/icons/DeleteBasket";
 import SignOutUI from "@/app/components/shared/SignOut";
 import PricingModal from "@/app/components/shared/PricingConversion";
 import { useGlobalContext } from "@/app/context/GlobalContext";
+import { fetchUserChats, createNewChat } from "@/app/lib/db";
 
 const boardNameSchema = z.object({
   boardName: z.string().nonempty({ message: "Board name can't be empty" }),
@@ -98,12 +99,13 @@ function classNames(...classes) {
 
 export default function JobKittLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [widenSidebar, setWidenSidebar] = useState(true);
+  const [widenSidebar, setWidenSidebar] = useState(false);
   const [display, setDisplay] = useState("block");
   const [creatingBoard, setCreatingBoard] = useState(false);
   const [allBoards, setAllBoards] = useState([]);
   const [openCreateBoardModal, setOpenCreateBoardModal] = useState(false);
   const [boardToManage, setBoardToManage] = useState({});
+  const {user} = useUser()
   const {
     register,
     handleSubmit,
@@ -113,7 +115,8 @@ export default function JobKittLayout({ children }) {
   });
   
   const router = useRouter();
-   const { openPricingModal, setOpenPricingModal } = useGlobalContext();
+  const pathname = usePathname()
+   const { openPricingModal, setOpenPricingModal, chats, setChats, setNewChatCreated } = useGlobalContext();
 
 
   const {
@@ -135,7 +138,7 @@ export default function JobKittLayout({ children }) {
   const main = [
     {
       name: "Resume builder",
-      href: "#",
+      href: "/resume-builder/dashboard",
       current: true,
       icon: ResumeBuilderIcon,
       onClick: () => {
@@ -145,12 +148,36 @@ export default function JobKittLayout({ children }) {
     },
     {
       name: "Cover letter builder",
-      href: "#",
+      href: "/cover-letter/dashboard",
       current: false,
       icon: CoverLetterGeneratorIcon,
       onClick: () => {
         setSelectedSidebar("Cover letter builder");
         router.push("/cover-letter/dashboard");
+      },
+    },
+    {
+      name: "Research",
+      href: "/research",
+      current: false,
+      icon: CoverLetterGeneratorIcon,
+      onClick: async () => {
+        setSelectedSidebar("Research");
+        if (user) {
+          try {
+            const userChats = await fetchUserChats(user.uid);
+            setChats(userChats);
+            if (userChats.length > 0) {
+              router.push(`/research?chatId=${userChats[0].id}`);
+            } else {
+              const newChatId = await createNewChat(user.uid);
+              setNewChatCreated((prev) => !prev);
+              router.push(`/research?chatId=${newChatId}`);
+            }
+          } catch (error) {
+            console.error("Failed to fetch or create chat:", error);
+          }
+        }
       },
     },
     /* {
@@ -164,6 +191,13 @@ export default function JobKittLayout({ children }) {
       },
     }, */
   ];
+
+    useEffect(() => {
+    const currentSection = main.find((item) => pathname.startsWith(item.href));
+    if (currentSection) {
+      setSelectedSidebar(currentSection.name);
+    }
+  }, [pathname]);
 
   const button = {
     rest: { scale: 1 },

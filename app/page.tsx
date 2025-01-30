@@ -46,6 +46,7 @@ function LandingPage() {
 
   return (
     <main>
+      
       <Navbar handleNavChange={handleNavChange} current={current} />
       {(current === "Home" || current === "FAQ" || current === "Pricing") && (
         <>
