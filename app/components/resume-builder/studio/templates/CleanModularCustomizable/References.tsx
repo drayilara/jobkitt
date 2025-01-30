@@ -1,0 +1,56 @@
+import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import {
+  calculateFontSize,
+  renderHeading,
+  renderIfNotEmpty,
+  renderText,
+} from "../ModularFunc";
+import SectionHeader from "./SectionHeader";
+
+const References = ({ config }) => {
+  const {
+    form: { getValues },
+    toolbarProps,
+  } = useResumeBuilder();
+  const references = getValues("references");
+  return renderHeading(
+    references[0],
+    <div className="section  ">
+      {renderHeading(
+        references[0],
+        <SectionHeader title="REFERENCE" config={config} />
+      )}
+      <div className="flex flex-col gap-y-4">
+        {references.map((ref, index) => (
+          <div
+            key={index}
+            className={` font-[400] ${config.textColor} flex flex-col gap-1`}
+            style={{
+              fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
+            }}
+          >
+            {renderIfNotEmpty(
+              ref.name || ref.title,
+              <h3
+                className={`${config.textColor} font-semibold`}
+                style={{
+                  fontSize: calculateFontSize(
+                    toolbarProps.fontSize,
+                    "bodyText"
+                  ),
+                }}
+              >
+                {ref.name} | {ref.title}
+              </h3>
+            )}
+            <p>{renderText(ref.company, "")}</p>
+            <p>{renderText(ref.email, "")}</p>
+            <p>{renderText(ref.phone, "")}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default References;

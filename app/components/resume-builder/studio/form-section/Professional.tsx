@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 import professionalSummarySuggestionRequest from "@/app/lib/professionalSummarySuggestionRequest";
 import useAI from "@/app/hooks/useAI"
 import { useGlobalContext } from "@/app/context/GlobalContext";
-import {updateUser} from "@/app/lib/db";
+import {trackAIUse, updateUser} from "@/app/lib/db";
 import useUser from "@/app/hooks/useUser"
 
 
@@ -81,6 +81,7 @@ const ProfessionalSummary = () => {
 
     const handleGenerate = async () => {
     try {
+      await trackAIUse(user?.uid);
       if(!canUseAI) {
         toast.error("You have used up your free AI credits, please upgrade.")
         setTimeout(() => {

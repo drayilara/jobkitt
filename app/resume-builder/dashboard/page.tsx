@@ -7,7 +7,7 @@ import readTextFile from "@/app/lib/read-txt-file";
 import docxToTextRequest from "@/app/lib/docx-to-text-request";
 import parseResumeRequest from "@/app/lib/parse-resume-request";
 import mapParsedResumeToForm from "@/app/lib/map-parsed-resume";
-import { createResume } from "@/app/lib/db";
+import { createResume, trackResumeCreation } from "@/app/lib/db";
 import { useRouter, useSearchParams } from "next/navigation";
 import useUser from "@/app/hooks/useUser";
 import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf"
@@ -77,7 +77,6 @@ const ResumeDashboard = () => {
     }
   }, [resumes]);
 
-  console.log({ user, error });
 
   /* this utilities relate to modal state mgt flow */
   const handleCancel = () => {
@@ -130,13 +129,10 @@ const ResumeDashboard = () => {
 
       if (fileName.endsWith(".pdf")) {
         resumeText = await extractTextFromPDF(URL.createObjectURL(resumeFile));
-        console.log("pdf text:", resumeText);
       } else if (fileName.endsWith(".docx")) {
         resumeText = await docxToTextRequest(resumeFile);
-        console.log("docx text:", resumeText);
       } else if (fileName.endsWith(".txt")) {
         resumeText = await readTextFile(resumeFile);
-        console.log("txt text:", resumeText);
       } else {
         toast.error(
           "Unsupported file type. Please upload a .docx, .pdf, or .txt file."
@@ -150,9 +146,6 @@ const ResumeDashboard = () => {
       );
       const mappedResume = mapParsedResumeToForm(parsedResume.data);
       form.reset(mappedResume);
-
-      console.log("Mapped resume: ", mappedResume);
-      console.log("API response after parsing: ", parsedResume)
       setActiveModal("tailorResume");
     } catch (error) {
       console.error("Error processing file:", error);
@@ -162,8 +155,6 @@ const ResumeDashboard = () => {
     }
   };
 
-  console.log("Job description: ", jobDescription)
-  console.log("form: ", form)
   /* create resume in db */
 
   const handleCreateResume = async (e) => {
@@ -182,8 +173,7 @@ const ResumeDashboard = () => {
       };
 
       const resumeId = await createResume(resumeData);
-
-      console.log("resumeId: ", resumeId);
+      await trackResumeCreation(user?.uid);
 
       setCreatingResume(false);
       router.push(`/resume-builder/studio?resumeId=${resumeId}${chatId ? `&chatId=${chatId}` : ''}`);

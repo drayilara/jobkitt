@@ -18,7 +18,6 @@ const useUser = () => {
         const isPremiumUser = userData.subscription?.core.plan ? true : false;
         const plan = userData.subscription?.core.plan; // Plan type
         const createdAt = userData.createdAt.toDate(); // Ensure it is a Date object
-        console.log("Saved createdAt", createdAt);
         const currentDate = new Date();
         const trialPeriodDays = 7;
         const isTrialExpired =

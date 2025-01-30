@@ -11,7 +11,8 @@ import {
   where,
   serverTimestamp,
   setDoc,
-  orderBy
+  orderBy,
+  increment,
 } from "firebase/firestore";
 import { firestore as db, storage } from "@/firebase";
 import { ref, deleteObject } from "firebase/storage";
@@ -49,7 +50,6 @@ export const updateResumeHtml = async (
 
 export const handleAutoSaveForm = _.debounce(
   async (formValues, resumeId, setResumeSaveState) => {
-    console.log("Auto-saving form...", formValues);
     setResumeSaveState("saving");
     const resumeRef = doc(db, "resumes", resumeId);
     await setDoc(resumeRef, { resumeData: formValues }, { merge: true });
@@ -65,7 +65,6 @@ export const fetchResumeData = async (resumeId, field) => {
 
     if (resumeSnapshot.exists()) {
       const data = resumeSnapshot.data();
-      console.log("Document data:", data);
       return data[field] ?? null;
     } else {
       console.warn("No resume found with the given ID.");
@@ -249,6 +248,108 @@ export const updateChatField = async (chatId, field, value) => {
   } catch (error) {
     console.error("Error updating chat name:", error);
     throw new Error("Failed to update chat name");
+  }
+};
+
+
+
+// Analytics Interface
+interface UserAnalytics {
+  howManyResumesCreated: number;
+  howManyTimesDownloadedResume: number;
+  useAI: number;
+  switchTemplate: number;
+  useOtherPreviewTools: number;
+  howManyTimesReturnedToApp: number;
+}
+
+// Initialize analytics for new user
+export const initializeUserAnalytics = async (userId: string) => {
+  try {
+    const userRef = doc(db, "users", userId);
+    await updateDoc(userRef, {
+      analytics: {
+        howManyResumesCreated: 0,
+        howManyTimesDownloadedResume: 0,
+        useAI: 0,
+        switchTemplate: 0,
+        useOtherPreviewTools: 0,
+        howManyTimesReturnedToApp: 0,
+      }
+    });
+  } catch (error) {
+    console.error("Error initializing analytics:", error);
+  }
+};
+
+// Generic function to increment analytics
+export const incrementAnalytics = async (userId: string, field: keyof UserAnalytics) => {
+  try {
+    const userRef = doc(db, "users", userId);
+    await updateDoc(userRef, {
+      [`analytics.${field}`]: increment(1)
+    });
+    
+    // Fetch and log the updated analytics
+    // const updatedDoc = await getDoc(userRef);
+    // if (updatedDoc.exists()) {
+    //   const analytics = updatedDoc.data()?.analytics;
+    //   console.log('Updated Analytics:', {
+    //     field,
+    //     value: analytics[field],
+    //     allAnalytics: analytics
+    //   });
+    // }
+  } catch (error) {
+    console.error(`Error incrementing ${field}:`, error);
+  }
+};
+
+// Specific tracking functions
+export const trackResumeCreation = async (userId: string) => {
+  await incrementAnalytics(userId, 'howManyResumesCreated');
+};
+
+export const trackResumeDownload = async (userId: string) => {
+  await incrementAnalytics(userId, 'howManyTimesDownloadedResume');
+};
+
+export const trackAIUse = async (userId: string) => {
+  await incrementAnalytics(userId, 'useAI');
+};
+
+export const trackTemplateSwitch = async (userId: string) => {
+  await incrementAnalytics(userId, 'switchTemplate');
+};
+
+export const trackPreviewToolUse = async (userId: string) => {
+  await incrementAnalytics(userId, 'useOtherPreviewTools');
+};
+
+export const trackAppReturn = async (userId: string) => {
+  const LAST_VISIT_KEY = `last_visit_${userId}`;
+  const currentTime = new Date().getTime();
+  const lastVisit = sessionStorage.getItem(LAST_VISIT_KEY);
+
+  if (!lastVisit || (currentTime - parseInt(lastVisit)) > 30 * 60 * 1000) {
+    await incrementAnalytics(userId, 'howManyTimesReturnedToApp');
+  }
+  
+  sessionStorage.setItem(LAST_VISIT_KEY, currentTime.toString());
+};
+
+// Fetch analytics for a specific user
+export const fetchUserAnalytics = async (userId: string) => {
+  try {
+    const userRef = doc(db, "users", userId);
+    const userDoc = await getDoc(userRef);
+    if (userDoc.exists()) {
+      return userDoc.data()?.analytics || null;
+    }
+    return null;
+  } catch (error) {
+    console.error("Error fetching user analytics:", error);
+    return null;
   }
 };
 
