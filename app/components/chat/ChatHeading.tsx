@@ -1,23 +1,31 @@
 import { EditIcon } from "@/app/components/icons/EditIcon";
 import { HistoryIcon } from "@/app/components/icons/HistoryIcon";
 import {NewChatIcon} from "@/app/components/icons/NewChatIcon";
+import { Tooltip } from 'react-tooltip';
+
+
 
 const ChatHeading = ({ chatName, setChatName, isEditing, setIsEditing, handleNewChat, messages, handleHistory, handleWideCardModal }) => {
   return (
     <header className="sticky top-0 z-10 bg-white/95 backdrop-blur dark:bg-slate-950/80">
+
       <div className="px-4 sm:px-6 flex items-center justify-between">
         {/* Left Section - New Chat & History */}
         <div className="flex items-center gap-2">
           <button
+            data-tooltip-id="new-chat" data-tooltip-content="New chat"
             className="p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             onClick={handleNewChat}
           >
+            <Tooltip id="new-chat" />
             <NewChatIcon className="w-5 h-5" />
           </button>
           <button
+            data-tooltip-id="history" data-tooltip-content="History"
             onClick={handleHistory}
             className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
+            <Tooltip id="history" />
             <HistoryIcon className="w-4 h-4" />
           </button>
         </div>
@@ -70,14 +78,17 @@ const ChatHeading = ({ chatName, setChatName, isEditing, setIsEditing, handleNew
             transition-colors
             shadow-sm
         "
+        data-tooltip-id="use-chat" data-tooltip-content="Use chat"
         onClick={handleWideCardModal}
         >
-        Use Chat
+          <Tooltip id="use-chat" />
+        Use chat
         </button>
 
         <button
+            onClick={handleWideCardModal}
             type="submit"
-            className={`flex md:hidden lg:hidden text-white h-8 w-8 items-center justify-center rounded-full transition-colors transform rotate-90 bg-jkitt-purple-500`}
+            className={`flex md:hidden lg:hidden text-white h-8 w-8 items-center justify-center rounded-full transition-colors transform rotate-90 bg-jkitt-purple-500 hover:bg-jkitt-purple-400`}
             >
             <SendIcon />
             </button>

@@ -10,7 +10,7 @@ export async function POST(request) {
 
     const availableData = { userText, description, jobTitle, research }
 
-    console.log({ userText, description })
+    console.log({ userText, description, jobTitle, research })
 
     const { object: structuredData } = await generateObject({
       model: openai(process.env.OPENAI_API_STRUCTURED_OUTPUT_MODEL, {

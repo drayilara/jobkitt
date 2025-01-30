@@ -40,8 +40,7 @@ const WorkingExperience = () => {
     jobDescription,
     template,
     inTailorMode,
-    generatedResearch,
-    storedResearch,
+    research
   } = useResumeBuilder();
 
   const experienceArr = getValues("experience");
@@ -223,7 +222,6 @@ const WorkingExperience = () => {
       return;
     }
 
-    const research = generatedResearch || storedResearch
     const payload = {
       description: inTailorMode ? jobDescription : "",
       userText: content,

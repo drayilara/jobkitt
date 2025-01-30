@@ -19,8 +19,7 @@ const AiGeneratedSkills = () => {
     setSelectedTags,
     jobDescription,
     inTailorMode,
-    storedResearch,
-    generatedResearch
+    research,
   } = useResumeBuilder();
   const {canUseAI, remainingCredits} = useAI();
   const { setOpenPricingModal } = useGlobalContext();
@@ -78,9 +77,6 @@ const AiGeneratedSkills = () => {
         );
         return;
       }
-
-
-      const research = generatedResearch || storedResearch;
 
       const payload = {
         experience: experienceArr,

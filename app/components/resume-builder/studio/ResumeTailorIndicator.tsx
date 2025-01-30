@@ -18,6 +18,7 @@ const ResumeTailorIndicator = () => {
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const resumeId = searchParams.get("resumeId");
+  const chatId = searchParams.get("chatId");
 
   const handleCancel = () => {
     setOpenJobDescriptionModal(false);
@@ -30,6 +31,11 @@ const ResumeTailorIndicator = () => {
     await updateResume(resumeId, "jobDescription", jobDescription);
     await updateResume(resumeId, "tailorMode", newTailorMode)
     setJobDescription(jobDescription);
+    if(chatId) {
+      setInTailorMode(true)
+    }else {
+      setInTailorMode(newTailorMode);
+    }
     setInTailorMode(newTailorMode);
     setLoading(false)
     handleCancel();
@@ -41,16 +47,25 @@ const ResumeTailorIndicator = () => {
     console.log("new tailor mode: ", newTailorMode);
     await updateResume(resumeId, "tailorMode", newTailorMode);
 
-    if (!jobDescription && newTailorMode) {
+    if (!jobDescription && newTailorMode && chatId) {
+      setInTailorMode(true);
+      setOpenJobDescriptionModal(false);
+    } else if(!jobDescription && newTailorMode && !chatId) {
       setInTailorMode(false);
       setOpenJobDescriptionModal(true);
-    } else {
+    }else {
       setInTailorMode(newTailorMode);
     }
   } catch (error) {
     console.error("Error updating tailorMode:", error);
   }
 };
+
+useEffect(() => {
+  if(chatId) {
+    setInTailorMode(true);
+  }
+}, [chatId])
 
 
 

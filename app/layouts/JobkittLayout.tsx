@@ -99,7 +99,7 @@ function classNames(...classes) {
 
 export default function JobKittLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [widenSidebar, setWidenSidebar] = useState(true);
+  const [widenSidebar, setWidenSidebar] = useState(false);
   const [display, setDisplay] = useState("block");
   const [creatingBoard, setCreatingBoard] = useState(false);
   const [allBoards, setAllBoards] = useState([]);

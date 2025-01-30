@@ -3,11 +3,11 @@ import React from 'react';
 const MessageInput = ({ handleSubmit, handleInputChange, input }) => {
   const isInputEmpty = input.trim() === '';
 
-   const handleKeyDown = (event) => {
+  const handleKeyDown = (event) => {
     if (event.key === 'Enter' && !isInputEmpty) {
       handleSubmit(event);
     }
-  };
+  }; 
 
   return (
     <div className="flex items-center rounded-xl border gap-2 p-2 w-full mb-1 shadow-md bg-white">

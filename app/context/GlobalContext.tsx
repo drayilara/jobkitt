@@ -8,6 +8,7 @@ export const GlobalProvider = ({ children }) => {
   const [openPricingModal, setOpenPricingModal] = useState(false);
   const [chats, setChats] = useState([]);
   const [newChatCreated, setNewChatCreated] = useState(false);
+
   
   const value = {
     openPricingModal,

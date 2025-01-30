@@ -25,7 +25,7 @@ import {
 import toast from "react-hot-toast";
 import templates from "@/app/lib/templates";
 import useSaveResumePreview from "@/app/hooks/useSaveResumePreview";
-import { createNewChat, updateChatMessages, fetchChatMessages, fetchUserChats, updateChatField } from "@/app/lib/db";
+import { fetchChatMessages } from "@/app/lib/db";
 
 
 const ResumeStudio = () => {
@@ -44,10 +44,8 @@ const ResumeStudio = () => {
     jobDescription, 
     setJobDescription,
     setInTailorMode,
-    storedResearch,
-    setStoredResearch,
-    generatedResearch,
-    setGeneratedResearch
+    research,
+    setResearch
   } = useResumeBuilder();
    const { openPricingModal, setOpenPricingModal } = useGlobalContext();
 
@@ -85,18 +83,13 @@ const ResumeStudio = () => {
     const fetchAndResetForm = async () => {
       try {
         const resumeData = await fetchResumeData(resumeId, "resumeData");
-        const storedResearchTxt = await fetchResumeData(resumeId, "research");
         const storedJobDescription = await fetchResumeData(resumeId, "jobDescription");
         const storedTailorMode = await fetchResumeData(resumeId, "tailorMode")
         console.log("stored descr: ", storedJobDescription);
         if (resumeData) {
           form.reset(resumeData);
         } 
-
         setJobDescription(storedJobDescription)
-        if (storedResearchTxt) {
-          setStoredResearch(storedResearchTxt);
-        }
       } catch (error) {
         console.error("Error fetching or resetting form:", error);
         toast.error("There was an error loading your resume");
@@ -175,27 +168,7 @@ const ResumeStudio = () => {
           try {
             const fetchedMessages = await fetchChatMessages(chatId);
             const relevantMessages = extractRelevantMessageData(fetchedMessages);
-            console.log("fetched messages: ", fetchedMessages)
-            const sendSummaryRequest = async () => {
-                const response = await fetch('/api/research/summary', {
-                  method: 'POST',
-                  headers: {
-                    'Content-Type': 'application/json',
-                  },
-                  body: JSON.stringify({messages: relevantMessages}),
-                });
-
-                if (!response.ok) {
-                  throw new Error('Failed to send summary request');
-                }
-
-              const {research} = await response.json();
-              await updateResume(resumeId, "research", research)
-              console.log("research: ", research)
-              setGeneratedResearch(research);
-            };
-
-            await sendSummaryRequest();
+            setResearch(relevantMessages)
           } catch (error) {
             console.error("Failed to fetch messages:", error);
           }

@@ -106,7 +106,7 @@ You will receive a JSON object structured as follows: ${schema}
 1. **Analyze the Input**:
    - Extract key information from \`skills\`, \`experience\`, \`description\`, "research" and \`userText\`.
    - Do not return the input data directly. Instead, use it to construct new, meaningful professional summaries.
-   - The "research" field is the summary of a chat conversation between the user and an AI about something, use it as much as possible to provide context for your output. This field is optional and mat be absent.
+   - The "research" field is  a chat conversation between the user and an AI about something, use it as much as possible to provide context for your output. This field is optional and may be absent.
 
 2. **Generate Professional Summaries**:
    - Write concise, engaging professional summaries (1-2 sentences each).
@@ -157,7 +157,7 @@ You will receive a JSON object structured as follows: ${schema}
    - Extract key information from the \`experience\`, \`projects\`, "research" and \`description\` fields.
    - Identify relevant skills that align with the job description, if provided, or are highly valuable based on the given experience and project details.
    - Do not return the input data directly. Instead, use it to construct a refined and meaningful list of skills.
-   - The "research" field is the summary of a chat conversation between the user and an AI about something, use it as much as possible to provide context for your output. This field is optional and mat be absent.
+   - The "research" field is  a chat conversation between the user and an AI about something, use it as much as possible to provide context for your output. This field is optional and may be absent.
 
 2. **Generate the Skills List**:
    - Include both technical and soft skills where appropriate.
@@ -211,7 +211,7 @@ You will receive a JSON object structured as follows: ${schema}
    - Extract key information from the \`userText\`, "research" and \`description\` fields.
    - Identify relevant work experiences that align with the job description, if provided, or are inferred from the user's input in \`userText\`.
    - Do not return the input data directly. Instead, transform it into polished work experiences suitable for a resume.
-   - The "research" field is the summary of a chat conversation between the user and an AI about something, use it as much as possible to provide context for your output. This field is optional and mat be absent.
+   - The "research" field is  a chat conversation between the user and an AI about something, use it as much as possible to provide context for your output. This field is optional and may be absent.
 
 2. **Follow Resume Best Practices**:
    - Start each experience with an action verb (e.g., "Developed," "Led," "Optimized").

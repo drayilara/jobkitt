@@ -15,8 +15,8 @@ import WideCardModal from "@/app/components/shared/WideCardModal"
 const ChatWindow = () => {
   const { messages, input, handleInputChange, handleSubmit, setMessages, isLoading } = useChat({ api: "/api/research/chat"});
   const messagesContainerRef = useRef(null);
-  const [chatName, setChatName] = useState("");
   const [isEditing, setIsEditing] = useState(false);
+  const [chatName, setChatName] = useState("");
   const {user} = useUser();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -103,6 +103,7 @@ const ChatWindow = () => {
       if (user) {
         try {
           const userChats = await fetchUserChats(user.uid);
+          setChatName(userChats[0].name);
           setChats(userChats);
         } catch (error) {
           console.error("Failed to fetch user chats:", error);
@@ -215,7 +216,7 @@ const ChatWindow = () => {
       <WideCardModal
         open={isWideCardModalOpen}
         onClose={() => setIsWideCardModalOpen(false)}
-        handleUseChat={handleUseChat}
+        onClick={handleUseChat}
       />
     </div>
   );
