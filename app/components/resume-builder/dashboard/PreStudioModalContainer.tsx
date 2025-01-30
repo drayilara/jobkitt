@@ -64,7 +64,8 @@ export default function PreStudioModalContainer({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative transform overflow-hidden rounded-[16px] bg-jkitt-neutral-50  text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in lg:my-10 my-16  data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
+              className="relative transform rounded-[16px] bg-jkitt-neutral-50  max-h-[90vh]
+                overflow-y-auto  text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in md: my-4 lg:my-10   data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
             >
               {isTaggerVisible && (
                 <Tagger text="Using research context" onCancel={handleConfirmCancelResearchContext} />
