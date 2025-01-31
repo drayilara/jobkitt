@@ -39,7 +39,7 @@ const pagesThatDoNotShareGlobalLayout = [
   "/resume-builder/studio",
 ];
 
-const protectedPages = ["/resume-builder/dashboard", "/resume-builder/studio"];
+const protectedPages = ["/resume-builder/dashboard", "/resume-builder/studio", "/research"];
 
 export default function RootLayout({
   children,
