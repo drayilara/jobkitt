@@ -93,7 +93,7 @@ export const DraggableSections = ({ sections, handleDragEnd }) => {
                     className="relative w-full"
                     style={{
                       ...provided.draggableProps.style,
-                      width: snapshot.isDragging && isMobile ? "100%" : "auto",
+                      width: snapshot.isDragging && isMobile ? "100%" : "670px",
                       maxHeight:
                         snapshot.isDragging && isMobile ? "340px" : "100%",
                     }}

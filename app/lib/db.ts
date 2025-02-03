@@ -281,57 +281,21 @@ export const initializeUserAnalytics = async (userId: string) => {
   }
 };
 
-// export const updateUserSectionsOrder = async (
-//   userId,
-//   resumeId,
-//   sectionsOrder
-// ) => {
-//   console.log(userId, resumeId, sectionsOrder);
-//   if (!userId || !resumeId) return;
-//   try {
-//     const resumeRef = doc(db, "resumes", resumeId);
-//     await updateDoc(resumeRef, { sectionsOrder });
-//     console.log("Sections order updated successfully.");
-//   } catch (error) {
-//     console.error("Error updating sections order:", error);
-//   }
-// };
-
 export const updateUserSectionsOrder = async (
   userId,
   resumeId,
   sectionsOrder
 ) => {
-  console.log("🔹 Received Params:", { userId, resumeId, sectionsOrder });
-
   if (!userId || !resumeId) {
-    console.warn("⚠️ Missing userId or resumeId. Skipping update.");
+    console.log("Missing userId or resumeId. Skipping update.");
     return;
   }
 
   try {
     const resumeRef = doc(db, "resumes", resumeId);
 
-    // Fetch the current data before updating (optional for debugging)
-    const resumeSnap = await getDoc(resumeRef);
-    if (resumeSnap.exists()) {
-      console.log(
-        " Existing sectionsOrder in Firestore:",
-        resumeSnap.data().sectionsOrder
-      );
-    } else {
-      console.warn(" Resume document does not exist in Firestore.");
-    }
-
     // Update Firestore
     await updateDoc(resumeRef, { sectionsOrder });
-
-    // Fetch the updated data to verify (optional for debugging)
-    const updatedSnap = await getDoc(resumeRef);
-    console.log(
-      " Updated sectionsOrder in Firestore:",
-      updatedSnap.data().sectionsOrder
-    );
 
     console.log(" Sections order updated successfully.");
   } catch (error) {
