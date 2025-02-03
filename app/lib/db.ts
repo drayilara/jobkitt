@@ -11,6 +11,7 @@ import {
   where,
   serverTimestamp,
   setDoc,
+  orderBy,
   increment,
 } from "firebase/firestore";
 import { firestore as db, storage } from "@/firebase";
@@ -160,6 +161,94 @@ export const deleteResumeTmp = async () => {
   } catch (error) {
     console.error("Error deleting resume:", error);
     throw new Error("Failed to delete the resume or preview image");
+  }
+};
+
+export const createNewChat = async (userId, chatName = "New Chat") => {
+  try {
+    const chatRef = await addDoc(collection(db, "chats"), {
+      userId,
+      name: chatName,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    console.log("New chat created with ID:", chatRef.id);
+    return chatRef.id;
+  } catch (error) {
+    console.error("Error creating new chat:", error);
+    throw new Error("Failed to create new chat");
+  }
+};
+
+export const updateChatMessages = async (chatId, messages) => {
+  try {
+    const removeUndefinedFields = (obj) => {
+      return Object.fromEntries(
+        Object.entries(obj).filter(([_, value]) => value !== undefined)
+      );
+    };
+    const filteredMessages = messages.map(removeUndefinedFields);
+    console.log({ chatId, filteredMessages });
+    const chatRef = doc(db, "chats", chatId);
+    await setDoc(chatRef, { messages: filteredMessages }, { merge: true });
+    console.log(`Messages updated for chat ${chatId}.`);
+  } catch (error) {
+    console.error("Error updating messages:", error);
+    throw new Error("Failed to update messages");
+  }
+};
+
+export const fetchChatMessages = async (chatId) => {
+  try {
+    const chatRef = doc(db, "chats", chatId);
+    const chatSnapshot = await getDoc(chatRef);
+
+    if (chatSnapshot.exists()) {
+      const chatData = chatSnapshot.data();
+      console.log("Chat data:", chatData);
+      return chatData.messages || [];
+    } else {
+      console.warn("No chat found with the given ID.");
+      return [];
+    }
+  } catch (error) {
+    console.error("Error fetching chat messages:", error);
+    throw new Error("Failed to fetch chat messages");
+  }
+};
+
+export const fetchUserChats = async (userId) => {
+  try {
+    const chatsCollection = collection(db, "chats");
+    const userChatsQuery = query(
+      chatsCollection,
+      where("userId", "==", userId),
+      orderBy("updatedAt", "desc")
+    );
+
+    const querySnapshot = await getDocs(userChatsQuery);
+    const chats = querySnapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+
+    return chats;
+  } catch (error) {
+    console.error("Error fetching user chats:", error);
+    throw new Error("Failed to fetch user chats");
+  }
+};
+
+export const updateChatField = async (chatId, field, value) => {
+  try {
+    const chatRef = doc(db, "chats", chatId);
+    await updateDoc(chatRef, {
+      [field]: value,
+    });
+    console.log(`Chat ${field} updated for chat ${chatId}.`);
+  } catch (error) {
+    console.error("Error updating chat name:", error);
+    throw new Error("Failed to update chat name");
   }
 };
 

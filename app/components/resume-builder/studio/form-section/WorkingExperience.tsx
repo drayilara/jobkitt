@@ -39,7 +39,8 @@ const WorkingExperience = () => {
     debouncedHandleInputChange,
     jobDescription,
     template,
-    inTailorMode
+    inTailorMode,
+    research
   } = useResumeBuilder();
 
   const experienceArr = getValues("experience");
@@ -214,7 +215,8 @@ const WorkingExperience = () => {
     const payload = {
       description: inTailorMode ? jobDescription : "",
       userText: content,
-      jobTitle
+      jobTitle,
+      research: inTailorMode ? research : "",
     };
 
     const response = await generateExperience(payload);

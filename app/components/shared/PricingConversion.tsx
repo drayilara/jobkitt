@@ -1,3 +1,4 @@
+"use client"
 import React, { useState } from "react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -9,6 +10,8 @@ import { useGlobalContext } from "@/app/context/GlobalContext";
 import generateHtml from "@/app/lib/generateHtml";
 import { updateResumeHtml } from "@/app/lib/db";
 import { useSearchParams } from "next/navigation";
+
+/* check out v0 for a better pricing modal that you can steal. */
 
 /* these are production priceIds */
 const MONTHLY_PRICE_ID = process.env.STRIPE_MONTHLY_SUBSCRIPTION_PRICE_ID;

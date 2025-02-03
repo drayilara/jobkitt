@@ -27,6 +27,7 @@ import {
 import toast from "react-hot-toast";
 import templates from "@/app/lib/templates";
 import useSaveResumePreview from "@/app/hooks/useSaveResumePreview";
+import { fetchChatMessages } from "@/app/lib/db";
 import useUser from "@/app/hooks/useUser";
 
 const ResumeStudio = () => {
@@ -46,10 +47,13 @@ const ResumeStudio = () => {
     jobDescription,
     setJobDescription,
     setInTailorMode,
+    research,
+    setResearch
   } = useResumeBuilder();
   const { openPricingModal, setOpenPricingModal } = useGlobalContext();
 
   const resumeId = searchParams.get("resumeId");
+  const chatId = searchParams.get("chatId");
   const { reset, getValues, watch, control } = form;
   useSaveResumePreview(resumeId, toolbarProps, control, template);
 
@@ -89,10 +93,9 @@ const ResumeStudio = () => {
         const storedTailorMode = await fetchResumeData(resumeId, "tailorMode");
         if (resumeData) {
           form.reset(resumeData);
-        }
-
-        setJobDescription(storedJobDescription);
-        setInTailorMode(storedTailorMode);
+        } 
+        setJobDescription(storedJobDescription)
+        setInTailorMode(storedTailorMode)
       } catch (error) {
         console.error("Error fetching or resetting form:", error);
         toast.error("There was an error loading your resume");
@@ -160,6 +163,29 @@ const ResumeStudio = () => {
     updateTemplate();
   }, [isInitialFetchComplete, resumeId, template, toolbarProps]);
 
+  const extractRelevantMessageData = (messages) => {
+  return messages.map(({ content, role }) => ({ content, role }));
+};
+
+    useEffect(() => {
+    const fetchMessages = async () => {
+      console.log("chatId: ", chatId)
+        if (chatId) {
+          try {
+            const fetchedMessages = await fetchChatMessages(chatId);
+            const relevantMessages = extractRelevantMessageData(fetchedMessages);
+            setResearch(relevantMessages)
+          } catch (error) {
+            console.error("Failed to fetch messages:", error);
+          }
+        }
+      
+    };
+
+    fetchMessages();
+    }, [chatId, searchParams]);
+  
+  
   useEffect(() => {
     if (!template) return;
     const handleTemplateChange = async () => {

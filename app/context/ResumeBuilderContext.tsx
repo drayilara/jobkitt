@@ -23,6 +23,7 @@ export const ResumeBuilderProvider = ({ children }) => {
   const [resumePageId,setResumePageid] = useState("");
   const [resumeSaveState, setResumeSaveState] = useState("saved");
   const [resume, setResume] = useState(null);
+  const [research, setResearch] = useState(null);
   const form = useForm({
     defaultValues: defaultFormValues,
     mode: "onChange",
@@ -66,7 +67,10 @@ export const ResumeBuilderProvider = ({ children }) => {
     setResume,
     allResumes,
     setAllResumes,
-    resumePageId,setResumePageid
+    resumePageId,
+    setResumePageid,
+    research,
+    setResearch,
   };
 
   return (

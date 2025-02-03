@@ -19,6 +19,7 @@ const AiGeneratedSkills = () => {
     setSelectedTags,
     jobDescription,
     inTailorMode,
+    research,
   } = useResumeBuilder();
   const {canUseAI, remainingCredits} = useAI();
   const { setOpenPricingModal } = useGlobalContext();
@@ -82,6 +83,7 @@ const AiGeneratedSkills = () => {
         experience: experienceArr,
         projects,
         description: inTailorMode ? jobDescription : "",
+        research: inTailorMode ? research : "",
       };
 
       const skills = await skillsSuggestionRequest(payload);

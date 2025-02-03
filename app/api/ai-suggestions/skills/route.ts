@@ -6,9 +6,9 @@ import { generateAISkillsPrompt } from "@/app/lib/prompts";
 
 export async function POST(request) {
   try {
-    const { experience, projects, description } = await request.json();
+    const { experience, projects, description, research } = await request.json();
 
-    const availableData = { experience, projects, description }
+    const availableData = { experience, projects, description, research }
 
     const { object: structuredData } = await generateObject({
       model: openai(process.env.OPENAI_API_STRUCTURED_OUTPUT_MODEL, {

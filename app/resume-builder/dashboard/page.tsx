@@ -2,20 +2,19 @@
 import { useState, useEffect } from "react";
 import PreStudioModalLayout from "@/app/components/resume-builder/dashboard/PreStudioModalLayout";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import toast from "react-hot-toast";
 import extractTextFromPDF from "@/app/lib/pdf-to-text-parser";
 import readTextFile from "@/app/lib/read-txt-file";
 import docxToTextRequest from "@/app/lib/docx-to-text-request";
 import parseResumeRequest from "@/app/lib/parse-resume-request";
 import mapParsedResumeToForm from "@/app/lib/map-parsed-resume";
 import { createResume, trackResumeCreation } from "@/app/lib/db";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import useUser from "@/app/hooks/useUser";
 import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf"
 import useHandleStripeRedirect from "@/app/hooks/useHandleStripeRedirect"
 import useFetchResumes from "@/app/hooks/useFetchResumes";
 import {defaultFormValues} from "@/app/lib/defaultFormValues"
-
+import toast from 'react-hot-toast';
 
 const ResumeDashboard = () => {
   const router = useRouter();
@@ -29,9 +28,31 @@ const ResumeDashboard = () => {
   const [parsingResume, setParsingResume] = useState(false);
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [autoImproveResume, setAutoImproveResume] = useState(true);
-
+  const searchParams = useSearchParams();
+  const chatId = searchParams.get('chatId');
   const { form, jobDescription, setJobDescription, setAllResumes, allResumes,setToolbarProps,setTemplate } =
     useResumeBuilder();
+  const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
+  const [isTaggerVisible, setIsTaggerVisible] = useState(chatId ? true : false);
+  const handleCancelTagger = () => {
+    setIsConfirmationOpen(true);
+  };
+
+  const handleConfirmCancelResearchContext = () => {
+    // Logic to remove chatId from URL
+    const url = new URL(window.location.href);
+    url.searchParams.delete('chatId');
+    window.history.replaceState({}, '', url.toString());
+
+    setIsTaggerVisible(false);
+    setIsConfirmationOpen(false);
+    toast.success("Research context removed successfully.");
+  };
+
+   const handleCancelConfirmation = () => {
+    setIsConfirmationOpen(false);
+  };
+
 
   useHandleStripeRedirect();
 
@@ -44,7 +65,11 @@ const ResumeDashboard = () => {
         fontSize: 14,
         variant: "Classic Original",
       };
-      setIsOpen(resumes.length === 0);
+      if(chatId) {
+        setIsOpen(true)
+      }else {
+        setIsOpen(resumes.length === 0);
+      }
       setAllResumes(resumes)
       form.reset(defaultFormValues)
       setToolbarProps(defaultToolbarProps);
@@ -151,13 +176,20 @@ const ResumeDashboard = () => {
       await trackResumeCreation(user?.uid);
 
       setCreatingResume(false);
-      router.push(`/resume-builder/studio?resumeId=${resumeId}`);
+      router.push(`/resume-builder/studio?resumeId=${resumeId}${chatId ? `&chatId=${chatId}` : ''}`);
     } catch (error) {
       console.log("Error creating resume: ", error);
       toast.error("There was an issue, please try again.");
       setCreatingResume(false);
     }
   };
+
+   useEffect(() => {
+    if (chatId) {
+      setIsOpen(true);
+      setActiveModal("resumeOption");
+    }
+  }, [searchParams]);
 
   const config = {
     isOpen,
@@ -179,7 +211,12 @@ const ResumeDashboard = () => {
     parsingResume,
     tailorResumeModalAction: handleCreateResume,
     resumes: allResumes,
-    loadingResumes
+    loadingResumes,
+    handleCancelTagger,
+    handleConfirmCancelResearchContext,
+    handleCancelConfirmation,
+    isTaggerVisible,
+    isConfirmationOpen,
   };
 
   return (
