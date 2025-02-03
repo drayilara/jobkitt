@@ -13,7 +13,7 @@ const Skills = ({ config }) => {
   const skills = [...aiSkills, ...manualSkills];
   return renderIfNotEmpty(
     skills,
-    <div className="section  ">
+    <div className={`section ${config.background} mt-8 relative`}>
       <SectionHeader title="SKILLS" config={config} />
       <ul
         className={`grid grid-cols-2 justify-between gap-3  flex-wrap ${config.textColor}`}
@@ -21,7 +21,7 @@ const Skills = ({ config }) => {
         {skills.map((skill, index) => (
           <li
             key={`${skill} - ${index}`}
-            className="flex gap-x-1.5  items-center h-[18px]  leading-[18px] col-span-1"
+            className="flex gap-x-1.5  items-center   leading-[18px] col-span-1"
             style={{
               fontSize: calculateFontSize(
                 toolbarProps.fontSize,
@@ -29,7 +29,9 @@ const Skills = ({ config }) => {
               ),
             }}
           >
-            <div className={`w-1 h-1 ${config.circleBg} rounded-full`} />
+            <div
+              className={`w-1 h-1 ${config.circleBg} rounded-full flex-shrink-0`}
+            />
             <span>{skill}</span>
           </li>
         ))}

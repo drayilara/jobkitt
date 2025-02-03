@@ -16,7 +16,9 @@ const Project = ({ config }) => {
   const projects = getValues("projects");
   return renderHeading(
     projects[0],
-    <div className={`section border-b ${config.dividerColor} pb-4`}>
+    <div
+      className={`section border-b ${config.dividerColor} ${config.background} mt-8 pb-4 relative`}
+    >
       <SectionHeader title="PROJECTS" config={config} />
       <div className="space-y-4">
         {projects.map((project, index) => (

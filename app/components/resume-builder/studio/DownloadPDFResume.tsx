@@ -1,5 +1,4 @@
 import { useState } from "react";
-import ReactDOMServer from "react-dom/server";
 import Button from "@/app/components/shared/Button";
 import toast from "react-hot-toast";
 import useUser from "@/app/hooks/useUser";
@@ -9,6 +8,9 @@ import generateAndDownloadPdf from "@/app/lib/generateAndDownloadPdf";
 import useAccess from "@/app/hooks/useAccess";
 import useIsMobile from "@/app/hooks/useIsMobile";
 import { trackResumeDownload } from "@/app/lib/db";
+import TabButton from "./mobile/TabButton";
+import LoadingIcon from "../../icons/LoadingIcon";
+import { FaDownload } from "react-icons/fa6";
 
 const DownloadPDFResumeButton = ({ resume = "" }) => {
   const [loading, setLoading] = useState(false);
@@ -16,14 +18,14 @@ const DownloadPDFResumeButton = ({ resume = "" }) => {
   const { setOpenPricingModal } = useGlobalContext();
   const { canAccess } = useAccess();
 
-  const mobile=useIsMobile()
+  const mobile = useIsMobile();
 
   const handleDownload = async () => {
     console.log("clicked download button ");
     try {
-      await trackResumeDownload(user?.uid)
+      await trackResumeDownload(user?.uid);
       if (!canAccess) {
-        console.log("called modal....")
+        console.log("called modal....");
         setOpenPricingModal(true);
         return;
       }
@@ -42,9 +44,38 @@ const DownloadPDFResumeButton = ({ resume = "" }) => {
   };
 
   return (
-    <Button colorScheme={mobile ?'mobile-light' : 'primary'}  onClick={handleDownload} disabled={loading} loading={loading}  paddingY={mobile ? 'py-[4px] rounded-[8px] text-[12px]':'py-[8px]'} font={mobile ? 'text-[12px]':'text-[14px]'} loadingColor={mobile ? 'text-jkitt-purple-500' : 'text-white'}>
-      {loading ? 'Generating PDF' : 'Download PDF'}
-    </Button>
+    <div className="flex max-[1300px]:justify-center">
+      {!mobile ? (
+        <Button
+          colorScheme={"primary"}
+          onClick={handleDownload}
+          disabled={loading}
+          loading={loading}
+          paddingY={"py-[8px]"}
+          font={"text-[14px]"}
+          loadingColor={"text-white"}
+        >
+          {loading ? "Generating PDF" : "Download PDF"}
+        </Button>
+      ) : (
+        <TabButton
+          colorScheme={"light"}
+          iconPath={
+            loading ? (
+              <LoadingIcon
+                textColor={"text-jkitt-purple-500"}
+                dimension="h-5 w-5"
+              />
+            ) : (
+              <FaDownload />
+            )
+          }
+          onClick={handleDownload}
+          children={loading ? "Generating" : "Download"}
+          loading={loading}
+        />
+      )}
+    </div>
   );
 };
 

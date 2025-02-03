@@ -1,17 +1,11 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { addAttributeToSummary, calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import {
+  addAttributeToSummary,
+  calculateFontSize,
+  renderIfNotEmpty,
+} from "../ModularFunc";
 
-const ProfessionalSummary = ({
-  config = {
-    headlineText: "text-[#8A8A8A]",
-    paragraphText: "text-[#928e9e]",
-    textHex: "#928e9e",
-    border: "border-[#928e9e]",
-    headlineBorderBottom: "border-[#11092d]",
-    wavy: false,
-    squareBg: "bg-[#ebeef2]",
-  },
-}) => {
+const ProfessionalSummary = ({ config }) => {
   const {
     form: { getValues },
     toolbarProps,
@@ -19,8 +13,8 @@ const ProfessionalSummary = ({
 
   const professional = getValues("professional");
   return renderIfNotEmpty(
-     professional.text,
-    <div className="section  ">
+    professional.text,
+    <div className={`section  ${config.background} mt-6 relative`}>
       <h2
         className={` font-bold  text-[#11092d] mb-2 tracking-wider inline-block ${
           config.wavy
@@ -36,7 +30,7 @@ const ProfessionalSummary = ({
       <div
         className={`${config.paragraphText} font-normal  ql-editor template-quill `}
         dangerouslySetInnerHTML={{
-          __html: professional?.html || professional?.text||'',
+          __html: professional?.html || professional?.text || "",
         }}
         style={{
           fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
@@ -47,4 +41,3 @@ const ProfessionalSummary = ({
 };
 
 export default ProfessionalSummary;
-

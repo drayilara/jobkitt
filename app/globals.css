@@ -214,7 +214,13 @@ canvas.react-pdf__Page__canvas {
   transform-origin: center;
   transition: transform 0.3s ease;
 }
-
+.draggable-icon {
+  display: block;
+}
+.resume-content {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
 @media (max-width: 1300px) {
   .scalable-container > div {
     transform: scale(0.9);

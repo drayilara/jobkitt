@@ -1,16 +1,8 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { calculateFontSize, renderIfNotEmpty } from "../ModularFunc";
+import SectionHeader from "./SectionHeader";
 
-const Skills = ({
-  config = {
-    headlineText: "text-[#8A8A8A]",
-    paragraphText: "text-[#928e9e]",
-    border: "border-[#928e9e]",
-    headlineBorderBottom: "border-[#11092d]",
-    wavy: false,
-    squareBg: "bg-[#ebeef2]",
-  },
-}) => {
+const Skills = ({ config }) => {
   const {
     form: { getValues },
     toolbarProps,
@@ -21,19 +13,8 @@ const Skills = ({
   const skills = [...aiSkills, ...manualSkills];
   return renderIfNotEmpty(
     skills,
-    <div className="section  ">
-      <h2
-        className={` font-bold leading-normal text-[#11092d] mb-2 tracking-wider inline-block ${
-          config.wavy
-            ? "relative border-wavy"
-            : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
-        }`}
-        style={{
-          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-        }}
-      >
-        SKILLS
-      </h2>
+    <div className={`section  ${config.background} mt-6 relative`}>
+      <SectionHeader title="SKILLS" config={config} />
       <ul className="flex gap-2  flex-wrap ">
         {skills.map((skill, index) => (
           <li

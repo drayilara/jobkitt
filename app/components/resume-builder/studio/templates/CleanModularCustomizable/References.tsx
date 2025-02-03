@@ -15,7 +15,7 @@ const References = ({ config }) => {
   const references = getValues("references");
   return renderHeading(
     references[0],
-    <div className="section  ">
+    <div className={`section ${config.background} mt-8 relative`}>
       {renderHeading(
         references[0],
         <SectionHeader title="REFERENCE" config={config} />

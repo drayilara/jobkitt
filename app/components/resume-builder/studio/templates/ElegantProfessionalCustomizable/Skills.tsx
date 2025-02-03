@@ -14,7 +14,9 @@ const Skills = ({ config }) => {
 
   return renderIfNotEmpty(
     skills,
-    <div className={`section border-b ${config.dividerColor} pb-4`}>
+    <div
+      className={`section border-b ${config.dividerColor} ${config.background} pb-4 mt-8 relative`}
+    >
       <SectionHeader title="SKILLS" config={config} />
       <ul
         className={`grid grid-cols-2 gap-3 ${config.textColor}`}
@@ -27,7 +29,7 @@ const Skills = ({ config }) => {
             key={`${skill}-${index}`}
             className="flex gap-x-2 items-center col-span-1"
           >
-            <div className={`w-1 h-1 ${config.circleBg}`}></div>
+            <div className={`w-1 h-1 ${config.circleBg} flex-shrink-0`}></div>
             <span>{skill}</span>
           </li>
         ))}

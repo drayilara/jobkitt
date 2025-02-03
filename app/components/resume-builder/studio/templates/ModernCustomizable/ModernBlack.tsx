@@ -13,6 +13,7 @@ const ModernBlack = () => {
     lightText: "text-white",
     circleBg: "bg-white",
     boldText: "text-white",
+    background: "bg-[#2a2a2a]",
   };
   return (
     <ModernContainer

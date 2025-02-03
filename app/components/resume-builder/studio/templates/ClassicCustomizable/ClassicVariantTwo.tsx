@@ -9,6 +9,7 @@ const ClassicVariantTwo = () => {
     headlineBorderBottom: "border-[#9c80f9]",
     wavy: false,
     squareBg: "bg-[#d1c4fc]",
+    background: "bg-[#f0ecfe]",
   };
   return <ClassicContainer background="bg-[#f0ecfe]" config={config} />;
 };

@@ -10,7 +10,7 @@ const Courses = ({ config }) => {
   const courses = getValues("courses");
   return renderHeading(
     courses[0],
-    <div className="section">
+    <div className={`section ${config.background} mt-8 relative`}>
       <SectionHeader title="COURSES" config={config} />
       <div className="flex flex-col gap-y-4">
         {courses.map((course, index) => (

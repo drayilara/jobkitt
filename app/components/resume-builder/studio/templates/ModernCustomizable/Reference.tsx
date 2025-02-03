@@ -5,6 +5,7 @@ import {
   renderIfNotEmpty,
   renderText,
 } from "../ModularFunc";
+import SectionHeader from "./SectionHeader";
 
 const References = ({ config }) => {
   const {
@@ -14,17 +15,10 @@ const References = ({ config }) => {
   const references = getValues("references");
   return renderHeading(
     references[0],
-    <div className="section  ">
+    <div className={`section  ${config.background} mt-8 relative`}>
       {renderHeading(
         references[0],
-        <h2
-          className={` font-bold  ${config.heading} mb-2 tracking-wider `}
-          style={{
-            fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-          }}
-        >
-          REFERENCE
-        </h2>
+        <SectionHeader title="REFERENCES" config={config} />
       )}
       <div className="flex flex-col gap-y-4">
         {references.map((ref, index) => (

@@ -5,6 +5,7 @@ import {
   renderHeading,
   renderIfNotEmpty,
 } from "../ModularFunc";
+import SectionHeader from "./SectionHeader";
 
 const Experience = ({ config }) => {
   const {
@@ -14,22 +15,15 @@ const Experience = ({ config }) => {
   const experiences = getValues("experience");
   return renderHeading(
     experiences[0],
-    <div className="section  ">
-      <h2
-        className={` font-bold  ${config.heading} mb-2 tracking-wider `}
-        style={{
-          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-        }}
-      >
-        WORK EXPERIENCE
-      </h2>
-      <div className="mt-4 flex flex-col gap-4">
+    <div className={`section  ${config.background} mt-8 relative`}>
+      <SectionHeader title="WORK EXPERIENCE" config={config} />
+      <div className="mt-4 flex flex-col">
         {experiences.map((exp, index) => {
           const combined = combineAchievements(exp?.achievements);
           return (
             <div
               key={`${exp.companyName}-${index}`}
-              className="flex flex-col gap-3"
+              className="flex flex-col gap-3 mt-4 first:mt-0"
             >
               <div
                 className={`flex justify-between items-start mr-4  ${config.paragraphText}`}

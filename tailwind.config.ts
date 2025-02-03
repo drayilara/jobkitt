@@ -21,6 +21,12 @@ const config: Config = {
       screens: {
         xsm: "375px",
       },
+      boxShadow: {
+        "purple-lg":
+          "0 10px 15px -3px rgba(128,90,213,0.6), 0 4px 6px -4px rgba(128,90,213,0.6)",
+        "purple-md":
+          "0 4px 6px -1px rgba(128,90,213,0.6), 0 2px 4px -2px rgba(128,90,213,0.6)",
+      },
       fontFamily: {
         Roboto: ["Roboto", "sans-serif"],
         Montserrat: ["Montserrat", "sans-serif"],

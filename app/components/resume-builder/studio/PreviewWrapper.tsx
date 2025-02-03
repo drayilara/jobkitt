@@ -13,7 +13,7 @@ const PreviewWrapper = ({ handleToggleTemplatePane, showTemplates }) => {
     <main
       className={`relative flex flex-col items-center  max-sm:px-0 bg-jkitt-neutral-200 overflow-y-scroll overflow-x-hidden   ${
         isMobile
-          ? "max-w-full    h-[80%]  "
+          ? "max-w-full    h-[80%]  p-[16px]"
           : "px-[64px] min-w-[630px] pb-5 h-full"
       }`}
     >

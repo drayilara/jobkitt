@@ -6,6 +6,7 @@ import {
   renderIfNotEmpty,
   renderText,
 } from "../ModularFunc";
+import SectionHeader from "./SectionHeader";
 
 const Education = ({ config }) => {
   const {
@@ -15,15 +16,8 @@ const Education = ({ config }) => {
   const educationData = getValues("education");
   return renderHeading(
     educationData[0],
-    <div className="section  ">
-      <h2
-        className={` font-bold  ${config.heading} mb-2 tracking-wider  `}
-        style={{
-          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-        }}
-      >
-        EDUCATIONAL SUMMARY
-      </h2>
+    <div className={`section  ${config.background} mt-8 relative`}>
+      <SectionHeader title="EDUCATIONAL SUMMARY" config={config} />
       <div className="flex flex-col gap-y-4">
         {educationData.map((edu, index) => {
           const combined = combineAchievements(edu?.achievements);

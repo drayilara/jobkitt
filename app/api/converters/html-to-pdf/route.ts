@@ -12,14 +12,13 @@ export async function POST(request) {
       );
     }
 
-    console.log("launching brower....")
+    console.log("launching brower....");
     const browser = await puppeteer.launch();
-    console.log("browser instance: ", browser)
+    console.log("browser instance: ", browser);
 
-    console.log("launching page... ")
+    console.log("launching page... ");
     const page = await browser.newPage();
-    console.log("page ", page)
-
+    console.log("page ", page);
 
     await page.setContent(htmlContent, { waitUntil: "networkidle0" });
 
@@ -29,7 +28,7 @@ export async function POST(request) {
       preferCSSPageSize: true,
     });
 
-    console.log("pdfBuffer: ", pdfBuffer)
+    console.log("pdfBuffer: ", pdfBuffer);
 
     await browser.close();
     return new NextResponse(pdfBuffer, {
@@ -39,13 +38,10 @@ export async function POST(request) {
       },
     });
   } catch (error) {
-    console.error("Error generating PDF:", error);
+    console.error("Puppeteer Error:", error);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Failed to generate PDF", details: error.message },
       { status: 500 }
     );
   }
 }
-
-
-

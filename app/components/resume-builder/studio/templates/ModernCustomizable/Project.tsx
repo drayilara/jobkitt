@@ -4,6 +4,7 @@ import {
   renderHeading,
   renderIfNotEmpty,
 } from "../ModularFunc";
+import SectionHeader from "./SectionHeader";
 
 const Project = ({ config }) => {
   const {
@@ -13,15 +14,8 @@ const Project = ({ config }) => {
   const projects = getValues("projects");
   return renderHeading(
     projects[0],
-    <div className="section  ">
-      <h2
-        className={` font-bold  ${config.heading} mb-2 tracking-wider `}
-        style={{
-          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-        }}
-      >
-        PROJECTS
-      </h2>
+    <div className={`section  ${config.background} mt-8 relative`}>
+      <SectionHeader title="PROJECTS" config={config} />
       <div className="flex flex-col gap-4">
         {projects.map((project, index) => (
           <div

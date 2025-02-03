@@ -91,7 +91,6 @@ const ResumeStudio = () => {
           "jobDescription"
         );
         const storedTailorMode = await fetchResumeData(resumeId, "tailorMode");
-        console.log("stored descr: ", storedJobDescription);
         if (resumeData) {
           form.reset(resumeData);
         } 
