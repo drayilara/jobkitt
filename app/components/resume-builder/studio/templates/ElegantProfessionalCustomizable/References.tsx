@@ -16,7 +16,9 @@ const References = ({ config }) => {
 
   return renderHeading(
     references[0],
-    <div className={`section border-b ${config.dividerColor} pb-4`}>
+    <div
+      className={`section border-b ${config.dividerColor} ${config.background} mt-8 pb-4 relative`}
+    >
       <SectionHeader title="REFERENCES" config={config} />
       <div className="flex flex-col gap-y-4">
         {references.map((ref, index) => (

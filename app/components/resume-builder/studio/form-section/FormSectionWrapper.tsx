@@ -41,7 +41,7 @@ const FormSectionWrapper = ({ setShowPreview = null }) => {
   return (
     <section
       className={`flex flex-col gap-[27px] w-full ${
-        isMobile ? "mb-10 md:p-24 sm:p-20 h-[80%] overflow-y-scroll" : ""
+        isMobile ? "p-[16px] md:p-24 sm:p-20 h-[100%] overflow-y-scroll" : ""
       }`}
     >
       {isMobile ? (

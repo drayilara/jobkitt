@@ -11,8 +11,12 @@ const ProfessionalSummary = ({ config }) => {
   const professional = getValues("professional");
   return renderIfNotEmpty(
     professional.text,
-    <div className="section  ">
-      <SectionHeader title={"PROFESSIONAL SUMMARY"} config={config} />
+    <div className="section  mt-8 relative">
+      <SectionHeader
+        title={"PROFESSIONAL SUMMARY"}
+        config={config}
+        draggable={false}
+      />
       <div
         className={`${config.textColor} font-normal  ql-editor template-quill `}
         dangerouslySetInnerHTML={{

@@ -15,7 +15,7 @@ const Experience = ({ config }) => {
   const experiences = getValues("experience");
   return renderHeading(
     experiences[0],
-    <div>
+    <div className={`section ${config.background} mt-8 relative`}>
       <SectionHeader title="WORK EXPERIENCE" config={config} />
       <div className="flex flex-col gap-y-4">
         {experiences.map((exp, index) => {

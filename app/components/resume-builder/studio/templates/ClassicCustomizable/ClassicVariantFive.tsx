@@ -9,6 +9,7 @@ const ClassicVariantFive = () => {
     headlineBorderBottom: "border-[#DFDF82]",
     wavy: true,
     squareBg: "bg-[#DFDF82]",
+    background: "bg-[#feffef]",
   };
   return <ClassicContainer background="bg-[#feffef]" config={config} />;
 };

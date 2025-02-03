@@ -9,6 +9,7 @@ const ClassicVariantThree = () => {
     headlineBorderBottom: "border-[#b5b3be]",
     wavy: false,
     squareBg: "bg-[#b5b3be]",
+    background: "bg-[#f6f8f9]",
   };
   return <ClassicContainer background="bg-[#f6f8f9]" config={config} />;
 };

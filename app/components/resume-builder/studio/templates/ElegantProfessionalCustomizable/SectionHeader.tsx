@@ -1,10 +1,15 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { calculateFontSize } from "../ModularFunc";
-
-const SectionHeader = ({ title, config }) => {
+import { RxDragHandleDots2 } from "react-icons/rx";
+const SectionHeader = ({ title, config, draggable = true }) => {
   const { toolbarProps } = useResumeBuilder();
   return (
     <div className={`w-full  mb-3 ${config.headerText}`}>
+      {draggable && (
+        <span className="hidden draggable-icon absolute left-[-24px] top-[10px] transform -translate-y-1/2 text-gray-500 cursor-grab ">
+          <RxDragHandleDots2 size={20} />
+        </span>
+      )}
       <h2
         className={`uppercase tracking-widest font-bold`}
         style={{

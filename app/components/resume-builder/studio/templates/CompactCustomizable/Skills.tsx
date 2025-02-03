@@ -14,7 +14,7 @@ const Skills = ({ config }) => {
 
   return renderIfNotEmpty(
     skills,
-    <div className={`section`}>
+    <div className={`section ${config.background} mt-8 relative`}>
       <SectionHeader title="SKILLS" config={config} />
       <ul
         className={`flex gap-2  flex-wrap  ${config.textColor}`}

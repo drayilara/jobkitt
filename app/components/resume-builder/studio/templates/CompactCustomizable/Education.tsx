@@ -16,7 +16,7 @@ const Education = ({ config }) => {
   const educationData = getValues("education");
   return renderHeading(
     educationData[0],
-    <div>
+    <div className={`${config.background} mt-8 relative`}>
       <SectionHeader title="EDUCATION" config={config} />
       <div className="space-y-4">
         {educationData.map((edu, index) => {

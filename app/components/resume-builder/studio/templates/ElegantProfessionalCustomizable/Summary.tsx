@@ -12,7 +12,11 @@ const ProfessionalSummary = ({ config }) => {
   return renderIfNotEmpty(
     professional.text,
     <div className={`section border-b ${config.dividerColor} pb-4`}>
-      <SectionHeader title={"PROFESSIONAL SUMMARY"} config={config} />
+      <SectionHeader
+        title={"PROFESSIONAL SUMMARY"}
+        config={config}
+        draggable={false}
+      />
       <div
         className={`${config.textColor} font-normal  ql-editor template-quill `}
         dangerouslySetInnerHTML={{

@@ -13,7 +13,10 @@ const ModernDefault = () => {
     lightText: "text-[#928e9e]",
     circleBg: "bg-black",
     boldText: "text-[#413a57]",
+    background: "bg-white",
   };
+
+  console.log(config.background);
   return <ModernContainer config={config} />;
 };
 

@@ -6,17 +6,9 @@ import {
   renderIfNotEmpty,
   renderText,
 } from "../ModularFunc";
+import SectionHeader from "./SectionHeader";
 
-const Education = ({
-  config = {
-    headlineText: "text-[#8A8A8A]",
-    paragraphText: "text-[#928e9e]",
-    border: "border-[#928e9e]",
-    headlineBorderBottom: "border-[#11092d]",
-    wavy: false,
-    squareBg: "bg-[#ebeef2]",
-  },
-}) => {
+const Education = ({ config }) => {
   const {
     form: { getValues },
     toolbarProps,
@@ -25,19 +17,8 @@ const Education = ({
 
   return renderHeading(
     educationData[0],
-    <div className="section  ">
-      <h2
-        className={` font-bold  text-[#11092d] mb-2 tracking-wider inline-block ${
-          config.wavy
-            ? "relative border-wavy"
-            : `leading-[1.4] border-b-2 ${config.headlineBorderBottom}`
-        }`}
-        style={{
-          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-        }}
-      >
-        EDUCATIONAL SUMMARY
-      </h2>
+    <div className={`section  ${config.background} mt-6 relative`}>
+      <SectionHeader title="EDUCATIONAL SUMMARY" config={config} />
 
       <div className="grid grid-cols-2 justify-between gap-4">
         {educationData.map((edu, index) => {

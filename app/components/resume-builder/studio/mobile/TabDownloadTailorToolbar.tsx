@@ -1,53 +1,79 @@
 "use client";
-
-import React from "react";
-import Button from "./Button";
-import { FaPen} from "react-icons/fa";
+import { FaCut, FaPen } from "react-icons/fa";
 import ResumeTailorIndicator from "../ResumeTailorIndicator";
 import DownloadPDFResumeButton from "@/app/components/resume-builder/studio/DownloadPDFResume";
-
+import TabButton from "./TabButton";
+import { useState } from "react";
+import { HiDocument } from "react-icons/hi2";
+import { GrDocument } from "react-icons/gr";
 
 const TabDownloadTailorToolbar = ({
   setStudioDisplay,
   studioDisplay,
   setShowPreview,
-  showPreview
+  showPreview,
 }) => {
+  const [showTailorIndicator, setShowTailorIndicator] = useState(false);
+  const [activeTab, setActiveTab] = useState("templateSection");
   return (
     <div
-      className="space-y-[16px]  bg-jkitt-neutral-50  max-xsm:w-full p-3"
-      style={{ marginBottom: "auto" }}
+      className="space-y-4 bg-jkitt-neutral-50 w-full p-4 pb-9"
+      style={{
+        boxShadow: "1px 2px 10px rgba(0, 0, 0, 0.1)",
+      }}
     >
-      <div className="flex items-center justify-center gap-[8px]  flex-wrap">
-        {/* Edit Button */}
-        <Button
-          colorScheme={studioDisplay === "formSection" ? "primary" : "light"}
+      <div
+        className="grid gap-2"
+        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(0, 1fr))" }}
+      >
+        <TabButton
+          colorScheme={activeTab === "formSection" ? "primary" : "light"}
           iconPath={<FaPen />}
           onClick={() => {
             setShowPreview(false);
+            setActiveTab("formSection");
             setStudioDisplay("formSection");
           }}
         >
           Edit
-        </Button>
+        </TabButton>
 
-        {/* Templates Button */}
-        <Button
-          colorScheme={
-            studioDisplay === "templateSection" ? "primary" : "light"
-          }
-          iconPath={<FaPen />}
-          onClick={() => setStudioDisplay("templateSection")}
+        <TabButton
+          colorScheme={activeTab === "templateSection" ? "primary" : "light"}
+          iconPath={<GrDocument />}
+          onClick={() => {
+            setStudioDisplay("templateSection");
+            setActiveTab("templateSection");
+          }}
         >
           Templates
-        </Button>
+        </TabButton>
 
-        {/* Download Button */}
-       {
-        showPreview && studioDisplay === "formSection" && (<DownloadPDFResumeButton />)
-       }
+        {showPreview && studioDisplay === "formSection" && (
+          <DownloadPDFResumeButton />
+        )}
+
+        <TabButton
+          colorScheme={activeTab === "tailor" ? "primary" : "light"}
+          iconPath={<FaCut />}
+          onClick={() => {
+            setActiveTab("tailor");
+            setShowTailorIndicator(!showTailorIndicator);
+          }}
+        >
+          Tailor
+        </TabButton>
       </div>
-      <ResumeTailorIndicator />
+
+      <div
+        className={`transition-all duration-300 ease-in-out ${
+          showTailorIndicator
+            ? "opacity-100 max-h-[200px]"
+            : "opacity-0 max-h-0 overflow-hidden"
+        }`}
+      >
+        {showTailorIndicator && <ResumeTailorIndicator />}
+      </div>
     </div>
   );
 };
@@ -87,3 +113,33 @@ const EllipseIcon = () => {
     </svg>
   );
 };
+
+{
+  /* <div className="flex  items-center justify-center gap-[8px]  flex-wrap">
+
+<Button
+  colorScheme={studioDisplay === "formSection" ? "primary" : "light"}
+  iconPath={<FaPen />}
+  onClick={() => {
+    setShowPreview(false);
+    setStudioDisplay("formSection");
+  }}
+>
+  Edit
+</Button>
+
+<Button
+  colorScheme={
+    studioDisplay === "templateSection" ? "primary" : "light"
+  }
+  iconPath={<FaPen />}
+  onClick={() => setStudioDisplay("templateSection")}
+>
+  Templates
+</Button>
+
+{showPreview && studioDisplay === "formSection" && (
+  <DownloadPDFResumeButton />
+)}
+</div> */
+}

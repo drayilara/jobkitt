@@ -13,6 +13,7 @@ const ModernPrimary = () => {
     lightText: "text-[#413a57]",
     circleBg: "bg-[#6B41F6]",
     boldText: "text-[#413a57]",
+    background: "bg-white",
   };
   return (
     <ModernContainer

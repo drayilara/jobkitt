@@ -1,5 +1,6 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import { calculateFontSize, renderHeading, renderText } from "../ModularFunc";
+import SectionHeader from "./SectionHeader";
 
 const Courses = ({ config }) => {
   const {
@@ -9,15 +10,8 @@ const Courses = ({ config }) => {
   const courses = getValues("courses");
   return renderHeading(
     courses[0],
-    <div className="section">
-      <h2
-        className={` font-bold  ${config.heading} mb-2 tracking-wider `}
-        style={{
-          fontSize: calculateFontSize(toolbarProps.fontSize, "sectionTitle"),
-        }}
-      >
-        COURSES
-      </h2>
+    <div className={`section  ${config.background} mt-8 relative`}>
+      <SectionHeader title="COURSES" config={config} />
 
       <div className="flex flex-col gap-y-4">
         {courses.map((course, index) => (

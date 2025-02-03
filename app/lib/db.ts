@@ -75,14 +75,13 @@ export const fetchResumeData = async (resumeId, field) => {
   }
 };
 
-
 export const updateResume = async (resumeId, field, value) => {
   try {
     console.log("Updating template at the top level...");
     const resumeRef = doc(db, "resumes", resumeId);
-      await updateDoc(resumeRef, {
-        [field]: value,
-      });
+    await updateDoc(resumeRef, {
+      [field]: value,
+    });
   } catch (error) {
     console.error("Error updating template:", error);
     throw error;
@@ -93,9 +92,9 @@ export const updateUser = async (userId, field, value) => {
   try {
     console.log("Updating user at the top level...");
     const userRef = doc(db, "users", userId);
-      await updateDoc(userRef, {
-        [field]: value,
-      });
+    await updateDoc(userRef, {
+      [field]: value,
+    });
   } catch (error) {
     console.error("Error updating user:", error);
     throw error;
@@ -104,7 +103,10 @@ export const updateUser = async (userId, field, value) => {
 
 export const fetchUserResumes = async (userId) => {
   const resumesCollection = collection(db, "resumes");
-  const userResumesQuery = query(resumesCollection, where("userId", "==", userId));
+  const userResumesQuery = query(
+    resumesCollection,
+    where("userId", "==", userId)
+  );
 
   try {
     const querySnapshot = await getDocs(userResumesQuery);
@@ -146,7 +148,6 @@ export const deleteResumeById = async (id) => {
   }
 };
 
-
 export const deleteResumeTmp = async () => {
   try {
     const previewImageRef = ref(storage, `tmp/resume.pdf`);
@@ -161,9 +162,6 @@ export const deleteResumeTmp = async () => {
     throw new Error("Failed to delete the resume or preview image");
   }
 };
-
-
-
 
 // Analytics Interface
 interface UserAnalytics {
@@ -187,21 +185,97 @@ export const initializeUserAnalytics = async (userId: string) => {
         switchTemplate: 0,
         useOtherPreviewTools: 0,
         howManyTimesReturnedToApp: 0,
-      }
+      },
     });
   } catch (error) {
     console.error("Error initializing analytics:", error);
   }
 };
 
+// export const updateUserSectionsOrder = async (
+//   userId,
+//   resumeId,
+//   sectionsOrder
+// ) => {
+//   console.log(userId, resumeId, sectionsOrder);
+//   if (!userId || !resumeId) return;
+//   try {
+//     const resumeRef = doc(db, "resumes", resumeId);
+//     await updateDoc(resumeRef, { sectionsOrder });
+//     console.log("Sections order updated successfully.");
+//   } catch (error) {
+//     console.error("Error updating sections order:", error);
+//   }
+// };
+
+export const updateUserSectionsOrder = async (
+  userId,
+  resumeId,
+  sectionsOrder
+) => {
+  console.log("🔹 Received Params:", { userId, resumeId, sectionsOrder });
+
+  if (!userId || !resumeId) {
+    console.warn("⚠️ Missing userId or resumeId. Skipping update.");
+    return;
+  }
+
+  try {
+    const resumeRef = doc(db, "resumes", resumeId);
+
+    // Fetch the current data before updating (optional for debugging)
+    const resumeSnap = await getDoc(resumeRef);
+    if (resumeSnap.exists()) {
+      console.log(
+        " Existing sectionsOrder in Firestore:",
+        resumeSnap.data().sectionsOrder
+      );
+    } else {
+      console.warn(" Resume document does not exist in Firestore.");
+    }
+
+    // Update Firestore
+    await updateDoc(resumeRef, { sectionsOrder });
+
+    // Fetch the updated data to verify (optional for debugging)
+    const updatedSnap = await getDoc(resumeRef);
+    console.log(
+      " Updated sectionsOrder in Firestore:",
+      updatedSnap.data().sectionsOrder
+    );
+
+    console.log(" Sections order updated successfully.");
+  } catch (error) {
+    console.error(" Error updating sections order:", error);
+  }
+};
+
+export const fetchResumeSectionsOrder = async (userId, resumeId) => {
+  try {
+    const resumeRef = doc(db, "resumes", resumeId);
+    const resumeSnap = await getDoc(resumeRef);
+    if (resumeSnap.exists() && resumeSnap.data().sectionsOrder) {
+      console.log("🔹 Fetched sectionsOrder:", resumeSnap.data().sectionsOrder);
+      return resumeSnap.data().sectionsOrder;
+    }
+    return null;
+  } catch (error) {
+    console.error("Error fetching sections order:", error);
+    return null;
+  }
+};
+
 // Generic function to increment analytics
-export const incrementAnalytics = async (userId: string, field: keyof UserAnalytics) => {
+export const incrementAnalytics = async (
+  userId: string,
+  field: keyof UserAnalytics
+) => {
   try {
     const userRef = doc(db, "users", userId);
     await updateDoc(userRef, {
-      [`analytics.${field}`]: increment(1)
+      [`analytics.${field}`]: increment(1),
     });
-    
+
     // Fetch and log the updated analytics
     // const updatedDoc = await getDoc(userRef);
     // if (updatedDoc.exists()) {
@@ -219,23 +293,23 @@ export const incrementAnalytics = async (userId: string, field: keyof UserAnalyt
 
 // Specific tracking functions
 export const trackResumeCreation = async (userId: string) => {
-  await incrementAnalytics(userId, 'howManyResumesCreated');
+  await incrementAnalytics(userId, "howManyResumesCreated");
 };
 
 export const trackResumeDownload = async (userId: string) => {
-  await incrementAnalytics(userId, 'howManyTimesDownloadedResume');
+  await incrementAnalytics(userId, "howManyTimesDownloadedResume");
 };
 
 export const trackAIUse = async (userId: string) => {
-  await incrementAnalytics(userId, 'useAI');
+  await incrementAnalytics(userId, "useAI");
 };
 
 export const trackTemplateSwitch = async (userId: string) => {
-  await incrementAnalytics(userId, 'switchTemplate');
+  await incrementAnalytics(userId, "switchTemplate");
 };
 
 export const trackPreviewToolUse = async (userId: string) => {
-  await incrementAnalytics(userId, 'useOtherPreviewTools');
+  await incrementAnalytics(userId, "useOtherPreviewTools");
 };
 
 export const trackAppReturn = async (userId: string) => {
@@ -243,10 +317,10 @@ export const trackAppReturn = async (userId: string) => {
   const currentTime = new Date().getTime();
   const lastVisit = sessionStorage.getItem(LAST_VISIT_KEY);
 
-  if (!lastVisit || (currentTime - parseInt(lastVisit)) > 30 * 60 * 1000) {
-    await incrementAnalytics(userId, 'howManyTimesReturnedToApp');
+  if (!lastVisit || currentTime - parseInt(lastVisit) > 30 * 60 * 1000) {
+    await incrementAnalytics(userId, "howManyTimesReturnedToApp");
   }
-  
+
   sessionStorage.setItem(LAST_VISIT_KEY, currentTime.toString());
 };
 
@@ -264,4 +338,3 @@ export const fetchUserAnalytics = async (userId: string) => {
     return null;
   }
 };
-
