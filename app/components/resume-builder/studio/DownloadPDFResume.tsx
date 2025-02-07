@@ -24,11 +24,11 @@ const DownloadPDFResumeButton = ({ resume = "" }) => {
     console.log("clicked download button ");
     try {
       await trackResumeDownload(user?.uid);
-      // if (!canAccess) {
-      //   console.log("called modal....");
-      //   setOpenPricingModal(true);
-      //   return;
-      // }
+      if (!canAccess) {
+        console.log("called modal....");
+        setOpenPricingModal(true);
+        return;
+      }
 
       setLoading(true);
 
