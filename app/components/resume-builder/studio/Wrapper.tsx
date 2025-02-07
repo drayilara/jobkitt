@@ -8,7 +8,7 @@ const StudioWrapper = ({ children }) => {
     <main
       className={`flex flex-col p-${!isMobile && "[12px]"} ${
         isMobile ? "bg-jkitt-neutral-50" : "bg-jkitt-neutral-200"
-      } h-screen`}
+      } h-screen h-svh `}
     >
       {children}
     </main>

@@ -15,6 +15,7 @@ import useAI from "@/app/hooks/useAI"
 import { useGlobalContext } from "@/app/context/GlobalContext";
 import {trackAIUse, updateUser} from "@/app/lib/db";
 import useUser from "@/app/hooks/useUser"
+import { sortByDate } from "@/app/lib/dateSorter";
 
 const DynamicQuillTextArea = dynamic(
   () => import("@/app/components/shared/QuillTextArea"),
@@ -90,6 +91,7 @@ const WorkingExperience = () => {
   
 
   const debouncedHandleContentChange = debounce(handleContentChange, 300);
+
 
   const handleAddExperience = () => {
     console.log("called add..")
@@ -171,14 +173,18 @@ const WorkingExperience = () => {
 
 
 
+
+
   const onSubmit = () => {
     console.log("called submit")
     if (content.length === 0) {
       setError(true);
     } else {
       const updatedExperience = getValues("experience");
-      /* console.log("updatedExperience: ", updatedExperience); */
-      setExperienceCards(updatedExperience);
+      const sortedExperience = sortByDate(updatedExperience , "endDate", "startDate");
+      console.log("sorted experience", sortedExperience)
+      setValue("experience", sortedExperience);
+      setExperienceCards(sortedExperience);
       setexperienceDialog(false);
       setSubmitBtn(false);
       setOpenModal(false)
@@ -203,7 +209,6 @@ const WorkingExperience = () => {
     // Combine all 'text' fields into a single string with line breaks
     const combinedText = editContent.map(item => item.text).join('\n');
 
-    console.log("COMBINED TEXT: ", combinedText)
 
     const jobTitle = experienceArr[currentIndex].jobTitle;
 
@@ -230,7 +235,6 @@ const WorkingExperience = () => {
         await updateUser(user?.uid, "aiCredits", remaining)
       }
     setAiSuggestions(response.data)
-    console.log("generatedExperiences: ", response);
   } catch (error) {
     console.error("Error generating AI suggestions:", error);
     // Handle additional error logging or UI updates here if needed

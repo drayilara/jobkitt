@@ -10,6 +10,7 @@ import useIsMobile from "@/app/hooks/useIsMobile";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import debounce from "lodash/debounce";
 import { stripHTMLTags } from "./FormIcons";
+import { sortByDate } from "@/app/lib/dateSorter";
 
 const AiSuggestions = [
   {
@@ -154,6 +155,9 @@ const EducationSummary = () => {
     // }
 
     const updatedSummary = getValues("education");
+    console.log("Updated Summary: ", updatedSummary);
+    const sortedEducation = sortByDate(updatedSummary , "graduationDate", "startDate");
+    setValue("education", sortedEducation);
     setSummaryCards(updatedSummary);
     setShowForm(false);
     setSubmitBtn(false);
@@ -163,7 +167,7 @@ const EducationSummary = () => {
   useEffect(() => {
 const timeout = setTimeout(() => {
   const defaultEducation = getValues("education");
-  console.log("DefaultEducation: ", defaultEducation);
+
 
   const hasTruthyField = defaultEducation.some((education) =>
     Object.values(education).some((value) => {
@@ -192,7 +196,7 @@ const timeout = setTimeout(() => {
 return () => clearTimeout(timeout);
   }, [educationArr, resumePageId, getValues]); // Runs only on initial mount
 
-  console.log("Summary", educationArr)
+
 
   return (
     <section className="w-full flex flex-col gap-3" key={`education-summary-${resumePageId}`}>

@@ -4,6 +4,7 @@ import CustomDatePicker from "@/app/components/shared/CustomDatePicker";
 import AddSectionBtn from "./AddSectionBtn";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import FieldPreview from "./FieldPreview";
+import { sortByDate } from "@/app/lib/dateSorter";
 
 const Courses = () => {
   const {
@@ -60,7 +61,10 @@ const Courses = () => {
 
   const onSubmit = () => {
     const updatedCourse = getValues("courses");
-    setCourseCards(updatedCourse);
+        const sortedCourse = sortByDate(updatedCourse , "completionDate");
+        console.log("Sorted Courses: ", sortedCourse);
+        setValue("courses", sortedCourse);
+    setCourseCards(sortedCourse);
     setShowForm(false);
     setSubmitBtn(false);
     setCurrentIndex(null);

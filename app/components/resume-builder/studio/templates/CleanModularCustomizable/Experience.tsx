@@ -2,6 +2,7 @@ import SectionHeader from "./SectionHeader";
 import {
   calculateFontSize,
   combineAchievements,
+  MoveButton,
   renderHeading,
   renderIfNotEmpty,
 } from "../ModularFunc";
@@ -9,7 +10,7 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 
 const Experience = ({ config }) => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
   const experiences = getValues("experience");
@@ -17,17 +18,33 @@ const Experience = ({ config }) => {
     experiences[0],
     <div className={`section ${config.background} mt-8 relative`}>
       <SectionHeader title="WORK EXPERIENCE" config={config} />
-      <div className="flex flex-col gap-y-4">
+      <div className="flex flex-col gap-y-4 ">
         {experiences.map((exp, index) => {
           const combined = combineAchievements(exp?.achievements);
           return (
             <div
               key={`${exp.companyName}-${index}`}
-              className="space-y-1"
+              className="space-y-1 relative"
               style={{
                 fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
               }}
             >
+              <MoveButton
+                index={index}
+                config={config.textColor}
+                setValue={setValue}
+                fieldArrayName="experience"
+                fieldArray={experiences}
+                direction="up"
+              />
+              <MoveButton
+                index={index}
+                config={config.textColor}
+                setValue={setValue}
+                fieldArrayName="experience"
+                fieldArray={experiences}
+                direction="down"
+              />
               <div className="flex justify-between">
                 {renderIfNotEmpty(
                   exp.jobTitle || exp.companyName,
@@ -40,7 +57,7 @@ const Experience = ({ config }) => {
                       ),
                     }}
                   >
-                    {exp.jobTitle} | {exp.companyName}
+                    {exp.jobTitle} {exp.jobTitle && exp.companyName ? "|" : ""} {exp.companyName}
                   </h3>
                 )}
                 {renderIfNotEmpty(
@@ -54,7 +71,8 @@ const Experience = ({ config }) => {
                       ),
                     }}
                   >
-                    {exp.startDate} - {exp.endDate}
+                    {exp.startDate} {exp.startDate && exp.endDate ? "-" : ""}{" "}
+                    {exp.endDate}
                   </p>
                 )}
               </div>

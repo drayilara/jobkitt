@@ -2,6 +2,7 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import {
   calculateFontSize,
   combineAchievements,
+  MoveButton,
   renderHeading,
   renderIfNotEmpty,
   renderText,
@@ -10,7 +11,7 @@ import SectionHeader from "./SectionHeader";
 
 const Education = ({ config }) => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
 
@@ -25,11 +26,27 @@ const Education = ({ config }) => {
           return (
             <div
               key={index}
-              className={`${config.textColor} flex flex-col gap-1`}
+              className={`${config.textColor} flex flex-col gap-1 relative`}
               style={{
                 fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
               }}
             >
+              <MoveButton
+                index={index}
+                config={config.textColor}
+                setValue={setValue}
+                fieldArrayName="education"
+                fieldArray={education}
+                direction="up"
+              />
+              <MoveButton
+                index={index}
+                config={config.textColor}
+                setValue={setValue}
+                fieldArrayName="education"
+                fieldArray={education}
+                direction="down"
+              />
               <div className={`flex justify-between gap-6 font-semibold`}>
                 <h3
                   style={{
@@ -59,7 +76,7 @@ const Education = ({ config }) => {
                       ),
                     }}
                   >
-                    {edu.startDate} - {edu.graduationDate}
+                    {edu.startDate} {edu.startDate && edu.graduationDate ? "-" : ""} {edu.graduationDate}
                   </p>
                 )}
               </div>

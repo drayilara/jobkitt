@@ -1,7 +1,8 @@
+import { FaArrowDownLong, FaArrowUpLong } from "react-icons/fa6";
+
 export const renderIfNotEmpty = (data: string | any[], Component: any) => {
   return data && data.length > 0 ? Component : null;
 };
-
 
 export const renderSection = (
   formData: Record<string, any>,
@@ -21,7 +22,7 @@ export const renderSection = (
   const hasNonEmptyField = (value: any): boolean => {
     if (Array.isArray(value)) {
       // If it's an array, check if any item is non-empty
-      return value.some(item => hasNonEmptyField(item));
+      return value.some((item) => hasNonEmptyField(item));
     } else if (typeof value === "object" && value !== null) {
       // If it's an object, recursively check its fields
       return Object.values(value).some(hasNonEmptyField);
@@ -31,16 +32,13 @@ export const renderSection = (
   };
 
   // Check if any field in fieldsToCheck has non-empty values
-  const hasFieldsWithData = fieldsToCheck.some((field) => hasNonEmptyField(field));
+  const hasFieldsWithData = fieldsToCheck.some((field) =>
+    hasNonEmptyField(field)
+  );
 
   // Return the component if any field has data, otherwise return null
   return hasFieldsWithData ? Component : null;
 };
-
-
-
-
-
 
 export const renderHeading = (
   data: Record<string, any>,
@@ -144,4 +142,62 @@ export const addAttributeToSummary = (summaryHtml, attributes) => {
   }
   const regex = /<(p|ol)([^>]*)>/gi; // Match both <p> and <ol> tags
   return summaryHtml.replace(regex, `<$1$2 ${attributes}>`);
+};
+
+export const MoveButton = ({
+  index,
+  config,
+  setValue,
+  fieldArrayName,
+  fieldArray,
+  direction,
+  additionalStyles = "",
+  additionalUpStyles = "",
+}) => {
+  const moveItem = () => {
+    const newfieldArray = [...fieldArray];
+
+    // Calculate the new position
+    const newIndex = direction === "up" ? index - 1 : index + 1;
+
+    if (newIndex < 0 || newIndex >= newfieldArray.length) return;
+
+    // Swap positions
+    [newfieldArray[index], newfieldArray[newIndex]] = [
+      newfieldArray[newIndex],
+      newfieldArray[index],
+    ];
+
+    // Set the updated array in the form
+    setValue(fieldArrayName, newfieldArray);
+  };
+
+  return (
+    <>
+      {direction === "up" && (
+        <button
+          onClick={moveItem}
+          className={`hidden  font-bold justify-center items-center  ${config} absolute p-1 bg-black/[0.08] backdrop-blur-md rounded-sm left-[-34px] ${additionalUpStyles} ${
+            index === 0 ? "" : "move-btn"
+          }`}
+          disabled={index === 0}
+          style={{fontSize: '10px'}}
+        >
+          <FaArrowUpLong />
+        </button>
+      )}
+      {direction === "down" && (
+        <button
+          onClick={moveItem}
+          disabled={index === fieldArray.length - 1}
+          className={`hidden   justify-center items-center p-1 bg-black/[0.08] backdrop-blur-sm rounded-sm  ${config} absolute  right-[-34px] ${additionalStyles} ${
+            index === fieldArray.length - 1 ? "" : "move-btn"
+          }`}
+          style={{fontSize: '10px'}}
+        >
+          <FaArrowDownLong />
+        </button>
+      )}
+    </>
+  );
 };

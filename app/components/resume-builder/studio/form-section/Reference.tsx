@@ -69,7 +69,7 @@ const Reference = () => {
 
   useEffect(() => {
     const defaultReferences = getValues("references");
-    console.log("defaultReferences: ", defaultReferences);
+
 
     // Check if any object in the array has a truthy field
     const hasTruthyField = defaultReferences.some((ref) =>

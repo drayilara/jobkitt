@@ -1,10 +1,15 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
-import { calculateFontSize, renderHeading, renderText } from "../ModularFunc";
+import {
+  calculateFontSize,
+  MoveButton,
+  renderHeading,
+  renderText,
+} from "../ModularFunc";
 import SectionHeader from "./SectionHeader";
 
 const Courses = ({ config }) => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
   const courses = getValues("courses");
@@ -17,11 +22,27 @@ const Courses = ({ config }) => {
         {courses.map((course, index) => (
           <div
             key={`${course.courseName}-${index}`}
-            className={`${config.paragraphText}  font-[400]   flex flex-col gap-1`}
+            className={`${config.paragraphText}  font-[400]   flex flex-col gap-1 relative`}
             style={{
               fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
             }}
           >
+            <MoveButton
+              index={index}
+              config={config.paragraphText}
+              setValue={setValue}
+              fieldArrayName="courses"
+              fieldArray={courses}
+              direction="up"
+            />
+            <MoveButton
+              index={index}
+              config={config.paragraphText}
+              setValue={setValue}
+              fieldArrayName="courses"
+              fieldArray={courses}
+              direction="down"
+            />
             <div className="flex justify-between">
               <p>{renderText(course.instituition, "")}</p>
               <p>{renderText(course.completionDate, "")}</p>

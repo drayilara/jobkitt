@@ -58,7 +58,6 @@ const ProfessionalSummary = () => {
 
 
   const handleContentChange = (newContent) => {
-    console.log("newContent: ", newContent)
     setContent(newContent);
     setValue(`professional.text`, newContent.replace(/<\/?[^>]+(>|$)/g, ""));
     setValue(`professional.html`, newContent);
@@ -68,7 +67,6 @@ const ProfessionalSummary = () => {
     useEffect(() => {
       const timeOut = setTimeout(() => {
         const defaultProfessionalSummary = getValues("professional");
-        console.log({defaultProfessionalSummary},'from default')
         const hasSomeSummary = defaultProfessionalSummary.text.length > 0
   
         if (hasSomeSummary) {
@@ -114,7 +112,6 @@ const ProfessionalSummary = () => {
       };
 
       const summary = await professionalSummarySuggestionRequest(payload);
-      console.log({ summary })
       if(!summary.data) {
           toast("Please input sufficient information, or consider adding adding more experience and a professional summary");
           return;

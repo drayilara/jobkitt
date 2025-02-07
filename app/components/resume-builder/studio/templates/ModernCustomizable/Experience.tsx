@@ -2,6 +2,7 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import {
   calculateFontSize,
   combineAchievements,
+  MoveButton,
   renderHeading,
   renderIfNotEmpty,
 } from "../ModularFunc";
@@ -9,7 +10,7 @@ import SectionHeader from "./SectionHeader";
 
 const Experience = ({ config }) => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
   const experiences = getValues("experience");
@@ -23,8 +24,24 @@ const Experience = ({ config }) => {
           return (
             <div
               key={`${exp.companyName}-${index}`}
-              className="flex flex-col gap-3 mt-4 first:mt-0"
+              className="flex flex-col gap-3 mt-4 first:mt-0 relative"
             >
+              <MoveButton
+                index={index}
+                config={config.paragraphText}
+                setValue={setValue}
+                fieldArrayName="experience"
+                fieldArray={experiences}
+                direction="up"
+              />
+              <MoveButton
+                index={index}
+                config={config.paragraphText}
+                setValue={setValue}
+                fieldArrayName="experience"
+                fieldArray={experiences}
+                direction="down"
+              />
               <div
                 className={`flex justify-between items-start mr-4  ${config.paragraphText}`}
               >
@@ -53,7 +70,7 @@ const Experience = ({ config }) => {
                         ),
                       }}
                     >
-                      {exp.companyName}, {exp.location}
+                      {exp.companyName}{exp.company && exp.location ? ",":""} {exp.location}
                     </span>
                   )}
                 </div>
@@ -68,7 +85,7 @@ const Experience = ({ config }) => {
                       ),
                     }}
                   >
-                    {exp.startDate} - {exp.endDate}
+                    {exp.startDate} {exp.startDate && exp.endDate ? "-" : ""} {exp.endDate}
                   </p>
                 )}
               </div>

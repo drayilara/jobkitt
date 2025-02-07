@@ -1,6 +1,7 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import {
   calculateFontSize,
+  MoveButton,
   renderHeading,
   renderIfNotEmpty,
 } from "../ModularFunc";
@@ -8,7 +9,7 @@ import SectionHeader from "./SectionHeader";
 
 const Courses = ({ config }) => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
 
@@ -24,11 +25,27 @@ const Courses = ({ config }) => {
         {courses.map((course, index) => (
           <div
             key={index}
-            className={`flex flex-col gap-1 ${config.textColor}`}
+            className={`flex flex-col gap-1 ${config.textColor} relative`}
             style={{
               fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
             }}
           >
+            <MoveButton
+              index={index}
+              config={config.textColor}
+              setValue={setValue}
+              fieldArrayName="courses"
+              fieldArray={courses}
+              direction="up"
+            />
+            <MoveButton
+              index={index}
+              config={config.textColor}
+              setValue={setValue}
+              fieldArrayName="courses"
+              fieldArray={courses}
+              direction="down"
+            />
             <div className="flex justify-between font-semibold">
               {renderIfNotEmpty(
                 course.instituition,

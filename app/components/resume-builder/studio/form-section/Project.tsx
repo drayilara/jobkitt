@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import debounce from "lodash/debounce";
 import { stripHTMLTags } from "./FormIcons";
+import { sortByDate } from "@/app/lib/dateSorter";
 
 const DynamicQuillTextArea = dynamic(
   () => import("@/app/components/shared/QuillTextArea"),
@@ -26,7 +27,6 @@ const Project = () => {
 
   const projectArr = getValues("projects");
 
-  console.log("projects: ", projectArr)
 
   const [content, setContent] = useState("");
   const [submitBtn, setSubmitBtn] = useState(projectCards.length === 0);
@@ -98,6 +98,8 @@ const Project = () => {
 
   const onSubmit = () => {
     const updatedProject = getValues("projects");
+    const sortedProject = sortByDate(updatedProject , "endDate", "startDate");
+    setValue("projects", sortedProject);
     setProjectCards(updatedProject);
     setShowForm(false);
     setSubmitBtn(false);
@@ -108,7 +110,6 @@ const Project = () => {
   useEffect(() => {
     const timeout = setTimeout(() => {
       const defaultProjects = getValues("projects");
-      console.log(defaultProjects, 'default projects')
           const hasTruthyField = defaultProjects.some((project) =>
             Object.values(project).some((value) => {
               if (value && typeof value === "object" && "html" in value) {

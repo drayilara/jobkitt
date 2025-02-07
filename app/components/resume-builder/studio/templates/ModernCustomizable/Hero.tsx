@@ -47,18 +47,22 @@ const Hero = ({ config }) => {
           fontSize: calculateFontSize(toolbarProps.fontSize, "contactValue"),
         }}
       >
-        {renderIfNotEmpty(
+        {["city", "state", "country"].some((key) => contactInformation.address[key]?.trim()) && (
           contactInformation?.address?.city,
           <div className={`flex gap-1.5 items-center`}>
             <HomeIcon
               outerFill={config.outerFill}
               innerFill={config.innerFill}
             />
+
             <span>
-              {(contactInformation.address.city.length > 0 ||
-                contactInformation.address.state.length > 0 ||
-                contactInformation.address.country.length > 0) &&
-                `${contactInformation.address.city}, ${contactInformation.address.state}, ${contactInformation.address.country}`}
+            {[
+                contactInformation.address.city,
+                contactInformation.address.state,
+                contactInformation.address.country,
+              ]
+                .filter(Boolean) 
+                .join(", ")}
             </span>
           </div>
         )}
