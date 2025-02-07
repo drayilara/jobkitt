@@ -286,7 +286,7 @@ export const updateUserSectionsOrder = async (
   resumeId,
   sectionsOrder
 ) => {
-  if (!userId || !resumeId) {
+  if ( !resumeId) {
     console.log("Missing userId or resumeId. Skipping update.");
     return;
   }
@@ -296,8 +296,6 @@ export const updateUserSectionsOrder = async (
 
     // Update Firestore
     await updateDoc(resumeRef, { sectionsOrder });
-
-    console.log(" Sections order updated successfully.");
   } catch (error) {
     console.error(" Error updating sections order:", error);
   }
@@ -308,7 +306,6 @@ export const fetchResumeSectionsOrder = async (userId, resumeId) => {
     const resumeRef = doc(db, "resumes", resumeId);
     const resumeSnap = await getDoc(resumeRef);
     if (resumeSnap.exists() && resumeSnap.data().sectionsOrder) {
-      console.log("🔹 Fetched sectionsOrder:", resumeSnap.data().sectionsOrder);
       return resumeSnap.data().sectionsOrder;
     }
     return null;

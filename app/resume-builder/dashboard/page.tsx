@@ -15,6 +15,7 @@ import useHandleStripeRedirect from "@/app/hooks/useHandleStripeRedirect"
 import useFetchResumes from "@/app/hooks/useFetchResumes";
 import {defaultFormValues} from "@/app/lib/defaultFormValues"
 import toast from 'react-hot-toast';
+import { sortByDate } from "@/app/lib/dateSorter";
 
 const ResumeDashboard = () => {
   const router = useRouter();
@@ -30,13 +31,14 @@ const ResumeDashboard = () => {
   const [autoImproveResume, setAutoImproveResume] = useState(true);
   const searchParams = useSearchParams();
   const chatId = searchParams.get('chatId');
-  const { form, jobDescription, setJobDescription, setAllResumes, allResumes,setToolbarProps,setTemplate } =
+  const { form, jobDescription, setJobDescription, setAllResumes, allResumes,setToolbarProps,setTemplate , isSortedTracker,setIsSortedTracker} =
     useResumeBuilder();
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
   const [isTaggerVisible, setIsTaggerVisible] = useState(chatId ? true : false);
   const handleCancelTagger = () => {
     setIsConfirmationOpen(true);
   };
+  const { getValues, setValue } = form;
 
   const handleConfirmCancelResearchContext = () => {
     // Logic to remove chatId from URL
@@ -157,24 +159,53 @@ const ResumeDashboard = () => {
 
   /* create resume in db */
 
+  const handleSort = () => {
+    console.log("Sorting resume data...");
+    
+    const currentData = getValues(); // Get all form data
+    
+    // Sorting only the relevant fields
+    const sortedEducation = sortByDate(currentData.education || [], "graduationDate", "startDate");
+    const sortedExperience = sortByDate(currentData.experience || [], "endDate", "startDate");
+    const sortedCourses = sortByDate(currentData.courses || [], "completionDate", "");
+    const sortedProjects = sortByDate(currentData.projects || [], "endDate", "startDate");
+  
+    const updatedData = {
+      ...currentData,  
+      education: sortedEducation,
+      experience: sortedExperience,
+      courses: sortedCourses,
+      projects: sortedProjects,
+    };
+  
+    form.reset(updatedData); // Reset form while keeping everything else intact
+    
+    return updatedData; // Return the updated data
+  };
+  
+  
   const handleCreateResume = async (e) => {
     e.preventDefault();
-
+  
     try {
       setCreatingResume(true);
-
+  
+      const sortedData = handleSort(); // Get the updated sorted data
+  
       const resumeData = {
         jobDescription: jobDescription,
         tailorMode: !!jobDescription,
         method: activeMode === "build" ? "build" : "upload",
         title: "",
         userId: user?.uid,
-        resumeData: form.getValues(),
+        resumeData: sortedData, // Use the updated sorted data
       };
-
+  
+      console.log(resumeData.resumeData, "resumeData log");
+  
       const resumeId = await createResume(resumeData);
       await trackResumeCreation(user?.uid);
-
+  
       setCreatingResume(false);
       router.push(`/resume-builder/studio?resumeId=${resumeId}${chatId ? `&chatId=${chatId}` : ''}`);
     } catch (error) {
@@ -183,6 +214,7 @@ const ResumeDashboard = () => {
       setCreatingResume(false);
     }
   };
+  
 
    useEffect(() => {
     if (chatId) {

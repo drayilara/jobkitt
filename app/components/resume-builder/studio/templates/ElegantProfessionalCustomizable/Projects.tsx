@@ -1,6 +1,7 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import {
   calculateFontSize,
+  MoveButton,
   renderHeading,
   renderIfNotEmpty,
   renderText,
@@ -9,7 +10,7 @@ import SectionHeader from "./SectionHeader";
 
 const Project = ({ config }) => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
 
@@ -24,11 +25,27 @@ const Project = ({ config }) => {
         {projects.map((project, index) => (
           <div
             key={`${project.projectTitle}-${index}`}
-            className={`${config.textColor} space-y-1`}
+            className={`${config.textColor} space-y-1 relative`}
             style={{
               fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
             }}
           >
+            <MoveButton
+              index={index}
+              config={config.textColor}
+              setValue={setValue}
+              fieldArrayName="projects"
+              fieldArray={projects}
+              direction="up"
+            />
+            <MoveButton
+              index={index}
+              config={config.textColor}
+              setValue={setValue}
+              fieldArrayName="projects"
+              fieldArray={projects}
+              direction="down"
+            />
             <div className="flex justify-between">
               {renderIfNotEmpty(
                 project.projectTitle,
@@ -47,7 +64,7 @@ const Project = ({ config }) => {
               {renderIfNotEmpty(
                 project.startDate || project.endDate,
                 <p className={`${config.textColor} font-semibold`}>
-                  {`${project.startDate} - ${project.endDate}`}
+                  {project.startDate} {project.startDate && project.endDate ? "-":""} {project.endDate}
                 </p>
               )}
             </div>

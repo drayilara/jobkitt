@@ -2,18 +2,22 @@ import SectionHeader from "./SectionHeader";
 import {
   calculateFontSize,
   combineAchievements,
+  MoveButton,
   renderHeading,
   renderIfNotEmpty,
   renderText,
 } from "../ModularFunc";
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
+import { useState, useEffect } from "react";
 
 const Education = ({ config }) => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
   const educationData = getValues("education");
+
+
   return renderHeading(
     educationData[0],
     <div className={`section ${config.background} mt-8 relative`}>
@@ -23,12 +27,28 @@ const Education = ({ config }) => {
           const combined = combineAchievements(edu?.achievements);
           return (
             <div
-              className="space-y-1"
+              className="space-y-1 relative"
               key={`edu-${index}`}
               style={{
                 fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
               }}
             >
+              <MoveButton
+                index={index}
+                config={config.textColor}
+                setValue={setValue}
+                fieldArrayName="education"
+                fieldArray={educationData}
+                direction="up"
+              />
+              <MoveButton
+                index={index}
+                config={config.textColor}
+                setValue={setValue}
+                fieldArrayName="education"
+                fieldArray={educationData}
+                direction="down"
+              />
               <div className="flex justify-between">
                 {renderIfNotEmpty(
                   edu.fieldOfStudy || edu.institutionName,
@@ -41,14 +61,14 @@ const Education = ({ config }) => {
                       ),
                     }}
                   >
-                    {edu.fieldOfStudy} | {edu.degree}
+                    {edu.fieldOfStudy} {edu.fieldOfStudy && edu.degree? "|":""} {edu.degree}
                   </h3>
                 )}
 
                 {renderIfNotEmpty(
                   edu.startDate || edu.graduationDate,
                   <span className={`${config.textColor}`}>
-                    {edu.startDate} - {edu.graduationDate}
+                    {edu.startDate} {edu.startDate && edu.graduationDate ? "-" : ""} {edu.graduationDate}
                   </span>
                 )}
               </div>

@@ -1,6 +1,7 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import {
   calculateFontSize,
+  MoveButton,
   renderHeading,
   renderIfNotEmpty,
   renderText,
@@ -9,7 +10,7 @@ import SectionHeader from "./SectionHeader";
 
 const References = ({ config }) => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
   const references = getValues("references");
@@ -24,11 +25,27 @@ const References = ({ config }) => {
         {references.map((ref, index) => (
           <div
             key={index}
-            className={` font-[400] ${config.textColor} flex flex-col gap-1`}
+            className={` font-[400] ${config.textColor} flex flex-col gap-1 relative`}
             style={{
               fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
             }}
           >
+            <MoveButton
+              index={index}
+              config={config.textColor}
+              setValue={setValue}
+              fieldArrayName="references"
+              fieldArray={references}
+              direction="up"
+            />
+            <MoveButton
+              index={index}
+              config={config.textColor}
+              setValue={setValue}
+              fieldArrayName="references"
+              fieldArray={references}
+              direction="down"
+            />
             {renderIfNotEmpty(
               ref.name || ref.title,
               <h3
@@ -40,7 +57,7 @@ const References = ({ config }) => {
                   ),
                 }}
               >
-                {ref.name} | {ref.title}
+                {ref.name} {ref.name && ref.title? "|":""} {ref.title}
               </h3>
             )}
             <p>{renderText(ref.company, "")}</p>

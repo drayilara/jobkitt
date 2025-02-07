@@ -1,6 +1,7 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import {
   calculateFontSize,
+  MoveButton,
   renderHeading,
   renderIfNotEmpty,
   renderText,
@@ -9,7 +10,7 @@ import SectionHeader from "./SectionHeader";
 
 const Courses = ({ config }) => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
   const courses = getValues("courses");
@@ -22,11 +23,33 @@ const Courses = ({ config }) => {
         {courses.map((course, index) => (
           <div
             key={`${course.courseName}-${index}`}
-            className={`${config.paragraphText}  font-[400] col-span-1  flex flex-col gap-1`}
+            className={`${config.paragraphText}  font-[400] col-span-1  flex flex-col gap-1 relative`}
             style={{
               fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
             }}
           >
+            {index === 0 && (
+              <MoveButton
+                index={index}
+                config={config.paragraphText}
+                setValue={setValue}
+                fieldArrayName="courses"
+                fieldArray={courses}
+                direction="down"
+                additionalStyles="right-[44px]"
+              />
+            )}
+            {index > 0 && (
+              <MoveButton
+                index={index}
+                config={config.paragraphText}
+                setValue={setValue}
+                fieldArrayName="courses"
+                fieldArray={courses}
+                direction="up"
+              />
+            )}
+
             <p>{renderText(course.instituition, "")}</p>
             <p>{renderText(course.courseName, "")}</p>
             <p>{renderText(course.completionDate, "")}</p>

@@ -18,9 +18,7 @@ const TabDownloadTailorToolbar = ({
   return (
     <div
       className="space-y-4 bg-jkitt-neutral-50 w-full p-4 pb-9"
-      style={{
-        boxShadow: "1px 2px 10px rgba(0, 0, 0, 0.1)",
-      }}
+
     >
       <div
         className="grid gap-2"

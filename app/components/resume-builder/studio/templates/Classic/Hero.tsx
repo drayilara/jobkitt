@@ -41,13 +41,22 @@ const HeroSection = () => {
           fontSize: calculateFontSize(toolbarProps.fontSize, "contactValue"),
         }}
       >
-        {renderIfNotEmpty(
-          contactInformation?.address?.city,
+        {["city", "state", "country"].some((key) => contactInformation.address[key]?.trim()) && (
+          
           <div className="flex items-center gap-[8px]">
             <HomeIcon />
-            <p className=" text-[#928e9e] font-[400]">{`${contactInformation.address.city}, ${contactInformation.address.state}, ${contactInformation.address.country}`}</p>
+            <p className="text-[#928e9e] font-[400]">
+              {[
+                contactInformation.address.city,
+                contactInformation.address.state,
+                contactInformation.address.country,
+              ]
+                .filter(Boolean) 
+                .join(", ")}
+            </p>
           </div>
         )}
+
         {renderIfNotEmpty(
           contactInformation?.phone,
           <div className="flex items-center gap-[8px]">

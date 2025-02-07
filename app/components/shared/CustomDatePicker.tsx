@@ -110,14 +110,14 @@ const CustomMonthYearPicker = ({
                       onClick={() => {
                         setMonth(
                           new Date(0, monthIndex).toLocaleString("default", {
-                            month: "short",
+                            month: "long",
                           })
                         );
                         setIsMonthDropdownOpen(false);
                       }}
                     >
                       {new Date(0, monthIndex).toLocaleString("default", {
-                        month: "short",
+                        month: "long",
                       })}
                     </div>
                   ))}
@@ -135,7 +135,7 @@ const CustomMonthYearPicker = ({
                 if (month === "Month" || year === "Year") {
                   return; // Prevent confirmation if defaults are not changed
                 }
-                const selectedDate = `${month} / ${year}`;
+                const selectedDate = `${month}  ${year}`;
                 setSelected(new Date(year as number, new Date().getMonth())); // For internal state
                 setValue(name, selectedDate); // Set the value in the form
                 setIsPickerOpen(false); // Close the picker

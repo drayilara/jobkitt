@@ -29,6 +29,7 @@ import templates from "@/app/lib/templates";
 import useSaveResumePreview from "@/app/hooks/useSaveResumePreview";
 import { fetchChatMessages } from "@/app/lib/db";
 import useUser from "@/app/hooks/useUser";
+import { sortByDate } from "@/app/lib/dateSorter";
 
 const ResumeStudio = () => {
   const isMobile = useIsMobile();
@@ -45,16 +46,17 @@ const ResumeStudio = () => {
     setToolbarProps,
     toolbarProps,
     jobDescription,
+    resumePageId,
     setJobDescription,
     setInTailorMode,
     research,
-    setResearch
+    setResearch,
   } = useResumeBuilder();
   const { openPricingModal, setOpenPricingModal } = useGlobalContext();
 
   const resumeId = searchParams.get("resumeId");
   const chatId = searchParams.get("chatId");
-  const { reset, getValues, watch, control } = form;
+  const { reset, getValues, watch, control, setValue } = form;
   useSaveResumePreview(resumeId, toolbarProps, control, template);
 
   const handleClosePricingModal = () => {
@@ -93,9 +95,9 @@ const ResumeStudio = () => {
         const storedTailorMode = await fetchResumeData(resumeId, "tailorMode");
         if (resumeData) {
           form.reset(resumeData);
-        } 
-        setJobDescription(storedJobDescription)
-        setInTailorMode(storedTailorMode)
+        }
+        setJobDescription(storedJobDescription);
+        setInTailorMode(storedTailorMode);
       } catch (error) {
         console.error("Error fetching or resetting form:", error);
         toast.error("There was an error loading your resume");
@@ -164,28 +166,26 @@ const ResumeStudio = () => {
   }, [isInitialFetchComplete, resumeId, template, toolbarProps]);
 
   const extractRelevantMessageData = (messages) => {
-  return messages.map(({ content, role }) => ({ content, role }));
-};
+    return messages.map(({ content, role }) => ({ content, role }));
+  };
 
-    useEffect(() => {
+  useEffect(() => {
     const fetchMessages = async () => {
-      console.log("chatId: ", chatId)
-        if (chatId) {
-          try {
-            const fetchedMessages = await fetchChatMessages(chatId);
-            const relevantMessages = extractRelevantMessageData(fetchedMessages);
-            setResearch(relevantMessages)
-          } catch (error) {
-            console.error("Failed to fetch messages:", error);
-          }
+      console.log("chatId: ", chatId);
+      if (chatId) {
+        try {
+          const fetchedMessages = await fetchChatMessages(chatId);
+          const relevantMessages = extractRelevantMessageData(fetchedMessages);
+          setResearch(relevantMessages);
+        } catch (error) {
+          console.error("Failed to fetch messages:", error);
         }
-      
+      }
     };
 
     fetchMessages();
-    }, [chatId, searchParams]);
-  
-  
+  }, [chatId, searchParams]);
+
   useEffect(() => {
     if (!template) return;
     const handleTemplateChange = async () => {
@@ -200,6 +200,8 @@ const ResumeStudio = () => {
 
     handleTemplateChange();
   }, [template]);
+
+
 
   // useEffect(() => {
   //   if (  !toolbarProps ) return;

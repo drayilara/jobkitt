@@ -2,13 +2,14 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import React from "react";
 import {
   calculateFontSize,
+  MoveButton,
   renderHeading,
   renderIfNotEmpty,
 } from "../ModularFunc";
 
 const ProjectsSection = () => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
   const projects = getValues("projects");
@@ -28,7 +29,24 @@ const ProjectsSection = () => {
       )}
 
       {projects.map((project, index) => (
-        <div key={index} className="mb-8 last:mb-0">
+        <div key={index} className="mb-8 last:mb-0 relative">
+          <MoveButton
+            index={index}
+            config={"text-[#11092d]"}
+            setValue={setValue}
+            fieldArrayName="projects"
+            fieldArray={projects}
+            direction="up"
+            additionalUpStyles="left-[-23px]"
+          />
+          <MoveButton
+            index={index}
+            config={"text-[#11092d]"}
+            setValue={setValue}
+            fieldArrayName="projects"
+            fieldArray={projects}
+            direction="down"
+          />
           <div className="flex justify-between items-start mb-[12px]">
             <h3
               className="font-[600]  text-[#11092d]"
@@ -49,7 +67,7 @@ const ProjectsSection = () => {
                   ),
                 }}
               >
-                {`${project.startDate} - ${project.endDate}`}
+                {project.startDate} {project.startDate && project.endDate ? "-":""} {project.endDate}
               </p>
             )}
           </div>
@@ -100,7 +118,10 @@ const ProjectsSection = () => {
             projects[index]?.description?.html,
             <div
               className=" font-[400]  text-[#8A8A8A] ql-editor template-quill"
-              dangerouslySetInnerHTML={{ __html: project.description?.html || project?.description?.text || '' }}
+              dangerouslySetInnerHTML={{
+                __html:
+                  project.description?.html || project?.description?.text || "",
+              }}
               style={{
                 fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
               }}

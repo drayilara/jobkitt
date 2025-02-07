@@ -1,6 +1,7 @@
 import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import {
   calculateFontSize,
+  MoveButton,
   renderHeading,
   renderIfNotEmpty,
 } from "../ModularFunc";
@@ -8,7 +9,7 @@ import SectionHeader from "./SectionHeader";
 
 const Projects = ({ config }) => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
   const projects = getValues("projects");
@@ -20,11 +21,33 @@ const Projects = ({ config }) => {
         {projects.map((project, index) => (
           <div
             key={`${project.projectTitle}-${index}`}
-            className="flex flex-col gap-1"
+            className="flex flex-col gap-1 relative"
             style={{
               fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
             }}
           >
+            {index === 0 && (
+              <MoveButton
+                index={index}
+                config={config.paragraphText}
+                setValue={setValue}
+                fieldArrayName="projects"
+                fieldArray={projects}
+                direction="down"
+                additionalStyles="right-[44px]"
+              />
+            )}
+            {index > 0 && (
+              <MoveButton
+                index={index}
+                config={config.paragraphText}
+                setValue={setValue}
+                fieldArrayName="projects"
+                fieldArray={projects}
+                direction="up"
+              />
+            )}
+
             <h3
               className="font-[600] text-[#11092d]"
               style={{
@@ -36,7 +59,7 @@ const Projects = ({ config }) => {
             {renderIfNotEmpty(
               project.startDate || project.endDate,
               <p className={`${config.paragraphText}  font-[500] `}>
-                {`${project.startDate} - ${project.endDate}`}
+                {project.startDate} {project.startDate && project.endDate ? "-":""} {project.endDate}
               </p>
             )}
             {renderIfNotEmpty(

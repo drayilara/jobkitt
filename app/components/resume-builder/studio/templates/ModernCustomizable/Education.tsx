@@ -2,6 +2,7 @@ import { useResumeBuilder } from "@/app/context/ResumeBuilderContext";
 import {
   calculateFontSize,
   combineAchievements,
+  MoveButton,
   renderHeading,
   renderIfNotEmpty,
   renderText,
@@ -10,7 +11,7 @@ import SectionHeader from "./SectionHeader";
 
 const Education = ({ config }) => {
   const {
-    form: { getValues },
+    form: { getValues, setValue },
     toolbarProps,
   } = useResumeBuilder();
   const educationData = getValues("education");
@@ -24,23 +25,39 @@ const Education = ({ config }) => {
           return (
             <div
               key={`edu-${index}`}
-              className={` font-[400] col-span-1 ] ${config.paragraphText}`}
+              className={` font-[400] col-span-1 ] ${config.paragraphText} relative`}
               style={{
                 fontSize: calculateFontSize(toolbarProps.fontSize, "smallText"),
               }}
             >
+              <MoveButton
+                index={index}
+                config={config.paragraphText}
+                setValue={setValue}
+                fieldArrayName="education"
+                fieldArray={educationData}
+                direction="up"
+              />
+              <MoveButton
+                index={index}
+                config={config.paragraphText}
+                setValue={setValue}
+                fieldArrayName="education"
+                fieldArray={educationData}
+                direction="down"
+              />
               <div className="space-y-[4px]">
                 {renderIfNotEmpty(
                   edu.startDate || edu.graduationDate,
                   <p>
-                    {edu.startDate} - {edu.graduationDate}
+                    {edu.startDate} {edu.startDate && edu.graduationDate ? "-" : ""} {edu.graduationDate}
                   </p>
                 )}
 
                 {renderIfNotEmpty(
                   edu.degree || edu.fieldOfStudy,
                   <p>
-                    {edu.degree}, {edu.fieldOfStudy}
+                    {edu.degree}{edu.degree && edu.fieldOfStudy ? ",":""} {edu.fieldOfStudy}
                   </p>
                 )}
                 <p>{renderText(edu.institutionName, "")}</p>

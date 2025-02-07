@@ -1,9 +1,15 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useRef,
+  useState,
+} from "react";
 import debounce from "lodash/debounce";
 import { useForm } from "react-hook-form";
-import {defaultFormValues} from "@/app/lib/defaultFormValues"
+import { defaultFormValues } from "@/app/lib/defaultFormValues";
 // Create the ResumeBuilderContext
 const ResumeBuilderContext = createContext(null);
 
@@ -20,10 +26,11 @@ export const ResumeBuilderProvider = ({ children }) => {
   const [toolbarProps, setToolbarProps] = useState(null);
   const [allResumes, setAllResumes] = useState([]);
   const [resumeName, setResumeName] = useState("");
-  const [resumePageId,setResumePageid] = useState("");
+  const [resumePageId, setResumePageid] = useState("");
   const [resumeSaveState, setResumeSaveState] = useState("saved");
   const [resume, setResume] = useState(null);
   const [research, setResearch] = useState(null);
+const [isSortedTracker, setIsSortedTracker] = useState(false);
   const form = useForm({
     defaultValues: defaultFormValues,
     mode: "onChange",
@@ -71,6 +78,8 @@ export const ResumeBuilderProvider = ({ children }) => {
     setResumePageid,
     research,
     setResearch,
+    isSortedTracker,
+    setIsSortedTracker,
   };
 
   return (
