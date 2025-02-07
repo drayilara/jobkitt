@@ -58,18 +58,13 @@ const Experience = ({ config }) => {
                     ),
                   }}
                 >
-                  {renderIfNotEmpty(
-                    experience[index]?.jobTitle,
-                    <span>{exp.jobTitle}</span>
-                  )}
-                  {renderIfNotEmpty(
-                    experience[index]?.companyName,
-                    <span>, {exp.companyName}</span>
-                  )}
-                  {renderIfNotEmpty(
-                    experience[index]?.location,
-                    <span>, {exp.location}</span>
-                  )}
+              {[
+               exp?.jobTitle,
+               exp?.companyName,
+               exp?.location,
+                ]
+                .filter(Boolean) 
+                .join(", ")}
                 </h3>
                 {renderIfNotEmpty(
                   experience[index]?.startDate || experience[index]?.endDate,
