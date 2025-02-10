@@ -104,7 +104,7 @@ const WorkingExperience = () => {
     };
 
     const updatedExperience = [...experienceArr, newExperience];
-    setValue("experience", updatedExperience);
+    // setValue("experience", updatedExperience);
     setCurrentIndex(updatedExperience.length - 1);
     setexperienceDialog(true);
     setEditContent([])

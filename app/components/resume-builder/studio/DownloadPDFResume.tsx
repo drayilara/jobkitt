@@ -73,7 +73,7 @@ const DownloadPDFResumeButton = ({ resume = "" }) => {
             )
           }
           onClick={handleDownload}
-          children={loading ? "Generating" : "Download"}
+          children={loading ? "" : ""}
           loading={loading}
         />
       )}

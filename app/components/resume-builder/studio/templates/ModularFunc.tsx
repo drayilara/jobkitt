@@ -1,4 +1,6 @@
+import useIsMobile from "@/app/hooks/useIsMobile";
 import { FaArrowDownLong, FaArrowUpLong } from "react-icons/fa6";
+import { Tooltip } from "react-tooltip";
 
 export const renderIfNotEmpty = (data: string | any[], Component: any) => {
   return data && data.length > 0 ? Component : null;
@@ -171,7 +173,7 @@ export const MoveButton = ({
     // Set the updated array in the form
     setValue(fieldArrayName, newfieldArray);
   };
-
+  const mobile = useIsMobile();
   return (
     <>
       {direction === "up" && (
@@ -183,7 +185,8 @@ export const MoveButton = ({
           disabled={index === 0}
           style={{fontSize: '10px'}}
         >
-          <FaArrowUpLong />
+                <Tooltip id="tailorModetip" />
+          <span data-tooltip-id="tailorModetip" data-tooltip-content={mobile?"":"Move Up"}><FaArrowUpLong /></span>
         </button>
       )}
       {direction === "down" && (
@@ -195,7 +198,8 @@ export const MoveButton = ({
           }`}
           style={{fontSize: '10px'}}
         >
-          <FaArrowDownLong />
+           <Tooltip id="tailorModetip" />
+           <span data-tooltip-id="tailorModetip" data-tooltip-content={mobile?"":"Move Down"}><FaArrowDownLong /></span>
         </button>
       )}
     </>

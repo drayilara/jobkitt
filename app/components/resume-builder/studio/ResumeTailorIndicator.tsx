@@ -98,7 +98,7 @@ const mobile = useIsMobile();
         />
       </div>
     </div>
-      <p className="text-[12px] font-medium text-indigo-600 underline text-center cursor-pointer mt-1" onClick={() => setOpenJobDescriptionModal(true)}>update job description</p>
+      <p className="text-[12px] font-medium text-indigo-600 max-[1300px]:text-white underline text-center cursor-pointer mt-1" onClick={() => setOpenJobDescriptionModal(true)}>update job description</p>
     </div>
   );
 };

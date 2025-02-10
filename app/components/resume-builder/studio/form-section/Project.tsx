@@ -58,11 +58,11 @@ const Project = () => {
       },
     };
     const updatedProject = [...projectArr, newProject];
-    setValue("projects", updatedProject);
+    // setValue("projects", updatedProject);
     setCurrentIndex(updatedProject.length - 1);
     setShowForm(true);
     setSubmitBtn(true);
-    setEditContent("");
+    setEditContent([]);
     setContent("");
   };
 

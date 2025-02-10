@@ -1,4 +1,4 @@
-"use client";
++"use client";
 import { FaCut, FaPen } from "react-icons/fa";
 import ResumeTailorIndicator from "../ResumeTailorIndicator";
 import DownloadPDFResumeButton from "@/app/components/resume-builder/studio/DownloadPDFResume";
@@ -17,12 +17,11 @@ const TabDownloadTailorToolbar = ({
   const [activeTab, setActiveTab] = useState("templateSection");
   return (
     <div
-      className="space-y-4 bg-jkitt-neutral-50 w-full p-4 pb-9"
+      className="space-y-4 bg-jkitt-purple-600 w-full p-4  h-[150px]"
 
     >
-      <div
-        className="grid gap-2"
-        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(0, 1fr))" }}
+      <div className={`grid gap-2 items-center justify-items-center ${(studioDisplay === "templateSection" && !showTailorIndicator)? "mb-9": "" }`}
+  style={{ gridTemplateColumns: "repeat(auto-fit, minmax(50px, 1fr))" }}
       >
         <TabButton
           colorScheme={activeTab === "formSection" ? "primary" : "light"}
@@ -33,7 +32,7 @@ const TabDownloadTailorToolbar = ({
             setStudioDisplay("formSection");
           }}
         >
-          Edit
+          {""}
         </TabButton>
 
         <TabButton
@@ -44,7 +43,7 @@ const TabDownloadTailorToolbar = ({
             setActiveTab("templateSection");
           }}
         >
-          Templates
+                    {""}
         </TabButton>
 
         {showPreview && studioDisplay === "formSection" && (
@@ -59,7 +58,7 @@ const TabDownloadTailorToolbar = ({
             setShowTailorIndicator(!showTailorIndicator);
           }}
         >
-          Tailor
+                    {""}
         </TabButton>
       </div>
 
