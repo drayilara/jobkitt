@@ -28,7 +28,7 @@ const Reference = () => {
       phone: "",
     };
     const updatedReference = [...referenceArr, newReference];
-    setValue("references", updatedReference);
+    // setValue("references", updatedReference);
     setCurrentIndex(updatedReference.length - 1);
     setShowForm(true);
     setSubmitBtn(true);

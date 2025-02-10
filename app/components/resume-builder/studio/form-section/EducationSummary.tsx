@@ -105,7 +105,6 @@ const EducationSummary = () => {
     };
 
     const updatedSummary = [...educationArr, newSummary];
-    setValue("education", updatedSummary);
     setCurrentIndex(updatedSummary.length - 1);
     setShowForm(true);
     setSubmitBtn(true);

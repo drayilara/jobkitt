@@ -30,7 +30,6 @@ const Courses = () => {
     };
 
     const updatedCourse = [...courseArr, newCourse];
-    setValue("courses", updatedCourse);
     setCurrentIndex(updatedCourse.length - 1);
     setShowForm(true);
     setSubmitBtn(true);

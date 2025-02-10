@@ -21,17 +21,19 @@ const TabButton = ({
     switch (scheme) {
       case "light":
         return {
-          text: "text-jkitt-dark-300",
+          text: "text-white",
           bg: "",
           border: "",
           hover: "",
+          shadow:""
         };
       case "primary":
         return {
-          text: "text-white",
-          bg: "bg-jkitt-purple-600",
+          text: "text-jkitt-purple-600",
+          bg: "bg-white",
           border: "",
           hover: "",
+          shadow:""
         };
     }
   };
@@ -40,16 +42,16 @@ const TabButton = ({
 
   return (
     <button
-      className={`flex max-[424px]:flex-col justify-center items-center  ${
+      className={`flex max-[424px]:flex-col justify-center items-center min-w-[40px] min-h-[40px] max-w-[70px] max-h-[70px] aspect-square   ${
         loading ? "" : "gap-2"
-      } p-2 rounded-lg  text-[12px] font-[500] ${styles.text} ${styles.bg} ${
+      } p-2 rounded-full  text-[12px] font-[500] ${styles.text} ${styles.bg} ${
         styles.border
-      } ${styles.hover}`}
+      } ${styles.hover}  ${styles.shadow}`}
       onClick={onClick}
       type="button"
       disabled={disabled}
     >
-      {iconPath && <span>{iconPath}</span>}
+      {iconPath && <span className=" text-[16px]">{iconPath}</span>}
       {children}
     </button>
   );
