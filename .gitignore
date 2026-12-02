@@ -40,3 +40,7 @@ next-env.d.ts
 
 .cache/puppeteer
 .cache
+
+# secrets (removed from tree; rotated)
+serviceAccount.json
+app/api/serviceAccount.json
